@@ -2,6 +2,15 @@
 
 A dark gothic action RPG that runs in the browser. Open `index.html` (double-click it); no install, server or internet connection needed. Progress saves automatically in that browser.
 
+## The game
+Three acts, each with its own town, zones and boss. Killing an act's boss opens the next act; killing the last one opens the next difficulty (Normal, Hard, Merciless, Nightmare). Zones are rebuilt every time you enter them.
+
+| Act | Town | Zones | Boss |
+|---|---|---|---|
+| I, The Quiet Bells | Hollowmere | Weeping Moor, Blackthorn Wood, Drowned Catacombs, Ashen Cathedral | Malachar |
+| II, The Buried Sun | Ashkar | Scorched Reach, Valley of Silent Kings, Sunless Pyramid | Khet-Amun |
+| III, The Winter That Walks | Kaldra Refuge | Howling Pass, Glacier's Throat, Mount Vharn | Ymrath |
+
 ## Controls
 | Input | Action |
 |---|---|
@@ -19,10 +28,10 @@ Everything except left click, right click and Esc can be changed under **Control
 ## Where to change things
 | File | What is in it |
 |---|---|
-| `js/data.js` | Balance curves, skills, item types, affixes, relics, enemies, difficulties, zones, vendors |
+| `js/data.js` | Balance curves, skills, item types, affixes, relics, enemies, difficulties, acts, zones, vendors |
 | `js/items.js` | Item rolling, prices, player stat formulas |
 | `js/world.js` | Zone generation, the town layout, collision, pathfinding |
-| `js/game.js` | Combat, abilities, enemy AI, loot, saving |
+| `js/game.js` | Combat, abilities, enemy AI, boss fights (`BOSS`), loot, saving |
 | `js/render.js` | Isometric drawing, lighting, effects |
 | `js/ui.js` | Input, panels, HUD, tooltips |
 | `js/keys.js` | Key bindings and their defaults |
@@ -35,8 +44,8 @@ Every sprite is a 3D model rendered ahead of time by the C++ programs in `art-so
     g++ -O3 -march=native -ffast-math -fopenmp world.cpp -o world && ./world
     python3 pack.py
 
-The late-90s look comes from `pack.py`, which shrinks each render, sharpens it, cuts hard edges and dithers it into one shared 256-colour palette (saved as `palette.png`). `SHARP`, `CONTRAST`, `SATURATION` and `DITHER` near the top adjust it. `js/render.js` then draws the scene at about 600 lines and enlarges it.
+The late-90s look comes from `pack.py`, which shrinks each render, sharpens it, cuts hard edges and dithers it into one 256-colour palette per act (saved as `palette.png`, `palette2.png` and `palette3.png`). `SHARP`, `CONTRAST`, `SATURATION` and `DITHER` near the top adjust it. `js/render.js` then draws the scene at about 600 lines and enlarges it.
 
-`chars.cpp` holds the characters and their animation, `world.cpp` the buildings, props and ground, `icons.h` the item and skill icons.
+`chars.cpp` holds the characters and their animation, `world.cpp` the buildings, props and ground, `lands.h` the desert and mountain scenery, `icons.h` the item and skill icons.
 
 Fonts: Cardo and Crimson Text, both under the SIL Open Font License.

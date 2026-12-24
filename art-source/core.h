@@ -40,7 +40,7 @@ static float noise(V p){int x=floorf(p.x),y=floorf(p.y),z=floorf(p.z);float fx=p
 static float fbm(V p,int o=4){float s=0,a=.5;for(int i=0;i<o;i++){s+=a*noise(p);p=p*2.03f+V{17.1f,3.7f,9.2f};a*=.5f;}return s/(1-a*2+1e-6f)*1.0f;}
 
 enum Mat{SKIN,GHOUL,BONE,STEEL,DSTEEL,GOLD,LEATHER,DLEATHER,CRED,CBLK,CGREY,CPURP,CGREEN,CWHITE,WOOD,DWOOD,STONE,DSTONE,MARBLE,BRICK,ROOF,THATCH,DIRT,FUR,CHITIN,BLACK,HAIR,PLASTER,RUST,BLOOD,
- E_RED,E_BLUE,E_FIRE,E_WIN,E_PURP,E_GREEN,E_ICE,POTRED,POTBLUE,RUBY,SAPPH,PARCH,MOSS,WAX,CBRICK,CBLUE,CHAIN,FLESH,BARK,E_HOLY,NMAT};
+ E_RED,E_BLUE,E_FIRE,E_WIN,E_PURP,E_GREEN,E_ICE,POTRED,POTBLUE,RUBY,SAPPH,PARCH,MOSS,WAX,CBRICK,CBLUE,CHAIN,FLESH,BARK,E_HOLY,SBRICK,SSTONE,SANDM,WRAP,LAPIS,ADOBE,PALM,IBRICK,ISTONE,SNOWM,PINE,WFUR,ICE,E_SUN,LINEN,NMAT};
 struct MD{V c;float spec,gloss,metal,emis,bump,bf;};
 static MD MATS[NMAT];
 static void initMats(){auto s=[&](int m,V c,float sp,float gl,float me,float em,float b,float bf){MATS[m]={c,sp,gl,me,em,b,bf};};
@@ -58,6 +58,8 @@ static void initMats(){auto s=[&](int m,V c,float sp,float gl,float me,float em,
  s(E_RED,{1.,.06,.03},0,8,0,2.6,0,1); s(E_BLUE,{.10,.42,1.},0,8,0,2.4,0,1); s(E_FIRE,{1.,.30,.045},0,8,0,2.6,0,1); s(E_WIN,{1.,.44,.10},0,8,0,1.9,0,1);
  s(E_PURP,{.55,.13,1.},0,8,0,2.2,0,1); s(E_GREEN,{.35,1.,.35},0,8,0,2.0,0,1); s(E_ICE,{.22,.52,.80},.9,40,0,.45,.1,6); s(E_HOLY,{1.,.85,.5},0,8,0,2.,0,1);
  s(POTRED,{.62,.02,.03},1.,50,0,.35,0,1); s(POTBLUE,{.03,.10,.68},1.,50,0,.35,0,1); s(RUBY,{.75,.02,.05},1,60,.2,.4,0,1); s(SAPPH,{.06,.2,.85},1,60,.2,.4,0,1);
+ s(SBRICK,{.42,.305,.17},.08,10,0,0,.6,9); s(SSTONE,{.45,.335,.20},.08,10,0,0,.6,9); s(SANDM,{.42,.30,.165},.04,8,0,0,.5,9); s(WRAP,{.46,.38,.255},.05,8,0,0,.8,20); s(LAPIS,{.035,.12,.26},.95,38,.45,0,.12,20); s(ADOBE,{.44,.31,.19},.03,8,0,0,.4,8); s(PALM,{.13,.18,.06},.15,14,0,0,.9,18);
+ s(IBRICK,{.20,.27,.35},.55,30,.1,.02,.5,8); s(ISTONE,{.25,.32,.40},.55,30,.1,.02,.5,8); s(SNOWM,{.62,.68,.78},.12,16,0,0,.35,9); s(PINE,{.045,.085,.06},.05,8,0,0,1.2,22); s(WFUR,{.50,.53,.57},.10,10,0,0,1.3,20); s(ICE,{.22,.42,.58},1.,48,.25,.10,.25,7); s(E_SUN,{1.,.55,.10},0,8,0,2.2,0,1); s(LINEN,{.55,.47,.34},.05,8,0,0,.25,30);
  s(PARCH,{.56,.46,.30},.05,8,0,0,.3,14); s(MOSS,{.13,.17,.075},.03,8,0,0,1.,14); s(WAX,{.62,.56,.42},.3,14,0,.12,.1,10);
 }
 enum T{CAP,ELL,BOX,CONE,TOR};
@@ -76,6 +78,7 @@ struct Scene{vector<Prim> p;float curK=0;
  void ns(float na,float nf){Prim&q=p.back();q.na=na;q.nf=nf;fin(q);}
  void subl(){p.back().sub=true;}
  void xf(M3 R,V t,size_t from=0){for(size_t i=from;i<p.size();i++){Prim&q=p[i];q.a=mul(R,q.a)+t;q.b=mul(R,q.b)+t;q.R=mmul(R,q.R);fin(q);}}
+ void remap(vector<pair<int,int>> m){for(auto&q:p)for(auto&k:m)if(q.m==k.first){q.m=k.second;break;}}
  void scale(float s,size_t from=0){for(size_t i=from;i<p.size();i++){Prim&q=p[i];q.a=q.a*s;q.b=q.b*s;q.h=q.h*s;q.r1*=s;q.r2*=s;q.k*=s;q.na*=s;q.nf/=s;fin(q);}}
 };
 static inline float sd(const Prim&q,V p){float d;switch(q.t){
@@ -101,28 +104,36 @@ static float brickH(float u,float v,float bw,float bh,float&id){float r=floorf(v
 static float matH(int m,V p,V n){const MD&M=MATS[m];if(M.bump==0)return 0;float h;
  if(m==WOOD||m==DWOOD||m==BARK){h=noise(V{p.x*M.bf*2.2f,p.y*M.bf*2.2f,p.z*M.bf*.35f})*.7f+noise(V{p.x*M.bf*5,p.y*M.bf*5,p.z*M.bf*.6f})*.3f;}
  else if(m==THATCH)h=noise(V{p.x*M.bf*2,p.y*M.bf*2,p.z*M.bf*.4f});
- else if(m==FUR||m==HAIR)h=noise(V{p.x*M.bf*.6f,p.y*M.bf*1.6f,p.z*M.bf*.9f});
+ else if(m==WRAP)h=.5f+.5f*sinf(p.z*62+noise(p*9)*5+p.y*14);
+ else if(m==PINE)h=noise(V{p.x*M.bf*2,p.y*M.bf*2,p.z*M.bf*.8f});
+ else if(m==FUR||m==HAIR||m==WFUR)h=noise(V{p.x*M.bf*.6f,p.y*M.bf*1.6f,p.z*M.bf*.9f});
  else h=fbm(p*M.bf,3);
  float id;V a={fabsf(n.x),fabsf(n.y),fabsf(n.z)};
- if(m==BRICK||m==CBRICK){float u=a.x>a.y?p.y:p.x;float v=p.z;if(a.z>.8f){u=p.x;v=p.y;}h=h*.35f+brickH(u,v,m==BRICK?.42f:.5f,m==BRICK?.21f:.26f,id)*1.1f;}
+ if(m==BRICK||m==CBRICK||m==SBRICK||m==IBRICK){float u=a.x>a.y?p.y:p.x;float v=p.z;if(a.z>.8f){u=p.x;v=p.y;}h=h*.35f+brickH(u,v,m==BRICK?.42f:m==SBRICK?.62f:.5f,m==BRICK?.21f:m==SBRICK?.31f:.26f,id)*1.1f;}
  if(m==ROOF){float u=a.x>a.y?p.y:p.x;float v=p.z;float r=floorf(v/.11f);float f=v/.11f-r;float uu=u/.13f+(((int)r)&1?.5f:0.f);float e=min(uu-floorf(uu),1-uu+floorf(uu));h=h*.4f+(1-f)*.9f*sst(0,.12f,e);}
  if(m==CHAIN){h=sinf(p.z*110+sinf(p.y*90)*1.f)*.5f+sinf((p.x+p.y)*100)*.4f;}
  return h*M.bump;}
 static Surf shadeMat(int m,V p,V n){const MD&M=MATS[m];Surf s={M.c,M.spec,M.gloss,M.metal,M.emis,0};float n1=fbm(p*5.f,4),n2=noise(p*31.f);float g=.72f+.56f*n1;if(M.emis<1)s.c=s.c*(g*(.9f+.2f*n2));
  float id;V a={fabsf(n.x),fabsf(n.y),fabsf(n.z)};
  if(m==WOOD||m==DWOOD||m==BARK){float w=noise(V{p.x*26,p.y*26,p.z*3.2f});s.c=s.c*(.6f+.8f*w);}
- if(m==BRICK||m==CBRICK){float u=a.x>a.y?p.y:p.x;float v=p.z;if(a.z>.8f){u=p.x;v=p.y;}float h=brickH(u,v,m==BRICK?.42f:.5f,m==BRICK?.21f:.26f,id);s.c=s.c*((.7f+.55f*id)*(.35f+.65f*h));
-   float ms=sst(.52f,.7f,fbm(p*2.3f+V{5,5,5},4))*(m==BRICK?1.f:.35f)*sst(1.3f,.1f,p.z);s.c=mix(s.c,V{.10,.12,.055}*(.6f+.8f*n2),ms*.75f);}
+ if(m==BRICK||m==CBRICK||m==SBRICK||m==IBRICK){float u=a.x>a.y?p.y:p.x;float v=p.z;if(a.z>.8f){u=p.x;v=p.y;}float h=brickH(u,v,m==BRICK?.42f:m==SBRICK?.62f:.5f,m==BRICK?.21f:m==SBRICK?.31f:.26f,id);s.c=s.c*((.7f+.55f*id)*(.35f+.65f*h));
+   float ms=sst(.52f,.7f,fbm(p*2.3f+V{5,5,5},4))*(m==BRICK?1.f:m==CBRICK?.35f:0.f)*sst(1.3f,.1f,p.z);s.c=mix(s.c,V{.10,.12,.055}*(.6f+.8f*n2),ms*.75f);}
  if(m==ROOF){float r=floorf(p.z/.11f);float u=a.x>a.y?p.y:p.x;float uu=u/.13f+(((int)r)&1?.5f:0.f);s.c=s.c*(.65f+.7f*hashi((int)floorf(uu),(int)r,5));s.c=mix(s.c,V{.10,.12,.06},sst(.55f,.75f,fbm(p*2.1f,3))*.6f);}
  if(m==STONE||m==DSTONE){float ms=sst(.52f,.68f,fbm(p*3.f+V{2,7,1},4));s.c=mix(s.c,V{.10,.13,.055}*(.6f+.8f*n2),ms*.65f*sst(-.3f,.6f,n.z+.3f));}
  if(m==MARBLE){float v=fabsf(fbm(p*3.f,5)-.5f);s.c=s.c*(.55f+.45f*sst(0,.05f,v));}
  if(m==STEEL||m==DSTEEL||m==CHAIN){float ru=sst(.6f,.78f,fbm(p*7.f+V{3,1,4},4));s.c=mix(s.c,V{.20,.10,.055},ru*.5f);s.metal*=1-ru*.6f;}
  if(m==GHOUL){float b=sst(.55f,.75f,fbm(p*6.f+V{8,2,1},4));s.c=mix(s.c,V{.28,.05,.04},b*.6f);}
+ if(m==WRAP){float st=.5f+.5f*sinf(p.z*62+noise(p*9)*5+p.y*14);s.c=s.c*(.45f+.65f*st);float b=sst(.5f,.75f,fbm(p*5.f+V{4,2,1},4));s.c=mix(s.c,V{.16,.10,.06},b*.7f);}
+ if(m==ICE||m==ISTONE||m==IBRICK){float v=fabsf(fbm(p*4.f,4)-.5f);s.c=mix(s.c,V{.62,.78,.88},sst(.03f,0,v)*.6f);}
+ if(m==PINE)s.c=s.c*(.5f+.9f*n2);
  if(m==BONE){float b=sst(.45f,.75f,fbm(p*6.f+V{8,2,1},4));s.c=mix(s.c,V{.20,.14,.08},b*.65f);}
  if(m==BLOOD||m==E_FIRE)s.c=s.c*(.6f+.8f*n1);
  if(m==E_WIN){s.c=s.c*(.55f+.8f*noise(p*4.f));}
  return s;}
 static V envc(V r,V up,V L){float t=dot(r,up)*.5f+.5f;V c=mix(V{.03,.028,.035},V{.46,.50,.60},sst(.42f,.95f,t));c=c+V{1.3,1.15,.95}*powf(max(dot(r,L),0.f),10)*1.2f;c=c+V{.35,.2,.1}*sst(.35f,.1f,t)*.5f;return c;}
+static float SNOW=0,SAND=0;
+static void weather(Surf&u,V p,V n){if(u.emis>.3f)return;float r=fbm(p*4.5f+V{3,9,1},3)-.5f;if(SNOW>0){float w=sst(.42f,.72f,n.z+r*.75f)*SNOW;u.c=mix(u.c,V{.60,.67,.79}*(.9f+.25f*r),w);u.metal*=1-w;u.spec=mixf(u.spec,.12f,w);}
+ if(SAND>0){float w=clampf(sst(.65f,.98f,n.z+r*.5f)*.55f+sst(.40f,.0f,p.z+r*.4f)*.55f,0,1)*SAND;u.c=mix(u.c,V{.40,.285,.155},w);u.metal*=1-w;u.spec*=1-w;}}
 struct View{int w,h,ax,ay;float S;int ss;float yaw;bool ground;float expo;};
 static float shadowRay(const Scene&s,V p,V L,float maxt,float k){Lst l;cullRay(s,p,L,l,.12f,true);if(!l.n)return 1;float t=.02f,res=1;int m;for(int i=0;i<80&&t<maxt;i++){float d=mapL(l,p+L*t,m);if(d<.002f)return 0;res=min(res,k*d/t);t+=clampf(d*.9f,.015f,.4f);}return clampf(res,0,1);}
 static float aoAt(const Scene&s,V p,V n,float R){Lst l;cullPt(s,p,l,R*2);if(!l.n)return 1;float o=0,w=1;int m;for(int i=1;i<=4;i++){float h=R*i/4;float d=mapL(l,p+n*h,m);o+=max(h-d,0.f)*w/R;w*=.72f;}return clampf(1-o*.62f,0,1);}
@@ -148,7 +159,7 @@ static void render(const Scene&s,const View&v,unsigned char*out){
     V n={f(p+V{e,0,0})-f(p-V{e,0,0}),f(p+V{0,e,0})-f(p-V{0,e,0}),f(p+V{0,0,e})-f(p-V{0,0,e})};n=norm(n);
     if(MATS[m].bump>0){float b=.006f;float h0=matH(m,p,n);V g={matH(m,p+V{b,0,0},n)-h0,matH(m,p+V{0,b,0},n)-h0,matH(m,p+V{0,0,b},n)-h0};g=g*(.011f/b);g=g-n*dot(g,n);n=norm(n-g);}
     if(dot(n,c)<0.02f)n=norm(n+c*(.03f-dot(n,c)));
-    Surf u=shadeMat(m,p,n);V col;
+    Surf u=shadeMat(m,p,n);if(SNOW>0||SAND>0)weather(u,p,n);V col;
     if(u.emis>=1){float fr=max(dot(n,c),0.f);col=u.c*u.emis*(.45f+.75f*fr);col=col+V{1,1,1}*powf(fr,6)*u.emis*.07f;}
     else{float sh=dot(n,L)>0?shadowRay(s,p+n*.012f,L,4.f,9):0;float ao=aoAt(s,p+n*.004f,n,.22f)*(.55f+.45f*aoAt(s,p+n*.004f,n,.06f));if(v.ground)ao*=mixf(.6f,1,sst(0,.35f,p.z+max(n.z,0.f)*.3f));
      float df=max(dot(n,L),0.f)*sh;V amb=mix(V{.10,.085,.09},V{.30,.33,.42},n.z*.5f+.5f)*ao;float f3=max(dot(n,L3),0.f)*.22f*ao;

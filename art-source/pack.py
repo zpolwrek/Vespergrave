@@ -49,12 +49,25 @@ def make_lut(P):
     g=(np.stack(np.meshgrid(*[np.arange(64)]*3,indexing='ij'),-1).reshape(-1,3)*4+2).astype(np.float32); L=lab(g); C=lab(P); o=np.empty(len(L),int)
     for i in range(0,len(L),8192): o[i:i+8192]=((L[i:i+8192,None]-C[None])**2).sum(2).argmin(1)
     return P[o].reshape(64,64,64,3)
+import glob
 CHARS=['hero0','hero1','hero2','skeleton','archer','ghoul','cultist','wraith','knight','boss','hound','spider']
+CHARS2=['mummy','jackal','sunpriest','scarab','pharaoh']; CHARS3=['frostwolf','yeti','revenant','witch','titan']
+BIG={'boss':3072,'pharaoh':3072,'titan':4096}
 PROPS='tree grave statue gallows chapel smithy inn cottage stall well bonfire brazier lamp fence post gate mausoleum sarc altar chest bones rock stump bush cart pew candles waypoint stairs column spire banner barrel wall_c wall_k twall ttower gatehouse'.split()
-GROUNDS=['grass','dirt','cobble','flag','marble','forest']
-# the palette is kept once made, so that adding a sprite does not recolour the rest; delete palette.png to rebuild it
-PAL=np.array(Image.open('palette.png').convert('RGB'))[6::12,6::12].reshape(256,3) if os.path.exists('palette.png') else build_palette(CHARS+['npc_smith','npc_apoth','npc_curio','npc_priest']+PROPS,GROUNDS); LUT=make_lut(PAL)
-Image.fromarray(np.repeat(np.repeat(PAL.reshape(16,16,3),12,0),12,1)).save('palette.png')
+part=lambda p: sorted(os.path.basename(f)[:-4] for f in glob.glob(f'out/{p}*.bin'))
+PROPS2,PROPS3=part('d_'),part('s_')
+GROUNDS=['grass','dirt','cobble','flag','marble','forest']; GROUNDS2=['sand','slab']; GROUNDS3=['snow','ice','pack']
+# one 256-colour palette per act. A palette is kept once made, so that adding a sprite does not recolour the rest;
+# delete its file to rebuild it.
+def palette(fn,sheets,grounds):
+    if os.path.exists(fn): return np.array(Image.open(fn).convert('RGB'))[6::12,6::12].reshape(256,3)
+    P=build_palette(sheets,grounds); Image.fromarray(np.repeat(np.repeat(P.reshape(16,16,3),12,0),12,1)).save(fn); return P
+LUTS={1:make_lut(palette('palette.png',CHARS+['npc_smith','npc_apoth','npc_curio','npc_priest']+PROPS,GROUNDS)),
+ 2:make_lut(palette('palette2.png',CHARS2*2+['npc_smith2','npc_apoth2','npc_priest2']+PROPS2,GROUNDS2)),
+ 3:make_lut(palette('palette3.png',CHARS3*2+['npc_smith3','npc_apoth3','npc_priest3']+PROPS3,GROUNDS3))}
+def act(n):
+    global LUT; LUT=LUTS[n]
+act(1)
 # ---- atlases
 def pack(name, frames, W, anims=None, dirs=1):
     """frames: list of (img RGBA array, ax, ay)"""
@@ -78,22 +91,26 @@ def an(l,d):
     o={};s=0
     for n,c in l:o[n]=[s,c];s+=c*d
     return o
-for n in CHARS:
-    f,ax,ay=load(n); pack(n,[dig(k,ax,ay) for k in f],3072 if n=='boss' else 2048,an(PA if n[:4]=='hero' else EA,8),8)
-fr=[]
-an_={}
-for n in ['smith','apoth','curio','priest']:
-    f,ax,ay=load('npc_'+n); an_[n]=[len(fr),len(f)]; fr+=[dig(k,ax,ay) for k in f]
-pack('npcs',fr,1024,an_)
+for a,L in ((1,CHARS),(2,CHARS2),(3,CHARS3)):
+    act(a)
+    for n in L: f,ax,ay=load(n); pack(n,[dig(k,ax,ay) for k in f],BIG.get(n,2048),an(PA if n[:4]=='hero' else EA,8),8)
 fr=[];an_={}
-for n in PROPS:
-    f,ax,ay=load(n); an_[n]=[len(fr),len(f)]; fr+=[dig(k,ax,ay) for k in f]
-pack('props',fr,2048,an_)
+for n,a in [('smith',1),('apoth',1),('curio',1),('priest',1),('smith2',2),('apoth2',2),('priest2',2),('smith3',3),('apoth3',3),('priest3',3)]:
+    act(a); f,ax,ay=load('npc_'+n); an_[n]=[len(fr),len(f)]; fr+=[dig(k,ax,ay) for k in f]
+pack('npcs',fr,1024,an_)
+for a,sheet,L in ((1,'props',PROPS),(2,'props2',PROPS2),(3,'props3',PROPS3)):
+    act(a); fr=[];an_={}
+    for n in L: f,ax,ay=load(n); an_[n if a==1 else n[2:]]=[len(fr),len(f)]; fr+=[dig(k,ax,ay) for k in f]
+    pack(sheet,fr,2048,an_)
+act(1)
 f,ax,ay=load('icons'); names=re.findall(r'"([^"]+)"',open('icons.h').read().split(';')[0]); names=''.join(names).split(); assert len(names)==len(f),(len(names),len(f))
 im=np.zeros((96*((len(f)+7)//8),768,4),np.uint8)
 for i,k in enumerate(f): im[i//8*96:i//8*96+96,i%8*96:i%8*96+96]=k
 Image.fromarray(im).save(A+'icons.webp',quality=92); META['icons']={'n':names,'cols':8,'rows':im.shape[0]//96}
-for n in GROUNDS: Image.fromarray(quant(ground(n))).save(A+f'g_{n}.webp',lossless=True,quality=60,method=4)
+for a,L in ((1,GROUNDS),(2,GROUNDS2),(3,GROUNDS3)):
+  act(a)
+  for n in L: Image.fromarray(quant(ground(n))).save(A+f'g_{n}.webp',lossless=True,quality=60,method=4)
+act(1)
 # ---- FX flipbooks
 rng=np.random.default_rng(7)
 def pnoise(h,w,cy,cx): # tileable smooth noise

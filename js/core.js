@@ -14,14 +14,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
 // ---------------------------------------------------------------- images
 const IMG={};
-const IMG_LIST=['hero0','hero1','hero2','skeleton','archer','ghoul','cultist','wraith','knight','boss','hound','spider','npcs','props','icons','fx','fog','g_grass','g_dirt','g_cobble','g_flag','g_marble','g_forest'];
+const IMG_LIST=['hero0','hero1','hero2','skeleton','archer','ghoul','cultist','wraith','knight','boss','hound','spider','mummy','jackal','sunpriest','scarab','pharaoh','frostwolf','yeti','revenant','witch','titan','npcs','props','props2','props3','icons','fx','fog','g_grass','g_dirt','g_cobble','g_flag','g_marble','g_forest','g_sand','g_slab','g_snow','g_ice','g_pack'];
 function loadImages(onProg){let n=0;return Promise.all(IMG_LIST.map(k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{IMG[k]=i;onProg(++n/IMG_LIST.length);ok();};i.onerror=()=>no(new Error('Could not load assets/'+k+'.webp'));i.src='assets/'+k+'.webp';})));}
 // Sprites are stored at ART pixels per world unit. Callers work in world units; spr snaps to whole art pixels.
 const ART=ATLAS.scale;
 function spr(g,sheet,idx,x,y,s=1){const f=ATLAS[sheet].f,i=idx*6,w=f[i+2],h=f[i+3];g.imageSmoothingEnabled=false;g.drawImage(IMG[sheet],f[i],f[i+1],w,h,(Math.round(x*ART)+Math.round(f[i+4]*s))/ART,(Math.round(y*ART)+Math.round(f[i+5]*s))/ART,Math.max(1,Math.round(w*s))/ART,Math.max(1,Math.round(h*s))/ART);g.imageSmoothingEnabled=true;}
 function sprBox(sheet,idx){const f=ATLAS[sheet].f,i=idx*6;return[f[i+4]/ART,f[i+5]/ART,f[i+2]/ART,f[i+3]/ART];}
 function frameOf(sheet,anim,dir,t){const m=ATLAS[sheet],a=m.a[anim]||m.a.idle;return a[0]+dir*a[1]+clamp(Math.floor(t*a[1]),0,a[1]-1);}
-const propIdx=(n,v=0)=>ATLAS.props.a[n][0]+v;
+const propIdx=(n,v=0,sh='props')=>{const a=ATLAS[sh].a[n];return a[0]+v%a[1];};
 // soft radial glow sprites, one per colour
 const GLOW={};
 function glow(col){let c=GLOW[col];if(c)return c;c=mkCanvas(128,128);const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,`rgba(${col},1)`);r.addColorStop(.18,`rgba(${col},.72)`);r.addColorStop(.45,`rgba(${col},.27)`);r.addColorStop(.75,`rgba(${col},.06)`);r.addColorStop(1,`rgba(${col},0)`);g.fillStyle=r;g.fillRect(0,0,128,128);return GLOW[col]=c;}
@@ -64,8 +64,8 @@ const Snd={ctx:null,vol:.5,on:true,last:{},
   case'die':this.tone(t,1.8,220,48,.32,'sawtooth',1);this.tone(t,2.2,110,30,.35,'sine',1);break;
   case'bell':[1,2.01,2.76,4.07].forEach((k,i)=>this.tone(t,3.4/(i+1),131*k,131*k,.18/(i+1),'sine',1));break;}},
  // slow generative drone: low fifths and an occasional minor-key bell
- music(mood){this.mood=mood;if(this.mt||!this.ctx)return;const step=()=>{if(this.ctx&&this.on&&this.ctx.state==='running'){const c=this.ctx,t=c.currentTime,root=({town:55,moor:49,wood:46.25,crypt:41.2,cathedral:43.65})[this.mood]||49;const min=[1,1.189,1.335,1.498,1.587,1.782,2];
+ music(mood){this.mood=mood;if(this.mt||!this.ctx)return;const step=()=>{if(this.ctx&&this.on&&this.ctx.state==='running'){const c=this.ctx,t=c.currentTime,root=({town:55,moor:49,wood:46.25,crypt:41.2,cathedral:43.65,desert:51.9,pyramid:38.9,cold:46.25,glacier:36.7})[this.mood]||49;const min=/desert|pyramid/.test(this.mood)?[1,1.0595,1.26,1.335,1.498,1.587,2]:[1,1.189,1.335,1.498,1.587,1.782,2];
    [1,1.498,pick([2,2.378,1.189*2])].forEach((k,i)=>{const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type=i?'triangle':'sawtooth';o.frequency.value=root*k*rnd(.997,1.003);f.type='lowpass';f.frequency.value=i?620:210;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(i?.032:.06,t+3.5);g.gain.linearRampToValueAtTime(.0001,t+9.5);o.connect(f);f.connect(g);g.connect(this.rev);g.connect(this.out);o.start(t);o.stop(t+10);});
    if(Math.random()<.75){let q=t+rnd(.5,2);for(let i=0;i<irnd(2,4);i++){const f=root*4*pick(min);this.tone(q,2.4,f,f,.028,this.mood==='town'?'triangle':'sine',1);q+=pick([.6,.9,1.2]);}}
-   if(Math.random()<.4)this.noise(t+rnd(3),4.5,rnd(240,420),rnd(420,700),1.5,.045,'bandpass',1);}};step();this.mt=setInterval(step,6500);}
+   if(Math.random()<(this.mood==='cold'?.95:.4))this.noise(t+rnd(3),5.5,rnd(240,520),rnd(420,900),1.5,this.mood==='cold'?.09:.045,'bandpass',1);}};step();this.mt=setInterval(step,6500);}
 };
