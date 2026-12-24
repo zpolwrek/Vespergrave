@@ -2,6 +2,9 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.75 (2026-12-24)
+- The level of the zone is shown under its name below the minimap. Towns and other places without monsters show none.
+
 ## 0.0.74 (2026-12-24)
 - Walking away from a vendor or priest closes their window, along with the inventory beside it. The stash and the Waystone do the same.
 

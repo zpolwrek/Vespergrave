@@ -44,6 +44,7 @@ h1,h2,h3{font-family:Cardo,Georgia,serif;font-weight:700;margin:0;text-wrap:bala
 /* messages */
 #mini{position:absolute;top:14px;right:14px;width:190px;text-align:center}
 #mini canvas{display:block;width:190px;height:190px;border-radius:50%;background:rgba(6,5,8,.72);border:3px solid #33291f;box-shadow:0 0 0 1px #6b5439,0 6px 24px #000}
+#zlvl{display:block;font-size:15px;color:#b5a78f;text-shadow:0 1px 4px #000}#zlvl[hidden]{display:none}
 #zname{font-size:16px;color:#cbbda2;text-shadow:0 1px 4px #000;display:block;margin-top:6px}
 #zone{position:absolute;top:17%;left:0;right:0;text-align:center;opacity:0;transition:opacity .9s;text-shadow:0 2px 18px #000,0 0 4px #000}
 #zone.on{opacity:1}
