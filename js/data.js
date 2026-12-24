@@ -255,3 +255,7 @@ const NPCS={
  apoth:{s:'apoth3',name:'Old Yrsa',role:'Apothecary',shop:'apoth',x:31,y:18.4,lines:['Keep the red ones under your arm. They freeze.','My husband went up in spring. He waves, some nights.','Fingers go first. That is why the rings are cheap.']},
  curio:{s:'curio',name:'The Lampless Man',role:'Curiosities',shop:'curio',x:21.3,y:30.4,lines:LAMPLESS},
  priest:{s:'priest3',name:'Brother Eskil',role:'Hermit',shop:'priest',x:27,y:19.6,lines:['Set it down. All of it. The climb is easier empty.','Ymrath was here before the mountain. The mountain is what grew over him.','When the wind stops, run.']}}};
+// ---------------------------------------------------------------- the stash
+// One tab for each difficulty, in the same order: the first is free, the rest go on sale once that difficulty is open
+const STASH_COST=[0,10000,50000,120000,250000];
+const STASH_AT={town:[30.1,29.4],ashkar:[28.7,27.1],kaldra:[28.4,26.9]};

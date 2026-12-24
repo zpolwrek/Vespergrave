@@ -11,6 +11,8 @@ Three acts, each with its own town, zones and boss. Killing an act's boss opens 
 | II, The Buried Sun | Ashkar | Scorched Reach, Valley of Silent Kings, Sunless Pyramid | Khet-Amun |
 | III, The Winter That Walks | Kaldra Refuge | Howling Pass, Glacier's Throat, Mount Vharn | Ymrath |
 
+Every town has a stash. Its first tab is free, and each new difficulty you unlock puts one more tab on sale (`STASH_COST` in `js/data.js`).
+
 ## Controls
 | Input | Action |
 |---|---|

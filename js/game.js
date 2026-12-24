@@ -14,6 +14,7 @@ const Game={
    for(const it of[...Object.values(p.eq),...p.bag])if(it){const w=Math.pow(1.09/1.125,it.il-1),a=Math.pow(1.08/1.115,it.il-1);if(it.dmin){it.dmin=Math.max(1,Math.round(it.dmin*w));it.dmax=Math.max(2,Math.round(it.dmax*w));}if(it.ar)it.ar=Math.max(1,Math.round(it.ar*a));}}
   // difficulties added since the save was made: fill in their progress, and open one whose last boss before it is already dead
   DIFFS.forEach((d,i)=>{if(!p.zones[i])p.zones[i]=[];p.acts[i]=d.open?ACTS.length-1:p.acts[i]||0;p.bossDone[i]=p.bossDone[i]||0;});while(p.maxDiff<DIFFS.length-1&&p.bossDone[p.maxDiff]&1<<ACTS.length-1)p.maxDiff++;
+  if(!p.stash)p.stash=[Array(BAG).fill(null)];
   return p;},
  get diff(){return DIFFS[this.p.diff];},
  get home(){return ACTS[this.p.chap].town;},
@@ -130,12 +131,12 @@ const Game={
   if(m.l){if(!m.ui&&(p.rep=(p.rep||0)-dt)<=0){p.rep=.09;this.moveTo(m.wx,m.wy);}} // left held: walk, never attack
   else if(m.r&&!(p.goal&&p.goal.k==='mob')){if(this.attackAt()==='swing')return;} // right held: keep attacking
   const g=p.goal;if(g){if(g.k==='mob'){if(g.e.dead){p.goal=null;p.path=null;}else{const R=s.rg?7.5:1.25+g.e.r;if(dist(p,g.e)<R&&(!s.rg||w.los(p.x,p.y,g.e.x,g.e.y))){p.path=null;this.use('slash',{a:Math.atan2(g.e.y-p.y,g.e.x-p.x),tgt:g.e});p.goal=g;return;}if((p.rep=(p.rep||0)-dt)<=0){p.rep=.2;p.path=w.path(p.x,p.y,g.e.x,g.e.y);}}}
-   else if(g.k!=='move'){const o=g.o,R=g.k==='npc'?1.5:g.k==='way'?1.9:1.0;if(dist(p,o)<R||(!p.path&&dist(p,o)<R+1.2)){p.path=null;p.goal=null;p.dir=dirOf(Math.atan2(o.y-p.y,o.x-p.x));this.interact(g);}else if(!p.path)p.goal=null;}}
+   else if(g.k!=='move'){const o=g.o,R=g.k==='npc'?1.5:g.k==='way'?1.9:g.k==='stash'?1.3:1.0;if(dist(p,o)<R||(!p.path&&dist(p,o)<R+1.2)){p.path=null;p.goal=null;p.dir=dirOf(Math.atan2(o.y-p.y,o.x-p.x));this.interact(g);}else if(!p.path)p.goal=null;}}
   if(p.path&&p.path.length){let mv=s.speed*(p.slow>0?.6:1)*dt;while(mv>0&&p.path.length){const q=p.path[0],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d<.02){p.path.shift();continue;}const st=Math.min(mv,d);const ox=p.x,oy=p.y;this.shift(p2(p),dx/d*st,dy/d*st);p.dir=dirOf(Math.atan2(dy,dx));mv-=st;if(Math.hypot(p.x-ox,p.y-oy)<st*.25){p.stuck=(p.stuck||0)+1;if(p.stuck>8){p.path=null;p.stuck=0;break;}break;}else p.stuck=0;if(d<=st+.02)p.path.shift();}
    if(p.path&&!p.path.length)p.path=null;if(p.an!=='walk'){p.an='walk';p.at=0;}p.at=(p.at+dt*s.speed/3.85*1.45)%1;}
   else{if(p.goal&&p.goal.k==='move')p.goal=null;if(p.an!=='idle'){p.an='idle';p.at=0;}p.at=(p.at+dt*.45)%1;}},
  moveTo(x,y){const p=this.p,q=this.w.path(p.x,p.y,x,y);if(q){p.path=q;p.goal={k:'move'};if(!this.mark||this.t-this.mark.t>.4||Math.hypot(this.mark.x-x,this.mark.y-y)>.6)this.mark={x,y,t:this.t};}},
- interact(g){if(g.k==='drop')this.take(g.o);if(g.k==='npc')UI.openNpc(g.o);if(g.k==='way')UI.openWay();if(g.k==='chest'){const c=g.o;if(c.open)return;c.open=1;Snd.play('equip');const lv=this.w.lvl+(this.diff.loot||0),mf=this.st.mf+this.diff.mf;for(let i=0;i<irnd(1,3);i++)this.drop({item:makeItem(lv,rollRarity(mf,.9))},c.x+.4,c.y+.4);for(let i=0;i<3;i++)this.drop({gold:Math.round(G.gold(lv)*rnd(1,2.4))},c.x+.4,c.y+.4);if(Math.random()<.6)this.drop({pot:pick(['hp','mp'])},c.x+.4,c.y+.4);}},
+ interact(g){if(g.k==='drop')this.take(g.o);if(g.k==='npc')UI.openNpc(g.o);if(g.k==='way')UI.openWay();if(g.k==='stash')UI.openStash();if(g.k==='chest'){const c=g.o;if(c.open)return;c.open=1;Snd.play('equip');const lv=this.w.lvl+(this.diff.loot||0),mf=this.st.mf+this.diff.mf;for(let i=0;i<irnd(1,3);i++)this.drop({item:makeItem(lv,rollRarity(mf,.9))},c.x+.4,c.y+.4);for(let i=0;i<3;i++)this.drop({gold:Math.round(G.gold(lv)*rnd(1,2.4))},c.x+.4,c.y+.4);if(Math.random()<.6)this.drop({pot:pick(['hp','mp'])},c.x+.4,c.y+.4);}},
  // left click: walk there, or walk over and use a person, chest, waystone or dropped item. Enemies are ignored.
  click(){const m=this.mouse,h=m.use,p=this.p;if(p.dead)return;if(h){p.goal={k:h.kind,o:h.o};if(dist(p,h.o)>1)p.path=this.w.path(p.x,p.y,h.o.x,h.o.y);}else{p.goal=null;p.rep=.09;this.moveTo(m.wx,m.wy);}},
  // right click: chase and auto-attack the enemy at the cursor until it dies or the player moves. With no enemy there, or with the attack-in-place key held, swing on the spot.

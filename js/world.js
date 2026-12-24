@@ -62,6 +62,7 @@ class World{
  // nobody walks outside the wall, except on the short road beyond the gate
  finishTown(A,B,gx){this.gateIn={x:gx,y:B-3};
   for(let y=0;y<this.GH;y++)for(let x=0;x<this.GW;x++){const X=x/2+.25,Y=y/2+.25;if((X<A||X>B||Y<A||Y>B)&&!(Math.abs(X-gx)<1.1&&Y>B-.5&&Y<B+2.6))this.grid[y*this.GW+x]=1;}
+  const[sx,sy]=STASH_AT[this.id];this.stash={x:sx,y:sy};this.blk(sx,sy,.34);this.light(sx,sy,2.6,'255,190,110',40,.45);
   const L=NPCS[this.id];for(const k in L){const n=L[k],a=ATLAS.npcs.a[n.s||k];this.npcs.push({k,...n,s:a[0],c:a[1],o:Math.random()*8});this.blk(n.x,n.y,.24);}
   for(const p of this.props)if(!p.hx&&!p.way)p.k=this.depth(p);}
  // the forest, rocks or crags that press against a town from outside
