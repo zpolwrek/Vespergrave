@@ -171,8 +171,10 @@ const ENEMY={
  revenant:{name:'Frozen Revenant',hp:1.3,dmg:1.25,sp:2.3,r:.34,range:1.4,atk:.95,cd:.7,xp:1.25,snd:'bone',h:125},
  witch:{name:'Hoarfrost Witch',hp:.9,dmg:1.2,sp:2.1,r:.34,range:7,atk:1.15,cd:1.5,xp:1.35,snd:'ice',ranged:'frost',keep:3.8,h:128,bl:1},
  yeti:{name:'Pale Brute',hp:3,dmg:1.9,sp:2.2,r:.55,range:1.8,atk:1.2,cd:.9,xp:2.7,snd:'growl',h:150,heavy:1,bl:1},
- pharaoh:{name:'Khet-Amun, the Sunless Pharaoh',hp:88,dmg:2.3,sp:2,r:.8,range:2.7,atk:1.25,cd:.8,xp:32,snd:'roar',h:235,heavy:1,boss:1},
- titan:{name:'Ymrath, the Winter That Walks',hp:80,dmg:2.45,sp:2.15,r:.95,range:3.1,atk:1.35,cd:.85,xp:40,snd:'roar',h:250,heavy:1,boss:1},
+ pharaoh:{name:'Khet-Amun, the Sunless Pharaoh',hp:74,dmg:2.3,sp:2,r:.8,range:2.7,atk:1.25,cd:.8,xp:32,snd:'roar',h:235,heavy:1,boss:1},
+ jar:{name:'Canopic Jar',hp:2.6,dmg:1.3,sp:0,r:.4,range:0,atk:1,cd:1,xp:0,snd:'bone',h:62,still:1,prop:['props2','urns']},
+ pillar:{name:'Heart-Spire',hp:1.5,dmg:1.1,sp:0,r:.42,range:0,atk:1,cd:1,xp:0,snd:'ice',h:120,still:1,prop:['props','spire']},
+ titan:{name:'Ymrath, the Winter That Walks',hp:125,dmg:2.45,sp:2.15,r:.95,range:3.1,atk:1.35,cd:.85,xp:40,snd:'roar',h:250,heavy:1,boss:1},
  // Act I
  boss:{name:'Malachar, the Hollow King',hp:80,dmg:1.95,sp:2.1,r:.8,range:2.7,atk:1.25,cd:.8,xp:30,snd:'roar',h:225,heavy:1,boss:1}};
 const ELITE={

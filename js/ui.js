@@ -37,7 +37,7 @@ const UI={open:{inv:0,skills:0,left:null},dirty:true,held:{},calm:false,shopTab:
  point(){const m=Game.mouse;const w=R.toWorld(m.x,m.y);m.wx=w.x;m.wy=w.y;if(!m.over){m.tgt=m.use=m.mob=null;R.cv.style.cursor='default';return;}const c=R.cam(),X=m.x/R.zoom+c.x,Y=m.y/R.zoom+c.y;let t=null,q=null,b=1e9,label=false;
   const hit=(o,h,hw)=>{const dx=Math.abs(isoX(o.x,o.y)-X),dy=isoY(o.x,o.y)+14-Y;return dx<hw&&dy>0&&dy<h+14?dx+Math.abs(dy-h/2)*.4:1e9;};
   for(const l of Game.labels||[])if(X>=l.x&&X<=l.x+l.w&&Y>=l.y&&Y<=l.y+l.h&&!l.d.gone){t={kind:'drop',o:l.d};label=true;}
-  for(const e of Game.ents)if(!e.dead){const d=hit(e,e.d.h*e.sc,34*e.sc*(e.d.boss?2:e.k==='hound'||e.k==='spider'?1.35:1));if(d<b){b=d;q=e;}}
+  for(const e of Game.ents)if(!e.dead&&!e.under){const d=hit(e,e.d.h*e.sc,34*e.sc*(e.d.boss?2:e.k==='hound'||e.k==='spider'?1.35:1));if(d<b){b=d;q=e;}}
   if(!t){for(const n of Game.w.npcs)if(hit(n,125,34)<1e8)t={kind:'npc',o:n};for(const h of Game.w.chests)if(!h.open&&hit(h,46,38)<1e8)t={kind:'chest',o:h};const y=Game.w.way;if(!t&&y&&Math.abs(isoX(y.x,y.y)-X)<72&&Math.abs(isoY(y.x,y.y)-10-Y)<40)t={kind:'way',o:y};}
   if(t&&!label&&q)t=null; // a monster standing over a chest must not turn a walk into a detour
   const g=Game.p.goal,busy=g&&g.k==='mob'&&!g.e.dead?g.e:null;m.use=t;m.mob=q;m.tgt=t||q||busy;R.cv.style.cursor=t?'pointer':'crosshair';},

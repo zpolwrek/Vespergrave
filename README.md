@@ -28,10 +28,11 @@ Everything except left click, right click and Esc can be changed under **Control
 ## Where to change things
 | File | What is in it |
 |---|---|
-| `js/data.js` | Balance curves, skills, item types, affixes, relics, enemies, difficulties, acts, zones, vendors |
+| `js/data.js` | Balance curves, skills, item types, affixes, relics, enemies, difficulties, acts, zones, vendors, and what the bosses carry (`SOVEREIGN`) |
 | `js/items.js` | Item rolling, prices, player stat formulas |
 | `js/world.js` | Zone generation, the town layout, collision, pathfinding |
-| `js/game.js` | Combat, abilities, enemy AI, boss fights (`BOSS`), loot, saving |
+| `js/game.js` | Combat, abilities, enemy AI, loot, saving |
+| `js/bosses.js` | How each act boss fights |
 | `js/render.js` | Isometric drawing, lighting, effects |
 | `js/ui.js` | Input, panels, HUD, tooltips |
 | `js/keys.js` | Key bindings and their defaults |
