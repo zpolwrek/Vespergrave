@@ -2,6 +2,9 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.59 (2026-12-24)
+- The skill window is larger, with more space around the passives between skills. The spacing adjusts to the height of the window, and on shorter windows the skill window covers the bar at the bottom.
+
 ## 0.0.58 (2026-12-24)
 - When a character is loaded, their skills and talent points are now checked against the current skill trees. If the skills could not be learned by today's rules, or cost more points than the character's level gives, they are all unlearned and every point is returned, with a message saying so.
 - A wrong number of unspent talent points is corrected to one point per level, up to level 60. Skills are kept when they are still valid.
