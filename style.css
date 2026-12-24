@@ -85,6 +85,8 @@ h1,h2,h3{font-family:Cardo,Georgia,serif;font-weight:700;margin:0;text-wrap:bala
 .btn:hover:not(:disabled){border-color:var(--gold);color:#fff}.btn:disabled{opacity:.45;cursor:default}
 .btn:focus-visible,.slot:focus-visible,.cell:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 .tabs{display:flex;gap:4px;margin:0 0 10px}.tabs .btn{padding:3px 12px;font-size:16px}.tabs .on{background:#6b4a20;color:#fff;border-color:var(--gold)}
+.diffs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.diffs .btn{padding:7px 2px;font-size:16px}.diffs .on{background:#6b4a20;color:#fff;border-color:var(--gold)}
+.dn2{margin:9px 0 12px;color:var(--dim);font-size:16px}
 .row{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #2e241c}
 .row .cell{width:54px;height:54px;flex:none}.row .g{flex:1}.row small{display:block;color:var(--dim);font-size:15px}
 /* skill tree */

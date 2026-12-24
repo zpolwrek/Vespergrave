@@ -1,7 +1,7 @@
 'use strict';
 // A zone is a W*H tile map. grid holds collision at half-tile resolution (GW=W*2).
 class World{
- constructor(id,lvl,torment){this.id=id;this.z=ZONES[id];this.lvl=lvl;this.props=[];this.lights=[];this.patches=[];this.spawns=[];this.exits=[];this.npcs=[];this.chests=[];this.boxes=[];
+ constructor(id,lvl){this.id=id;this.z=ZONES[id];this.lvl=lvl;this.props=[];this.lights=[];this.patches=[];this.spawns=[];this.exits=[];this.npcs=[];this.chests=[];this.boxes=[];
   const d=this.z.kind;this.W=this.H=d==='dungeon'?60:d==='cathedral'?60:this.z.town?36:58;this.GW=this.W*2;this.GH=this.H*2;this.grid=new Uint8Array(this.GW*this.GH);this.tile=new Uint8Array(this.W*this.H).fill(1);this.seen=new Uint8Array(this.W*this.H);this.chunks=new Map();this.decals=[];
   if(this.z.town)this.genTown();else if(d==='open')this.genOpen(id==='wood');else if(d==='dungeon')this.genDungeon();else this.genCathedral();
   for(let y=0;y<this.H;y++)for(let x=0;x<this.W;x++)if(!this.tile[y*this.W+x])this.blk(x+.5,y+.5,.5);

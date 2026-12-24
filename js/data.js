@@ -110,13 +110,21 @@ const ENEMY={
 const ELITE={
  swift:{n:'Swift',c:'255,230,120'},vampiric:{n:'Vampiric',c:'230,30,50'},molten:{n:'Molten',c:'255,110,30'},stone:{n:'Stoneclad',c:'170,170,180'},storm:{n:'Stormbound',c:'90,150,255'},rime:{n:'Rimebound',c:'130,220,255'}};
 const ELITE_NAMES=['Gorrach','Vessa Thorn','Old Marrow','Skarn','The Weeper','Ulric Half-Hung','Mother Tallow','Brann the Unburied','Sister Ichor','Knuckle','Pale Osric','Threnody'];
+// ---------------------------------------------------------------- difficulties
+// hp/dmg/xp multiply enemies on top of their level; boss scales Malachar's damage again, so his blows stay survivable; mf is bonus % chance of rare gear.
+// Each zone's lv lists its [lowest, highest] monster level for each difficulty, in this order.
+const DIFFS=[
+ {name:'Normal',hp:1,dmg:1,xp:1,boss:1,mf:0,d:'The dead are slow to wake.'},
+ {name:'Hard',hp:1.15,dmg:1.05,xp:1.3,boss:.94,mf:25,d:'They have learned your name.'},
+ {name:'Merciless',hp:1.35,dmg:1.12,xp:1.8,boss:.87,mf:60,d:'They no longer sleep between visits.'},
+ {name:'Nightmare',hp:1.6,dmg:1.25,xp:2.4,boss:.78,mf:100,d:'Hollowmere has already buried your coffin, empty.'}];
 // ---------------------------------------------------------------- zones
 const ZONES={
  town:{name:'Hollowmere',sub:'The last lit town',amb:[104,98,112],mood:'town',fog:.10,town:true},
- moor:{name:'The Weeping Moor',sub:'Levels 1 to 4',lv:[1,4],amb:[88,95,124],mood:'moor',fog:.22,kind:'open',mobs:['ghoul','ghoul','hound','skeleton'],packs:17,champ:['ghoul','Grubmaw, the Moor\u2019s Hunger'],next:'wood',prev:'town',rain:1},
- wood:{name:'Blackthorn Wood',sub:'Levels 4 to 8',lv:[4,8],amb:[74,86,98],mood:'wood',fog:.30,kind:'open',mobs:['hound','spider','ghoul','archer','cultist'],packs:19,champ:['spider','Mother Silk'],next:'crypt',prev:'moor'},
- crypt:{name:'The Drowned Catacombs',sub:'Levels 8 to 12',lv:[8,12],amb:[64,64,82],mood:'crypt',fog:.10,kind:'dungeon',mobs:['skeleton','skeleton','archer','spider','wraith'],packs:20,champ:['knight','Sir Aldous, Who Kneels No More'],next:'cathedral',prev:'wood'},
- cathedral:{name:'The Ashen Cathedral',sub:'Levels 12 to 16',lv:[12,16],amb:[82,66,72],mood:'cathedral',fog:.12,kind:'cathedral',mobs:['cultist','knight','wraith','skeleton','archer'],packs:19,champ:['boss',ENEMY.boss.name],prev:'crypt',ash:1}};
+ moor:{name:'The Weeping Moor',lv:[[1,4],[13,15],[20,22],[26,27]],amb:[88,95,124],mood:'moor',fog:.22,kind:'open',mobs:['ghoul','ghoul','hound','skeleton'],packs:17,champ:['ghoul','Grubmaw, the Moor\u2019s Hunger'],next:'wood',prev:'town',rain:1},
+ wood:{name:'Blackthorn Wood',lv:[[4,8],[15,17],[21,23],[27,28]],amb:[74,86,98],mood:'wood',fog:.30,kind:'open',mobs:['hound','spider','ghoul','archer','cultist'],packs:19,champ:['spider','Mother Silk'],next:'crypt',prev:'moor'},
+ crypt:{name:'The Drowned Catacombs',lv:[[8,12],[16,18],[22,24],[28,29]],amb:[64,64,82],mood:'crypt',fog:.10,kind:'dungeon',mobs:['skeleton','skeleton','archer','spider','wraith'],packs:20,champ:['knight','Sir Aldous, Who Kneels No More'],next:'cathedral',prev:'wood'},
+ cathedral:{name:'The Ashen Cathedral',lv:[[12,16],[18,20],[24,26],[29,30]],amb:[82,66,72],mood:'cathedral',fog:.12,kind:'cathedral',mobs:['cultist','knight','wraith','skeleton','archer'],packs:19,champ:['boss',ENEMY.boss.name],prev:'crypt',ash:1}};
 const ZONE_ORDER=['moor','wood','crypt','cathedral'];
 const NPCS={
  smith:{name:'Garrick Voss',role:'Blacksmith',shop:'smith',x:13.4,y:13.9,lines:['Steel does not pray. That is why I trust it.','If it is dented, I will buy it. If it is haunted, I will buy it for less.','You smell of the moor. Good. Means you came back.']},

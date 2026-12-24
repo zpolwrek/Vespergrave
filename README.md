@@ -17,7 +17,7 @@ A dark gothic action RPG that runs in the browser. Open `index.html` (double-cli
 ## Where to change things
 | File | What is in it |
 |---|---|
-| `js/data.js` | Balance curves, skills, item types, affixes, relics, enemies, zones, vendors |
+| `js/data.js` | Balance curves, skills, item types, affixes, relics, enemies, difficulties, zones, vendors |
 | `js/items.js` | Item rolling, prices, player stat formulas |
 | `js/world.js` | Zone generation, the town layout, collision, pathfinding |
 | `js/game.js` | Combat, abilities, enemy AI, loot, saving |
