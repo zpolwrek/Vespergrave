@@ -1,0 +1,166 @@
+# Vespergrave patch notes
+
+Newest version first. Every version has an entry here.
+
+## 0.0.45 (2026-12-24)
+- Added these patch notes, with entries for every earlier version.
+
+## 0.0.44 (2026-12-24)
+**Random events.** From Hard difficulty on, something extra may be waiting when you enter a zone. Each event is rolled separately, so several can happen at once.
+- **Calling stone** (Hard and up): click the pillar to summon a group of tough enemies. Kill them all for extra loot.
+- **Hired blades** (Merciless and up): a band of assassins and mercenary crossbowmen walks the zone, led by a captain with better drops.
+- **Corrupted enemy** (Nightmare and up): one enemy grows larger and much stronger, and drops rarer items. Mini bosses can be corrupted, but act bosses cannot.
+- **Perdition pack** (Hell): enemies from Perdition appear in the zone and can drop Infernal items.
+- The Waystone lists the events you may meet on each difficulty.
+- Developer console: added `event` and a **Start events** button.
+- Fixed a zone's mini boss occasionally not appearing.
+- Fixed trees standing on walkable ground beside the track to the shack.
+
+## 0.0.43 (2026-12-24)
+- Moved the shack about 3.5 times as far from Hollowmere's wall, at the end of a track through the trees. The town's map now reaches further north.
+
+## 0.0.42 (2026-12-24)
+- Moved the shack outside Hollowmere's walls.
+- Added a collapsed section in the north wall that you can walk through to reach it.
+- Moved the chapel slightly and removed one wall tower, so the gap is easy to see.
+
+## 0.0.41 (2026-12-24)
+- Developer console: added `offerings` and a **Get offerings** button, which give you the items needed to open Perdition.
+
+## 0.0.40 (2026-12-24)
+**Perdition**, a new zone for Hell difficulty.
+- Act bosses in Hell can each drop their own offering. The chance is 25% at Damnation 1 and rises with each level.
+- Added a run-down shack with a ritual circle. One of each offering opens a portal to Perdition.
+- The portal closes if you die in Perdition or beat its boss.
+- Added a new boss, Ozrakh. He is harder than the act bosses, and the fight is longer.
+- Added three new enemies: Pit Fiends, Cinder Imps and Hounds of Perdition.
+- Added a new top rarity, Infernal, with six items.
+
+## 0.0.39 (2026-12-24)
+- Added item stats for specific playstyles: melee, ranged, magic and bleeding damage, and stronger allies.
+- Added 14 relics that support specific builds.
+
+## 0.0.38 (2026-12-24)
+- Added bows and crossbows.
+- Added three ranged relics, and one ranged Sovereign item for each act boss.
+
+## 0.0.37 (2026-12-24)
+- Added a fourth skill tree, The Wild, with 16 hunter and druid skills. They include arrows, traps, roots and a wolf companion.
+
+## 0.0.36 (2026-12-24)
+- Developer console: added `reset skills`, which unlearns every skill and returns the points for free.
+
+## 0.0.35 (2026-12-24)
+- Rebalanced Damnation. Enemy life and damage no longer double each level. They start slightly above normal Hell and climb faster with each level.
+
+## 0.0.34 (2026-12-24)
+- Damnation now runs from 1 to 10. Level 0 is gone.
+- Enemy life and damage double with each Damnation level.
+
+## 0.0.33 (2026-12-24)
+- Added Damnation, a modifier for Hell from 0 to 10. Higher levels make enemies stronger, but give more experience and slightly rarer items.
+
+## 0.0.32 (2026-12-24)
+- Added a fourth zone to Act II: Nekhara, the Buried City.
+- Added a fourth zone to Act III: the Glass Mere.
+
+## 0.0.31 (2026-12-24)
+- The boss defeated pop-up now only appears the first time you beat that boss on each difficulty.
+
+## 0.0.30 (2026-12-24)
+- Characters can now level past 60. Later levels give no talent points.
+
+## 0.0.29 (2026-12-24)
+- Items can be dragged to rearrange, wear, store or sell them.
+- Items can be dropped on the ground.
+
+## 0.0.28 (2026-12-24)
+- Added an in-game list of every item and where it drops.
+
+## 0.0.27 (2026-12-24)
+- Added multiple named characters, up to 12, each with their own save. An existing save becomes the first character.
+
+## 0.0.26 (2026-12-24)
+- Killing bosses no longer gives talent points.
+
+## 0.0.25 (2026-12-24)
+- Added quests, four in each act, which can be done again on every difficulty.
+- Added a journal and an on-screen quest tracker.
+
+## 0.0.24 (2026-12-24)
+- Relic and Sovereign drops now have their own sounds.
+
+## 0.0.23 (2026-12-24)
+- Items are rarer everywhere.
+- Act bosses have less life, and stash tabs cost less, to make up for it.
+
+## 0.0.22 (2026-12-24)
+- Added a stash in every town. The first tab is free, and each difficulty you unlock lets you buy one more.
+
+## 0.0.21 (2026-12-24)
+- Added a developer console, opened with F1. It can set your level and unlock every difficulty, act and fast travel point.
+
+## 0.0.20 (2026-12-24)
+- Added 22 skills across the three skill trees, including raised undead that fight beside you.
+
+## 0.0.19 (2026-12-24)
+- Added a fifth difficulty, Hell. Every act and zone is open from the start, and all monsters are level 55.
+
+## 0.0.18 (2026-12-24)
+- Added a high-contrast cursor.
+- Outlined the markers on the ground so they are easier to see.
+
+## 0.0.17 (2026-12-24)
+- Moved the map opacity slider to the pause menu.
+
+## 0.0.16 (2026-12-24)
+- The map overlay now stays open when you change zones.
+- Added an opacity slider for the map.
+
+## 0.0.15 (2026-12-24)
+- Khet-Amun and Ymrath now have their own unique boss fights.
+
+## 0.0.14 (2026-12-24)
+- Added gear that is only found in one act.
+- Added three unique Sovereign items for each act boss.
+
+## 0.0.13 (2026-12-24)
+- The game version now always shows in the top left corner.
+
+## 0.0.12 (2026-12-24)
+- Fixed life and mana showing as NaN when starting a new game after playing another character.
+
+## 0.0.11 (2026-12-24)
+- Added Act II, set in the desert, and Act III, set in the snowy mountains. Each has its own town, zones, enemies and boss.
+- Killing an act's boss now opens the next act. Killing the last boss opens the next difficulty.
+- Raised the level cap from 30 to 60, and rescaled zones and gear to match.
+
+## 0.0.10 (2026-12-24)
+- Rebuilt Hollowmere with a full stone wall around it and larger buildings.
+
+## 0.0.9 (2026-12-24)
+- Gave the graphics a late-90s digitized look, with 256 colors and dithering.
+
+## 0.0.8 (2026-12-24)
+- Fixed scenery placed outside the map in the boss room and on the title screen.
+
+## 0.0.7 (2026-12-24)
+- Added a Controls screen for changing key bindings.
+
+## 0.0.6 (2026-12-24)
+- Fast travel points are now unlocked separately on each difficulty.
+
+## 0.0.5 (2026-12-24)
+- Removed the portal that appeared after killing the final boss. Press T to return to town.
+
+## 0.0.4 (2026-12-24)
+- Replaced Torment levels with four named difficulties: Normal, Hard, Merciless and Nightmare.
+
+## 0.0.3 (2026-12-24)
+- Left click now moves, right click auto-attacks, and skills are on keys 1 to 6.
+
+## 0.0.2 (2026-12-24)
+- Added the project's versioning and commit rules. Nothing changed in the game.
+
+## 0.0.1 (2026-12-24)
+- First playable version, with a town, vendors, four zones that rebuild each time you enter, loot, a skill tree and a final boss.
