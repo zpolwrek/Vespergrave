@@ -40,7 +40,7 @@ static float noise(V p){int x=floorf(p.x),y=floorf(p.y),z=floorf(p.z);float fx=p
 static float fbm(V p,int o=4){float s=0,a=.5;for(int i=0;i<o;i++){s+=a*noise(p);p=p*2.03f+V{17.1f,3.7f,9.2f};a*=.5f;}return s/(1-a*2+1e-6f)*1.0f;}
 
 enum Mat{SKIN,GHOUL,BONE,STEEL,DSTEEL,GOLD,LEATHER,DLEATHER,CRED,CBLK,CGREY,CPURP,CGREEN,CWHITE,WOOD,DWOOD,STONE,DSTONE,MARBLE,BRICK,ROOF,THATCH,DIRT,FUR,CHITIN,BLACK,HAIR,PLASTER,RUST,BLOOD,
- E_RED,E_BLUE,E_FIRE,E_WIN,E_PURP,E_GREEN,E_ICE,POTRED,POTBLUE,RUBY,SAPPH,PARCH,MOSS,WAX,CBRICK,CBLUE,CHAIN,FLESH,BARK,E_HOLY,SBRICK,SSTONE,SANDM,WRAP,LAPIS,ADOBE,PALM,IBRICK,ISTONE,SNOWM,PINE,WFUR,ICE,E_SUN,LINEN,DEMON,BASALT,HHORN,NMAT};
+ E_RED,E_BLUE,E_FIRE,E_WIN,E_PURP,E_GREEN,E_ICE,POTRED,POTBLUE,RUBY,SAPPH,PARCH,MOSS,WAX,CBRICK,CBLUE,CHAIN,FLESH,BARK,E_HOLY,SBRICK,SSTONE,SANDM,WRAP,LAPIS,ADOBE,PALM,IBRICK,ISTONE,SNOWM,PINE,WFUR,ICE,E_SUN,LINEN,DEMON,BASALT,HHORN,SOIL,FUNGUS,GILL,TURF,NMAT};
 struct MD{V c;float spec,gloss,metal,emis,bump,bf;};
 static MD MATS[NMAT];
 static void initMats(){auto s=[&](int m,V c,float sp,float gl,float me,float em,float b,float bf){MATS[m]={c,sp,gl,me,em,b,bf};};
@@ -61,6 +61,7 @@ static void initMats(){auto s=[&](int m,V c,float sp,float gl,float me,float em,
  s(SBRICK,{.42,.305,.17},.08,10,0,0,.6,9); s(SSTONE,{.45,.335,.20},.08,10,0,0,.6,9); s(SANDM,{.42,.30,.165},.04,8,0,0,.5,9); s(WRAP,{.46,.38,.255},.05,8,0,0,.8,20); s(LAPIS,{.035,.12,.26},.95,38,.45,0,.12,20); s(ADOBE,{.44,.31,.19},.03,8,0,0,.4,8); s(PALM,{.13,.18,.06},.15,14,0,0,.9,18);
  s(IBRICK,{.20,.27,.35},.55,30,.1,.02,.5,8); s(ISTONE,{.25,.32,.40},.55,30,.1,.02,.5,8); s(SNOWM,{.62,.68,.78},.12,16,0,0,.35,9); s(PINE,{.045,.085,.06},.05,8,0,0,1.2,22); s(WFUR,{.50,.53,.57},.10,10,0,0,1.3,20); s(ICE,{.22,.42,.58},1.,48,.25,.10,.25,7); s(E_SUN,{1.,.55,.10},0,8,0,2.2,0,1); s(LINEN,{.55,.47,.34},.05,8,0,0,.25,30);
  s(DEMON,{.30,.055,.035},.45,22,.05,0,.9,13); s(BASALT,{.095,.085,.09},.35,20,.05,0,.9,8); s(HHORN,{.17,.13,.11},.6,26,.05,0,.5,20);
+ s(TURF,{.052,.066,.032},.03,8,0,0,1.,14); s(SOIL,{.082,.064,.048},.04,8,0,0,.9,10); s(FUNGUS,{.105,.052,.078},.45,20,0,0,.6,12); s(GILL,{.30,.235,.17},.05,8,0,0,.6,26);
  s(PARCH,{.56,.46,.30},.05,8,0,0,.3,14); s(MOSS,{.13,.17,.075},.03,8,0,0,1.,14); s(WAX,{.62,.56,.42},.3,14,0,.12,.1,10);
 }
 enum T{CAP,ELL,BOX,CONE,TOR};

@@ -2,6 +2,11 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.77 (2026-12-24)
+
+- Grasping Roots, Rot Bloom and Green Mercy have new art that matches the rest of the game. Thorned roots now tear up through broken earth, mushrooms swell and split open over rotting ground, and the grove grows ferns, pale lilies, bellflowers and mossy stones.
+- Rot Bloom's cloud is drawn as drifting spores instead of a flat green glow.
+
 ## 0.0.76 (2026-12-24)
 - The volume sliders and the sound on/off button have moved from the pause menu to a window of their own, opened with **Sound settings**.
 

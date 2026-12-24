@@ -108,6 +108,16 @@ for a,L in ((2,part('x_')),(3,part('y_')),(1,part('z_'))):
     act(a)
     for n in L: f,ax,ay=load(n); an_[n[2:]]=[len(fr),len(f)]; fr+=[dig(k,ax,ay) for k in f]
 pack('props4',fr,2048,an_)
+fr=[];an_={}  # what the druid grows (w_). The ground patches crumble away at the edge, faint shadows go
+act(1); rg_=np.random.default_rng(5)
+for n in ('w_root','w_bloom','w_sprout','w_bed'):
+    f,ax,ay=load(n); an_[n[2:]]=[len(fr),len(f)]
+    for k in f:
+        k=k.copy(); k[...,3][k[...,3]<26]=0; o,x,y=dig(k,ax,ay)
+        if n=='w_bed':
+            h,w=o.shape[:2]; dt=cv2.distanceTransform(np.pad((o[...,3]>0).astype(np.uint8),1),cv2.DIST_L2,3)[1:-1,1:-1]; m=gaussian_filter(rg_.random((h,w)),1.1); m=(m-m.min())/(m.max()-m.min()); o[(dt/26<m*.75+rg_.random((h,w))*.35-.1)]=0
+        fr.append((o,x,y))
+pack('flora',fr,1024,an_)
 act(1)
 f,ax,ay=load('icons'); names=re.findall(r'"([^"]+)"',open('icons.h').read().split(';')[0]); names=''.join(names).split(); assert len(names)==len(f),(len(names),len(f))
 im=np.zeros((96*((len(f)+7)//8),768,4),np.uint8)
