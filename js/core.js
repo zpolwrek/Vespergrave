@@ -1,6 +1,6 @@
 'use strict';
 // shown in the top left corner: raise it with every commit so it matches the git tag
-const VERSION='0.0.36';document.getElementById('ver').textContent='v'+VERSION;
+const VERSION='0.0.37';document.getElementById('ver').textContent='v'+VERSION;
 // ---------------------------------------------------------------- helpers
 const TAU=Math.PI*2,TW=64,TH=32; // half-tile size on screen
 const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
@@ -73,6 +73,11 @@ const Snd={ctx:null,vol:.5,on:true,last:{},
   case'learn':this.tone(t,.8,392,392,.1,'triangle',1);this.tone(t+.08,.9,587,587,.09,'triangle',1);break;
   case'portal':this.noise(t,1.1,240,1900,1.4,.24,'bandpass',1);this.tone(t,1,98,392,.12,'sine',1);break;
   case'roar':this.tone(t,1.3,92,40,.55,'sawtooth',1);this.noise(t,1.2,420,110,1,.55,'bandpass',1);break;
+  case'howl':this.tone(t,.35,260*r,430*r,.12,'sine',1);this.tone(t+.33,1.0,430*r,300*r,.13,'sine',1);this.tone(t+.33,1.0,433*r,303*r,.05,'triangle',1);break;
+  case'root':this.noise(t,.45,260*r,120,3,.4);this.tone(t,.3,95*r,55,.2,'triangle');for(let i=0;i<4;i++)this.noise(t+.05+i*.06,.04,rnd(900,1600),500,4,.12);break;
+  case'buzz':this.tone(t,.28,185*r,205*r,.045,'sawtooth');this.tone(t,.28,192*r,178*r,.04,'sawtooth');break;
+  case'pop':this.noise(t,.3,700*r,180,1.5,.4);this.tone(t,.16,210*r,80,.25,'sine');break;
+  case'heal':[523,659,784].forEach((f,i)=>this.tone(t+i*.09,.7,f,f,.05,'sine',1));break;
   case'growl':this.tone(t,.35,120*r,65,.13,'sawtooth');this.noise(t,.3,360*r,190,2,.14);break;
   case'die':this.tone(t,1.8,220,48,.32,'sawtooth',1);this.tone(t,2.2,110,30,.35,'sine',1);break;
   case'bell':[1,2.01,2.76,4.07].forEach((k,i)=>this.tone(t,3.4/(i+1),131*k,131*k,.18/(i+1),'sine',1));break;}},

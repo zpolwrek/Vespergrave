@@ -47,6 +47,7 @@ Everything except left click, right click, Esc and F1 can be changed under **Con
 | `js/saves.js` | Characters: listing, naming and storing them |
 | `js/codex.js` | The in-game item list, built from the item tables |
 | `js/drag.js` | Dragging items between bag, body, stash, vendors and the ground |
+| `js/wild.js` | The Wild skill tree: arrows, traps, roots and the wolf |
 | `js/quests.js` | The quests and how they work |
 | `js/console.js` | The developer console and its commands |
 | `js/keys.js` | Key bindings and their defaults |
