@@ -2,6 +2,14 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.60 (2026-12-24)
+**Every town has a Training Building.** Walk in through the door to find straw dummies with infinite life: a large one on its own, and three small ones close together, a bit away from it, for testing skills that hit an area.
+- **Damage meter:** damage per second, largest hit and the skill behind it, total damage, most damage in one second, average hit, number of hits, critical hit rate, most targets hit at once and time in combat. Below that, every skill's share of the damage. Reset starts it over and clears any burning or bleeding left on the dummies.
+- **Damage log:** every hit with its time, damage, skill and which dummy it struck. It has its own Clear button.
+- Allies, burning, bleeding, traps and other lasting effects are all counted. The clock stops when you stop dealing damage.
+- Mana, potions and cooldowns work as they do out in the zones.
+- Moved a few buildings and props in the towns to make room, and Sister Anath in Ashkar stands a little further west.
+
 ## 0.0.59 (2026-12-24)
 - The skill window is larger, with more space around the passives between skills. The spacing adjusts to the height of the window, and on shorter windows the skill window covers the bar at the bottom.
 

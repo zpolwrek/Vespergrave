@@ -342,7 +342,7 @@ const NPCS={
  smith:{s:'smith2',name:'Tarek of the Nine Anvils',role:'Blacksmith',shop:'smith',x:18.2,y:25.2,lines:['Bronze bends, iron breaks, sand wins. Buy accordingly.','I shoe camels too. The camels complain less.','That blade is thirsty. Everything here is.']},
  apoth:{s:'apoth2',name:'Nadira Saffar',role:'Apothecary',shop:'apoth',x:28,y:18.4,lines:['Water costs more than blood here. I sell both in red.','The jars from the valley are not for sale. They keep asking me to open them.','Drink it before noon. After noon it drinks you.']},
  curio:{s:'curio',name:'The Lampless Man',role:'Curiosities',shop:'curio',x:20.9,y:31,lines:LAMPLESS},
- priest:{s:'priest2',name:'Sister Anath',role:'Oracle',shop:'priest',x:32.6,y:20.4,lines:['Unlearn it all, if you like. The desert has forgotten better.','Khet-Amun had the sun buried with him. We have been living on what leaked out.','Do not read the walls aloud. They are waiting for a voice.']}},
+ priest:{s:'priest2',name:'Sister Anath',role:'Oracle',shop:'priest',x:30.6,y:20.9,lines:['Unlearn it all, if you like. The desert has forgotten better.','Khet-Amun had the sun buried with him. We have been living on what leaked out.','Do not read the walls aloud. They are waiting for a voice.']}},
  kaldra:{
  smith:{s:'smith3',name:'Hroald Ironlung',role:'Blacksmith',shop:'smith',x:16.4,y:25.6,lines:['The forge stays lit or we all die. So talk while I work.','Steel goes brittle up there. So do people.','Bring it back bloody or do not bring it back.']},
  apoth:{s:'apoth3',name:'Old Yrsa',role:'Apothecary',shop:'apoth',x:31,y:18.4,lines:['Keep the red ones under your arm. They freeze.','My husband went up in spring. He waves, some nights.','Fingers go first. That is why the rings are cheap.']},

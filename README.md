@@ -13,6 +13,8 @@ Three acts, each with its own town, zones and boss. Killing an act's boss opens 
 
 Each townsperson has one quest: gather drops from a zone's enemies, find something lost in a zone, hunt a named champion, or kill the act's boss. They pay experience, gold and sometimes an item, and can be done again on every difficulty.
 
+Every town has a training building with straw dummies that never break: one on its own, and three small ones together for area skills. A damage meter and a log of every hit show while you are inside.
+
 Every town has a stash. Its first tab is free, and each new difficulty you unlock puts one more tab on sale (`STASH_COST` in `js/data.js`).
 
 ## Controls
@@ -50,6 +52,7 @@ Everything except left click, right click, Esc and F1 can be changed under **Con
 | `js/drag.js` | Dragging items between bag, body, stash, vendors and the ground |
 | `js/wild.js` | The Wild skill tree: arrows, traps, roots and the wolf |
 | `js/pit.js` | Perdition: the offerings, the shack and its ritual circle, Ozrakh and the Infernal items |
+| `js/training.js` | The training building: the dummies, the damage meter and log, and keeping track of which skill did the damage (`Game.cause`) |
 | `js/events.js` | Random events: calling stones (Hard and up), hired blades (Merciless), corrupted enemies (Nightmare) and packs from Perdition (Hell). Their chances are in `EVENTS` |
 | `js/quests.js` | The quests and how they work |
 | `js/console.js` | The developer console and its commands |

@@ -65,17 +65,17 @@ Object.assign(Game,{
  // ------------------------------------------------------------ every frame
  updateArts(dt){const p=this.p,w=this.w,A=this.art;for(const q of this.queue)q.t-=dt;const due=this.queue.filter(q=>q.t<=0);if(due.length){this.queue=this.queue.filter(q=>q.t>0);for(const q of due)q.f();}
   if(A.frzT>0&&(A.frzT-=dt)<=0){A.frz=0;this.recalc();}if(A.wrT>0&&(A.wrT-=dt)<=0)A.wr=0;if(A.tmpT>0&&(A.tmpT-=dt)<=0)A.tmp=0;if(A.grT>0)A.grT-=dt;if(A.trT>0)A.trT-=dt;if(A.bulw>0)A.bulw-=dt;if(A.ward>0&&(A.wardT-=dt)<=0)A.ward=0;for(const e of this.ents)if(e.mark>0)e.mark-=dt;if(w.z.town||p.dead)return;
-  if(A.wisps>0){A.wisps-=dt;for(const o of this.wispAt())for(const e of this.near(o.x,o.y,.38))if(this.t>=(A.wispHit.get(e)||0)){A.wispHit.set(e,this.t+.5);this.strike(e,A.wispM,'fire',{kb:.3,noproc:1,from:o});this.sparks(o.x,o.y,.7,'255,150,60',5,2);}}
-  if(A.cloud>0){A.cloud-=dt;A.cloudK-=dt;if(A.cloudK<=0){A.cloudK=.5;const L=this.near(p.x,p.y,6.5*this.fork()).filter(e=>e.state!=='idle'&&!e.ward);if(L.length){const e=pick(L);this.boltFx(e.x,e.y);this.areaHit(e.x,e.y,.9,A.cloudM,'storm',{noproc:1,kb:.3});Snd.play('zap');}}}
-  this.allies.forEach((a,i)=>this.updateAlly(a,dt,i));this.allies=this.allies.filter(a=>!a.dead||a.dead<1.4);
-  for(const o of this.mine){o.t+=dt;if(o.tick!==undefined)o.tick-=dt;const due=o.tick<=0;switch(o.k){
+  if(A.wisps>0){this.cause='wisps';A.wisps-=dt;for(const o of this.wispAt())for(const e of this.near(o.x,o.y,.38))if(this.t>=(A.wispHit.get(e)||0)){A.wispHit.set(e,this.t+.5);this.strike(e,A.wispM,'fire',{kb:.3,noproc:1,from:o});this.sparks(o.x,o.y,.7,'255,150,60',5,2);}}
+  if(A.cloud>0){this.cause='cloud';A.cloud-=dt;A.cloudK-=dt;if(A.cloudK<=0){A.cloudK=.5;const L=this.near(p.x,p.y,6.5*this.fork()).filter(e=>e.state!=='idle'&&!e.ward);if(L.length){const e=pick(L);this.boltFx(e.x,e.y);this.areaHit(e.x,e.y,.9,A.cloudM,'storm',{noproc:1,kb:.3});Snd.play('zap');}}}
+  this.allies.forEach((a,i)=>{this.cause=a.d.from;this.updateAlly(a,dt,i);});this.allies=this.allies.filter(a=>!a.dead||a.dead<1.4);
+  for(const o of this.mine){this.cause=o.k;o.t+=dt;if(o.tick!==undefined)o.tick-=dt;const due=o.tick<=0;switch(o.k){
    case'axe':{if(!o.back&&(o.t>o.out||w.solid(o.x+o.vx*dt,o.y+o.vy*dt))){o.back=1;o.hits=new Set();}if(o.back){const a=Math.atan2(p.y-o.y,p.x-o.x);o.vx=Math.cos(a)*13;o.vy=Math.sin(a)*13;if(Math.hypot(p.x-o.x,p.y-o.y)<.5)o.t=99;}o.x+=o.vx*dt;o.y+=o.vy*dt;for(const e of this.near(o.x,o.y,.6))if(!o.hits.has(e)){o.hits.add(e);this.strike(e,o.m,'phys',{kb:.4,from:{x:o.x-o.vx*.1,y:o.y-o.vy*.1}});}break;}
    case'wall':if(due){o.tick=.5;const hit=new Set();for(const q of o.L)for(const e of this.near(q.x,q.y,.42))hit.add(e);for(const e of hit)this.strike(e,o.m,'fire',{kb:0,noproc:1,burn:.06});}break;
    case'effigy':if(due){let b=8.5,t=null;for(const e of this.ents)if(!e.dead&&!e.under&&!e.ward&&e.state!=='idle'){const D=dist(e,o);if(D<b&&w.los(o.x,o.y,e.x,e.y)){b=D;t=e;}}o.tick=t?.7:.2;if(t){this.shot({x:o.x,y:o.y,a:Math.atan2(t.y-o.y,t.x-o.x),sp:9.5,l:1.1,r:.32,m:o.m,el:'fire',c:'255,130,40',k:'fire',ex:1.1,sub:1,z:70});Snd.play('fire');}}break;
    case'ball':{if(w.solid(o.x+o.vx*dt*3,o.y+o.vy*dt*3)){o.vx=o.vy=0;}o.x+=o.vx*dt;o.y+=o.vy*dt;if(due){o.tick=.32;const L=this.near(o.x,o.y,3.1*this.fork()).filter(e=>!e.ward).sort((a,b)=>dist(a,o)-dist(b,o)).slice(0,3);for(const e of L){this.fx.push({t:'zap',x:o.x,y:o.y,x1:e.x,y1:e.y,l:.2});this.strike(e,o.m,'storm',{kb:.1,noproc:1,from:o});}if(L.length)Snd.play('zap');}break;}
    case'blizzard':for(let i=0;i<3;i++){const a=rnd(TAU),r=Math.sqrt(Math.random())*o.r;this.parts.push({x:o.x+Math.cos(a)*r+.5,y:o.y+Math.sin(a)*r-.5,z:rnd(150,260),vx:-1.4,vy:1.4,vz:-420,g:0,l:.5,c:pick(['200,230,255','150,205,255','240,248,255']),r:rnd(2,5),add:1});}if(due){o.tick=.5;for(const e of this.near(o.x,o.y,o.r))this.strike(e,o.m,'cold',{kb:0,noproc:1});}break;
    default:this.wildMine(o,dt,due);}}
-  this.mine=this.mine.filter(o=>o.t<o.l);},
+  this.cause=null;this.mine=this.mine.filter(o=>o.t<o.l);},
  wispAt(){const p=this.p,n=this.art.wispN,L=[];for(let i=0;i<n;i++){const a=this.t*3.3+i/n*TAU;L.push({x:p.x+Math.cos(a)*1.75,y:p.y+Math.sin(a)*1.75});}return L;}
 });
 // ---------------------------------------------------------------- how it looks

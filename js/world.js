@@ -20,7 +20,7 @@ class World{
  constructor(id,lvl){this.id=id;this.z=ZONES[id];this.th=THEMES[this.z.theme??this.z.act];this.lvl=lvl;this.props=[];this.lights=[];this.patches=[];this.spawns=[];this.exits=[];this.npcs=[];this.chests=[];this.boxes=[];
   const d=this.z.kind;this.W=this.H=this.z.size||(this.z.town?id==='town'?56:50:d==='open'?58:d==='summit'?66:60);if(d==='cathedral')this.H=66; // the nave needs the extra depth for the throne room
   this.GW=this.W*2;this.GH=this.H*2;this.grid=new Uint8Array(this.GW*this.GH);this.tile=new Uint8Array(this.W*this.H).fill(1);this.seen=new Uint8Array(this.W*this.H);this.chunks=new Map();this.decals=[];
-  if(d==='shack'){this.W=this.H=15;this.GW=this.GH=30;this.grid=new Uint8Array(900);this.tile=new Uint8Array(225);this.seen=new Uint8Array(225);this.genShack();}else if(d==='pit')this.genPit();else if(id==='ashkar')this.genAshkar();else if(id==='kaldra')this.genKaldra();else if(this.z.town)this.genTown();else if(d==='summit')this.genSummit();else if(d==='open')this.genOpen(OPEN[id]);else if(d==='city')this.genCity();else if(d==='dungeon')this.genDungeon();else this.genCathedral();
+  if(d==='hall')this.genHall();else if(d==='shack'){this.W=this.H=15;this.GW=this.GH=30;this.grid=new Uint8Array(900);this.tile=new Uint8Array(225);this.seen=new Uint8Array(225);this.genShack();}else if(d==='pit')this.genPit();else if(id==='ashkar')this.genAshkar();else if(id==='kaldra')this.genKaldra();else if(this.z.town)this.genTown();else if(d==='summit')this.genSummit();else if(d==='open')this.genOpen(OPEN[id]);else if(d==='city')this.genCity();else if(d==='dungeon')this.genDungeon();else this.genCathedral();
   for(let y=0;y<this.H;y++)for(let x=0;x<this.W;x++)if(!this.tile[y*this.W+x])this.blk(x+.5,y+.5,.5);
   this.flow=new Uint16Array(this.GW*this.GH);this.pruneSpawns();}
  t(x,y){return x<0||y<0||x>=this.W||y>=this.H?0:this.tile[Math.floor(y)*this.W+Math.floor(x)];}
@@ -42,14 +42,14 @@ class World{
   this.pathLine('cobble',gx,30,gx,45,2.3);this.pathLine('dirt',gx,45,gx,55,2.2,.2);this.pathLine('dirt',34,30,39,35.5,1.7,.3);this.pathLine('dirt',21,31,16.5,33,1.7,.3);this.pathLine('dirt',22,33,18.5,40,1.6,.3);
   // tall buildings stand against the back walls, so that they never hide a vendor; low things go in front
   const H=(n,v,x,y,hx,hy)=>this.prop(n,v,x,y,{hx,hy,b:hx,by:hy});
-  H('chapel',0,24,14.6,3.45,1.8);H('smithy',0,15.6,22.2,2.1,2.75);H('cottage',0,32,14.4,1.9,1.45);H('inn',0,40.4,15,2.95,1.95);H('cottage',1,14.6,32.6,1.9,1.45);H('cottage',1,16.4,40.6,1.9,1.45);H('cottage',0,42,27.4,1.9,1.45);
-  for(const[x,y,r]of[[28.2,14.8,5.2],[24.4,17.4,4.4],[40.6,17.8,5],[44,15,3.6],[32.4,16.6,4.4],[17.4,33,4],[19.2,41,4],[42,29.6,4]])this.light(x,y,r,'255,182,92',40);
+  H('chapel',0,24,14.6,3.45,1.8);H('smithy',0,15.6,22.2,2.1,2.75);H('cottage',0,32,14.4,1.9,1.45);H('inn',0,40.4,15,2.95,1.95);H('cottage',1,14.6,32.6,1.9,1.45);H('cottage',1,16.4,40.6,1.9,1.45);H('cottage',0,42,31,1.9,1.45);
+  for(const[x,y,r]of[[28.2,14.8,5.2],[24.4,17.4,4.4],[40.6,17.8,5],[44,15,3.6],[32.4,16.6,4.4],[17.4,33,4],[19.2,41,4],[42,33.2,4]])this.light(x,y,r,'255,182,92',40);
   this.light(15.4,24.4,5.4,'255,125,45',30);
   this.fire('bonfire',27.2,27);this.prop('stall',0,20.6,31.6,{b:.95,by:.7,hx:.95,hy:.7});this.light(20.6,32.4,4.4,'190,110,255',50);
   this.prop('well',0,33.4,32.6,{b:.42});this.prop('waypoint',0,33.4,27.4,{k:59.5,way:1});this.way={x:33.4,y:27.4};this.light(33.4,27.4,4.4,'70,140,255',6,.3);
-  this.prop('statue',0,21.6,20.4,{b:.35});this.prop('cart',0,37.6,24.6,{b:.5,by:.35});this.prop('gallows',0,31.8,42.8,{b:.3});
+  this.prop('statue',0,21.6,20.4,{b:.35});this.prop('cart',0,42.8,23.6,{b:.5,by:.35});this.hall(38.6,20.7,'hall');this.prop('gallows',0,31.8,42.8,{b:.3});
   for(const[v,x,y]of[[1,18.3,18.8],[0,18.6,25.4],[1,36.8,18.6],[0,44,18.2],[0,17,34.4],[1,39.4,29.2]])this.prop('barrel',v,x,y,{b:v?.35:.2});
-  for(const[x,y]of[[23.6,23.6],[31.2,23.4],[24.4,31.4],[30.8,31.6],[25.4,36.4],[30.6,40.4],[25.4,43.6],[37.4,32],[19.4,36.2],[35.8,20]]){this.prop('lamp',0,x,y,{b:.12,glow:[14,-89]});this.light(x+.2,y,4.1,'255,185,100',90);}
+  for(const[x,y]of[[23.6,23.6],[31.2,23.4],[24.4,31.4],[30.8,31.6],[25.4,36.4],[30.6,40.4],[25.4,43.6],[37.4,32],[19.4,36.2],[35.1,23.4]]){this.prop('lamp',0,x,y,{b:.12,glow:[14,-89]});this.light(x+.2,y,4.1,'255,185,100',90);}
   // graveyard
   this.patch('dirt',39.4,38.6,4.4);for(let i=0;i<15;i++)this.prop('grave',(i*5+1)%4,35.8+(i%5)*1.7,36.2+Math.floor(i/5)*1.8,{b:.2});this.prop('mausoleum',0,42.6,43,{hx:1,hy:.8,b:1,by:.8});
   for(let i=0;i<11;i++)if(i<1||i>2)this.prop('fence',i===7?2:0,34.6+i,34.6,{b:.5,by:.12});for(let i=0;i<8;i++)this.prop('fence',i===5?3:1,34.1,35.1+i,{b:.12,by:.5});
@@ -65,20 +65,22 @@ class World{
   // trees: a forest pressing against the outside, a few old ones within
   const clear=(x,y,d)=>this.props.every(p=>p.n!=='tree'||Math.hypot(p.x-x,p.y-y)>d);
   for(let i=0;i<1050;i++){const x=rnd(.4,this.W-.4),y=rnd(.4-N,this.H-.4);if(x>A-1.5&&x<B+1.5&&y>A-1.5&&y<B+1.5||open(x,y,.7))continue;if(Math.abs(x-gx)<2.6&&y>B||!clear(x,y,1.35))continue;if(Math.random()<.8)this.prop('tree',irnd(0,3),x,y);else this.prop(pick(['bush','rock']),irnd(0,1),x,y);}
-  for(const[x,y]of[[11.8,17.6],[12.4,27.6],[44,22],[44.2,32.6],[12.2,37.6],[18.4,44.6],[37.2,43.6]])this.prop('tree',irnd(0,3),x,y,{b:.2});
+  for(const[x,y]of[[11.8,17.6],[12.4,27.6],[44,22],[44.4,27.4],[12.2,37.6],[18.4,44.6],[37.2,43.6]])this.prop('tree',irnd(0,3),x,y,{b:.2});
   for(let i=0;i<40;i++){const x=rnd(A+1.5,B-1.5),y=rnd(A+1.5,B-1.5);if(this.free(x,y,.5)&&Math.hypot(x-27.6,y-27.6)>9.5&&Math.abs(x-gx)>3&&!(x<18.5&&y<19))this.prop('bush',irnd(0,1),x,y);}
   this.exits.push({x:gx,y:B+1.7,r:1,to:'moor',label:'The Weeping Moor'},{x:14.25,y:-2.75,r:.55,to:'shack',label:'The Shack'});
   this.finishTown(A,B,gx);this.addNorth(N,open,A);}
  // n more rows at the top of a finished town: everything in it moves down by n, and ok(x,y,0) says where one can walk between the new edge and the wall at A
  addNorth(n,ok,A){const G=this.GW,old=this.grid;this.H+=n;this.GH+=n*2;this.grid=new Uint8Array(G*this.GH).fill(1);this.grid.set(old,G*n*2);this.tile=new Uint8Array(this.W*this.H).fill(1);this.seen=new Uint8Array(this.W*this.H);
   for(let y=0;y<(A+n)*2-1;y++)for(let x=0;x<G;x++)if(ok(x/2+.25,y/2+.25-n,0))this.grid[y*G+x]=0;
-  for(const o of[...this.props,...this.lights,...this.patches,...this.exits,...this.npcs,this.spawn,this.gateIn,this.way,this.stash,this.shackAt])o.y+=n;for(const p of this.props){p.k+=n;if(p.y<A+n-.5&&p.b)this.blk(p.x,p.y,p.b,p.by||p.b);}}
+  for(const o of[...this.props,...this.lights,...this.patches,...this.exits,...this.npcs,this.spawn,this.gateIn,this.way,this.stash,this.shackAt,this.hallAt])o.y+=n;for(const p of this.props){p.k+=n;if(p.y<A+n-.5&&p.b)this.blk(p.x,p.y,p.b,p.by||p.b);}}
  // nobody walks outside the wall, except on the short road beyond the gate
  finishTown(A,B,gx){const K=this.breach;this.gateIn={x:gx,y:B-3};
   for(let y=0;y<this.GH;y++)for(let x=0;x<this.GW;x++){const X=x/2+.25,Y=y/2+.25;if((X<A||X>B||Y<A||Y>B)&&!(Math.abs(X-gx)<1.1&&Y>B-.5&&Y<B+2.6)&&!(K&&X>K[0]&&X<K[1]&&Y>A-1&&Y<A+.5))this.grid[y*this.GW+x]=1;}
   const[sx,sy]=STASH_AT[this.id];this.stash={x:sx,y:sy};this.blk(sx,sy,.34);this.light(sx,sy,2.6,'255,190,110',40,.45);
   const L=NPCS[this.id];for(const k in L){const n=L[k],a=ATLAS.npcs.a[n.s||k];this.npcs.push({k,...n,s:a[0],c:a[1],o:Math.random()*8});this.blk(n.x,n.y,.24);}
   for(const p of this.props)if(!p.hx&&!p.way)p.k=this.depth(p);}
+ // the training building, with the door in the long side toward the bottom left of the screen
+ hall(x,y,n){this.prop(n,0,x,y,{hx:2.35,hy:1.6,b:2.35,by:1.6});this.light(x,y+1.9,4.6,'255,182,92',40);this.light(x+2.9,y+.6,3,'255,182,92',40);const to='hall'+(this.z.act+1);this.exits.push({x,y:y+2.05,r:.55,to,label:ZONES[to].name});this.hallAt={x,y:y+3.1};}
  // the forest, rocks or crags that press against a town from outside
  outside(A,B,gx,list,gap){const pts=[];for(let i=0;i<1000;i++){const x=rnd(.4,this.W-.4),y=rnd(.4,this.H-.4);if(x>A-1.5&&x<B+1.5&&y>A-1.5&&y<B+1.5||Math.abs(x-gx)<2.6&&y>B||!pts.every(p=>Math.hypot(p.x-x,p.y-y)>gap))continue;pts.push({x,y});const e=wpick(list);this.prop(e[0],irnd(0,e[1]-1),x,y);}}
  lamps(l){for(const[x,y]of l){this.prop('lamp',0,x,y,{b:.12,glow:[14,-89]});this.light(x+.2,y,4.1,'255,185,100',90);}}
@@ -86,18 +88,18 @@ class World{
  // ---- Act II: a walled oasis
  genAshkar(){this.ground='sand';const A=10,B=40,gx=25;this.spawn={x:25.4,y:28.6};this.patch('dirt',25,25,7.6);for(const[x,y,r]of[[19,21,4],[31,21,4.4],[19.5,29,4],[25,18.6,4],[31.4,27,3.6]])this.patch('dirt',x,y,r);this.pathLine('dirt',gx,28,gx,49,2.2,.15);
   const H=(n,v,x,y,hx,hy)=>this.prop(n,v,x,y,{hx,hy,b:hx,by:hy});
-  H('adobe',1,18.6,14.6,2.7,2);H('adobe',0,27,14.2,2,1.6);H('adobe',2,14.4,22.4,2,1.6);H('tent',0,34.6,15.6,1.15,1.15);H('tent',1,37,21.6,1.15,1.15);H('tent',1,14.4,30,1.15,1.15);H('tent',0,16.4,35.4,1.15,1.15);
-  for(const[x,y,r]of[[20,17.6,5],[27.4,16.8,4.4],[17.2,22.6,4.4],[35.4,17.4,3.6],[37.8,23.2,3.6],[15.2,31.6,3.6],[17.2,37,3.6]])this.light(x,y,r,'255,182,92',40);
+  H('adobe',1,18.6,14.6,2.7,2);H('adobe',0,27,14.2,2,1.6);H('adobe',2,14.4,22.4,2,1.6);H('tent',0,34.6,15.6,1.15,1.15);H('tent',1,14.4,30,1.15,1.15);H('tent',0,16.4,35.4,1.15,1.15);
+  for(const[x,y,r]of[[20,17.6,5],[27.4,16.8,4.4],[17.2,22.6,4.4],[35.4,17.4,3.6],[15.2,31.6,3.6],[17.2,37,3.6]])this.light(x,y,r,'255,182,92',40);
   this.fire('bonfire',25.2,24.6);this.fire('brazier',16.9,27.2);this.prop('stall',0,19.8,29.6,{b:.95,by:.7,hx:.95,hy:.7});this.light(19.8,30.4,4.4,'190,110,255',50);this.prop('well',0,30.4,30.6,{b:.42});this.stone(31.2,25.2);
-  this.prop('anubis',0,22,19.4,{b:.4});this.prop('obelisk',0,34.4,20,{b:.35});this.prop('sphinx',0,34.6,33.4,{hx:1.8,hy:.75,b:1.8,by:.75});this.prop('cart',0,35.6,26.2,{b:.5,by:.35});for(const[x,y]of[[16.2,18.4],[29.8,16.6],[33,28.2],[21.6,17.8],[13,25.6]])this.prop('urns',0,x,y,{b:.22});
+  this.prop('anubis',0,22,19.4,{b:.4});this.prop('obelisk',0,33.4,17.9,{b:.35});this.hall(36.6,21.9,'hallsand');this.prop('sphinx',0,34.6,33.4,{hx:1.8,hy:.75,b:1.8,by:.75});this.prop('cart',0,35.6,26.2,{b:.5,by:.35});for(const[x,y]of[[16.2,18.4],[29.8,16.6],[33,28.2],[21.6,17.8],[13,25.6]])this.prop('urns',0,x,y,{b:.22});
   this.lamps([[21.6,23.4],[28.4,21.6],[22.2,33],[28,35.4],[22.6,37.8],[34.2,30]]);this.townWall(A,B,gx);
   for(const[x,y]of[[12.4,13],[23.4,12.6],[31.4,12.6],[37.6,13],[12.2,26.4],[28.6,32],[32,32.4],[31.8,29],[37.6,29.4],[12.6,37.6],[21,37.4],[31,37.6],[37.4,37.4],[36,36]])this.prop('palm',irnd(0,2),x,y,{b:.2});for(const[x,y]of[[13,18.2],[37.8,18],[29.6,38],[13,33.4]])this.prop('cactus',irnd(0,1),x,y,{b:.2});
   this.outside(A,B,gx,[['crag',4,0,62],['rock',3,0,16],['palm',3,0,12],['cactus',2,0,10]],1.7);this.exits.push({x:gx,y:B+1.7,r:1,to:'dunes',label:ZONES.dunes.name});this.finishTown(A,B,gx);}
  // ---- Act III: the last houses below the snow line
  genKaldra(){this.ground='snow';const A=10,B=40,gx=25;this.spawn={x:25.6,y:28.4};this.patch('dirt',25,25,7.4);for(const[x,y,r]of[[19,22,4.4],[30.6,19.8,4.4],[20,29.4,4],[25.6,18.4,4],[31,26,3.6]])this.patch('dirt',x,y,r);this.pathLine('dirt',gx,28,gx,49,2.1,.2);this.pathLine('dirt',20,30,16.6,32,1.6,.2);
   const H=(n,v,x,y,hx,hy)=>this.prop(n,v,x,y,{hx,hy,b:hx,by:hy});
-  H('inn',0,21.6,14.4,2.95,1.95);H('smithy',0,14.6,21.6,2.1,2.75);H('cottage',0,32.6,14.6,1.9,1.45);H('cottage',1,14.2,31.8,1.9,1.45);H('cottage',0,37,24.6,1.9,1.45);
-  for(const[x,y,r]of[[22,17.2,5.2],[25.2,14.4,3.8],[33,16.8,4.4],[17,32.2,4],[37,26.8,4]])this.light(x,y,r,'255,182,92',40);this.light(14.6,23.8,5.4,'255,125,45',30);
+  H('inn',0,21.6,14.4,2.95,1.95);H('smithy',0,14.6,21.6,2.1,2.75);H('cottage',0,32.6,14.6,1.9,1.45);H('cottage',1,14.2,31.8,1.9,1.45);this.hall(36.6,24.2,'hallsnow');
+  for(const[x,y,r]of[[22,17.2,5.2],[25.2,14.4,3.8],[33,16.8,4.4],[17,32.2,4]])this.light(x,y,r,'255,182,92',40);this.light(14.6,23.8,5.4,'255,125,45',30);
   this.fire('bonfire',25,24.6);this.fire('brazier',28.6,18.2);this.fire('brazier',22.6,33.6);this.prop('stall',0,20.2,29,{b:.95,by:.7,hx:.95,hy:.7});this.light(20.2,29.8,4.4,'190,110,255',50);this.prop('well',0,29.6,31,{b:.42});this.stone(31,24.8);
   this.prop('statue',0,24.6,20,{b:.35});this.prop('cairn',0,33.8,29.4,{b:.3});this.prop('cairn',0,28.4,37.4,{b:.3});this.prop('cart',0,34.4,20.6,{b:.5,by:.35});for(const[v,x,y]of[[1,18,19.4],[0,17.6,24.4],[1,26.2,16.8],[0,17,33.8]])this.prop('barrel',v,x,y,{b:v?.35:.2});this.patch('dirt',33.6,34.4,3);for(let i=0;i<8;i++)this.prop('grave',i%4,31+(i%4)*1.7,33.4+Math.floor(i/4)*1.8,{b:.2});
   this.lamps([[21.4,23.6],[28.6,21.8],[22.4,35.6],[27.8,33.8],[27.6,38],[33,26.8]]);this.townWall(A,B,gx);
@@ -245,7 +247,7 @@ class World{
   const pts=[];let c=best;while(c!==-1&&c!==s){pts.push({x:(c%GW)/2+.25,y:Math.floor(c/GW)/2+.25});c=from[c];}pts.reverse();if(best===e)pts.push({x:x1,y:y1});const out=[];let cx=x0,cy=y0,i=0;while(i<pts.length){let j=Math.min(pts.length-1,i+14);while(j>i&&!this.walkLos(cx,cy,pts[j].x,pts[j].y))j--;out.push(pts[j]);cx=pts[j].x;cy=pts[j].y;i=j+1;}return out.length?out:null;}
  // ---- ground is composed once per 1024x512 screen chunk
  chunk(cx,cy){const key=cx+','+cy;let c=this.chunks.get(key);if(c!==undefined){return c;}const X=cx*1024,Y=cy*512;const cor=[unIso(X,Y),unIso(X+1024,Y),unIso(X,Y+512),unIso(X+1024,Y+512)];const x0=Math.min(...cor.map(p=>p.x)),x1=Math.max(...cor.map(p=>p.x)),y0=Math.min(...cor.map(p=>p.y)),y1=Math.max(...cor.map(p=>p.y));if(x1<-3||y1<-3||x0>this.W+3||y0>this.H+3){this.chunks.set(key,null);return null;}
-  c=mkCanvas(1024*ART,512*ART);const g=c.getContext('2d');g.scale(ART,ART);const dun=this.z.kind==='dungeon'||['cathedral','summit','shack','pit'].includes(this.z.kind);g.save();
+  c=mkCanvas(1024*ART,512*ART);const g=c.getContext('2d');g.scale(ART,ART);const dun=this.z.kind==='dungeon'||['cathedral','summit','shack','pit','hall'].includes(this.z.kind);g.save();
   if(dun){g.beginPath();let any=false;for(let y=Math.max(0,Math.floor(y0)-1);y<Math.min(this.H,y1+1);y++)for(let x=Math.max(0,Math.floor(x0)-1);x<Math.min(this.W,x1+1);x++)if(this.tile[y*this.W+x]){const sx=isoX(x,y)-X,sy=isoY(x,y)-Y;if(sx<-70||sx>1094||sy<-70||sy>520)continue;any=true;g.moveTo(sx,sy-1);g.lineTo(sx+TW+2,sy+TH);g.lineTo(sx,sy+TH*2+1);g.lineTo(sx-TW-2,sy+TH);g.closePath();}g.clip();}
   g.imageSmoothingEnabled=false;g.drawImage(IMG['g_'+this.ground],0,0,1024,512);const types=[...new Set(this.patches.map(p=>p.t))];
   for(const t of types){const l=this.patches.filter(p=>p.t===t).map(p=>({sx:isoX(p.x,p.y)-X,sy:isoY(p.x,p.y)-Y,r:p.r,m:p.m})).filter(p=>p.sx>-p.r*110&&p.sx<1024+p.r*110&&p.sy>-p.r*60&&p.sy<512+p.r*60);if(!l.length)continue;const c2=World.tmp||(World.tmp=mkCanvas(1024*ART,512*ART)),h=c2.getContext('2d');h.setTransform(ART,0,0,ART,0,0);h.globalCompositeOperation='source-over';h.clearRect(0,0,1024,512);for(const p of l)spr(h,'fx',ATLAS.fx.a.mask[0]+p.m,p.sx,p.sy,p.r*90.5/128);h.globalCompositeOperation='source-in';h.drawImage(IMG['g_'+t],0,0,1024,512);g.drawImage(c2,0,0,1024,512);}
