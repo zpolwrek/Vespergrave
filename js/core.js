@@ -1,6 +1,6 @@
 'use strict';
 // shown in the top left corner: raise it with every commit so it matches the git tag
-const VERSION='0.0.23';document.getElementById('ver').textContent='v'+VERSION;
+const VERSION='0.0.24';document.getElementById('ver').textContent='v'+VERSION;
 // ---------------------------------------------------------------- helpers
 const TAU=Math.PI*2,TW=64,TH=32; // half-tile size on screen
 const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
@@ -37,6 +37,8 @@ const Snd={ctx:null,vol:.5,on:true,last:{},
  set(on){this.on=on;if(this.out)this.out.gain.setTargetAtTime(on?this.vol:0,this.ctx.currentTime,.05);},
  noise(t,dur,f0,f1,q,g,type='bandpass',wet=0){const c=this.ctx,s=c.createBufferSource();s.buffer=this.nb;s.loop=true;const f=c.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);const v=c.createGain();v.gain.setValueAtTime(0.0001,t);v.gain.linearRampToValueAtTime(g,t+Math.min(.02,dur*.2));v.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(v);v.connect(this.out);if(wet)v.connect(this.rev);s.start(t,Math.random());s.stop(t+dur+.05);},
  tone(t,dur,f0,f1,g,type='sine',wet=0){const c=this.ctx,o=c.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);const v=c.createGain();v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(g,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(v);v.connect(this.out);if(wet)v.connect(this.rev);o.start(t);o.stop(t+dur+.05);},
+ // a slow swell of detuned strings: for chords that should bloom, not strike
+ pad(t,dur,f,g,cut=1400,rise=.5){const c=this.ctx,v=c.createGain(),l=c.createBiquadFilter();l.type='lowpass';l.Q.value=.6;l.frequency.setValueAtTime(cut*.3,t);l.frequency.linearRampToValueAtTime(cut,t+rise);l.frequency.linearRampToValueAtTime(cut*.35,t+dur);v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(g,t+rise);v.gain.linearRampToValueAtTime(g*.7,t+dur*.6);v.gain.linearRampToValueAtTime(.0001,t+dur);l.connect(v);v.connect(this.out);v.connect(this.rev);for(const k of[.994,1,1.007]){const o=c.createOscillator();o.type='sawtooth';o.frequency.value=f*k;o.connect(l);o.start(t);o.stop(t+dur+.05);}},
  play(n){if(!this.ctx||!this.on)return;const t=this.ctx.currentTime;if(t-(this.last[n]||-1)<.045)return;this.last[n]=t;const r=rnd(.9,1.12);
   switch(n){
   case'swing':this.noise(t,.18,900*r,2600*r,1.2,.16);break;
@@ -54,6 +56,13 @@ const Snd={ctx:null,vol:.5,on:true,last:{},
   case'gold':for(let i=0;i<3;i++)this.tone(t+i*.05,.16,2100*r+i*430,2050*r+i*430,.07,'triangle');break;
   case'drop':this.tone(t,.28,860*r,820,.10,'triangle',1);this.noise(t,.06,3200,1500,3,.14);break;
   case'rare':[523,659,784,1047].forEach((f,i)=>this.tone(t+i*.09,.7,f,f,.09,'triangle',1));break;
+  // a relic: one deep struck gong, then two high glass notes that hang in the air
+  case'relic':[1,1.48,2.09,2.83,3.9].forEach((k,i)=>this.tone(t,2.6/(i*.6+1),110*k,109*k,.2/(i*.7+1),'sine',1));this.noise(t,.5,2600,500,.8,.12,'bandpass',1);
+   [[.22,880],[.44,1318.5]].forEach(([d,f])=>{this.tone(t+d,1.9,f,f,.10,'sine',1);this.tone(t+d,1.2,f*2.01,f*2.01,.035,'sine',1);this.tone(t+d+.015,1.7,f*1.004,f*1.004,.05,'triangle',1);});break;
+  // a sovereign item: the floor drops out, a choir of strings opens from minor into major, and bells come down over it
+  case'sovereign':this.tone(t,1.6,73.4,36.7,.5,'sine',1);this.noise(t,1.1,700,60,.5,.4,'lowpass',1);
+   [146.8,220,293.7,349.2].forEach(f=>this.pad(t+.05,1.75,f,.05,1300,.45));[146.8,220,293.7,370,440,587.3].forEach(f=>this.pad(t+1.35,3,f,.05,2600,.35));this.tone(t+1.35,2.4,73.4,73.4,.3,'sine',1);
+   [1174.7,1480,1760,2349.3,1760,1480].forEach((f,i)=>{this.tone(t+1.45+i*.15,1.8,f,f,.07,'sine',1);this.tone(t+1.45+i*.15,.9,f*2.76,f*2.76,.016,'sine',1);});break;
   case'equip':this.noise(t,.09,2600*r,1100,4,.3);this.tone(t+.04,.12,640*r,420,.1,'square');break;
   case'click':this.tone(t,.05,900,600,.06,'square');break;
   case'deny':this.tone(t,.16,150,115,.16,'square');break;
