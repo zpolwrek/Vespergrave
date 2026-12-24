@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.66 (2026-12-24)
+- Hold down Widowmaker's key to keep spinning without a break. Each spin still costs its mana, and letting go finishes the one in progress.
+- Widowmaker's cooldown is now 1.5 seconds (was 3), so that it is ready again before a spin ends.
+
 ## 0.0.65 (2026-12-24)
 - Butcher's Rhythm now also gives movement speed: +1% per rank for each kill, on top of its attack speed. At rank 5 with all 5 stacks that is +25%.
 
