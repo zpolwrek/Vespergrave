@@ -2,7 +2,8 @@
 // A zone is a W*H tile map. grid holds collision at half-tile resolution (GW=W*2).
 class World{
  constructor(id,lvl){this.id=id;this.z=ZONES[id];this.lvl=lvl;this.props=[];this.lights=[];this.patches=[];this.spawns=[];this.exits=[];this.npcs=[];this.chests=[];this.boxes=[];
-  const d=this.z.kind;this.W=this.H=d==='dungeon'?60:d==='cathedral'?60:this.z.town?36:58;this.GW=this.W*2;this.GH=this.H*2;this.grid=new Uint8Array(this.GW*this.GH);this.tile=new Uint8Array(this.W*this.H).fill(1);this.seen=new Uint8Array(this.W*this.H);this.chunks=new Map();this.decals=[];
+  const d=this.z.kind;this.W=this.H=this.z.town?36:d==='open'?58:60;if(d==='cathedral')this.H=66; // the nave needs the extra depth for the throne room
+  this.GW=this.W*2;this.GH=this.H*2;this.grid=new Uint8Array(this.GW*this.GH);this.tile=new Uint8Array(this.W*this.H).fill(1);this.seen=new Uint8Array(this.W*this.H);this.chunks=new Map();this.decals=[];
   if(this.z.town)this.genTown();else if(d==='open')this.genOpen(id==='wood');else if(d==='dungeon')this.genDungeon();else this.genCathedral();
   for(let y=0;y<this.H;y++)for(let x=0;x<this.W;x++)if(!this.tile[y*this.W+x])this.blk(x+.5,y+.5,.5);
   this.flow=new Uint16Array(this.GW*this.GH);this.pruneSpawns();}
@@ -93,7 +94,7 @@ class World{
    for(const cx of[m-5,m+5])for(const cy of[y+1.5,y+8.5])this.prop('column',Math.random()<.2?1:0,cx,cy,{b:.28});
    for(let k=0;k<4;k++){if(Math.random()<.8)this.prop('pew',0,m-3.2,y+2+k*1.7,{b:.6,by:.18});if(Math.random()<.8)this.prop('pew',0,m+3.2,y+2+k*1.7,{b:.6,by:.18});}
    for(let a=0;a<3;a++)this.spawns.push({x:m+rnd(-5,5),y:y+rnd(3,9)});this.spawns.push({x:m,y:y+5,spot:1});y+=11;}
-  this.carve(m-2,y-1,m+1,y+1);const by=y+1;this.carve(m-10,by,m+9,Math.min(this.H-3,by+12));
+  this.carve(m-2,y-1,m+1,y+1);const by=y+1;this.carve(m-10,by,m+9,by+12);
   ch.forEach((c,i)=>{const k=i%3;this.light(c.x,c.y,4,'255,160,80',30);if(k===0){this.prop('altar',0,c.x,c.y,{b:.5,by:.35});this.chests.push({x:c.x+1.8,y:c.y,open:0});}if(k===1){this.prop('sarc',0,c.x-1.4,c.y,{b:.5,by:.28});this.prop('sarc',1,c.x+1.4,c.y,{b:.5,by:.28});this.prop('candles',0,c.x,c.y+.8);}if(k===2){this.prop('statue',0,c.x,c.y,{b:.35});this.prop('candles',0,c.x+.8,c.y+.6);this.prop('banner',0,c.x-1.6,c.y,{b:.1});this.prop('bones',irnd(0,2),c.x+1,c.y+1.6);}
    this.spawns.push({x:c.x+rnd(-1,1),y:c.y+2,spot:1});this.spawns.push({x:c.x+2,y:c.y-1});});
   this.walls('wall_k');for(const s of[-1,1]){for(let k=0;k<3;k++)this.prop('column',0,m+s*7.5,by+2.5+k*3.6,{b:.28});this.fire('brazier',m+s*4.5,by+1.6);this.fire('brazier',m+s*4.5,by+9.4);this.fire('brazier',m+s*2.6,5);this.prop('banner',0,m+s*2.2,by+10.6,{b:.1});}
