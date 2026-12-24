@@ -9,7 +9,7 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#050406;color:var(--ink);font:17px/1.35 Crimson,Georgia,serif;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;cursor:pointer}
 h1,h2,h3{font-family:Cardo,Georgia,serif;font-weight:700;margin:0;text-wrap:balance}
-#view{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:var(--aim,crosshair);touch-action:none}#view.hot{cursor:var(--aimhot,crosshair)}#view.use{cursor:pointer}
 #vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 42%,rgba(3,2,5,.72) 100%)}
 #hurt{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 190px 40px rgba(150,8,8,.9)}
 #hud{position:fixed;inset:0;pointer-events:none}

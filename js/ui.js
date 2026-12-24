@@ -2,7 +2,7 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 function icS(n){const i=ATLAS.icons.n.indexOf(n),r=ATLAS.icons.rows;return`<div class="ic" style="background-size:800% ${r*100}%;background-position:${(i%8)/7*100}% ${Math.floor(i/8)/(r-1)*100}%"></div>`;}
 const UI={open:{inv:0,skills:0,left:null},dirty:true,held:{},calm:false,shopTab:'buy',buyback:[],
- init(){this.calm=matchMedia('(prefers-reduced-motion:reduce)').matches;Keys.load();let mo;try{mo=localStorage.getItem('vespergrave.mapOpacity');}catch(e){}this.mapOpacity(mo||85);$('#menu').onclick=e=>{const b=e.target.closest('button');if(b)this.act(b.dataset.m);};
+ init(){this.calm=matchMedia('(prefers-reduced-motion:reduce)').matches;Keys.load();let mo;try{mo=localStorage.getItem('vespergrave.mapOpacity');}catch(e){}this.mapOpacity(mo||85);this.aimInit();$('#menu').onclick=e=>{const b=e.target.closest('button');if(b)this.act(b.dataset.m);};
   $('#slots').innerHTML=`<button class="slot gap" data-pot="hp" data-tip="pot:hp">${icS('potred')}<kbd></kbd><span class="n"></span><div class="cd"></div></button>`+[0,1,2,3,4,5].map(i=>`<button class="slot" data-bar="${i}" data-tip="bar:${i}"><kbd></kbd><div class="cd"></div></button>`).join('')+`<button class="slot" style="margin-left:9px" data-pot="mp" data-tip="pot:mp">${icS('potblue')}<kbd></kbd><span class="n"></span><div class="cd"></div></button>`;this.keysChanged();
   $('#slots').onclick=e=>{const b=e.target.closest('.slot');if(!b)return;if(b.dataset.pot)Game.drink(b.dataset.pot);else this.pickSkill(+b.dataset.bar,b);};
   document.addEventListener('pointerover',e=>{const t=e.target.closest?.('[data-tip]');if(t)this.tip(t);else this.tipOff();});document.addEventListener('contextmenu',e=>e.preventDefault());
@@ -12,6 +12,12 @@ const UI={open:{inv:0,skills:0,left:null},dirty:true,held:{},calm:false,shopTab:
   this.input();},
  // redraw every place that prints a key
  keysChanged(){const M=[['inv','Inventory'],['skills','Skills'],['map','Map'],['portal','Return to town'],['menu','Menu']];$('#menu').innerHTML=M.map(m=>`<button data-m="${m[0]}">${m[1]} (${m[0]==='menu'?'Esc':esc(Keys.label(m[0]))})</button>`).join('');for(const b of $$('#slots .slot'))$('kbd',b).textContent=Keys.short(b.dataset.pot||'skill'+(+b.dataset.bar+1));this.dirty=true;},
+ // ---------------------------------------------------------- the aiming cursor: a pale crosshair, red over an enemy,
+ // with a thick black edge so that it stands out on sand and snow as well as in the dark
+ aimImg(col,k){const c=mkCanvas(40*k,40*k),g=c.getContext('2d');g.scale(k,k);g.translate(20,20);const path=()=>{g.beginPath();for(let i=0;i<4;i++){const a=i*Math.PI/2;g.moveTo(Math.cos(a)*7,Math.sin(a)*7);g.lineTo(Math.cos(a)*16,Math.sin(a)*16);}for(let i=0;i<4;i++){const a=i*Math.PI/2+.42;g.moveTo(Math.cos(a)*11,Math.sin(a)*11);g.arc(0,0,11,a,a+Math.PI/2-.84);}};
+  g.lineCap='round';for(const[w,s,r]of[[7,'#000',3.6],[3,col,1.9]]){g.lineWidth=w;g.strokeStyle=g.fillStyle=s;path();g.stroke();g.beginPath();g.arc(0,0,r,0,TAU);g.fill();}return`url(${c.toDataURL()})`;},
+ aimInit(){for(const[n,col]of[['--aim','#fff6dc'],['--aimhot','#ff4a36']]){const a=this.aimImg(col,1),b=`image-set(${a} 1x, ${this.aimImg(col,2)} 2x) 20 20, crosshair`;document.documentElement.style.setProperty(n,CSS.supports('cursor',b)?b:`${a} 20 20, crosshair`);}},
+ aimAt(c){if(R.cv.className!==c)R.cv.className=c;},
  // ---------------------------------------------------------- input
  input(){const v=R.cv,m=Game.mouse;const pos=e=>{m.x=e.clientX;m.y=e.clientY;};
   addEventListener('pointermove',e=>{pos(e);m.over=e.target===v;});
@@ -34,13 +40,13 @@ const UI={open:{inv:0,skills:0,left:null},dirty:true,held:{},calm:false,shopTab:
  heldSkills(){return Object.values(this.held).sort().map(n=>Game.p.bar[n-1]);},
  blocking(){return false;},
  // what is under the cursor: m.use is for left click, m.mob for right click, m.tgt is what gets highlighted
- point(){const m=Game.mouse;const w=R.toWorld(m.x,m.y);m.wx=w.x;m.wy=w.y;if(!m.over){m.tgt=m.use=m.mob=null;R.cv.style.cursor='default';return;}const c=R.cam(),X=m.x/R.zoom+c.x,Y=m.y/R.zoom+c.y;let t=null,q=null,b=1e9,label=false;
+ point(){const m=Game.mouse;const w=R.toWorld(m.x,m.y);m.wx=w.x;m.wy=w.y;if(!m.over){m.tgt=m.use=m.mob=null;return;}const c=R.cam(),X=m.x/R.zoom+c.x,Y=m.y/R.zoom+c.y;let t=null,q=null,b=1e9,label=false;
   const hit=(o,h,hw)=>{const dx=Math.abs(isoX(o.x,o.y)-X),dy=isoY(o.x,o.y)+14-Y;return dx<hw&&dy>0&&dy<h+14?dx+Math.abs(dy-h/2)*.4:1e9;};
   for(const l of Game.labels||[])if(X>=l.x&&X<=l.x+l.w&&Y>=l.y&&Y<=l.y+l.h&&!l.d.gone){t={kind:'drop',o:l.d};label=true;}
   for(const e of Game.ents)if(!e.dead&&!e.under){const d=hit(e,e.d.h*e.sc,34*e.sc*(e.d.boss?2:e.k==='hound'||e.k==='spider'?1.35:1));if(d<b){b=d;q=e;}}
   if(!t){for(const n of Game.w.npcs)if(hit(n,125,34)<1e8)t={kind:'npc',o:n};for(const h of Game.w.chests)if(!h.open&&hit(h,46,38)<1e8)t={kind:'chest',o:h};const y=Game.w.way;if(!t&&y&&Math.abs(isoX(y.x,y.y)-X)<72&&Math.abs(isoY(y.x,y.y)-10-Y)<40)t={kind:'way',o:y};}
   if(t&&!label&&q)t=null; // a monster standing over a chest must not turn a walk into a detour
-  const g=Game.p.goal,busy=g&&g.k==='mob'&&!g.e.dead?g.e:null;m.use=t;m.mob=q;m.tgt=t||q||busy;R.cv.style.cursor=t?'pointer':'crosshair';},
+  const g=Game.p.goal,busy=g&&g.k==='mob'&&!g.e.dead?g.e:null;m.use=t;m.mob=q;m.tgt=t||q||busy;this.aimAt(t?'use':q?'hot':'');},
  act(k){if(!Game.running||Game.p.dead)return;Snd.play('click');if(k==='inv'){this.open.inv=!this.open.inv;if(!this.open.inv)this.open.left=null;else this.open.skills=0;}if(k==='skills'){this.open.skills=!this.open.skills;if(this.open.skills){this.open.inv=0;this.open.left=null;}}if(k==='map')this.showMap(!this.map);if(k==='portal')Game.portal();if(k==='menu')this.menu();this.dirty=true;},
  // the map overlay stays as it is when keepMap is set, as it is when walking into another zone
  closeAll(keepMap){this.open={inv:0,skills:0,left:null};if(!keepMap)this.showMap(false);this.closePick();this.tipOff();this.dirty=true;},
