@@ -15,7 +15,7 @@ const TREES=[
  {id:'grave',name:'The Grave',sub:'Cold patience, colder hands',col:'90,170,200'},
  {id:'wild',name:'The Wild',sub:'Older than the graves',col:'120,185,75'}];
 const SKILLS={
- slash:{name:'Strike',icon:'sk_slash',type:'A',base:true,mp:0,cd:0,d:()=>`Attack with your weapon. Staves and wands fire a bolt. Each hit restores 3 mana.`},
+ slash:{name:'Strike',icon:'sk_slash',type:'A',base:true,mp:0,cd:0,d:()=>`Attack with your weapon. Staves and wands fire a bolt, and bows an arrow. Each hit restores 3 mana.`},
  cleave:{t:0,row:0,col:0,name:'Red Harvest',icon:'sk_cleave',type:'A',mp:8,cd:0,m:r=>1.45+.28*r,d:r=>`Sweep a wide arc toward the cursor for <b>${pct(1.45+.28*r)}</b> weapon damage.`},
  might:{t:0,row:0,col:2,name:'Brutality',icon:'ps_might',type:'P',d:r=>`<b>+${6*r}%</b> damage with everything you do.`},
  leap:{t:0,row:1,col:0,req:'cleave',name:'Gravefall',icon:'sk_leap',type:'A',mp:14,cd:5,m:r=>1.7+.35*r,d:r=>`Leap to the cursor and slam down for <b>${pct(1.7+.35*r)}</b> damage, stunning everything near.`},
@@ -94,6 +94,7 @@ const BASES=[
  {k:'mace',slot:'weapon',names:['Cudgel','Spiked Mace','Morning Star','Flanged Mace','Bishop\u2019s Hammer','Martyr\u2019s Star'],ic:['mace','mace'],dm:1.15,sp:1.08,w:2,imp:{armorP:4}},
  {k:'staff',slot:'weapon',names:['Gnarled Staff','Ash Staff','Hexwood Staff','Violet Staff','Elder Staff','Staff of the Choir'],ic:['staff','staff'],dm:1.05,sp:1.05,w:2,ranged:1,imp:{spell:12}},
  {k:'wand',slot:'weapon',names:['Bone Wand','Finger-Bone Wand','Skull Wand','Grim Wand','Ossein Wand','Saint\u2019s Femur'],ic:['wand','wand'],dm:.82,sp:1.4,w:2,ranged:1,imp:{mpRegen:1}},
+ {k:'bow',slot:'weapon',names:['Crooked Bow','Short Bow','Hunting Bow','Longbow','Yew Warbow','Bow of the Vigil'],ic:['bow','bow2'],dm:.95,sp:1.22,w:2.5,ranged:2,imp:{crit:3}},
  {k:'shield',slot:'shield',names:['Plank Shield','Round Shield','Iron Targe','Heater Shield','Tower Shield','Aegis of Bells'],ic:['shield','shield2'],ar:1.2,w:3},
  {k:'helm',slot:'helm',names:['Iron Cap','Kettle Helm','Bascinet','Visored Helm','Great Helm','Crown of Horns'],ic:['helm','helm2'],ar:.7,w:3},
  {k:'cloth',slot:'chest',names:['Traveler\u2019s Tunic','Quilted Coat','Acolyte Robe','Shroud Robe','Vesper Robe','Hierophant Robe'],ic:['armor','armor'],ar:.9,look:0,w:1.2,imp:{mp:10}},
@@ -106,14 +107,17 @@ const BASES=[
  {k:'amulet',slot:'amulet',names:['Amulet','Amulet','Pendant','Pendant','Rosary','Rosary'],ic:['amulet','amulet2'],w:2},
  // made in one act only. own = an affix they always carry, as a share of a full roll
  {k:'flail',act:0,slot:'weapon',names:['Sexton\u2019s Flail','Toller\u2019s Flail','Bell Flail','Dirge Flail','Vesper Flail','Hollowmere Knell'],ic:['g_flail','g_flail'],dm:1.22,sp:1.04,w:6,own:{cdr:.7}},
+ {k:'crossbow',act:0,slot:'weapon',names:['Poacher\u2019s Crossbow','Gaol Crossbow','Bell-Tower Crossbow','Gallows Crossbow','Inquisitor\u2019s Crossbow','The Last Argument'],ic:['g_crossbow','g_crossbow'],dm:1.32,sp:.92,w:3.5,ranged:2,own:{crit:.8}},
  {k:'veil',act:0,slot:'helm',names:['Mourning Veil','Widow\u2019s Veil','Black Cowl','Cantor\u2019s Cowl','Penitent\u2019s Cowl','Veil of the Quiet'],ic:['g_veil','g_veil'],ar:.62,w:6,own:{mp:.8}},
  {k:'coffin',act:0,slot:'shield',names:['Coffin Lid','Grave Board','Pall Shield','Ossuary Door','Crypt Door','Lid of the Last Rite'],ic:['g_coffin','g_coffin'],ar:1.15,w:6,own:{hp:.7}},
  {k:'khopesh',act:1,slot:'weapon',names:['Bronze Khopesh','Reaper\u2019s Khopesh','Tomb Khopesh','Guard\u2019s Khopesh','Royal Khopesh','Khopesh of Kings'],ic:['g_khopesh','g_khopesh'],dm:1.06,sp:1.2,w:6,own:{critD:.8}},
  {k:'sunrod',act:1,slot:'weapon',names:['Reed Rod','Sun Rod','Temple Rod','Gilded Rod','Noon Rod','Rod of the Dead Sun'],ic:['g_sunrod','g_sunrod'],dm:1.08,sp:1.06,w:3.5,ranged:1,own:{spell:.8}},
+ {k:'hornbow',act:1,slot:'weapon',names:['Goat-Horn Bow','Caravan Bow','Gilded Bow','Charioteer\u2019s Bow','Royal Horn Bow','Bow of the Nine Suns'],ic:['g_hornbow','g_hornbow'],dm:.86,sp:1.42,w:3.5,ranged:2,own:{as:.8}},
  {k:'mask',act:1,slot:'helm',names:['Clay Mask','Funeral Mask','Painted Mask','Gilt Mask','Royal Mask','Death Mask'],ic:['g_mask','g_mask'],ar:.66,w:6,own:{crit:.8}},
  {k:'scale',act:1,slot:'chest',names:['Beaded Vest','Scale Vest','Temple Scale','Jackal Scale','Royal Scale','Scale of the Nine Kings'],ic:['g_scale','g_scale'],ar:1.35,look:1,w:2.4,own:{as:.7}},
  {k:'cleaver',act:2,slot:'weapon',names:['Ice Axe','Bearded Cleaver','Brute Cleaver','Glacier Cleaver','Jarl\u2019s Cleaver','Cleaver of the North'],ic:['g_cleaver','g_cleaver'],dm:1.42,sp:.92,w:6,own:{hp:.8}},
  {k:'icicle',act:2,slot:'weapon',names:['Frozen Twig','Rime Wand','Icicle Wand','Hoarfrost Wand','Glacial Wand','Wand of First Snow'],ic:['g_icicle','g_icicle'],dm:.84,sp:1.42,w:3.5,ranged:1,own:{crit:.8}},
+ {k:'greatbow',act:2,slot:'weapon',names:['Driftwood Bow','Whalebone Bow','Tusk Bow','Giant\u2019s Bow','Jarl\u2019s Great Bow','Great Bow of the Ice'],ic:['g_greatbow','g_greatbow'],dm:1.42,sp:.86,w:3.5,ranged:2,own:{critD:.9}},
  {k:'furs',act:2,slot:'chest',names:['Wolf Furs','Trapper\u2019s Furs','Bear Furs','Brute Hide','Jarl\u2019s Mantle','Mantle of the Pass'],ic:['g_furs','g_furs'],ar:1.4,look:1,w:2.4,own:{hpRegen:.9}},
  {k:'wolf',act:2,slot:'helm',names:['Wolf Hood','Snarling Hood','Dire Hood','Fenrisk Hood','Alpha\u2019s Hood','Hood of the First Wolf'],ic:['g_wolf','g_wolf'],ar:.8,w:6,own:{hp:.7}}];
 const RAR=[{n:'Common',c:'#b9b2a6',m:1,g:'185,178,166'},{n:'Magic',c:'#7d9cff',m:1.12,g:'90,120,255'},{n:'Rare',c:'#f0d264',m:1.25,g:'240,205,80'},{n:'Relic',c:'#e8803a',m:1.42,g:'255,120,40'},{n:'Sovereign',c:'#ff6f8a',m:1.6,g:'255,60,95'}];
@@ -141,7 +145,10 @@ const RARE_B={weapon:['Bite','Song','Reaver','Fang','Edge','Wrath'],shield:['War
 const POWERS={explode:'Slain enemies burst in black fire.',skill:'+1 to every skill you have learned.',zap:'Critical hits call down lightning.',chill:'Anything that strikes you is slowed.',sear:'Your hits set enemies alight.',rime:'Your hits chill enemies, slowing them.',
  lances:'Every fourth strike throws out a ring of bone lances.',toll:'One skill in four tolls the bell, stunning and wounding everything near you.',undying:'A killing blow leaves you standing with 40% life, untouchable for 3 seconds. Once every 60 seconds.',
  sunfall:'One hit in eight drags a burning star down onto the enemy.',triad:'Every projectile you throw is joined by two lesser ones.',shroud:'Every 8 seconds, sand swallows one hit whole and stuns everything near you.',
- shatter:'Your hits chill. Chilled enemies shatter into ice shards when they die.',frostbite:'Your hits chill. Chilled enemies take 35% more damage from you.',winter:'A blizzard follows you, slowing and cutting everything it touches.'};
+ shatter:'Your hits chill. Chilled enemies shatter into ice shards when they die.',frostbite:'Your hits chill. Chilled enemies take 35% more damage from you.',winter:'A blizzard follows you, slowing and cutting everything it touches.',
+ pierce:'Your arrows pass through everything they hit.',deadeye:'Your arrows hit harder the farther they fly, up to 40% more.',
+ skewer:'Your arrows pass through everything, and hit 25% harder for each enemy they pass through.',noonfan:'Every fourth time you loose arrows, five shafts of sunlight follow them.',
+ stagfall:'Critical hits with arrows freeze the enemy and burst into shards of ice.'};
 // each relic drops in one act
 const RELICS=[
  {act:0,n:'Mourning Star',b:'mace',af:{dmg:1.6,critD:1.4,hp:1},pw:'explode',l:'It fell the night the last bell cracked.'},
@@ -178,21 +185,27 @@ const RELICS=[
  {act:2,n:'Skin of the Pale Mother',b:'furs',af:{hp:1.9,hpRegen:2.2,armorP:1.5},l:'Her children still follow the smell.'},
  {act:2,n:'Fists of the Ninth Son',b:'gloves',af:{dmg:1.7,crit:1.5,hp:1.2},l:'Eight brothers went up before him. He went up angry.'},
  {act:2,n:'Belt of Nine Winters',b:'belt',af:{hp:1.8,armorP:1.7,hpRegen:1.6},l:'One notch for each. There is no room for a tenth.'},
- {act:2,n:'A Breath, Held',b:'amulet',af:{cdr:1.8,mp:1.6,spell:1.5},pw:'skill',l:'It fogs from the inside.'}];
+ {act:2,n:'A Breath, Held',b:'amulet',af:{cdr:1.8,mp:1.6,spell:1.5},pw:'skill',l:'It fogs from the inside.'},
+ {act:0,n:'A Long Way from Home',b:'bow',af:{dmg:1.7,crit:1.4,ms:1},pw:'pierce',l:'Cut from the last tree on his father\u2019s land.'},
+ {act:1,n:'The Caravan\u2019s Last Word',b:'hornbow',af:{as:1.7,dmg:1.5,leech:1},pw:'deadeye',l:'They heard the string before they saw the dune move.'},
+ {act:2,n:'Widow\u2019s Watch',b:'greatbow',af:{dmg:1.8,critD:1.6,hp:1.2},pw:'rime',l:'She kept the pass alone for six winters. Nobody told her the war was over.'}];
 // carried by the boss of each act and found nowhere else
 const SOVEREIGN={
  boss:[
   {n:'The King\u2019s Last Order',b:'sword',ic:'u_order',af:{dmg:2.3,crit:1.7,leech:1.5},pw:'lances',l:'It was \u201ckneel.\u201d It is still being obeyed.'},
   {n:'Tongue of the Ninth Bell',b:'staff',ic:'u_tongue',af:{spell:2.4,mp:1.7,cdr:1.7},pw:'toll',l:'Hollowmere cut it out so that he could not call them. He called them.'},
-  {n:'Malachar\u2019s Refusal',b:'helm',ic:'u_refusal',af:{hp:2,dmg:1.4,spell:1.4},pw:'undying',l:'Death asked politely. Twice.'}],
+  {n:'Malachar\u2019s Refusal',b:'helm',ic:'u_refusal',af:{hp:2,dmg:1.4,spell:1.4},pw:'undying',l:'Death asked politely. Twice.'},
+  {n:'Regicide',b:'crossbow',ic:'u_regicide',af:{dmg:2.4,crit:1.8,critD:1.6},pw:'skewer',l:'It was made for him. He took it from the man who made it, and kept it loaded.'}],
  pharaoh:[
   {n:'Sickle of the Buried Sun',b:'khopesh',ic:'u_sickle',af:{dmg:2.2,as:1.8,critD:1.8},pw:'sunfall',l:'He cut the daylight down and dragged it below.'},
   {n:'Scepter of Khet-Amun',b:'sunrod',ic:'u_scepter',af:{spell:2.4,mpRegen:1.9,crit:1.7},pw:'triad',l:'Morning, noon and evening, and none of them his to give.'},
-  {n:'The Fifth Canopic Jar',b:'amulet',ic:'u_jar',af:{hp:1.8,spell:1.6,dmg:1.6},pw:'shroud',l:'There are only four organs worth keeping. Do not open it.'}],
+  {n:'The Fifth Canopic Jar',b:'amulet',ic:'u_jar',af:{hp:1.8,spell:1.6,dmg:1.6},pw:'shroud',l:'There are only four organs worth keeping. Do not open it.'},
+  {n:'The Long Noon',b:'hornbow',ic:'u_longnoon',af:{dmg:2.1,as:1.9,crit:1.6},pw:'noonfan',l:'The sun does not set where its arrows land. It would not dare.'}],
  titan:[
   {n:'Avalanche',b:'cleaver',ic:'u_avalanche',af:{dmg:2.4,hp:1.9,crit:1.6},pw:'shatter',l:'The mountain let go of one thing.'},
   {n:'The Eaves of Heaven',b:'icicle',ic:'u_eave',af:{spell:2.3,as:1.8,critD:1.7},pw:'frostbite',l:'Broken off the edge of the sky, still dripping.'},
-  {n:'Winterheart',b:'furs',ic:'u_heart',look:2,af:{hp:2.2,armorP:1.9,hpRegen:2},pw:'winter',l:'It beats once a year. Listen for it.'}]};
+  {n:'Winterheart',b:'furs',ic:'u_heart',look:2,af:{hp:2.2,armorP:1.9,hpRegen:2},pw:'winter',l:'It beats once a year. Listen for it.'},
+  {n:'Antlers of the First Snow',b:'greatbow',ic:'u_stag',af:{dmg:2.3,critD:2,hp:1.6},pw:'stagfall',l:'Ymrath wore the stag\u2019s crown before he wore the mountain.'}]};
 // ---------------------------------------------------------------- enemies
 const ENEMY={
  ghoul:{name:'Ghoul',hp:1,dmg:1,sp:2.5,r:.34,range:1.15,atk:.9,cd:.7,xp:1,snd:'growl',h:95,bl:1},
