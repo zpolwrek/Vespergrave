@@ -2,6 +2,9 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.65 (2026-12-24)
+- Butcher's Rhythm now also gives movement speed: +1% per rank for each kill, on top of its attack speed. At rank 5 with all 5 stacks that is +25%.
+
 ## 0.0.64 (2026-12-24)
 - Developer console: added `refund` and a **Remove points** button. While it is on, right-clicking a skill, or using its minus button, takes back one confirmed point at once. Skills that needed that point are unlearned too, and their points returned.
 

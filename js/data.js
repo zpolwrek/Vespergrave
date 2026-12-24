@@ -47,7 +47,7 @@ const SKILLS={
  axe:{t:0,row:1,col:3,req:'runup',name:'The Long Arm',icon:'sk_axe',type:'A',mp:11,cd:.6,m:r=>.95+.22*r,d:r=>`Throw a spinning axe that cuts everything it passes for <b>${pct(.95+.22*r)}</b> damage, then comes back and does it again.`},
  bulwark:{t:0,row:2,col:3,name:'Wall of Spite',icon:'sk_bulwark',type:'A',mp:16,cd:14,m:r=>.6+.2*r,d:r=>`For 6 seconds take <b>${30+6*r}%</b> less damage, and whatever hurts you takes <b>${pct(.6+.2*r)}</b> damage in return.`},
  quake:{t:0,row:3,col:3,name:'Gravebreaker',icon:'sk_quake',type:'A',mp:24,cd:5,m:r=>2.5+.6*r,d:r=>`Split the ground toward the cursor. Everything on the crack takes <b>${pct(2.5+.6*r)}</b> damage and is stunned.`},
- frenzy:{t:0,row:3,col:2,req:'crit',name:'Butcher\u2019s Rhythm',icon:'ps_frenzy',type:'P',d:r=>`Each kill gives <b>+${3*r}%</b> attack speed for 5 seconds. Stacks 5 times.`},
+ frenzy:{t:0,row:3,col:2,req:'crit',name:'Butcher\u2019s Rhythm',icon:'ps_frenzy',type:'P',d:r=>`Each kill gives <b>+${3*r}%</b> attack speed and <b>+${r}%</b> movement speed for 5 seconds. Stacks 5 times.`},
  exec:{t:0,row:3,col:1,name:'Headsman\u2019s Due',icon:'ps_exec',type:'P',d:r=>`<b>+${8*r}%</b> damage to enemies below 40% life.`},
  wisps:{t:1,row:0,col:1,name:'Ember Wisps',icon:'sk_wisps',type:'A',mp:18,cd:10,el:'fire',m:r=>.38+.08*r,n:r=>2+Math.ceil(r/2),d:r=>`<b>${2+Math.ceil(r/2)}</b> embers circle you for 10 seconds, each burning what it touches for <b>${pct(.38+.08*r)}</b> fire damage.`},
  wall:{t:1,row:1,col:1,req:'embers',name:'Pyre Wall',icon:'sk_wall',type:'A',mp:18,cd:5,el:'fire',m:r=>.5+.12*r,d:r=>`Raise a wall of fire at the cursor for 5 seconds. It burns for <b>${pct(.5+.12*r)}</b> fire damage twice a second.`},
