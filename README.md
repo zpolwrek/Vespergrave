@@ -34,7 +34,7 @@ Every town has a stash. Its first tab is free, and each new difficulty you unloc
 | Click / right-click a skill | Add a talent point, or take back one that is not confirmed yet. Points take effect when you press Confirm |
 | Alt (hold) | Show gold labels, and items hidden by the loot filter |
 | T | Return to town |
-| Esc | Menu, sound, quit |
+| Esc | Menu, volume (master, music and effects), quit |
 | F1 | Developer console: `level 30`, `reset skills`, `unlock`, `offerings`, `event all`, `travel`, `spawn`, `refund`, `help` |
 
 Everything except left click, right click, Esc and F1 can be changed under **Controls**, on the title screen or in the Esc menu. These are the defaults.
