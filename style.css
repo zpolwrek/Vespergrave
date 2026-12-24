@@ -148,7 +148,7 @@ h1,h2,h3{font-family:Cardo,Georgia,serif;font-weight:700;margin:0;text-wrap:bala
 /* developer console */
 #dev{position:fixed;left:50%;top:28px;transform:translateX(-50%);z-index:45;width:min(720px,calc(100vw - 24px));padding:12px;background:#0b0a0df2;border:1px solid #6b5439;box-shadow:0 10px 40px #000c;font:15px/1.45 ui-monospace,Consolas,Menlo,monospace;color:#d9cfbd}
 #dev[hidden]{display:none}
-#devlog{height:min(220px,32vh);overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}#devlog .in{color:var(--gold)}#devlog .bad{color:#ff8a72}
+#devlog{height:min(220px,32vh);overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}#devlog .in{color:var(--gold)}#devlog .bad{color:#ff8a72}#devlog .ev{color:#8fc4e8}
 #dev form{display:flex;gap:8px;align-items:center;margin:10px 0;color:var(--gold)}
 #dev input{font:inherit;color:#fff;background:#17141a;border:1px solid #4a3a2b;padding:6px 8px;min-width:0}#devin{flex:1}#devlv{width:5em}
 #dev .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0;border:0;margin:0}#dev .row label{display:flex;gap:8px;align-items:center}

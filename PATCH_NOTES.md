@@ -2,6 +2,9 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.49 (2026-12-24)
+- The developer console now logs random events as they happen, with the time and zone. It also logs when a calling stone is touched and when it pays out.
+
 ## 0.0.48 (2026-12-24)
 - The Waystone now only goes to towns and to the first and third zone of each act. The second and fourth zones have to be reached on foot.
 - Developer console: added `travel` and a **Travel anywhere** button, which let the Waystone go to any zone.
