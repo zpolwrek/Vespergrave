@@ -38,7 +38,30 @@ const SKILLS={
  drain:{t:2,row:2,col:0,req:'spear',name:'Leech Rite',icon:'sk_drain',type:'A',mp:12,cd:1.2,el:'grave',m:r=>1.2+.26*r,d:r=>`Tear blood from enemies at the cursor for <b>${pct(1.2+.26*r)}</b> damage and heal for a third of it.`},
  speed:{t:2,row:2,col:1,req:'dash',name:'Pallbearer\u2019s Pace',icon:'ps_speed',type:'P',d:r=>`<b>+${3*r}%</b> movement speed and <b>+${4*r}%</b> attack speed.`},
  curse:{t:2,row:2,col:2,name:'Black Benediction',icon:'sk_curse',type:'A',mp:16,cd:4,el:'grave',m:r=>.25+.07*r,d:r=>`Curse the ground at the cursor. Enemies are slowed, take <b>+${20+7*r}%</b> damage and wither for 6 seconds.`},
- death:{t:2,row:3,col:1,req:'curse',name:'Reaper\u2019s Due',icon:'ps_death',type:'P',d:r=>`Each kill restores <b>${(1.2*r).toFixed(1)}%</b> of your life and mana.`}
+ death:{t:2,row:3,col:1,req:'curse',name:'Reaper\u2019s Due',icon:'ps_death',type:'P',d:r=>`Each kill restores <b>${(1.2*r).toFixed(1)}%</b> of your life and mana.`},
+ // ---- added later. The code for these is in arts.js
+ rend:{t:0,row:0,col:1,name:'Open Vein',icon:'sk_rend',type:'A',mp:7,cd:0,m:r=>.9+.2*r,d:r=>`Slash what stands before you for <b>${pct(.9+.2*r)}</b> damage. It bleeds for <b>${pct(1.6+.4*r)}</b> more over 5 seconds.`},
+ charge:{t:0,row:0,col:3,name:'Headlong',icon:'sk_charge',type:'A',mp:10,cd:4,m:r=>1.6+.38*r,d:r=>`Charge toward the cursor, untouchable, trampling everything in the way for <b>${pct(1.6+.38*r)}</b> damage and stunning it.`},
+ axe:{t:0,row:1,col:3,req:'charge',name:'The Long Arm',icon:'sk_axe',type:'A',mp:11,cd:.6,m:r=>.95+.22*r,d:r=>`Throw a spinning axe that cuts everything it passes for <b>${pct(.95+.22*r)}</b> damage, then comes back and does it again.`},
+ bulwark:{t:0,row:2,col:3,name:'Wall of Spite',icon:'sk_bulwark',type:'A',mp:16,cd:14,m:r=>.6+.2*r,d:r=>`For 6 seconds take <b>${30+6*r}%</b> less damage, and whatever hurts you takes <b>${pct(.6+.2*r)}</b> damage in return.`},
+ quake:{t:0,row:3,col:3,name:'Gravebreaker',icon:'sk_quake',type:'A',mp:24,cd:5,m:r=>2.5+.6*r,d:r=>`Split the ground toward the cursor. Everything on the crack takes <b>${pct(2.5+.6*r)}</b> damage and is stunned.`},
+ frenzy:{t:0,row:3,col:2,req:'crit',name:'Butcher\u2019s Rhythm',icon:'ps_frenzy',type:'P',d:r=>`Each kill gives <b>+${3*r}%</b> attack speed for 5 seconds. Stacks 5 times.`},
+ exec:{t:0,row:3,col:1,name:'Headsman\u2019s Due',icon:'ps_exec',type:'P',d:r=>`<b>+${8*r}%</b> damage to enemies below 40% life.`},
+ wisps:{t:1,row:0,col:1,name:'Ember Wisps',icon:'sk_wisps',type:'A',mp:18,cd:10,el:'fire',m:r=>.38+.08*r,n:r=>2+Math.ceil(r/2),d:r=>`<b>${2+Math.ceil(r/2)}</b> embers circle you for 10 seconds, each burning what it touches for <b>${pct(.38+.08*r)}</b> fire damage.`},
+ wall:{t:1,row:1,col:1,req:'wisps',name:'Pyre Wall',icon:'sk_wall',type:'A',mp:18,cd:5,el:'fire',m:r=>.5+.12*r,d:r=>`Raise a wall of fire at the cursor for 5 seconds. It burns for <b>${pct(.5+.12*r)}</b> fire damage twice a second.`},
+ effigy:{t:1,row:2,col:1,req:'wall',name:'Burning Effigy',icon:'sk_effigy',type:'A',mp:22,cd:8,el:'fire',m:r=>.7+.17*r,d:r=>`Plant a straw man at the cursor. For 9 seconds it throws bursting fire at anything near for <b>${pct(.7+.17*r)}</b> damage.`},
+ cinder:{t:1,row:3,col:1,name:'Cinderheart',icon:'ps_cinder',type:'P',d:r=>`Enemies that die while burning burst for <b>${pct(.4+.2*r)}</b> fire damage.`},
+ 'static':{t:1,row:0,col:3,name:'Static Halo',icon:'sk_static',type:'A',mp:12,cd:2.5,el:'storm',m:r=>1.2+.3*r,d:r=>`Lightning leaps from you to everything within reach for <b>${pct(1.2+.3*r)}</b> storm damage.`},
+ ball:{t:1,row:1,col:3,req:'static',name:'Wandering Star',icon:'sk_ball',type:'A',mp:20,cd:4,el:'storm',m:r=>.5+.13*r,d:r=>`Loose a slow orb toward the cursor. As it drifts it strikes up to 3 enemies at a time for <b>${pct(.5+.13*r)}</b> storm damage, three times a second.`},
+ cloud:{t:1,row:2,col:3,req:'ball',name:'Black Weather',icon:'sk_cloud',type:'A',mp:26,cd:14,el:'storm',m:r=>.9+.22*r,d:r=>`A storm follows you for 8 seconds and strikes a nearby enemy twice a second for <b>${pct(.9+.22*r)}</b> storm damage.`},
+ conduit:{t:1,row:3,col:3,name:'Conduit',icon:'ps_conduit',type:'P',d:r=>`Storm skills have <b>+${3*r}%</b> critical chance, and their critical hits give back <b>${1+r}</b> mana.`},
+ zombie:{t:2,row:0,col:3,name:'Raise the Drowned',icon:'sk_zombie',type:'A',mp:26,cd:8,m:r=>.8+.18*r,n:r=>2+Math.floor(r*.7),d:r=>`Call up to <b>${2+Math.floor(r*.7)}</b> drowned men out of the ground to fight beside you until they fall. Each hits for <b>${pct(.8+.18*r)}</b> damage and has <b>${35+5*r}%</b> of your life.`},
+ burst:{t:2,row:0,col:1,name:'Grave Bloom',icon:'sk_burst',type:'A',mp:12,cd:.4,el:'grave',m:r=>1.5+.35*r,n:r=>1+Math.ceil(r/2),d:r=>`Burst up to <b>${1+Math.ceil(r/2)}</b> fallen bodies near the cursor, each for <b>${pct(1.5+.35*r)}</b> damage to everything around it.`},
+ archers:{t:2,row:1,col:3,req:'zombie',name:'Bone Choir',icon:'sk_archers',type:'A',mp:24,cd:8,m:r=>.75+.2*r,n:r=>1+Math.ceil(r/2),d:r=>`Raise up to <b>${1+Math.ceil(r/2)}</b> bone archers who stay behind you and shoot for <b>${pct(.75+.2*r)}</b> damage.`},
+ shepherd:{t:2,row:2,col:3,name:'Shepherd of the Dead',icon:'ps_shepherd',type:'P',d:r=>`Your dead deal <b>+${12*r}%</b> damage, have <b>+${15*r}%</b> life and mend <b>${r}%</b> of it each second.`},
+ golem:{t:2,row:3,col:3,name:'The Unburied Templar',icon:'sk_golem',type:'A',mp:40,cd:20,m:r=>2.4+.55*r,n:()=>1,d:r=>`Raise a fallen templar. He draws enemies to himself, has <b>${140+25*r}%</b> of your life and sweeps for <b>${pct(2.4+.55*r)}</b> damage.`},
+ ward:{t:2,row:3,col:0,name:'Bone Ward',icon:'sk_ward',type:'A',mp:24,cd:16,d:r=>`Bones circle you for 12 seconds and take the next <b>${25+7*r}%</b> of your life in damage for you.`},
+ blizzard:{t:2,row:3,col:2,name:'Dead of Winter',icon:'sk_blizzard',type:'A',mp:30,cd:8,el:'cold',m:r=>.42+.1*r,d:r=>`Winter falls on the cursor for 5 seconds, cutting everything there for <b>${pct(.42+.1*r)}</b> cold damage twice a second. Slows.`}
 };
 for(const k in SKILLS)SKILLS[k].id=k;
 const ROW_REQ=[0,3,6,10],MAX_RANK=5;

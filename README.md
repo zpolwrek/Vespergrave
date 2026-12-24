@@ -33,6 +33,7 @@ Everything except left click, right click and Esc can be changed under **Control
 | `js/world.js` | Zone generation, the town layout, collision, pathfinding |
 | `js/game.js` | Combat, abilities, enemy AI, loot, saving |
 | `js/bosses.js` | How each act boss fights |
+| `js/arts.js` | Skills that linger, and the dead you raise |
 | `js/render.js` | Isometric drawing, lighting, effects |
 | `js/ui.js` | Input, panels, HUD, tooltips |
 | `js/keys.js` | Key bindings and their defaults |
