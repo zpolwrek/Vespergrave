@@ -30,7 +30,7 @@ Every town has a stash. Its first tab is free, and each new difficulty you unloc
 | Alt (hold) | Show gold labels, and items hidden by the loot filter |
 | T | Return to town |
 | Esc | Menu, sound, quit |
-| F1 | Developer console: `level 30`, `reset skills`, `unlock`, `offerings`, `event all`, `travel`, `help` |
+| F1 | Developer console: `level 30`, `reset skills`, `unlock`, `offerings`, `event all`, `travel`, `spawn`, `help` |
 
 Everything except left click, right click, Esc and F1 can be changed under **Controls**, on the title screen or in the Esc menu. These are the defaults.
 

@@ -1,7 +1,7 @@
 'use strict';
 // Developer console, opened with F1. The game is paused while it is open.
 // To add a command, add an entry to Dev.cmds: [how it is written, what it does, function(words) returning the line to print].
-const Dev={open:false,edits:['level','reset','unlock','offerings','event','travel'],past:[],at:0,
+const Dev={open:false,edits:['level','reset','unlock','offerings','event','travel','spawn'],past:[],at:0,
  cmds:{
   level:['level 30',`Set your character level, up to ${MAX_LEVEL}`,a=>Dev.level(a[0])],
   reset:['reset skills','Unlearn every skill and get the points back, free',a=>{if(a[0]&&a[0]!=='skills')throw`Only skills can be reset. Type: reset skills`;return Dev.reset();}],
@@ -9,6 +9,7 @@ const Dev={open:false,edits:['level','reset','unlock','offerings','event','trave
   offerings:['offerings 1','Get this many of each ritual circle offering',a=>Dev.offerings(a[0])],
   event:['event all','Start random events near you: stone, blades, corrupted, perdition or all',a=>Dev.event(a[0]||'all')],
   travel:['travel','Let the Waystone take you to any zone, or stop it again',()=>Dev.travel()],
+  spawn:['spawn','Add buttons to the item list that make any item, or remove them again',()=>Dev.spawn()],
   help:['help','List the commands',()=>Object.values(Dev.cmds).map(c=>`${c[0].padEnd(14)}${c[1]}`).join('\n')],
   clear:['clear','Empty this window',()=>{$('#devlog').textContent='';return'';}]},
  // levels carry one talent point each, up to PT_LEVEL. Going down takes them back, and unlearns every skill if too many are already spent
@@ -23,6 +24,7 @@ const Dev={open:false,edits:['level','reset','unlock','offerings','event','trave
   return`Added ${n} of each. You now have:\n${OFFER.map((o,i)=>`  ${o.n}: ${L[i]}`).join('\n')}\n`+(!Game.diff.open?'The circle only answers in Hell. Type unlock if you have not reached it, then change difficulty at the Waystone.':Game.p.gate?'The way into Perdition is already open, in the shack outside the north wall of Hollowmere.':'Take them to the ritual circle in the shack outside the north wall of Hollowmere.');},
  // lasts until the page is reloaded
  travel(){Game.anywhere=!Game.anywhere;return Game.anywhere?'On. The Waystone can now take you to any zone in any act, and to Perdition.':'Off. The Waystone only goes to the first and third zone of each act.';},
+ spawn(){Codex.spawn=!Codex.spawn;if(UI.open.codex)Codex.draw();return Codex.spawn?`On. Open the item list (${Keys.label('codex')}) and use the buttons on any item.`:'Off. The item list is back to normal.';},
  event(v){const K=Object.keys(EVENTS).filter(k=>v==='all'||EVENTS[k].cmd===v);if(!K.length)throw`There is no event called "${v}". Use one of: ${Object.values(EVENTS).map(e=>e.cmd).join(', ')}, all`;const z=Game.w.z;if(z.town||z.pit)throw'Events only happen out in the zones. Leave town first.';
   return K.map(k=>k==='stone'&&Game.w.caller&&Game.w.caller.s<3?'There is already a calling stone here.':Game['ev_'+k](Game.p,1)||`No room near here for: ${EVENTS[k].cmd}.`).join('\n');},
  print(s,c){if(!s)return;const L=$('#devlog'),d=document.createElement('div');d.textContent=s;if(c)d.className=c;L.append(d);L.scrollTop=L.scrollHeight;},
@@ -33,7 +35,7 @@ const Dev={open:false,edits:['level','reset','unlock','offerings','event','trave
  show(on){this.open=on;$('#dev').hidden=!on;if(on){UI.held={};Game.keys={};Game.mouse.l=Game.mouse.r=false;Game.paused=true;$('#devlv').value=Game.p?Game.p.lvl:1;if(!this.hi){this.hi=1;this.print('Type help for the list of commands. F1 or Esc closes this window.');}$('#devlog').scrollTop=1e9;$('#devin').focus();}
   else{document.activeElement?.blur?.();Game.paused=!$('#modal').hidden;}},
  init(){const el=document.createElement('section');el.id='dev';el.hidden=true;el.setAttribute('aria-label','Developer console');
-  el.innerHTML=`<div id="devlog" role="log"></div><form><span>&gt;</span><input id="devin" aria-label="Command" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="row"><label>Level <input id="devlv" type="number" min="1" max="${MAX_LEVEL}"></label><button class="btn" data-d="level">Set level</button><button class="btn" data-d="reset skills">Reset skills</button><button class="btn" data-d="offerings">Get offerings</button><button class="btn" data-d="event all">Start events</button><button class="btn" data-d="travel">Travel anywhere</button><button class="btn" data-d="unlock">Unlock everything</button></div>`;document.body.append(el);
+  el.innerHTML=`<div id="devlog" role="log"></div><form><span>&gt;</span><input id="devin" aria-label="Command" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="row"><label>Level <input id="devlv" type="number" min="1" max="${MAX_LEVEL}"></label><button class="btn" data-d="level">Set level</button><button class="btn" data-d="reset skills">Reset skills</button><button class="btn" data-d="offerings">Get offerings</button><button class="btn" data-d="event all">Start events</button><button class="btn" data-d="travel">Travel anywhere</button><button class="btn" data-d="spawn">Spawn items</button><button class="btn" data-d="unlock">Unlock everything</button></div>`;document.body.append(el);
   const i=$('#devin');$('form',el).onsubmit=e=>{e.preventDefault();this.run(i.value);i.value='';};el.onclick=e=>{const d=e.target.closest('[data-d]')?.dataset.d;if(d)this.run(d==='level'?'level '+$('#devlv').value:d);};
   // the capture phase, so that nothing typed here reaches the game
   addEventListener('keydown',e=>{if(e.code==='F1'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat&&!UI.cap)this.show(!this.open);return;}if(!this.open)return;e.stopImmediatePropagation();if(e.code==='Escape'){e.preventDefault();return this.show(false);}

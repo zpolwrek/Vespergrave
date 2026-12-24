@@ -2,6 +2,9 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.52 (2026-12-24)
+- Developer console: added `spawn` and a **Spawn items** button, which add buttons to the item list for making any item at a chosen item level.
+
 ## 0.0.51 (2026-12-24)
 - Added a loot filter for each character, at the bottom of the inventory. Items on the ground below the chosen rarity are hidden and make no sound. Gold, potions, quest items, offerings and items you dropped yourself always show.
 - Hold Alt to see everything while a filter is on.
