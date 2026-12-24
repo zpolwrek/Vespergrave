@@ -2,6 +2,15 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.83 (2026-12-24)
+
+- Six new Sovereign items for the off hand, two from each act boss:
+  - Malachar: The Cupbearer's Apology (off-hand weapon) and The Psalm He Struck Out (tome).
+  - Khet-Amun: The Lesser Light (off-hand wand) and Twelve Hours of Dark (quiver).
+  - Ymrath: A Splinter of the Pole (off-hand weapon) and The Book of Unmelted Names (tome).
+- Four new Infernal items for the off hand, from Ozrakh: What the Left Hand Did (off-hand weapon), The Match (off-hand wand), Arrows That Were Never Loosed (quiver) and His Own Account (tome).
+- Each has an effect and an icon of its own. Bosses give you the ones you have not had yet first.
+
 ## 0.0.82 (2026-12-24)
 
 - Casting Grave Hornets, Black Weather, Ember Wisps, Burning Effigy or Green Mercy again no longer ends the one you already have. Each cast runs for its full time beside the others.

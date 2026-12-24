@@ -2,7 +2,7 @@
 // What a skill hits for, for its tooltip. Numbers come out of Game.hitMul, which real hits go through too.
 // Each row: n = label, m = share of weapon damage, el and o = what the skill passes to Game.strike, x = note after the crit line
 const HITS={
- slash:(r,m,s)=>{const a=s.rg===2?{m:1,el:'arrow',o:{basic:1}}:{m:s.rg?.9:1,el:'basic'};return[{n:'Hit',...a,side:s.rg},s.off&&{n:'Off hand',...a,m:a.m*(s.pw.lefthand?1:OFFHAND)}];},
+ slash:(r,m,s)=>{const a=s.rg===2?{m:1,el:'arrow',o:{basic:1}}:{m:s.rg?.9:1,el:'basic'};return[{n:'Hit',...a,side:s.rg},s.off&&{n:s.pw.trine?'Each off-hand bolt':'Off hand',...a,...(s.pw.match?{el:'fire',o:{}}:{}),m:a.m*s.offK}];},
  fire:(r,m)=>[{n:'Hit',m,el:'fire',side:1}],
  flamewave:(r,m)=>[{n:'Hit',m,el:'fire',o:{burn:.12}}],
  wall:(r,m)=>[{n:'Each burn',m,el:'fire',o:{burn:.06}}],

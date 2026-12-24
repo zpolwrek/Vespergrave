@@ -203,7 +203,11 @@ const POWERS={explode:'Slain enemies burst in black fire.',skill:'+1 to every sk
  packlord:'You can keep one more of every companion you raise or call.',kinship:'While you have an ally, it takes 30% of every blow meant for you.',
  split:'Heartseeker splits in two on the first enemy it hits.',jaws:'Iron Jaws sets two traps at once, and you can keep twice as many.',spin:'Widowmaker has no cooldown, reaches 30% further and spins for one second longer.',stride:'Gravefall, Headlong and Shade Step recover twice as fast.',
  giant:'Every third swing of Strike, Red Harvest or Open Vein reaches 60% further.',ripple:'One in four bursts from your area skills ripples outward, striking again 50% wider for 40% of the damage.',
- lefthand:'Your off hand strikes as hard as your main hand.',fletcher:'Scattered Flight looses three more arrows.',overflow:'Your skills cost 25% less mana.',warband:'Your allies attack 35% faster.',
+ lefthand:'Your off hand strikes as hard as your main hand.',fletcher:'Scattered Flight looses three more arrows.',overflow:'Your skills cost 25% less mana.',
+ wheelcut:'Every third Strike, your off hand cuts everything around you as hard as your main hand.',coldsteel:'One in four cuts of your off hand freezes the enemy. It hits stunned and frozen enemies three times as hard.',
+ trine:'Your off hand throws three bolts instead of one.',sunfletch:'Your arrows burst on the first enemy they hit, burning everything near for 35% of the damage.',
+ refrain:'One skill in five costs no mana and can be used again at once.',fullwell:'The fuller your mana, the harder your magic hits, up to 30%.',
+ warband:'Your allies attack 35% faster.',
  swell:'Black Rain, Dead of Winter, Rot Bloom and Green Mercy spread 10% wider each second, up to 40%.'};
 // each relic drops in one act
 const RELICS=[
@@ -281,17 +285,23 @@ const SOVEREIGN={
   {n:'The King\u2019s Last Order',b:'sword',ic:'u_order',af:{dmg:2.3,crit:1.7,leech:1.5},pw:'lances',l:'It was \u201ckneel.\u201d It is still being obeyed.'},
   {n:'Tongue of the Ninth Bell',b:'staff',ic:'u_tongue',af:{spell:2.4,mp:1.7,cdr:1.7},pw:'toll',l:'Hollowmere cut it out so that he could not call them. He called them.'},
   {n:'Malachar\u2019s Refusal',b:'helm',ic:'u_refusal',af:{hp:2,dmg:1.4,spell:1.4},pw:'undying',l:'Death asked politely. Twice.'},
-  {n:'Regicide',b:'crossbow',ic:'u_regicide',af:{dmg:2.4,crit:1.8,critD:1.6},pw:'skewer',l:'It was made for him. He took it from the man who made it, and kept it loaded.'}],
+  {n:'Regicide',b:'crossbow',ic:'u_regicide',af:{dmg:2.4,crit:1.8,critD:1.6},pw:'skewer',l:'It was made for him. He took it from the man who made it, and kept it loaded.'},
+  {n:'The Cupbearer\u2019s Apology',b:'dagger',ic:'u_cup',af:{melee:1.4,crit:1.2,leech:1.1},pw:'wheelcut',l:'The wine was fine. It was the pouring he regretted.'},
+  {n:'The Psalm He Struck Out',b:'tome',ic:'u_psalm',af:{spell:1.5,mp:1.8,cdr:1.4},pw:'refrain',l:'One page is missing. The choir still sings it.'}],
  pharaoh:[
   {n:'Sickle of the Buried Sun',b:'khopesh',ic:'u_sickle',af:{dmg:2.2,as:1.8,critD:1.8},pw:'sunfall',l:'He cut the daylight down and dragged it below.'},
   {n:'Scepter of Khet-Amun',b:'sunrod',ic:'u_scepter',af:{spell:2.4,mpRegen:1.9,crit:1.7},pw:'triad',l:'Morning, noon and evening, and none of them his to give.'},
   {n:'The Fifth Canopic Jar',b:'amulet',ic:'u_jar',af:{hp:1.8,spell:1.6,dmg:1.6},pw:'shroud',l:'There are only four organs worth keeping. Do not open it.'},
-  {n:'The Long Noon',b:'hornbow',ic:'u_longnoon',af:{dmg:2.1,as:1.9,crit:1.6},pw:'noonfan',l:'The sun does not set where its arrows land. It would not dare.'}],
+  {n:'The Long Noon',b:'hornbow',ic:'u_longnoon',af:{dmg:2.1,as:1.9,crit:1.6},pw:'noonfan',l:'The sun does not set where its arrows land. It would not dare.'},
+  {n:'The Lesser Light',b:'offwand',ic:'u_lesser',af:{magic:1.1,spell:.7,crit:1},pw:'trine',l:'It was only ever meant to rule the night.'},
+  {n:'Twelve Hours of Dark',b:'quiver',ic:'u_twelve',af:{range:1.4,dmg:1.1,as:1.1},pw:'sunfletch',l:'One arrow for each hour the sun spends below. He meant to spend them all.'}],
  titan:[
   {n:'Avalanche',b:'cleaver',ic:'u_avalanche',af:{dmg:2.4,hp:1.9,crit:1.6},pw:'shatter',l:'The mountain let go of one thing.'},
   {n:'The Eaves of Heaven',b:'icicle',ic:'u_eave',af:{spell:2.3,as:1.8,critD:1.7},pw:'frostbite',l:'Broken off the edge of the sky, still dripping.'},
   {n:'Winterheart',b:'furs',ic:'u_heart',look:2,af:{hp:2.2,armorP:1.9,hpRegen:2},pw:'winter',l:'It beats once a year. Listen for it.'},
-  {n:'Antlers of the First Snow',b:'greatbow',ic:'u_stag',af:{dmg:2.3,critD:2,hp:1.6},pw:'stagfall',l:'Ymrath wore the stag\u2019s crown before he wore the mountain.'}]};
+  {n:'Antlers of the First Snow',b:'greatbow',ic:'u_stag',af:{dmg:2.3,critD:2,hp:1.6},pw:'stagfall',l:'Ymrath wore the stag\u2019s crown before he wore the mountain.'},
+  {n:'A Splinter of the Pole',b:'dagger',ic:'u_splinter',af:{melee:1.3,critD:1.4,as:1.1},pw:'coldsteel',l:'Every compass in the pass points at whoever carries it.'},
+  {n:'The Book of Unmelted Names',b:'tome',ic:'u_names',af:{magic:1.5,mp:1.9,mpRegen:1.4},pw:'fullwell',l:'He wrote down everyone the mountain kept. He left room.'}]};
 // ---------------------------------------------------------------- enemies
 const ENEMY={
  ghoul:{name:'Ghoul',hp:1,dmg:1,sp:2.5,r:.34,range:1.15,atk:.9,cd:.7,xp:1,snd:'growl',h:95,bl:1},

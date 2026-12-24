@@ -6,8 +6,8 @@ Object.assign(Game,{
  kin(kind){const R=this.st.rank,w=kind==='wolf',r=R(w?'pack':'shepherd');const b=1+this.st.ally/100;return{dmg:(1+(w?.15:.12)*r)*b,hp:(1+.15*r)*b,mend:w?.02+.008*r:.004+.01*r};},
  arrow(a,m,o={}){const p=this.p;this.shot({x:p.x+Math.cos(a)*.5,y:p.y+Math.sin(a)*.5,a,sp:16,l:.72,r:.32,m,el:'arrow',c:'235,220,170',k:'arrow',ric:1,...o});},
  // an arrow that struck home may go on to somebody else
- ricochet(q,e){if(!q.ric||Math.random()>=.1*this.st.rank('ricochet'))return;let b=5.5,t=null;for(const f of this.near(e.x,e.y,5.5))if(f!==e&&!f.ward&&!q.hits.has(f)){const d=dist(f,e);if(d<b&&this.w.los(e.x,e.y,f.x,f.y)){b=d;t=f;}}if(!t)return;
-  this.projs.push({...q,x:e.x,y:e.y,t:0,l:.5,vx:Math.cos(Math.atan2(t.y-e.y,t.x-e.x))*15,vy:Math.sin(Math.atan2(t.y-e.y,t.x-e.x))*15,ric:0,sub:1,end:0,pierce:0,hits:new Set([...q.hits,e])});this.sparks(e.x,e.y,.8,'255,225,150',5,2);},
+ ricochet(q,e){const hun=this.st.pw.hungry;if(!q.ric||!hun&&Math.random()>=.1*this.st.rank('ricochet'))return;let b=5.5,t=null;for(const f of this.near(e.x,e.y,5.5))if(f!==e&&!f.ward&&!q.hits.has(f)){const d=dist(f,e);if(d<b&&this.w.los(e.x,e.y,f.x,f.y)){b=d;t=f;}}if(!t)return;
+  this.projs.push({...q,x:e.x,y:e.y,t:0,l:.5,vx:Math.cos(Math.atan2(t.y-e.y,t.x-e.x))*15,vy:Math.sin(Math.atan2(t.y-e.y,t.x-e.x))*15,ric:hun&&(q.hop||0)<2?1:0,hop:(q.hop||0)+1,m:q.m*(hun?.8:1),sub:1,end:0,pierce:0,hits:new Set([...q.hits,e])});if(hun)q.ric=0;this.sparks(e.x,e.y,.8,'255,225,150',5,2);},
  refund(id){const p=this.p;p.mp=Math.min(this.st.maxMp,p.mp+SKILLS[id].mp);p.cds[id]=0;Snd.play('deny');},
  wildCast(id,a,mx,my,m,r){const p=this.p,w=this.w,k=SKILLS[id],ca=Math.cos(a),sa=Math.sin(a);
   switch(id){
