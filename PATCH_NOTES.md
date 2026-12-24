@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.80 (2026-12-24)
+
+- "Sound settings" in the pause menu is now "Settings". It holds the volume sliders, map opacity, the sound switch and the button to change controls.
+
 ## 0.0.79 (2026-12-24)
 
 - The quest signs over people in town are now forged metal that slowly turns, instead of plain letters. Gold still means a quest to take or hand in, and dull iron a quest you have not finished.

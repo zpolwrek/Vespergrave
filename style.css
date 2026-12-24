@@ -203,3 +203,4 @@ body[data-drag=weapon] [data-eq=weapon],body[data-drag=shield] [data-eq=shield],
 #modal .slides{margin-bottom:14px}
 #modal h2+.slides{margin-top:18px}
 #modal>div:has(>.btns.col){width:min(420px,92vw)}
+#modal h2+.btns{margin-top:18px}
