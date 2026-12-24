@@ -2,6 +2,19 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.57 (2026-12-24)
+**Rarer loot**
+- Magic, rare and relic items drop less often everywhere. Before bonuses, a rare or better is now about a third as likely as it was, and so is a relic.
+- Act bosses leave one of their own Sovereign items about one time in five after the first kill (was half), and a relic about a third of the time (was always). The first kill on each difficulty and the boss quests still guarantee a Sovereign.
+- Zone champions guarantee one rare item instead of all of them being rare. Chests are less generous.
+- Vendors stock fewer magic and rare items, rings and amulets included.
+- The calling stone and corrupted enemies give fewer rares, relics and Sovereigns.
+
+**Harder after Act I**
+- On Normal, Act I is unchanged. Enemies and bosses have 60% more life and hit 55% harder in Act II, and have twice the life and hit 85% harder in Act III.
+- On Hard, Merciless and Nightmare every act is harder: 55% to 80% more life and 50% to 70% harder hits, rising with each act.
+- Hell and Damnation keep the same enemies, but have the rarer loot.
+
 ## 0.0.56 (2026-12-24)
 **22 new passive skills** across the four trees, each with its own icon. Active skills in a column now always have a passive between them.
 - **Steel:** Dead Weight, The Wide Swing, No Standing Still, Scar Tissue and Long Grudge.

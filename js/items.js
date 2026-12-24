@@ -4,7 +4,7 @@ let UID=Date.now()%1e9;
 const tierOf=l=>clamp(Math.floor((l-1)/6),0,5);
 function rollAff(id,il,mul=1){const a=AFF[id];let v=(a.a+a.b*il)*rnd(.75,1.1)*mul;return a.f?Math.round(v*10)/10:Math.max(1,Math.round(v));}
 function weighted(list,w){let s=0;for(const x of list)s+=w(x);let r=Math.random()*s;for(const x of list){r-=w(x);if(r<=0)return x;}return list[list.length-1];}
-function rollRarity(mf=0,bonus=0){const k=(1+mf/100)*(1+bonus),r=Math.random();if(r<.012*k)return 3;if(r<.085*k)return 2;if(r<.42*Math.sqrt(k)+bonus*.2)return 1;return 0;}
+function rollRarity(mf=0,bonus=0){const k=(1+mf/100)*(1+bonus),r=Math.random(),O=ODDS;if(r<O.relic*k)return 3;if(r<O.rare*k)return 2;if(r<O.magic*Math.sqrt(k)+bonus*.2)return 1;return 0;}
 // act: whose loot this is, the act the player stands in unless told otherwise. uniq: exactly this relic, Sovereign or Infernal item
 function makeItem(il,rar,slot,baseKey,act=Game.w&&Game.w.z.pit?irnd(0,2):Game.p?Game.p.chap:0,uniq=null){
  il=Math.max(1,Math.round(il));let rel=uniq;

@@ -296,6 +296,9 @@ const DIFFS=[
  {name:'Nightmare',hp:1.55,dmg:1.45,xp:3.4,boss:.82,mf:100,d:'Hollowmere has already buried your coffin, empty.'},
  // the endgame: open = every act and zone is open from the start, lv = one monster level everywhere, loot = levels added to what drops, bhp = boss life
  {name:'Hell',hp:5,bhp:3.6,dmg:2.2,xp:4.5,boss:.8,mf:200,open:1,lv:55,loot:8,d:'There is no road left to walk, only the things at the end of it.'}];
+// How much tougher enemies are in each act, on top of the difficulty: [life, damage] for Acts I, II and III. The first act eases you in, and
+// after it the way on is meant to need better gear than one walk through leaves you with. Hell has Damnation instead
+const TOUGH=[[[1,1],[1.6,1.55],[2,1.85]],[[1.6,1.55],[1.65,1.6],[1.8,1.7]],[[1.6,1.55],[1.65,1.6],[1.75,1.65]],[[1.55,1.5],[1.6,1.55],[1.7,1.6]]];
 // Damnation: a level the player picks for Hell. hp and dmg are [level 1, growth]: level 1 multiplies Hell's own numbers by the first,
 // and every level after it by the second again, so the last levels climb fastest. xp (a share of Hell's) and mf are added per level
 const DAMN={max:10,hp:[1.25,1.27],dmg:[1.1,1.22],xp:.25,mf:10};
@@ -349,6 +352,9 @@ const NPCS={
 // How many items each source leaves behind, on average: 0.09 is about one in eleven, 1.3 is one and sometimes two.
 // A boss's first item is one of its own relics when it is due, and its second is always a relic
 const DROPS={normal:.09,elite:.65,champ:2,boss:4,chest:1.3};
+// The chance that a dropped item is at least this rare, before the difficulty, gear and a tougher enemy raise it (LUCK: how many times over again).
+// bossRelic, sovereign: how often an act boss leaves a relic, and one of his own Sovereign items once the first has been had. shop: how often a vendor has a rare
+const ODDS={relic:.004,rare:.03,magic:.36,bossRelic:.35,sovereign:.2,shop:.03,shopRing:.06},LUCK={normal:0,elite:1.4,champ:3,boss:5,chest:.5};
 // ---------------------------------------------------------------- the stash
 // One tab for each difficulty, in the same order: the first is free, the rest go on sale once that difficulty is open
 const STASH_COST=[0,6000,30000,80000,175000];
