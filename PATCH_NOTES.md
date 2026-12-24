@@ -2,6 +2,9 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.74 (2026-12-24)
+- Walking away from a vendor or priest closes their window, along with the inventory beside it. The stash and the Waystone do the same.
+
 ## 0.0.73 (2026-12-24)
 - Pressing Confirm in the skill window now closes it.
 
