@@ -3,7 +3,7 @@
 // Left click, right click and Esc are fixed.
 const BIND_LIST=[
  ['skill1','Skill 1','Digit1'],['skill2','Skill 2','Digit2'],['skill3','Skill 3','Digit3'],['skill4','Skill 4','Digit4'],['skill5','Skill 5','Digit5'],['skill6','Skill 6','Digit6'],
- ['hp','Life potion','KeyQ'],['mp','Mana potion','KeyE'],['portal','Return to town','KeyT'],['inv','Inventory','KeyI'],['skills','Skill tree','KeyK'],['map','Map','KeyM'],['quests','Journal','KeyJ'],['codex','Item list','KeyL'],['stand','Attack in place (hold)','Shift'],['labels','Show gold labels (hold)','Alt']];
+ ['hp','Life potion','KeyQ'],['mp','Mana potion','KeyE'],['portal','Return to town','KeyT'],['inv','Inventory','KeyI'],['skills','Skill tree','KeyK'],['map','Map','KeyM'],['quests','Journal','KeyJ'],['codex','Item list','KeyL'],['stand','Attack in place (hold)','Shift'],['labels','Show all loot and gold (hold)','Alt']];
 // spare keys that also work, unless the player has bound them to something else
 const SPARE={KeyB:'inv',KeyC:'inv',KeyS:'skills',Tab:'map',Space:'close',Numpad1:'skill1',Numpad2:'skill2',Numpad3:'skill3',Numpad4:'skill4',Numpad5:'skill5',Numpad6:'skill6'};
 const Keys={store:'vespergrave.keys',map:{},layout:null,

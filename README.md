@@ -27,6 +27,7 @@ Every town has a stash. Its first tab is free, and each new difficulty you unloc
 | I, K, M | Inventory, skills, map |
 | J | Journal of quests |
 | L | List of every item and where it drops |
+| Alt (hold) | Show gold labels, and items hidden by the loot filter |
 | T | Return to town |
 | Esc | Menu, sound, quit |
 | F1 | Developer console: `level 30`, `reset skills`, `unlock`, `offerings`, `event all`, `travel`, `help` |
