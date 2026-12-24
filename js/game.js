@@ -12,9 +12,10 @@ const Game={
    for(const it of[...Object.values(p.eq),...p.bag])if(it){const w=Math.pow(1.09/1.125,it.il-1),a=Math.pow(1.08/1.115,it.il-1);if(it.dmin){it.dmin=Math.max(1,Math.round(it.dmin*w));it.dmax=Math.max(2,Math.round(it.dmax*w));}if(it.ar)it.ar=Math.max(1,Math.round(it.ar*a));}}
   // difficulties added since the save was made: fill in their progress, and open one whose last boss before it is already dead
   DIFFS.forEach((d,i)=>{if(!p.zones[i])p.zones[i]=[];p.acts[i]=d.open?ACTS.length-1:p.acts[i]||0;p.bossDone[i]=p.bossDone[i]||0;});while(p.maxDiff<DIFFS.length-1&&p.bossDone[p.maxDiff]&1<<ACTS.length-1)p.maxDiff++;
+  p.damn=clamp(Math.round(p.damn)||0,0,DAMN.max);
   if(!p.stash)p.stash=[Array(BAG).fill(null)];
   return p;},
- get diff(){return DIFFS[this.p.diff];},
+ get diff(){return DAMNED[this.p.diff][this.p.damn||0];},
  get home(){return ACTS[this.p.chap].town;},
  // a zone can be reached by Waystone once walked to; the first of an act is open as soon as the act is
  known(z){const p=this.p,a=ZONES[z].act;return a<=p.acts[p.diff]&&(this.diff.open||ACTS[a].zones[0]===z||p.zones[p.diff].includes(z));},
