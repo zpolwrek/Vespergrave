@@ -194,12 +194,12 @@ const ENEMY={
  revenant:{name:'Frozen Revenant',hp:1.3,dmg:1.25,sp:2.3,r:.34,range:1.4,atk:.95,cd:.7,xp:1.25,snd:'bone',h:125},
  witch:{name:'Hoarfrost Witch',hp:.9,dmg:1.2,sp:2.1,r:.34,range:7,atk:1.15,cd:1.5,xp:1.35,snd:'ice',ranged:'frost',keep:3.8,h:128,bl:1},
  yeti:{name:'Pale Brute',hp:3,dmg:1.9,sp:2.2,r:.55,range:1.8,atk:1.2,cd:.9,xp:2.7,snd:'growl',h:150,heavy:1,bl:1},
- pharaoh:{name:'Khet-Amun, the Sunless Pharaoh',hp:74,dmg:2.3,sp:2,r:.8,range:2.7,atk:1.25,cd:.8,xp:32,snd:'roar',h:235,heavy:1,boss:1},
+ pharaoh:{name:'Khet-Amun, the Sunless Pharaoh',hp:62,dmg:2.3,sp:2,r:.8,range:2.7,atk:1.25,cd:.8,xp:32,snd:'roar',h:235,heavy:1,boss:1},
  jar:{name:'Canopic Jar',hp:2.6,dmg:1.3,sp:0,r:.4,range:0,atk:1,cd:1,xp:0,snd:'bone',h:62,still:1,prop:['props2','urns']},
  pillar:{name:'Heart-Spire',hp:1.5,dmg:1.1,sp:0,r:.42,range:0,atk:1,cd:1,xp:0,snd:'ice',h:120,still:1,prop:['props','spire']},
- titan:{name:'Ymrath, the Winter That Walks',hp:125,dmg:2.45,sp:2.15,r:.95,range:3.1,atk:1.35,cd:.85,xp:40,snd:'roar',h:250,heavy:1,boss:1},
+ titan:{name:'Ymrath, the Winter That Walks',hp:105,dmg:2.45,sp:2.15,r:.95,range:3.1,atk:1.35,cd:.85,xp:40,snd:'roar',h:250,heavy:1,boss:1},
  // Act I
- boss:{name:'Malachar, the Hollow King',hp:80,dmg:1.95,sp:2.1,r:.8,range:2.7,atk:1.25,cd:.8,xp:30,snd:'roar',h:225,heavy:1,boss:1}};
+ boss:{name:'Malachar, the Hollow King',hp:67,dmg:1.95,sp:2.1,r:.8,range:2.7,atk:1.25,cd:.8,xp:30,snd:'roar',h:225,heavy:1,boss:1}};
 const ELITE={
  swift:{n:'Swift',c:'255,230,120'},vampiric:{n:'Vampiric',c:'230,30,50'},molten:{n:'Molten',c:'255,110,30'},stone:{n:'Stoneclad',c:'170,170,180'},storm:{n:'Stormbound',c:'90,150,255'},rime:{n:'Rimebound',c:'130,220,255'}};
 const ELITE_NAMES=['Gorrach','Vessa Thorn','Old Marrow','Skarn','The Weeper','Ulric Half-Hung','Mother Tallow','Brann the Unburied','Sister Ichor','Knuckle','Pale Osric','Threnody','Nebet the Dry','Old Sandtongue','Skadi Half-Face','Hrimgar','The Ninth Son','Widow Frost'];
@@ -207,7 +207,7 @@ const ELITE_NAMES=['Gorrach','Vessa Thorn','Old Marrow','Skarn','The Weeper','Ul
 // hp/dmg/xp multiply enemies on top of their level; boss scales boss damage again, so that their blows stay survivable; mf is bonus % chance of rare gear.
 // Each zone's lv lists its [lowest, highest] monster level for each difficulty, in this order (Hell sets its own).
 const DIFFS=[
- {name:'Normal',hp:1,dmg:1,xp:1,boss:1,mf:0,d:'The dead are slow to wake.'},
+ {name:'Normal',hp:1,dmg:1,xp:1,boss:.88,mf:0,d:'The dead are slow to wake.'},
  {name:'Hard',hp:1.15,dmg:1.1,xp:1.9,boss:.94,mf:25,d:'They have learned your name.'},
  {name:'Merciless',hp:1.4,dmg:1.25,xp:2.6,boss:.88,mf:60,d:'They no longer sleep between visits.'},
  {name:'Nightmare',hp:1.55,dmg:1.45,xp:3.4,boss:.82,mf:100,d:'Hollowmere has already buried your coffin, empty.'},
@@ -255,7 +255,11 @@ const NPCS={
  apoth:{s:'apoth3',name:'Old Yrsa',role:'Apothecary',shop:'apoth',x:31,y:18.4,lines:['Keep the red ones under your arm. They freeze.','My husband went up in spring. He waves, some nights.','Fingers go first. That is why the rings are cheap.']},
  curio:{s:'curio',name:'The Lampless Man',role:'Curiosities',shop:'curio',x:21.3,y:30.4,lines:LAMPLESS},
  priest:{s:'priest3',name:'Brother Eskil',role:'Hermit',shop:'priest',x:27,y:19.6,lines:['Set it down. All of it. The climb is easier empty.','Ymrath was here before the mountain. The mountain is what grew over him.','When the wind stops, run.']}}};
+// ---------------------------------------------------------------- drops
+// How many items each source leaves behind, on average: 0.09 is about one in eleven, 1.3 is one and sometimes two.
+// A boss's first item is one of its own relics when it is due, and its second is always a relic
+const DROPS={normal:.09,elite:.65,champ:2,boss:4,chest:1.3};
 // ---------------------------------------------------------------- the stash
 // One tab for each difficulty, in the same order: the first is free, the rest go on sale once that difficulty is open
-const STASH_COST=[0,10000,50000,120000,250000];
+const STASH_COST=[0,6000,30000,80000,175000];
 const STASH_AT={town:[30.1,29.4],ashkar:[28.7,27.1],kaldra:[28.4,26.9]};
