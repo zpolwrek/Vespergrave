@@ -150,3 +150,8 @@ h1,h2,h3{font-family:Cardo,Georgia,serif;font-weight:700;margin:0;text-wrap:bala
 #dev form{display:flex;gap:8px;align-items:center;margin:10px 0;color:var(--gold)}
 #dev input{font:inherit;color:#fff;background:#17141a;border:1px solid #4a3a2b;padding:6px 8px;min-width:0}#devin{flex:1}#devlv{width:5em}
 #dev .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0;border:0;margin:0}#dev .row label{display:flex;gap:8px;align-items:center}
+/* quests */
+#track{margin-top:10px;text-align:right;font-size:15px;line-height:1.25;color:#cbbda2;text-shadow:0 1px 3px #000,0 0 6px #000}#track div{margin-bottom:8px}#track b{display:block;color:#e6cf9a;font-size:16px;font-weight:600}#track .rdy{color:#ffe08a}
+.quest{margin:0 0 14px;padding:12px 14px;border:1px solid #6b5439;background:#1b1411}.quest h3{margin:0 0 6px;color:var(--gold);font-size:20px;font-weight:600}.quest p{margin:0 0 8px;font-size:16px;line-height:1.35}.quest .goal{color:#bfe6c8}
+.quest .qr{display:flex;gap:12px;align-items:center;justify-content:space-between;color:#cbbda2;font-size:16px}.quest .qr .btn{flex:none}.quest .hot{background:#6b4a20;color:#fff;border-color:var(--gold)}
+.qact{margin:14px 0 2px;color:var(--gold);font-size:18px;font-weight:600}.q0 .g{color:#a89c8a}.q2 .g,.q2 small{color:#ffe08a}.q3 .g{color:#8b8172}

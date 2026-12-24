@@ -1,6 +1,6 @@
 'use strict';
 // shown in the top left corner: raise it with every commit so it matches the git tag
-const VERSION='0.0.24';document.getElementById('ver').textContent='v'+VERSION;
+const VERSION='0.0.25';document.getElementById('ver').textContent='v'+VERSION;
 // ---------------------------------------------------------------- helpers
 const TAU=Math.PI*2,TW=64,TH=32; // half-tile size on screen
 const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
@@ -63,6 +63,8 @@ const Snd={ctx:null,vol:.5,on:true,last:{},
   case'sovereign':this.tone(t,1.6,73.4,36.7,.5,'sine',1);this.noise(t,1.1,700,60,.5,.4,'lowpass',1);
    [146.8,220,293.7,349.2].forEach(f=>this.pad(t+.05,1.75,f,.05,1300,.45));[146.8,220,293.7,370,440,587.3].forEach(f=>this.pad(t+1.35,3,f,.05,2600,.35));this.tone(t+1.35,2.4,73.4,73.4,.3,'sine',1);
    [1174.7,1480,1760,2349.3,1760,1480].forEach((f,i)=>{this.tone(t+1.45+i*.15,1.8,f,f,.07,'sine',1);this.tone(t+1.45+i*.15,.9,f*2.76,f*2.76,.016,'sine',1);});break;
+  // a quest moving on: a plain hopeful fourth, twice
+  case'quest':[[0,392],[.13,523],[.34,523],[.47,698]].forEach(([d,f])=>{this.tone(t+d,1.1,f,f,.11,'triangle',1);this.tone(t+d,.7,f*2,f*2,.03,'sine',1);});break;
   case'equip':this.noise(t,.09,2600*r,1100,4,.3);this.tone(t+.04,.12,640*r,420,.1,'square');break;
   case'click':this.tone(t,.05,900,600,.06,'square');break;
   case'deny':this.tone(t,.16,150,115,.16,'square');break;

@@ -11,6 +11,8 @@ Three acts, each with its own town, zones and boss. Killing an act's boss opens 
 | II, The Buried Sun | Ashkar | Scorched Reach, Valley of Silent Kings, Sunless Pyramid | Khet-Amun |
 | III, The Winter That Walks | Kaldra Refuge | Howling Pass, Glacier's Throat, Mount Vharn | Ymrath |
 
+Each townsperson has one quest: gather drops from a zone's enemies, find something lost in a zone, hunt a named champion, or kill the act's boss. They pay experience, gold and sometimes an item, and can be done again on every difficulty.
+
 Every town has a stash. Its first tab is free, and each new difficulty you unlock puts one more tab on sale (`STASH_COST` in `js/data.js`).
 
 ## Controls
@@ -22,6 +24,7 @@ Every town has a stash. Its first tab is free, and each new difficulty you unloc
 | Shift + right click | Attack without moving |
 | Q / E | Life potion / mana potion |
 | I, K, M | Inventory, skills, map |
+| J | Journal of quests |
 | T | Return to town |
 | Esc | Menu, sound, quit |
 | F1 | Developer console: `level 30`, `unlock`, `help` |
@@ -39,6 +42,7 @@ Everything except left click, right click, Esc and F1 can be changed under **Con
 | `js/arts.js` | Skills that linger, and the dead you raise |
 | `js/render.js` | Isometric drawing, lighting, effects |
 | `js/ui.js` | Input, panels, HUD, tooltips |
+| `js/quests.js` | The quests and how they work |
 | `js/console.js` | The developer console and its commands |
 | `js/keys.js` | Key bindings and their defaults |
 

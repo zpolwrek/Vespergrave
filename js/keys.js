@@ -3,12 +3,14 @@
 // Left click, right click and Esc are fixed.
 const BIND_LIST=[
  ['skill1','Skill 1','Digit1'],['skill2','Skill 2','Digit2'],['skill3','Skill 3','Digit3'],['skill4','Skill 4','Digit4'],['skill5','Skill 5','Digit5'],['skill6','Skill 6','Digit6'],
- ['hp','Life potion','KeyQ'],['mp','Mana potion','KeyE'],['portal','Return to town','KeyT'],['inv','Inventory','KeyI'],['skills','Skill tree','KeyK'],['map','Map','KeyM'],['stand','Attack in place (hold)','Shift'],['labels','Show gold labels (hold)','Alt']];
+ ['hp','Life potion','KeyQ'],['mp','Mana potion','KeyE'],['portal','Return to town','KeyT'],['inv','Inventory','KeyI'],['skills','Skill tree','KeyK'],['map','Map','KeyM'],['quests','Journal','KeyJ'],['stand','Attack in place (hold)','Shift'],['labels','Show gold labels (hold)','Alt']];
 // spare keys that also work, unless the player has bound them to something else
 const SPARE={KeyB:'inv',KeyC:'inv',KeyS:'skills',Tab:'map',Space:'close',Numpad1:'skill1',Numpad2:'skill2',Numpad3:'skill3',Numpad4:'skill4',Numpad5:'skill5',Numpad6:'skill6'};
 const Keys={store:'vespergrave.keys',map:{},layout:null,
  defaults(){return Object.fromEntries(BIND_LIST.map(b=>[b[0],b[2]]));},
- load(){this.map=this.defaults();try{const s=JSON.parse(localStorage.getItem(this.store)||'{}');const m={...this.map};for(const k in m)if(typeof s[k]==='string')m[k]=s[k];if(new Set(Object.values(m)).size===BIND_LIST.length)this.map=m;}catch(e){}
+ load(){this.map=this.defaults();try{const s=JSON.parse(localStorage.getItem(this.store)||'{}');const m={...this.map};for(const k in m)if(typeof s[k]==='string')m[k]=s[k];
+  // an action added since these keys were saved must not take a key the player already uses
+  for(const k in m)if(typeof s[k]!=='string'){const used=c=>Object.keys(m).some(o=>o!==k&&m[o]===c);if(used(m[k]))m[k]=['KeyJ','KeyL','KeyO','KeyU','KeyP','KeyN','KeyH','KeyY','KeyG','KeyZ','KeyX','KeyV','KeyF','KeyR'].find(c=>!used(c))||m[k];}if(new Set(Object.values(m)).size===BIND_LIST.length)this.map=m;}catch(e){}
   // print the letters of the player's own keyboard layout where the browser can tell us
   try{navigator.keyboard?.getLayoutMap?.().then(l=>{this.layout=l;UI.keysChanged();},()=>{});}catch(e){}},
  save(){try{localStorage.setItem(this.store,JSON.stringify(this.map));}catch(e){}},
