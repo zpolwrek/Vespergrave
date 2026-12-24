@@ -61,8 +61,20 @@ const BASES=[
  {k:'boots',slot:'boots',names:['Worn Boots','Riding Boots','Chain Boots','Greaves','War Greaves','Gravewalkers'],ic:['boots','boots2'],ar:.45,w:3},
  {k:'belt',slot:'belt',names:['Rope Belt','Leather Belt','Heavy Belt','Plated Belt','War Belt','Hangman\u2019s Cinch'],ic:['belt','belt'],ar:.35,w:2.5},
  {k:'ring',slot:'ring',names:['Ring','Ring','Signet','Signet','Seal','Seal'],ic:['ring','ring2'],w:3},
- {k:'amulet',slot:'amulet',names:['Amulet','Amulet','Pendant','Pendant','Rosary','Rosary'],ic:['amulet','amulet2'],w:2}];
-const RAR=[{n:'Common',c:'#b9b2a6',m:1,g:'185,178,166'},{n:'Magic',c:'#7d9cff',m:1.12,g:'90,120,255'},{n:'Rare',c:'#f0d264',m:1.25,g:'240,205,80'},{n:'Relic',c:'#e8803a',m:1.42,g:'255,120,40'}];
+ {k:'amulet',slot:'amulet',names:['Amulet','Amulet','Pendant','Pendant','Rosary','Rosary'],ic:['amulet','amulet2'],w:2},
+ // made in one act only. own = an affix they always carry, as a share of a full roll
+ {k:'flail',act:0,slot:'weapon',names:['Sexton\u2019s Flail','Toller\u2019s Flail','Bell Flail','Dirge Flail','Vesper Flail','Hollowmere Knell'],ic:['g_flail','g_flail'],dm:1.22,sp:1.04,w:6,own:{cdr:.7}},
+ {k:'veil',act:0,slot:'helm',names:['Mourning Veil','Widow\u2019s Veil','Black Cowl','Cantor\u2019s Cowl','Penitent\u2019s Cowl','Veil of the Quiet'],ic:['g_veil','g_veil'],ar:.62,w:6,own:{mp:.8}},
+ {k:'coffin',act:0,slot:'shield',names:['Coffin Lid','Grave Board','Pall Shield','Ossuary Door','Crypt Door','Lid of the Last Rite'],ic:['g_coffin','g_coffin'],ar:1.15,w:6,own:{hp:.7}},
+ {k:'khopesh',act:1,slot:'weapon',names:['Bronze Khopesh','Reaper\u2019s Khopesh','Tomb Khopesh','Guard\u2019s Khopesh','Royal Khopesh','Khopesh of Kings'],ic:['g_khopesh','g_khopesh'],dm:1.06,sp:1.2,w:6,own:{critD:.8}},
+ {k:'sunrod',act:1,slot:'weapon',names:['Reed Rod','Sun Rod','Temple Rod','Gilded Rod','Noon Rod','Rod of the Dead Sun'],ic:['g_sunrod','g_sunrod'],dm:1.08,sp:1.06,w:3.5,ranged:1,own:{spell:.8}},
+ {k:'mask',act:1,slot:'helm',names:['Clay Mask','Funeral Mask','Painted Mask','Gilt Mask','Royal Mask','Death Mask'],ic:['g_mask','g_mask'],ar:.66,w:6,own:{crit:.8}},
+ {k:'scale',act:1,slot:'chest',names:['Beaded Vest','Scale Vest','Temple Scale','Jackal Scale','Royal Scale','Scale of the Nine Kings'],ic:['g_scale','g_scale'],ar:1.35,look:1,w:2.4,own:{as:.7}},
+ {k:'cleaver',act:2,slot:'weapon',names:['Ice Axe','Bearded Cleaver','Brute Cleaver','Glacier Cleaver','Jarl\u2019s Cleaver','Cleaver of the North'],ic:['g_cleaver','g_cleaver'],dm:1.42,sp:.92,w:6,own:{hp:.8}},
+ {k:'icicle',act:2,slot:'weapon',names:['Frozen Twig','Rime Wand','Icicle Wand','Hoarfrost Wand','Glacial Wand','Wand of First Snow'],ic:['g_icicle','g_icicle'],dm:.84,sp:1.42,w:3.5,ranged:1,own:{crit:.8}},
+ {k:'furs',act:2,slot:'chest',names:['Wolf Furs','Trapper\u2019s Furs','Bear Furs','Brute Hide','Jarl\u2019s Mantle','Mantle of the Pass'],ic:['g_furs','g_furs'],ar:1.4,look:1,w:2.4,own:{hpRegen:.9}},
+ {k:'wolf',act:2,slot:'helm',names:['Wolf Hood','Snarling Hood','Dire Hood','Fenrisk Hood','Alpha\u2019s Hood','Hood of the First Wolf'],ic:['g_wolf','g_wolf'],ar:.8,w:6,own:{hp:.7}}];
+const RAR=[{n:'Common',c:'#b9b2a6',m:1,g:'185,178,166'},{n:'Magic',c:'#7d9cff',m:1.12,g:'90,120,255'},{n:'Rare',c:'#f0d264',m:1.25,g:'240,205,80'},{n:'Relic',c:'#e8803a',m:1.42,g:'255,120,40'},{n:'Sovereign',c:'#ff6f8a',m:1.6,g:'255,60,95'}];
 // affixes: value = (a + b*ilvl) * roll
 const AFF={
  hp:{pre:'Hale',suf:'of the Ox',a:8,b:3.4,t:v=>`+${v} life`,s:['helm','chest','belt','shield','ring','amulet','boots','gloves']},
@@ -83,27 +95,62 @@ const AFF={
  mf:{pre:'Lucky',suf:'of Omens',a:6,b:.7,t:v=>`+${v}% better chance of rare gear`,s:['ring','amulet','boots','helm']}};
 const RARE_A=['Dread','Raven','Grim','Blood','Bone','Gloom','Ash','Hollow','Plague','Viper','Sorrow','Storm','Carrion','Doom','Night','Wraith'];
 const RARE_B={weapon:['Bite','Song','Reaver','Fang','Edge','Wrath'],shield:['Ward','Bulwark','Aegis'],helm:['Crown','Visage','Cowl','Brow'],chest:['Shell','Shroud','Carapace','Mantle'],gloves:['Grasp','Clutch','Fist'],boots:['Tread','Stride','Track'],belt:['Coil','Girdle','Lash'],ring:['Loop','Knot','Band','Eye'],amulet:['Charm','Locket','Noose','Heart']};
+// powers a relic can carry (pw), and what the tooltip says about them
+const POWERS={explode:'Slain enemies burst in black fire.',skill:'+1 to every skill you have learned.',zap:'Critical hits call down lightning.',chill:'Anything that strikes you is slowed.',sear:'Your hits set enemies alight.',rime:'Your hits chill enemies, slowing them.',
+ lances:'Every fourth strike throws out a ring of bone lances.',toll:'One skill in four tolls the bell, stunning and wounding everything near you.',undying:'A killing blow leaves you standing with 40% life, untouchable for 3 seconds. Once every 60 seconds.',
+ sunfall:'One hit in eight drags a burning star down onto the enemy.',triad:'Every projectile you throw is joined by two lesser ones.',shroud:'Every 8 seconds, sand swallows one hit whole and stuns everything near you.',
+ shatter:'Your hits chill. Chilled enemies shatter into ice shards when they die.',frostbite:'Your hits chill. Chilled enemies take 35% more damage from you.',winter:'A blizzard follows you, slowing and cutting everything it touches.'};
+// each relic drops in one act
 const RELICS=[
- {n:'Mourning Star',b:'mace',af:{dmg:1.6,critD:1.4,hp:1},pw:'explode',pt:'Slain enemies burst in black fire.',l:'It fell the night the last bell cracked.'},
- {n:'The Quiet Heir',b:'sword',af:{as:1.7,leech:1.5,crit:1.3},l:'He killed his father between two breaths.'},
- {n:'Gallowmaid',b:'axe',af:{dmg:2,crit:1.4,ms:1},l:'She counted every neck.'},
- {n:'Vigil\u2019s End',b:'staff',af:{spell:2,mp:1.5,mpRegen:1.5},pw:'skill',pt:'+1 to every skill you have learned.',l:'Its last bearer is still standing, somewhere under the ash.'},
- {n:'Saint Orrin\u2019s Finger',b:'wand',af:{spell:1.6,as:1.4,cdr:1.3},pw:'zap',pt:'Critical hits call down lightning.',l:'It still points at the guilty.'},
- {n:'The Hollow Crown',b:'helm',af:{hp:1.4,spell:1.5,cdr:1.5},pw:'skill',pt:'+1 to every skill you have learned.',l:'Heavier for what it does not hold.'},
- {n:'Bellringer\u2019s Shroud',b:'cloth',af:{mp:2,spell:1.5,mpRegen:1.6},l:'The rope is sewn into the hem.'},
- {n:'Hide of the Moor Beast',b:'leather',af:{hp:1.7,hpRegen:2,leech:1.2},l:'It healed for a week after it was skinned.'},
- {n:'Penance',b:'plate',af:{hp:1.7,thorns:3,armorP:1.6},l:'The spikes are on the inside, too.'},
- {n:'Winterwake',b:'shield',af:{armorP:1.7,hp:1.6,thorns:2},pw:'chill',pt:'Anything that strikes you is slowed.',l:'Breath freezes on its face even in June.'},
- {n:'Hands of the Midwife',b:'gloves',af:{as:1.6,crit:1.5,hp:1},l:'She delivered the king. She regretted it.'},
- {n:'Fen Striders',b:'boots',af:{ms:2.1,hp:1.3,mf:1.5},l:'Leaves no print, leaves no echo.'},
- {n:'Hangman\u2019s Tithe',b:'belt',af:{gf:2.5,hp:1.5,cdr:1.3},l:'One coin for every drop.'},
- {n:'Oath of Vesper',b:'ring',af:{dmg:1.6,spell:1.6,crit:1.2},l:'Worn on the hand that broke it.'},
- {n:'The Drowned Rosary',b:'amulet',af:{mp:1.6,hp:1.5,mpRegen:1.6},pw:'skill',pt:'+1 to every skill you have learned.',l:'Forty beads. Forty names. Yours is wet.'},
- {n:'Crescent of Khet',b:'sword',af:{dmg:1.8,as:1.4,leech:1},pw:'zap',pt:'Critical hits call down lightning.',l:'It was a sickle first. The harvest changed.'},
- {n:'Eye of the Sunless',b:'amulet',af:{crit:1.7,critD:1.6,mp:1.2},l:'It closed the day the sun was buried. It is opening.'},
- {n:'Grandfather\u2019s Tooth',b:'axe',af:{dmg:1.8,hp:1.6,critD:1.3},pw:'explode',pt:'Slain enemies burst in black fire.',l:'He had others. He did not need this one back.'},
- {n:'Rimewalkers',b:'boots',af:{ms:1.9,armorP:1.7,cdr:1.3},pw:'chill',pt:'Anything that strikes you is slowed.',l:'The snow closes behind them.'},
- {n:'The Last Ember',b:'ring',af:{spell:1.9,hpRegen:1.8,hp:1.2},pw:'skill',pt:'+1 to every skill you have learned.',l:'Carried down from the summit in a dead man\u2019s mouth.'}];
+ {act:0,n:'Mourning Star',b:'mace',af:{dmg:1.6,critD:1.4,hp:1},pw:'explode',l:'It fell the night the last bell cracked.'},
+ {act:0,n:'The Quiet Heir',b:'sword',af:{as:1.7,leech:1.5,crit:1.3},l:'He killed his father between two breaths.'},
+ {act:0,n:'Gallowmaid',b:'axe',af:{dmg:2,crit:1.4,ms:1},l:'She counted every neck.'},
+ {act:0,n:'Vigil\u2019s End',b:'staff',af:{spell:2,mp:1.5,mpRegen:1.5},pw:'skill',l:'Its last bearer is still standing, somewhere under the ash.'},
+ {act:0,n:'Saint Orrin\u2019s Finger',b:'wand',af:{spell:1.6,as:1.4,cdr:1.3},pw:'zap',l:'It still points at the guilty.'},
+ {act:0,n:'The Hollow Crown',b:'helm',af:{hp:1.4,spell:1.5,cdr:1.5},pw:'skill',l:'Heavier for what it does not hold.'},
+ {act:0,n:'Bellringer\u2019s Shroud',b:'cloth',af:{mp:2,spell:1.5,mpRegen:1.6},l:'The rope is sewn into the hem.'},
+ {act:0,n:'Hide of the Moor Beast',b:'leather',af:{hp:1.7,hpRegen:2,leech:1.2},l:'It healed for a week after it was skinned.'},
+ {act:0,n:'Penance',b:'plate',af:{hp:1.7,thorns:3,armorP:1.6},l:'The spikes are on the inside, too.'},
+ {act:2,n:'Winterwake',b:'shield',af:{armorP:1.7,hp:1.6,thorns:2},pw:'chill',l:'Breath freezes on its face even in June.'},
+ {act:0,n:'Hands of the Midwife',b:'gloves',af:{as:1.6,crit:1.5,hp:1},l:'She delivered the king. She regretted it.'},
+ {act:0,n:'Fen Striders',b:'boots',af:{ms:2.1,hp:1.3,mf:1.5},l:'Leaves no print, leaves no echo.'},
+ {act:0,n:'Hangman\u2019s Tithe',b:'belt',af:{gf:2.5,hp:1.5,cdr:1.3},l:'One coin for every drop.'},
+ {act:0,n:'Oath of Vesper',b:'ring',af:{dmg:1.6,spell:1.6,crit:1.2},l:'Worn on the hand that broke it.'},
+ {act:0,n:'The Drowned Rosary',b:'amulet',af:{mp:1.6,hp:1.5,mpRegen:1.6},pw:'skill',l:'Forty beads. Forty names. Yours is wet.'},
+ {act:1,n:'Crescent of Khet',b:'khopesh',af:{dmg:1.8,as:1.4,leech:1},pw:'zap',l:'It was a sickle first. The harvest changed.'},
+ {act:1,n:'Eye of the Sunless',b:'amulet',af:{crit:1.7,critD:1.6,mp:1.2},l:'It closed the day the sun was buried. It is opening.'},
+ {act:2,n:'Grandfather\u2019s Tooth',b:'cleaver',af:{dmg:1.8,hp:1.6,critD:1.3},pw:'explode',l:'He had others. He did not need this one back.'},
+ {act:2,n:'Rimewalkers',b:'boots',af:{ms:1.9,armorP:1.7,cdr:1.3},pw:'chill',l:'The snow closes behind them.'},
+ {act:2,n:'The Last Ember',b:'ring',af:{spell:1.9,hpRegen:1.8,hp:1.2},pw:'skill',l:'Carried down from the summit in a dead man\u2019s mouth.'},
+ {act:0,n:'An Apology in Iron',b:'flail',af:{dmg:1.7,hp:1.5,cdr:1.3},pw:'explode',l:'The sexton rang it once for each of us. He meant well.'},
+ {act:1,n:'The Noon That Stayed',b:'sunrod',af:{spell:1.9,dmg:1.3,mp:1.4},pw:'sear',l:'The shadows in that village have not moved since.'},
+ {act:1,n:'Mouth of the Dry Well',b:'mask',af:{mp:1.7,cdr:1.6,spell:1.4},l:'Put your ear to it. No, closer.'},
+ {act:1,n:'Wrappings of the First Priest',b:'cloth',af:{spell:1.7,hp:1.4,mp:1.6},pw:'skill',l:'He asked to be buried in the scripture. All of it.'},
+ {act:1,n:'Scarab King\u2019s Shell',b:'shield',af:{armorP:1.8,thorns:3,hp:1.4},l:'Something still lives under the enamel.'},
+ {act:1,n:'The Jackal\u2019s Due',b:'gloves',af:{as:1.7,leech:1.5,critD:1.4},l:'He weighs the heart. He keeps a little.'},
+ {act:1,n:'Nine-League Dust',b:'boots',af:{ms:2.2,as:1.3,mf:1.6},l:'Shake them out. There is always more.'},
+ {act:1,n:'Tomb-Robber\u2019s Luck',b:'ring',af:{gf:2.4,mf:2,crit:1.4},l:'Found on a finger, on a stair, on the way out.'},
+ {act:2,n:'Hroald\u2019s Regret',b:'mace',af:{dmg:1.8,hp:1.4,critD:1.5},pw:'rime',l:'He forged it for his brother. Then he had to use it.'},
+ {act:2,n:'Needle of Old Yrsa',b:'icicle',af:{spell:1.7,as:1.5,mpRegen:1.5},pw:'rime',l:'She sewed the pass shut with it, one winter.'},
+ {act:2,n:'What the Wolf Left',b:'wolf',af:{crit:1.6,hp:1.5,leech:1.3},l:'It was a fair trade, at the time.'},
+ {act:2,n:'Skin of the Pale Mother',b:'furs',af:{hp:1.9,hpRegen:2.2,armorP:1.5},l:'Her children still follow the smell.'},
+ {act:2,n:'Fists of the Ninth Son',b:'gloves',af:{dmg:1.7,crit:1.5,hp:1.2},l:'Eight brothers went up before him. He went up angry.'},
+ {act:2,n:'Belt of Nine Winters',b:'belt',af:{hp:1.8,armorP:1.7,hpRegen:1.6},l:'One notch for each. There is no room for a tenth.'},
+ {act:2,n:'A Breath, Held',b:'amulet',af:{cdr:1.8,mp:1.6,spell:1.5},pw:'skill',l:'It fogs from the inside.'}];
+// carried by the boss of each act and found nowhere else
+const SOVEREIGN={
+ boss:[
+  {n:'The King\u2019s Last Order',b:'sword',ic:'u_order',af:{dmg:2.3,crit:1.7,leech:1.5},pw:'lances',l:'It was \u201ckneel.\u201d It is still being obeyed.'},
+  {n:'Tongue of the Ninth Bell',b:'staff',ic:'u_tongue',af:{spell:2.4,mp:1.7,cdr:1.7},pw:'toll',l:'Hollowmere cut it out so that he could not call them. He called them.'},
+  {n:'Malachar\u2019s Refusal',b:'helm',ic:'u_refusal',af:{hp:2,dmg:1.4,spell:1.4},pw:'undying',l:'Death asked politely. Twice.'}],
+ pharaoh:[
+  {n:'Sickle of the Buried Sun',b:'khopesh',ic:'u_sickle',af:{dmg:2.2,as:1.8,critD:1.8},pw:'sunfall',l:'He cut the daylight down and dragged it below.'},
+  {n:'Scepter of Khet-Amun',b:'sunrod',ic:'u_scepter',af:{spell:2.4,mpRegen:1.9,crit:1.7},pw:'triad',l:'Morning, noon and evening, and none of them his to give.'},
+  {n:'The Fifth Canopic Jar',b:'amulet',ic:'u_jar',af:{hp:1.8,spell:1.6,dmg:1.6},pw:'shroud',l:'There are only four organs worth keeping. Do not open it.'}],
+ titan:[
+  {n:'Avalanche',b:'cleaver',ic:'u_avalanche',af:{dmg:2.4,hp:1.9,crit:1.6},pw:'shatter',l:'The mountain let go of one thing.'},
+  {n:'The Eaves of Heaven',b:'icicle',ic:'u_eave',af:{spell:2.3,as:1.8,critD:1.7},pw:'frostbite',l:'Broken off the edge of the sky, still dripping.'},
+  {n:'Winterheart',b:'furs',ic:'u_heart',look:2,af:{hp:2.2,armorP:1.9,hpRegen:2},pw:'winter',l:'It beats once a year. Listen for it.'}]};
 // ---------------------------------------------------------------- enemies
 const ENEMY={
  ghoul:{name:'Ghoul',hp:1,dmg:1,sp:2.5,r:.34,range:1.15,atk:.9,cd:.7,xp:1,snd:'growl',h:95,bl:1},

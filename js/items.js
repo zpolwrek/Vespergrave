@@ -5,16 +5,19 @@ const tierOf=l=>clamp(Math.floor((l-1)/6),0,5);
 function rollAff(id,il,mul=1){const a=AFF[id];let v=(a.a+a.b*il)*rnd(.75,1.1)*mul;return a.f?Math.round(v*10)/10:Math.max(1,Math.round(v));}
 function weighted(list,w){let s=0;for(const x of list)s+=w(x);let r=Math.random()*s;for(const x of list){r-=w(x);if(r<=0)return x;}return list[list.length-1];}
 function rollRarity(mf=0,bonus=0){const k=(1+mf/100)*(1+bonus),r=Math.random();if(r<.012*k)return 3;if(r<.085*k)return 2;if(r<.42*Math.sqrt(k)+bonus*.2)return 1;return 0;}
-function makeItem(il,rar,slot,baseKey){
- il=Math.max(1,Math.round(il));let rel=null;
- if(rar===3){const c=RELICS.filter(r=>(!slot||BASE[r.b].slot===slot)&&(!baseKey||r.b===baseKey)&&(BASE[r.b].min||0)<=il);if(c.length){rel=pick(c);}else rar=2;}
- const b=rel?BASE[rel.b]:baseKey?BASE[baseKey]:weighted(BASES.filter(b=>(!slot||b.slot===slot)&&(b.min||0)<=il),x=>x.w),t=tierOf(il),q=RAR[rar].m;
+// act: whose loot this is, the act the player stands in unless told otherwise. boss: one of that boss's own relics
+function makeItem(il,rar,slot,baseKey,act=Game.p?Game.p.chap:0,uniq=null){
+ il=Math.max(1,Math.round(il));let rel=uniq;
+ if(rar===3){const c=RELICS.filter(r=>r.act===act&&(!slot||BASE[r.b].slot===slot)&&(!baseKey||r.b===baseKey)&&(BASE[r.b].min||0)<=il);if(c.length){rel=pick(c);}else rar=2;}
+ const b=rel?BASE[rel.b]:baseKey?BASE[baseKey]:weighted(BASES.filter(b=>(b.act===undefined||b.act===act)&&(!slot||b.slot===slot)&&(b.min||0)<=il),x=>x.w),t=tierOf(il),q=RAR[rar].m;
  const it={id:++UID,b:b.k,slot:b.slot,r:rar,il,req:clamp(il-2,1,MAX_LEVEL),name:b.names[t],ic:b.ic[t>=3?1:0],af:{}};
  if(b.slot==='weapon'){const a=G.weapon(il)*b.dm*q*rnd(.93,1.08);it.dmin=Math.max(1,Math.round(a*.75));it.dmax=Math.max(2,Math.round(a*1.25));it.sp=b.sp;if(b.ranged)it.rg=1;}
  if(b.ar)it.ar=Math.max(1,Math.round(G.armor(il)*b.ar*q*rnd(.92,1.1)));
  if(b.look!==undefined)it.look=b.look;
  if(b.imp)for(const k in b.imp)it.af[k]=(it.af[k]||0)+b.imp[k];
- if(rel){it.name=rel.n;it.lore=rel.l;if(rel.pw){it.pw=rel.pw;it.pt=rel.pt;}for(const k in rel.af)it.af[k]=Math.round(((it.af[k]||0)+rollAff(k,il,rel.af[k]))*10)/10;return it;}
+ if(b.own)for(const k in b.own)it.af[k]=(it.af[k]||0)+rollAff(k,il,b.own[k]);
+ if(rel){if(rel.ic)it.ic=rel.ic;if(rel.look!==undefined)it.look=rel.look;it.from=uniq?`Taken from ${ENEMY[ACTS[act].boss].name}`:`Found only in ${ACTS[act].n}`;}else if(b.act!==undefined)it.from=`Found only in ${ACTS[act].n}`;
+ if(rel){it.name=rel.n;it.lore=rel.l;if(rel.pw){it.pw=rel.pw;it.pt=POWERS[rel.pw];}for(const k in rel.af)it.af[k]=Math.round(((it.af[k]||0)+rollAff(k,il,rel.af[k]))*10)/10;return it;}
  let n=rar===0?0:rar===1?irnd(1,2):irnd(3,4);
  if(rar===0&&(b.slot==='ring'||b.slot==='amulet')){rar=it.r=1;n=1;}
  const pool=Object.keys(AFF).filter(k=>AFF[k].s.includes(b.slot)),got=[];
@@ -22,7 +25,7 @@ function makeItem(il,rar,slot,baseKey){
  if(rar===1)it.name=(got[1]?AFF[got[1]].pre+' ':'')+it.name+' '+AFF[got[0]].suf;
  if(rar===2)it.name=pick(RARE_A)+' '+pick(RARE_B[b.slot]);
  it.type=b.names[t];return it;}
-function itemValue(it){return Math.max(1,Math.round((6+it.il*4.2)*[1,2.2,5,12][it.r]*(it.slot==='weapon'||it.slot==='chest'?1.35:1)));}
+function itemValue(it){return Math.max(1,Math.round((6+it.il*4.2)*[1,2.2,5,12,20][it.r]*(it.slot==='weapon'||it.slot==='chest'?1.35:1)));}
 const buyPrice=it=>itemValue(it)*4;
 function itemScore(it){if(!it)return 0;let s=(it.dmin?(it.dmin+it.dmax)/2*it.sp*5:0)+(it.ar||0)*2;for(const k in it.af)s+=it.af[k]/(AFF[k].a+AFF[k].b*it.il)*8*Math.pow(1.1,it.il);return s;}
 // ---------------------------------------------------------------- derived player stats

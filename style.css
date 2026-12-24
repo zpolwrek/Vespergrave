@@ -72,7 +72,7 @@ h1,h2,h3{font-family:Cardo,Georgia,serif;font-weight:700;margin:0;text-wrap:bala
 .cell:hover{border-color:var(--gold);z-index:1}
 .cell .ic{position:absolute;inset:8%}
 .cell .lab{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:#5e5143}
-.cell.r1{background:radial-gradient(circle,#18234e,#0b0c18 78%)}.cell.r2{background:radial-gradient(circle,#4a3a10,#141006 78%)}.cell.r3{background:radial-gradient(circle,#5e280a,#190a04 78%);box-shadow:inset 0 0 14px #000,0 0 9px rgba(232,120,50,.4)}
+.cell.r1{background:radial-gradient(circle,#18234e,#0b0c18 78%)}.cell.r2{background:radial-gradient(circle,#4a3a10,#141006 78%)}.cell.r3{background:radial-gradient(circle,#5e280a,#190a04 78%);box-shadow:inset 0 0 14px #000,0 0 9px rgba(232,120,50,.4)}.cell.r4{background:radial-gradient(circle,#6a1430,#1c0610 78%);box-shadow:inset 0 0 0 1px #ff6f8a88}
 .cell.bad .ic{filter:sepia(1) hue-rotate(-50deg) saturate(3) brightness(.7)}
 .cell .up{position:absolute;right:3px;top:0;color:#7fd37a;font:600 16px/1.2 Crimson,serif;text-shadow:0 0 3px #000}
 .cell .new{position:absolute;left:4px;top:4px;width:7px;height:7px;border-radius:50%;background:#f3d27a}
