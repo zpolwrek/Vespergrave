@@ -2,6 +2,9 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.73 (2026-12-24)
+- Pressing Confirm in the skill window now closes it.
+
 ## 0.0.72 (2026-12-24)
 - Added three volume sliders to the pause menu: master, music and sound effects. The game sounds the same as before at the starting 70%, so each can be turned up as well as down. They are remembered for every character.
 - Turning a slider up while the sound is off switches it back on.
