@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.53 (2026-12-24)
+- The Waystone now names each act boss beside the zone he is in, and shows whether he has been killed there. This goes back to Not killed when zones are reset.
+- Reset all zones is now a separate button above the travel list, so it no longer looks like a destination.
+
 ## 0.0.52 (2026-12-24)
 - Developer console: added `spawn` and a **Spawn items** button, which add buttons to the item list for making any item at a chosen item level.
 
