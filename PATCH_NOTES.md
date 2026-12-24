@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.69 (2026-12-24)
+- Gates, doors and portals now have to be clicked. Your character walks up to the one you clicked and goes through once right beside it. Walking over or past one no longer does anything.
+- The name of a way out lights up while the cursor is on it.
+
 ## 0.0.68 (2026-12-24)
 - Dervish's Face now removes Widowmaker's cooldown and makes it reach 30% further, as well as making it spin for one second longer. This applies to masks already found.
 

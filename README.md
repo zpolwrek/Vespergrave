@@ -20,7 +20,7 @@ Every town has a stash. Its first tab is free, and each new difficulty you unloc
 ## Controls
 | Input | Action |
 |---|---|
-| Left click / hold | Move (through enemies too), talk, pick up |
+| Left click / hold | Move (through enemies too), talk, pick up, go through a gate, door or portal |
 | Right click / hold | Auto-attack an enemy until it falls; left click breaks away |
 | 1-6 | Cast the bound skill at the cursor |
 | Shift + right click | Attack without moving |
