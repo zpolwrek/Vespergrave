@@ -2,6 +2,11 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.82 (2026-12-24)
+
+- Casting Grave Hornets, Black Weather, Ember Wisps, Burning Effigy or Green Mercy again no longer ends the one you already have. Each cast runs for its full time beside the others.
+- Several swarms of Grave Hornets spread out over different enemies when they can.
+
 ## 0.0.81 (2026-12-24)
 
 - Skill tooltips now show the damage a hit will really do, with your gear, passives and current effects counted: the normal range, the critical range and chance, and any burning or bleeding. In the skill window, the next rank shows its numbers too, and points you have not confirmed are included.
