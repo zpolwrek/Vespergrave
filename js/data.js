@@ -4,7 +4,8 @@
 // written as a share of the life a normally equipped player has at that level.
 const lifeAt=l=>92+13*l+.4*l*l+3*(8+3.4*l);
 const G={weapon:l=>8*Math.pow(1.09,l-1),armor:l=>6*Math.pow(1.08,l-1),armorHalf:l=>62*Math.pow(1.078,l)+20,eHp:l=>28*Math.pow(1.15,l-1),eDmg:l=>lifeAt(l)*Math.min(.155,.047+.0036*(l-1)),xpNeed:l=>Math.round(70*Math.pow(l,1.62)),xp:l=>8+3.4*l,gold:l=>4+2.6*l};
-const MAX_LEVEL=60,BAG=40;
+// levels never really stop (MAX_LEVEL is only there so that numbers stay sane), but talent points and the level of gear do, at PT_LEVEL
+const PT_LEVEL=60,MAX_LEVEL=999,BAG=40;
 // ---------------------------------------------------------------- skills
 // type A = active (cast at the cursor), P = passive. f = tooltip, r = rank
 const pct=x=>Math.round(x*100)+'%';

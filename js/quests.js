@@ -27,7 +27,7 @@ const Quests={
  of(npc){const t=Game.w.id;return this.all.find(q=>ACTS[q.act].town===t&&q.by===npc.k);},
  foe(q){const c=ZONES[q.zone].champ;return(c[1]||ENEMY[c[0]].name).split(',')[0];},
  level(q){return ZONES[q.zone].lv[Game.p.diff][1];},
- pay(q){const l=this.level(q);return{xp:Math.round(G.xpNeed(Math.min(l,MAX_LEVEL-1))*q.xp),gold:Math.round(G.gold(l)*q.gold/10)*10};},
+ pay(q){const l=this.level(q);return{xp:Math.round(G.xpNeed(Math.min(l,PT_LEVEL-1))*q.xp),gold:Math.round(G.gold(l)*q.gold/10)*10};},
  goal(q){const Z=ZONES[q.zone].name,n=this.book()[q.id]?.n||0;return q.type==='collect'?`${q.item}: ${n} of ${q.need}, from enemies in ${Z}`:q.type==='find'?`Find the ${q.item} in ${Z}`:`Kill ${this.foe(q)} in ${Z}`;},
  brief(q){const s=this.at(q),n=this.book()[q.id]?.n||0;return s===2?`Return to ${this.giver(q).name}`:q.type==='collect'?`${q.item} ${n}/${q.need}, ${ZONES[q.zone].name}`:q.type==='find'?`Find the ${q.item}, ${ZONES[q.zone].name}`:`Kill ${this.foe(q)}, ${ZONES[q.zone].name}`;},
  spoils(q){const r=this.pay(q),L=[`${r.gold.toLocaleString()} gold`];if(Game.p.lvl<MAX_LEVEL)L.unshift(`${r.xp.toLocaleString()} experience`);if(q.gift)L.push(q.gift===3?'a relic':'a rare item');return L.join(', ');},
@@ -36,7 +36,7 @@ const Quests={
  accept(q){if(this.at(q))return;this.book()[q.id]={s:1,n:0};Snd.play('learn');UI.toast('Quest taken',q.name);UI.dirty=true;Game.save();},
  ready(q){const b=this.book()[q.id];b.s=2;Snd.play('quest');UI.toast(q.name,`Return to ${this.giver(q).name} in ${ZONES[ACTS[q.act].town].name}.`);UI.dirty=true;Game.save();},
  claim(q){const p=Game.p;if(this.at(q)!==2)return;const i=p.bag.indexOf(null);if(q.gift&&i<0){UI.warn('Make room in your bag first');return Snd.play('deny');}
-  this.book()[q.id]={s:3};const r=this.pay(q);p.gold+=r.gold;let got='';if(q.gift){const it=makeItem(Math.min(this.level(q)+(Game.diff.loot||0),MAX_LEVEL+4),q.gift,null,null,q.act);it.isNew=1;p.bag[i]=it;got=', '+it.name;}
+  this.book()[q.id]={s:3};const r=this.pay(q);p.gold+=r.gold;let got='';if(q.gift){const it=makeItem(Math.min(this.level(q)+(Game.diff.loot||0),PT_LEVEL+4),q.gift,null,null,q.act);it.isNew=1;p.bag[i]=it;got=', '+it.name;}
   UI.line=q.done;Snd.play(q.gift===3?'relic':'quest');UI.toast('Quest complete',this.spoils({...q,gift:0})+got);Game.gainXp(r.xp);UI.dirty=true;Game.save();},
  // ------------------------------------------------------------ out in the zones
  // called for everything that dies. Returns true when it is what a quest is after, so that it leaves its guaranteed drop

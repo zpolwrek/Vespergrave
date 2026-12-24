@@ -3,13 +3,13 @@
 // To add a command, add an entry to Dev.cmds: [how it is written, what it does, function(words) returning the line to print].
 const Dev={open:false,past:[],at:0,
  cmds:{
-  level:['level 1-60','Set your character level',a=>Dev.level(a[0])],
+  level:['level 30',`Set your character level, up to ${MAX_LEVEL}`,a=>Dev.level(a[0])],
   unlock:['unlock','Open every difficulty, act and fast travel point',()=>Dev.unlock()],
   help:['help','List the commands',()=>Object.values(Dev.cmds).map(c=>`${c[0].padEnd(12)}${c[1]}`).join('\n')],
   clear:['clear','Empty this window',()=>{$('#devlog').textContent='';return'';}]},
- // levels carry one talent point each. Going down takes them back, and unlearns every skill if too many are already spent
+ // levels carry one talent point each, up to PT_LEVEL. Going down takes them back, and unlearns every skill if too many are already spent
  level(v){const p=Game.p,n=Number(v);if(!v||!Number.isInteger(n)||n<1||n>MAX_LEVEL)throw`Give a whole number from 1 to ${MAX_LEVEL}, for example: level 30`;const was=p.lvl;if(n===was)return`Already level ${n}.`;
-  p.lvl=n;p.xp=0;p.pts+=n-was;let note='';if(p.pts<0){p.pts=Math.max(0,p.pts+Object.values(p.sk).reduce((a,c)=>a+c,0));p.sk={};p.bar=p.bar.map(()=>null);Game.art={};Game.allies=[];note=' Your skills were unlearned, because more points were spent than this level has.';}
+  p.lvl=n;p.xp=0;p.pts+=Math.min(n,PT_LEVEL)-Math.min(was,PT_LEVEL);let note='';if(p.pts<0){p.pts=Math.max(0,p.pts+Object.values(p.sk).reduce((a,c)=>a+c,0));p.sk={};p.bar=p.bar.map(()=>null);Game.art={};Game.allies=[];note=' Your skills were unlearned, because more points were spent than this level has.';}
   Game.recalc();if(!p.dead){p.hp=Game.st.maxHp;p.mp=Game.st.maxMp;}return`Level ${was} to ${n}. ${p.pts} talent point${p.pts===1?'':'s'} to spend.${note}`;},
  // bosses are not marked as beaten, so their first-kill rewards are still there to earn
  unlock(){const p=Game.p,Z=Object.keys(ZONES).filter(z=>!ZONES[z].town);p.maxDiff=DIFFS.length-1;DIFFS.forEach((d,i)=>{p.acts[i]=ACTS.length-1;p.zones[i]=[...new Set([...p.zones[i],...Z])];});return`Every difficulty up to ${DIFFS[p.maxDiff].name}, every act and every fast travel point is open. Travel from the Waystone in any town.`;},
