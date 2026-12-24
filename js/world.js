@@ -17,10 +17,10 @@ const OPEN={
 function wpick(l){let s=0;for(const x of l)s+=x[3];let r=Math.random()*s;for(const x of l)if((r-=x[3])<=0)return x;return l[0];}
 // A zone is a W*H tile map. grid holds collision at half-tile resolution (GW=W*2).
 class World{
- constructor(id,lvl){this.id=id;this.z=ZONES[id];this.th=THEMES[this.z.act];this.lvl=lvl;this.props=[];this.lights=[];this.patches=[];this.spawns=[];this.exits=[];this.npcs=[];this.chests=[];this.boxes=[];
+ constructor(id,lvl){this.id=id;this.z=ZONES[id];this.th=THEMES[this.z.theme??this.z.act];this.lvl=lvl;this.props=[];this.lights=[];this.patches=[];this.spawns=[];this.exits=[];this.npcs=[];this.chests=[];this.boxes=[];
   const d=this.z.kind;this.W=this.H=this.z.size||(this.z.town?id==='town'?56:50:d==='open'?58:d==='summit'?66:60);if(d==='cathedral')this.H=66; // the nave needs the extra depth for the throne room
   this.GW=this.W*2;this.GH=this.H*2;this.grid=new Uint8Array(this.GW*this.GH);this.tile=new Uint8Array(this.W*this.H).fill(1);this.seen=new Uint8Array(this.W*this.H);this.chunks=new Map();this.decals=[];
-  if(id==='ashkar')this.genAshkar();else if(id==='kaldra')this.genKaldra();else if(this.z.town)this.genTown();else if(d==='summit')this.genSummit();else if(d==='open')this.genOpen(OPEN[id]);else if(d==='city')this.genCity();else if(d==='dungeon')this.genDungeon();else this.genCathedral();
+  if(d==='shack'){this.W=this.H=15;this.GW=this.GH=30;this.grid=new Uint8Array(900);this.tile=new Uint8Array(225);this.seen=new Uint8Array(225);this.genShack();}else if(d==='pit')this.genPit();else if(id==='ashkar')this.genAshkar();else if(id==='kaldra')this.genKaldra();else if(this.z.town)this.genTown();else if(d==='summit')this.genSummit();else if(d==='open')this.genOpen(OPEN[id]);else if(d==='city')this.genCity();else if(d==='dungeon')this.genDungeon();else this.genCathedral();
   for(let y=0;y<this.H;y++)for(let x=0;x<this.W;x++)if(!this.tile[y*this.W+x])this.blk(x+.5,y+.5,.5);
   this.flow=new Uint16Array(this.GW*this.GH);this.pruneSpawns();}
  t(x,y){return x<0||y<0||x>=this.W||y>=this.H?0:this.tile[Math.floor(y)*this.W+Math.floor(x)];}
@@ -29,7 +29,7 @@ class World{
  free(x,y,r=.2){return!(this.solid(x-r,y-r)||this.solid(x+r,y-r)||this.solid(x-r,y+r)||this.solid(x+r,y+r));}
  los(x0,y0,x1,y1){const d=Math.hypot(x1-x0,y1-y0),n=Math.ceil(d*5);for(let i=1;i<=n;i++)if(this.solid(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n))return false;return true;}
  walkLos(x0,y0,x1,y1){const d=Math.hypot(x1-x0,y1-y0),n=Math.ceil(d*5);for(let i=1;i<=n;i++)if(!this.free(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,.21))return false;return true;}
- prop(n0,v,x,y,o={}){const T=this.th,n=T.alias[n0]||n0,sh=[T.sheet,'props4','props'].find(s=>ATLAS[s].a[n]),p={n,sh,i:propIdx(n,v,sh),x,y,k:o.k??(x+y),...o};this.props.push(p);if(o.b)this.blk(x,y,o.b,o.by||o.b);if(o.hx)this.boxes.push(p);return p;}
+ prop(n0,v,x,y,o={}){const T=this.th,n=T.alias[n0]||n0,sh=[T.sheet,'props4','props5','props'].find(s=>ATLAS[s].a[n]),p={n,sh,i:propIdx(n,v,sh),x,y,k:o.k??(x+y),...o};this.props.push(p);if(o.b)this.blk(x,y,o.b,o.by||o.b);if(o.hx)this.boxes.push(p);return p;}
  // sort depth of a point, corrected for the long footprints of buildings
  depth(e){let k=e.x+e.y;for(const b of this.boxes){if(b===e)continue;const dx=e.x-b.x,dy=e.y-b.y;if(Math.abs(dx)>b.hx+4||Math.abs(dy)>b.hy+4)continue;const front=dx>=b.hx*.9||dy>=b.hy*.9,bk=b.k;if(front&&dx>-b.hx-.3&&dy>-b.hy-.3){if(k<=bk)k=bk+.01;}else if(!front&&k>=bk)k=bk-.01;}return k;}
  light(x,y,r,col,z=0,fl=1){this.lights.push({x,y,r,c:col,z,fl,s:Math.random()*9});}
@@ -53,13 +53,15 @@ class World{
   // graveyard
   this.patch('dirt',39.4,38.6,4.4);for(let i=0;i<15;i++)this.prop('grave',(i*5+1)%4,35.8+(i%5)*1.7,36.2+Math.floor(i/5)*1.8,{b:.2});this.prop('mausoleum',0,42.6,43,{hx:1,hy:.8,b:1,by:.8});
   for(let i=0;i<11;i++)if(i<1||i>2)this.prop('fence',i===7?2:0,34.6+i,34.6,{b:.5,by:.12});for(let i=0;i<8;i++)this.prop('fence',i===5?3:1,34.1,35.1+i,{b:.12,by:.5});
+  // the shack nobody goes near
+  this.patch('dirt',22.6,41.4,1.7);this.pathLine('dirt',23,41.4,27.4,41,1.1,.25);H('shack',0,20.6,41.2,1.45,1.25);this.light(22.5,41.2,3.2,'255,60,40',20,.7);this.shackAt={x:23.6,y:41.3};
   this.townWall(A,B,gx);
   // trees: a forest pressing against the outside, a few old ones within
   const clear=(x,y,d)=>this.props.every(p=>p.n!=='tree'||Math.hypot(p.x-x,p.y-y)>d);
   for(let i=0;i<900;i++){const x=rnd(.4,this.W-.4),y=rnd(.4,this.H-.4);if(x>A-1.5&&x<B+1.5&&y>A-1.5&&y<B+1.5)continue;if(Math.abs(x-gx)<2.6&&y>B||!clear(x,y,1.35))continue;if(Math.random()<.8)this.prop('tree',irnd(0,3),x,y);else this.prop(pick(['bush','rock']),irnd(0,1),x,y);}
-  for(const[x,y]of[[12.2,13],[17.4,12.4],[12.4,27.6],[44,22],[44.2,32.6],[12.2,37.6],[22.4,43.6],[37.2,43.6],[28.6,12.2]])this.prop('tree',irnd(0,3),x,y,{b:.2});
+  for(const[x,y]of[[12.2,13],[17.4,12.4],[12.4,27.6],[44,22],[44.2,32.6],[12.2,37.6],[18.4,44.6],[37.2,43.6],[28.6,12.2]])this.prop('tree',irnd(0,3),x,y,{b:.2});
   for(let i=0;i<40;i++){const x=rnd(A+1.5,B-1.5),y=rnd(A+1.5,B-1.5);if(this.free(x,y,.5)&&Math.hypot(x-27.6,y-27.6)>9.5&&Math.abs(x-gx)>3)this.prop('bush',irnd(0,1),x,y);}
-  this.exits.push({x:gx,y:B+1.7,r:1,to:'moor',label:'The Weeping Moor'});
+  this.exits.push({x:gx,y:B+1.7,r:1,to:'moor',label:'The Weeping Moor'},{x:22.65,y:41.25,r:.55,to:'shack',label:'The Shack'});
   this.finishTown(A,B,gx);}
  // nobody walks outside the wall, except on the short road beyond the gate
  finishTown(A,B,gx){this.gateIn={x:gx,y:B-3};
@@ -232,7 +234,7 @@ class World{
   const pts=[];let c=best;while(c!==-1&&c!==s){pts.push({x:(c%GW)/2+.25,y:Math.floor(c/GW)/2+.25});c=from[c];}pts.reverse();if(best===e)pts.push({x:x1,y:y1});const out=[];let cx=x0,cy=y0,i=0;while(i<pts.length){let j=Math.min(pts.length-1,i+14);while(j>i&&!this.walkLos(cx,cy,pts[j].x,pts[j].y))j--;out.push(pts[j]);cx=pts[j].x;cy=pts[j].y;i=j+1;}return out.length?out:null;}
  // ---- ground is composed once per 1024x512 screen chunk
  chunk(cx,cy){const key=cx+','+cy;let c=this.chunks.get(key);if(c!==undefined){return c;}const X=cx*1024,Y=cy*512;const cor=[unIso(X,Y),unIso(X+1024,Y),unIso(X,Y+512),unIso(X+1024,Y+512)];const x0=Math.min(...cor.map(p=>p.x)),x1=Math.max(...cor.map(p=>p.x)),y0=Math.min(...cor.map(p=>p.y)),y1=Math.max(...cor.map(p=>p.y));if(x1<-3||y1<-3||x0>this.W+3||y0>this.H+3){this.chunks.set(key,null);return null;}
-  c=mkCanvas(1024*ART,512*ART);const g=c.getContext('2d');g.scale(ART,ART);const dun=this.z.kind==='dungeon'||this.z.kind==='cathedral'||this.z.kind==='summit';g.save();
+  c=mkCanvas(1024*ART,512*ART);const g=c.getContext('2d');g.scale(ART,ART);const dun=this.z.kind==='dungeon'||['cathedral','summit','shack','pit'].includes(this.z.kind);g.save();
   if(dun){g.beginPath();let any=false;for(let y=Math.max(0,Math.floor(y0)-1);y<Math.min(this.H,y1+1);y++)for(let x=Math.max(0,Math.floor(x0)-1);x<Math.min(this.W,x1+1);x++)if(this.tile[y*this.W+x]){const sx=isoX(x,y)-X,sy=isoY(x,y)-Y;if(sx<-70||sx>1094||sy<-70||sy>520)continue;any=true;g.moveTo(sx,sy-1);g.lineTo(sx+TW+2,sy+TH);g.lineTo(sx,sy+TH*2+1);g.lineTo(sx-TW-2,sy+TH);g.closePath();}g.clip();}
   g.imageSmoothingEnabled=false;g.drawImage(IMG['g_'+this.ground],0,0,1024,512);const types=[...new Set(this.patches.map(p=>p.t))];
   for(const t of types){const l=this.patches.filter(p=>p.t===t).map(p=>({sx:isoX(p.x,p.y)-X,sy:isoY(p.x,p.y)-Y,r:p.r,m:p.m})).filter(p=>p.sx>-p.r*110&&p.sx<1024+p.r*110&&p.sy>-p.r*60&&p.sy<512+p.r*60);if(!l.length)continue;const c2=World.tmp||(World.tmp=mkCanvas(1024*ART,512*ART)),h=c2.getContext('2d');h.setTransform(ART,0,0,ART,0,0);h.globalCompositeOperation='source-over';h.clearRect(0,0,1024,512);for(const p of l)spr(h,'fx',ATLAS.fx.a.mask[0]+p.m,p.sx,p.sy,p.r*90.5/128);h.globalCompositeOperation='source-in';h.drawImage(IMG['g_'+t],0,0,1024,512);g.drawImage(c2,0,0,1024,512);}

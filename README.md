@@ -3,7 +3,7 @@
 A dark gothic action RPG that runs in the browser. Open `index.html` (double-click it); no install, server or internet connection needed. Progress saves automatically in that browser, with up to 12 named characters, each with their own save.
 
 ## The game
-Three acts, each with its own town, zones and boss. Killing an act's boss opens the next act; killing the last one opens the next difficulty (Normal, Hard, Merciless, Nightmare, Hell). Hell is the endgame: every act and zone is open from the start, and all monsters are level 55. Damnation, a level from 1 to 10 picked at the Waystone, raises enemy life and damage in Hell by a growing amount each step, for more experience and slightly rarer gear (`DAMN` in `js/data.js`). Talent points stop at level 60, but levels do not: each one past it still adds life, mana, damage and armor. Zones are rebuilt every time you enter them.
+Three acts, each with its own town, zones and boss. Killing an act's boss opens the next act; killing the last one opens the next difficulty (Normal, Hard, Merciless, Nightmare, Hell). Hell is the endgame: every act and zone is open from the start, and all monsters are level 55. Damnation, a level from 1 to 10 picked at the Waystone, raises enemy life and damage in Hell by a growing amount each step, for more experience and slightly rarer gear (`DAMN` in `js/data.js`). In Hell the act bosses can drop offerings. One of each opens Perdition from the shack in Hollowmere. Talent points stop at level 60, but levels do not: each one past it still adds life, mana, damage and armor. Zones are rebuilt every time you enter them.
 
 | Act | Town | Zones | Boss |
 |---|---|---|---|
@@ -48,6 +48,7 @@ Everything except left click, right click, Esc and F1 can be changed under **Con
 | `js/codex.js` | The in-game item list, built from the item tables |
 | `js/drag.js` | Dragging items between bag, body, stash, vendors and the ground |
 | `js/wild.js` | The Wild skill tree: arrows, traps, roots and the wolf |
+| `js/pit.js` | Perdition: the offerings, the shack and its ritual circle, Ozrakh and the Infernal items |
 | `js/quests.js` | The quests and how they work |
 | `js/console.js` | The developer console and its commands |
 | `js/keys.js` | Key bindings and their defaults |

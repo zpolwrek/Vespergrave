@@ -1,6 +1,6 @@
 'use strict';
 // shown in the top left corner: raise it with every commit so it matches the git tag
-const VERSION='0.0.39';document.getElementById('ver').textContent='v'+VERSION;
+const VERSION='0.0.40';document.getElementById('ver').textContent='v'+VERSION;
 // ---------------------------------------------------------------- helpers
 const TAU=Math.PI*2,TW=64,TH=32; // half-tile size on screen
 const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
@@ -16,7 +16,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
 // ---------------------------------------------------------------- images
 const IMG={};
-const IMG_LIST=['hero0','hero1','hero2','skeleton','archer','ghoul','cultist','wraith','knight','boss','hound','spider','mummy','jackal','sunpriest','scarab','pharaoh','frostwolf','yeti','revenant','witch','titan','npcs','props','props2','props3','props4','icons','fx','fog','g_grass','g_dirt','g_cobble','g_flag','g_marble','g_forest','g_sand','g_slab','g_snow','g_ice','g_pack','g_water'];
+const IMG_LIST=['hero0','hero1','hero2','skeleton','archer','ghoul','cultist','wraith','knight','boss','hound','spider','mummy','jackal','sunpriest','scarab','pharaoh','frostwolf','yeti','revenant','witch','titan','ozrakh','fiend','imp','hellhound','npcs','props','props2','props3','props4','props5','icons','fx','fog','g_grass','g_dirt','g_cobble','g_flag','g_marble','g_forest','g_sand','g_slab','g_snow','g_ice','g_pack','g_water','g_basalt','g_lava','g_plank'];
 function loadImages(onProg){let n=0;return Promise.all(IMG_LIST.map(k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{IMG[k]=i;onProg(++n/IMG_LIST.length);ok();};i.onerror=()=>no(new Error('Could not load assets/'+k+'.webp'));i.src='assets/'+k+'.webp';})));}
 // Sprites are stored at ART pixels per world unit. Callers work in world units; spr snaps to whole art pixels.
 const ART=ATLAS.scale;
@@ -60,6 +60,9 @@ const Snd={ctx:null,vol:.5,on:true,last:{},
   case'relic':[1,1.48,2.09,2.83,3.9].forEach((k,i)=>this.tone(t,2.6/(i*.6+1),110*k,109*k,.2/(i*.7+1),'sine',1));this.noise(t,.5,2600,500,.8,.12,'bandpass',1);
    [[.22,880],[.44,1318.5]].forEach(([d,f])=>{this.tone(t+d,1.9,f,f,.10,'sine',1);this.tone(t+d,1.2,f*2.01,f*2.01,.035,'sine',1);this.tone(t+d+.015,1.7,f*1.004,f*1.004,.05,'triangle',1);});break;
   // a sovereign item: the floor drops out, a choir of strings opens from minor into major, and bells come down over it
+  // an infernal item: the sovereign's fall, then a low brass growl that never resolves
+  case'infernal':this.tone(t,2.4,61.7,30.9,.6,'sine',1);this.noise(t,1.6,900,50,.5,.55,'lowpass',1);[[.35,65.4],[.35,92.5],[.8,130.8],[1.15,185],[1.5,261.6],[1.5,277.2]].forEach(([d,f])=>{this.tone(t+d,2.6-d*.5,f,f*.995,.085,'sawtooth',1);this.tone(t+d,2.6-d*.5,f*1.006,f,.07,'sawtooth',1);});this.noise(t+1.5,1.8,3000,400,.7,.12,'bandpass',1);break;
+  case'offering':[1,1.06,1.5,2.12].forEach((k,i)=>this.tone(t+i*.12,1.9-i*.25,98*k,97*k,.15,'sine',1));this.noise(t,.9,500,90,1,.2,'lowpass',1);break;
   case'sovereign':this.tone(t,1.6,73.4,36.7,.5,'sine',1);this.noise(t,1.1,700,60,.5,.4,'lowpass',1);
    [146.8,220,293.7,349.2].forEach(f=>this.pad(t+.05,1.75,f,.05,1300,.45));[146.8,220,293.7,370,440,587.3].forEach(f=>this.pad(t+1.35,3,f,.05,2600,.35));this.tone(t+1.35,2.4,73.4,73.4,.3,'sine',1);
    [1174.7,1480,1760,2349.3,1760,1480].forEach((f,i)=>{this.tone(t+1.45+i*.15,1.8,f,f,.07,'sine',1);this.tone(t+1.45+i*.15,.9,f*2.76,f*2.76,.016,'sine',1);});break;
@@ -82,7 +85,7 @@ const Snd={ctx:null,vol:.5,on:true,last:{},
   case'die':this.tone(t,1.8,220,48,.32,'sawtooth',1);this.tone(t,2.2,110,30,.35,'sine',1);break;
   case'bell':[1,2.01,2.76,4.07].forEach((k,i)=>this.tone(t,3.4/(i+1),131*k,131*k,.18/(i+1),'sine',1));break;}},
  // slow generative drone: low fifths and an occasional minor-key bell
- music(mood){this.mood=mood;if(this.mt||!this.ctx)return;const step=()=>{if(this.ctx&&this.on&&this.ctx.state==='running'){const c=this.ctx,t=c.currentTime,root=({town:55,moor:49,wood:46.25,crypt:41.2,cathedral:43.65,desert:51.9,pyramid:38.9,cold:46.25,glacier:36.7})[this.mood]||49;const min=/desert|pyramid/.test(this.mood)?[1,1.0595,1.26,1.335,1.498,1.587,2]:[1,1.189,1.335,1.498,1.587,1.782,2];
+ music(mood){this.mood=mood;if(this.mt||!this.ctx)return;const step=()=>{if(this.ctx&&this.on&&this.ctx.state==='running'){const c=this.ctx,t=c.currentTime,root=({town:55,moor:49,wood:46.25,crypt:41.2,cathedral:43.65,desert:51.9,pyramid:38.9,cold:46.25,glacier:36.7,pit:32.7})[this.mood]||49;const min=/desert|pyramid|pit/.test(this.mood)?[1,1.0595,1.26,1.335,1.498,1.587,2]:[1,1.189,1.335,1.498,1.587,1.782,2];
    [1,1.498,pick([2,2.378,1.189*2])].forEach((k,i)=>{const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type=i?'triangle':'sawtooth';o.frequency.value=root*k*rnd(.997,1.003);f.type='lowpass';f.frequency.value=i?620:210;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(i?.032:.06,t+3.5);g.gain.linearRampToValueAtTime(.0001,t+9.5);o.connect(f);f.connect(g);g.connect(this.rev);g.connect(this.out);o.start(t);o.stop(t+10);});
    if(Math.random()<.75){let q=t+rnd(.5,2);for(let i=0;i<irnd(2,4);i++){const f=root*4*pick(min);this.tone(q,2.4,f,f,.028,this.mood==='town'?'triangle':'sine',1);q+=pick([.6,.9,1.2]);}}
    if(Math.random()<(this.mood==='cold'?.95:.4))this.noise(t+rnd(3),5.5,rnd(240,520),rnd(420,900),1.5,this.mood==='cold'?.09:.045,'bandpass',1);}};step();this.mt=setInterval(step,6500);}

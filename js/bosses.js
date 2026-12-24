@@ -54,6 +54,7 @@ Object.assign(Game,{
  // ------------------------------------------------------------ long actions, one step at a time
  bossCast(e,dt,D){const p=this.p,w=this.w,c=e.cast,A=this.arenaOf(e);c.t+=dt;const end=(cd=.8)=>{e.cast=null;e.under=0;e.sink=0;e.z=0;e.state='chase';e.cd=cd;e.an='idle';e.at=0;};
   if(p.dead){end();e.state='idle';return;}
+  if(this['cast_'+c.k])return this['cast_'+c.k](e,dt,D,c,end);
   switch(c.k){
   case'burrow':
    if(c.s===0){e.an='idle';e.sink=Math.min(1,c.t/.6);if(Math.random()<.5)this.sandPuff(e.x,e.y,3);if(c.t>=.6){c.s=1;c.t=0;e.under=1;}}
@@ -87,7 +88,7 @@ Object.assign(Game,{
   if(A.boss.dead){A.boss.cast=null;A.boss.sink=0;A.boss.z=0;A.ecl=A.white=null;A.waves=[];A.rings=[];return;}
   if(A.ecl){const q=A.ecl;q.t+=dt;if(q.t>=q.delay){A.ecl=null;A.flash=1;this.shake=16;Snd.play('boom');Snd.play('fire');for(let i=0;i<26;i++){const x=p.x+rnd(-7,7),y=p.y+rnd(-7,7);if(this.w.free(x,y,.2)&&!q.pools.some(o=>Math.hypot(o.x-x,o.y-y)<POOL))this.fx.push({t:'flame',x,y,l:rnd(.5,1.1),s:rnd(.7,1.2)});}if(!q.pools.some(o=>Math.hypot(o.x-p.x,o.y-p.y)<POOL+.1))this.hurt(A.boss.dmg*2.4,null);}}
   for(const q of A.waves){q.t+=dt;if(q.t<q.tele)continue;if(!q.on){q.on=1;Snd.play('boom');}q.pos+=6*dt;this.shake=Math.max(this.shake,3);const dx=p.x-A.x,dy=p.y-A.y,u=dx*q.c+dy*q.s,v=-dx*q.s+dy*q.c;if(!q.hit&&Math.abs(u-q.pos)<.55&&Math.abs(v)<13&&Math.abs(v-q.gap)>q.hw&&!p.dashing&&p.inv<=0){q.hit=1;this.hurt(q.dmg,q.en);p.slow=Math.max(p.slow,1.6);}}A.waves=A.waves.filter(q=>q.pos<12);
-  for(const q of A.rings){q.r+=5.8*dt;if(q.r<.8)continue;const d=Math.hypot(p.x-q.x,p.y-q.y),a=Math.atan2(p.y-q.y,p.x-q.x);if(!q.hit&&Math.abs(d-q.r)<.42&&!q.gaps.some(o=>angDiff(a,o)<q.gw)&&!p.dashing&&p.inv<=0){q.hit=1;this.hurt(q.dmg,q.en);p.slow=Math.max(p.slow,.8);}}A.rings=A.rings.filter(q=>q.r<9);
-  if(A.white){const W=A.white;W.t+=dt;W.R=Math.max(W.to,W.R-dt*.3);W.k-=dt;if(W.k<=0&&Math.hypot(p.x-A.x,p.y-A.y)>W.R){W.k=.5;this.hurt(A.boss.dmg*.32,null);p.slow=Math.max(p.slow,.6);}}}
+  for(const q of A.rings){q.r+=5.8*dt;if(q.r<.8)continue;const d=Math.hypot(p.x-q.x,p.y-q.y),a=Math.atan2(p.y-q.y,p.x-q.x);if(!q.hit&&Math.abs(d-q.r)<.42&&!q.gaps.some(o=>angDiff(a,o)<q.gw)&&!p.dashing&&p.inv<=0){q.hit=1;this.hurt(q.dmg,q.en);if(!q.fire)p.slow=Math.max(p.slow,.8);}}A.rings=A.rings.filter(q=>q.r<9);
+  if(A.white){const W=A.white;W.t+=dt;W.R=Math.max(W.to,W.R-dt*.3);W.k-=dt;if(W.k<=0&&Math.hypot(p.x-A.x,p.y-A.y)>W.R){W.k=.5;this.hurt(A.boss.dmg*(W.lava?.5:.32),null);if(!W.lava)p.slow=Math.max(p.slow,.6);}}}
 });
 const BOSS_HINT={pharaoh:['Break the four jars.','Stand in the light when it goes dark.'],titan:['Break the spires before they burst.','The whiteout is closing. Stay near the middle.']};

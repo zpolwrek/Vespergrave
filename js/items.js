@@ -6,7 +6,7 @@ function rollAff(id,il,mul=1){const a=AFF[id];let v=(a.a+a.b*il)*rnd(.75,1.1)*mu
 function weighted(list,w){let s=0;for(const x of list)s+=w(x);let r=Math.random()*s;for(const x of list){r-=w(x);if(r<=0)return x;}return list[list.length-1];}
 function rollRarity(mf=0,bonus=0){const k=(1+mf/100)*(1+bonus),r=Math.random();if(r<.012*k)return 3;if(r<.085*k)return 2;if(r<.42*Math.sqrt(k)+bonus*.2)return 1;return 0;}
 // act: whose loot this is, the act the player stands in unless told otherwise. boss: one of that boss's own relics
-function makeItem(il,rar,slot,baseKey,act=Game.p?Game.p.chap:0,uniq=null){
+function makeItem(il,rar,slot,baseKey,act=Game.w&&Game.w.z.pit?irnd(0,2):Game.p?Game.p.chap:0,uniq=null){
  il=Math.max(1,Math.round(il));let rel=uniq;
  if(rar===3){const c=RELICS.filter(r=>r.act===act&&(!slot||BASE[r.b].slot===slot)&&(!baseKey||r.b===baseKey)&&(BASE[r.b].min||0)<=il);if(c.length){rel=pick(c);}else rar=2;}
  const b=rel?BASE[rel.b]:baseKey?BASE[baseKey]:weighted(BASES.filter(b=>(b.act===undefined||b.act===act)&&(!slot||b.slot===slot)&&(b.min||0)<=il),x=>x.w),t=tierOf(il),q=RAR[rar].m;
@@ -16,7 +16,7 @@ function makeItem(il,rar,slot,baseKey,act=Game.p?Game.p.chap:0,uniq=null){
  if(b.look!==undefined)it.look=b.look;
  if(b.imp)for(const k in b.imp)it.af[k]=(it.af[k]||0)+b.imp[k];
  if(b.own)for(const k in b.own)it.af[k]=(it.af[k]||0)+rollAff(k,il,b.own[k]);
- if(rel){if(rel.ic)it.ic=rel.ic;if(rel.look!==undefined)it.look=rel.look;it.from=uniq?`Taken from ${ENEMY[ACTS[act].boss].name}`:`Found only in ${ACTS[act].n}`;}else if(b.act!==undefined)it.from=`Found only in ${ACTS[act].n}`;
+ if(rel){if(rel.ic)it.ic=rel.ic;if(rel.look!==undefined)it.look=rel.look;it.from=uniq?`Taken from ${ENEMY[uniq.foe||ACTS[act].boss].name}`:`Found only in ${ACTS[act].n} and Perdition`;}else if(b.act!==undefined)it.from=`Found only in ${ACTS[act].n} and Perdition`;
  if(rel){it.name=rel.n;it.lore=rel.l;if(rel.pw){it.pw=rel.pw;it.pt=POWERS[rel.pw];}for(const k in rel.af)it.af[k]=Math.round(((it.af[k]||0)+rollAff(k,il,rel.af[k]))*10)/10;return it;}
  let n=rar===0?0:rar===1?irnd(1,2):irnd(3,4);
  if(rar===0&&(b.slot==='ring'||b.slot==='amulet')){rar=it.r=1;n=1;}
@@ -25,14 +25,14 @@ function makeItem(il,rar,slot,baseKey,act=Game.p?Game.p.chap:0,uniq=null){
  if(rar===1)it.name=(got[1]?AFF[got[1]].pre+' ':'')+it.name+' '+AFF[got[0]].suf;
  if(rar===2)it.name=pick(RARE_A)+' '+pick(RARE_B[b.slot]);
  it.type=b.names[t];return it;}
-function itemValue(it){return Math.max(1,Math.round((6+it.il*4.2)*[1,2.2,5,12,20][it.r]*(it.slot==='weapon'||it.slot==='chest'?1.35:1)));}
+function itemValue(it){return Math.max(1,Math.round((6+it.il*4.2)*[1,2.2,5,12,20,45][it.r]*(it.slot==='weapon'||it.slot==='chest'?1.35:1)));}
 const buyPrice=it=>itemValue(it)*4;
 function itemScore(it){if(!it)return 0;let s=(it.dmin?(it.dmin+it.dmax)/2*it.sp*5:0)+(it.ar||0)*2;for(const k in it.af)s+=it.af[k]/(AFF[k].a+AFF[k].b*it.il)*8*Math.pow(1.1,it.il);return s;}
 // ---------------------------------------------------------------- derived player stats
 function calcStats(p){
  const s={hp:0,mp:0,armorP:0,dmg:0,spell:0,crit:5,critD:50,as:0,ms:0,leech:0,hpRegen:.8,mpRegen:2.2,cdr:0,thorns:0,gf:0,mf:0,melee:0,range:0,magic:0,bleed:0,ally:0,ar:0,dmin:2,dmax:4,sp:1.2,rg:0,pw:{},look:0};
  for(const k of SLOTS){const it=p.eq[k];if(!it)continue;for(const a in it.af)s[a]+=it.af[a];if(it.ar)s.ar+=it.ar;if(it.dmin){s.dmin=it.dmin;s.dmax=it.dmax;s.sp=it.sp;s.rg=it.rg||0;}if(it.look!==undefined)s.look=it.look;if(it.pw)s.pw[it.pw]=(s.pw[it.pw]||0)+1;}
- const plus=s.pw.skill||0,R=k=>{const r=p.sk[k]||0;return r?r+plus:0;};s.rank=R;
+ const plus=(s.pw.skill||0)+2*(s.pw.skill2||0),R=k=>{const r=p.sk[k]||0;return r?r+plus:0;};s.rank=R;
  s.dmg+=6*R('might');s.crit+=3*R('crit');s.critD+=12*R('crit');s.leech+=1.2*R('blood');s.as+=4*R('speed')+(Game.art?.frz||0)*3*R('frenzy');s.ms+=3*R('speed');s.hpRegen+=.8*R('life');s.mpRegen+=.7*R('mind');s.armorP+=12*R('armor')+7*R('bark');s.hpRegen+=.9*R('bark');
  const l=p.lvl;s.dmin+=l*.7;s.dmax+=l*.9;s.maxHp=Math.round((92+13*l+1.15*l*l*.35+s.hp)*(1+.07*R('life')));s.maxMp=Math.round((58+5*l+s.mp)*(1+.09*R('mind')));
  if(p.buff>0){s.dmg+=14+6*p.buffR;s.armorP+=20+8*p.buffR;}

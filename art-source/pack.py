@@ -51,12 +51,12 @@ def make_lut(P):
     return P[o].reshape(64,64,64,3)
 import glob
 CHARS=['hero0','hero1','hero2','skeleton','archer','ghoul','cultist','wraith','knight','boss','hound','spider']
-CHARS2=['mummy','jackal','sunpriest','scarab','pharaoh']; CHARS3=['frostwolf','yeti','revenant','witch','titan']
-BIG={'boss':3072,'pharaoh':3072,'titan':4096}
+CHARS2=['mummy','jackal','sunpriest','scarab','pharaoh']; CHARS3=['frostwolf','yeti','revenant','witch','titan']; CHARS4=['ozrakh','fiend','imp','hellhound']
+BIG={'boss':3072,'pharaoh':3072,'titan':4096,'ozrakh':4096}
 PROPS='tree grave statue gallows chapel smithy inn cottage stall well bonfire brazier lamp fence post gate mausoleum sarc altar chest bones rock stump bush cart pew candles waypoint stairs column spire banner barrel wall_c wall_k twall ttower gatehouse'.split()
 part=lambda p: sorted(os.path.basename(f)[:-4] for f in glob.glob(f'out/{p}*.bin'))
-PROPS2,PROPS3=part('d_'),part('s_')
-GROUNDS=['grass','dirt','cobble','flag','marble','forest']; GROUNDS2=['sand','slab']; GROUNDS3=['snow','ice','pack']
+PROPS2,PROPS3,PROPS5=part('d_'),part('s_'),part('h_')
+GROUNDS=['grass','dirt','cobble','flag','marble','forest']; GROUNDS2=['sand','slab']; GROUNDS3=['snow','ice','pack']; GROUNDS4=['basalt','lava']
 # one 256-colour palette per act. A palette is kept once made, so that adding a sprite does not recolour the rest;
 # delete its file to rebuild it.
 def palette(fn,sheets,grounds):
@@ -64,7 +64,8 @@ def palette(fn,sheets,grounds):
     P=build_palette(sheets,grounds); Image.fromarray(np.repeat(np.repeat(P.reshape(16,16,3),12,0),12,1)).save(fn); return P
 LUTS={1:make_lut(palette('palette.png',CHARS+['npc_smith','npc_apoth','npc_curio','npc_priest']+PROPS,GROUNDS)),
  2:make_lut(palette('palette2.png',CHARS2*2+['npc_smith2','npc_apoth2','npc_priest2']+PROPS2,GROUNDS2)),
- 3:make_lut(palette('palette3.png',CHARS3*2+['npc_smith3','npc_apoth3','npc_priest3']+PROPS3,GROUNDS3))}
+ 3:make_lut(palette('palette3.png',CHARS3*2+['npc_smith3','npc_apoth3','npc_priest3']+PROPS3,GROUNDS3)),
+ 4:make_lut(palette('palette4.png',CHARS4*2+PROPS5,GROUNDS4))}
 def act(n):
     global LUT; LUT=LUTS[n]
 act(1)
@@ -91,19 +92,19 @@ def an(l,d):
     o={};s=0
     for n,c in l:o[n]=[s,c];s+=c*d
     return o
-for a,L in ((1,CHARS),(2,CHARS2),(3,CHARS3)):
+for a,L in ((1,CHARS),(2,CHARS2),(3,CHARS3),(4,CHARS4)):
     act(a)
     for n in L: f,ax,ay=load(n); pack(n,[dig(k,ax,ay) for k in f],BIG.get(n,2048),an(PA if n[:4]=='hero' else EA,8),8)
 fr=[];an_={}
 for n,a in [('smith',1),('apoth',1),('curio',1),('priest',1),('smith2',2),('apoth2',2),('priest2',2),('smith3',3),('apoth3',3),('priest3',3)]:
     act(a); f,ax,ay=load('npc_'+n); an_[n]=[len(fr),len(f)]; fr+=[dig(k,ax,ay) for k in f]
 pack('npcs',fr,1024,an_)
-for a,sheet,L in ((1,'props',PROPS),(2,'props2',PROPS2),(3,'props3',PROPS3)):
+for a,sheet,L in ((1,'props',PROPS),(2,'props2',PROPS2),(3,'props3',PROPS3),(4,'props5',PROPS5)):
     act(a); fr=[];an_={}
     for n in L: f,ax,ay=load(n); an_[n if a==1 else n[2:]]=[len(fr),len(f)]; fr+=[dig(k,ax,ay) for k in f]
     pack(sheet,fr,2048,an_)
-fr=[];an_={}  # the buried city (x_) and the frozen lake (y_), each in its act's palette
-for a,L in ((2,part('x_')),(3,part('y_'))):
+fr=[];an_={}  # the buried city (x_) and the frozen lake (y_) and the shack (z_), each in its act's palette
+for a,L in ((2,part('x_')),(3,part('y_')),(1,part('z_'))):
     act(a)
     for n in L: f,ax,ay=load(n); an_[n[2:]]=[len(fr),len(f)]; fr+=[dig(k,ax,ay) for k in f]
 pack('props4',fr,2048,an_)
@@ -112,7 +113,7 @@ f,ax,ay=load('icons'); names=re.findall(r'"([^"]+)"',open('icons.h').read().spli
 im=np.zeros((96*((len(f)+7)//8),768,4),np.uint8)
 for i,k in enumerate(f): im[i//8*96:i//8*96+96,i%8*96:i%8*96+96]=k
 Image.fromarray(im).save(A+'icons.webp',quality=92); META['icons']={'n':names,'cols':8,'rows':im.shape[0]//96}
-for a,L in ((1,GROUNDS),(2,GROUNDS2),(3,GROUNDS3)):
+for a,L in ((1,GROUNDS+['plank']),(2,GROUNDS2),(3,GROUNDS3),(4,GROUNDS4)):
   act(a)
   for n in L: Image.fromarray(quant(ground(n))).save(A+f'g_{n}.webp',lossless=True,quality=60,method=4)
 act(3)  # open water between the ice: the ice texture, drowned

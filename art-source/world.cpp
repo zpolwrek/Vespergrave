@@ -99,7 +99,7 @@ static float pn(float x,float y,int P,int s){int X=floorf(x),Y=floorf(y);float f
 static float pf(float x,float y,int f,int s,int o=5){float r=0,a=.5,n=0;for(int i=0;i<o;i++){r+=a*pn(x*f,y*f,8*f,s+i);n+=a;a*=.5f;f*=2;}return r/n;}
 struct Vor{float d1,d2;float id;float e;};
 static Vor vor(float x,float y,int f,int s,float jit){x*=f;y*=f;int X=floorf(x),Y=floorf(y);Vor v={9,9,0,0};for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){float cx=X+i+.5f+(ph(X+i,Y+j,8*f,s)-.5f)*jit,cy=Y+j+.5f+(ph(X+i,Y+j,8*f,s+1)-.5f)*jit;float d=sqrtf((x-cx)*(x-cx)+(y-cy)*(y-cy));if(d<v.d1){v.d2=v.d1;v.d1=d;v.id=ph(X+i,Y+j,8*f,s+2);}else if(d<v.d2)v.d2=d;}v.e=v.d2-v.d1;return v;}
-enum G{G_GRASS,G_DIRT,G_COBBLE,G_FLAG,G_MARBLE,G_FOREST,G_SAND,G_SLAB,G_SNOW,G_ICE,G_PACK,NG};
+enum G{G_GRASS,G_DIRT,G_COBBLE,G_FLAG,G_MARBLE,G_FOREST,G_SAND,G_SLAB,G_SNOW,G_ICE,G_PACK,G_BASALT,G_LAVA,G_PLANK,NG};
 static float gH(int g,float x,float y){switch(g){
  case G_GRASS:return pf(x,y,1,10,5)*.07f+pf(x,y,8,20,3)*.03f;
  case G_DIRT:{Vor v=vor(x,y,5,40,.9f);float st=v.id>.78f?sst(.42f,.12f,v.d1)*.035f:0;return pf(x,y,1,30,6)*.075f+pf(x,y,6,33,3)*.025f+st;}
@@ -111,6 +111,9 @@ static float gH(int g,float x,float y){switch(g){
  case G_SNOW:return pf(x,y,1,230,4)*.085f+pf(x,y,3,235,3)*.030f+pf(x,y,18,238,2)*.006f;
  case G_ICE:{Vor v=vor(x,y,1,240,.9f);return pf(x,y,1,245,3)*.02f-sst(.05f,0,v.e)*.018f-sst(.010f,0,fabsf(pf(x,y,2,248,5)-.5f))*.012f;}
  case G_PACK:{Vor v=vor(x,y,5,250,.9f);float st=v.id>.80f?sst(.42f,.12f,v.d1)*.032f:0;return pf(x,y,1,255,5)*.07f+pf(x,y,7,258,3)*.022f+st;}
+ case G_BASALT:{Vor v=vor(x,y,2,300,.85f);return sst(0,.10f,v.e)*.055f*(.7f+.6f*v.id)+pf(x,y,4,305,4)*.030f;}
+ case G_LAVA:{Vor v=vor(x+pf(x,y,1,320,3)*.5f,y,1,310,.95f);return sst(.06f,.34f,v.e+(pf(x,y,3,315,3)-.5f)*.25f)*.05f+pf(x,y,6,316,3)*.012f;}
+ case G_PLANK:{float X=x*3;int r=floorf(X);float fx=X-r,o=ph(r,1,24,330)*2,Y=(y+o)/2.f;float fy=(Y-floorf(Y))*2;float e=min(min(fx,1-fx)/3,min(fy,2-fy));return sst(0,.022f,e)*.035f+ph(r,(int)floorf(Y),24,331)*.014f+pf(x*1.f,y,9,333,2)*.010f;}
  case G_FOREST:return pf(x,y,1,90,5)*.09f+pf(x,y,7,95,3)*.035f;}return 0;}
 static V gC(int g,float x,float y,float&sp){sp=.05;float n=pf(x,y,1,110,5),f=pf(x,y,16,120,2);V c;switch(g){
  case G_GRASS:c=mix(V{.105,.088,.058},V{.095,.105,.052},sst(.42f,.6f,n));break;case G_DIRT:{Vor v=vor(x,y,5,40,.9f);c=mix(V{.17,.125,.085},V{.10,.075,.055},sst(.35f,.65f,n));if(v.id>.78f&&v.d1<.36f)c=V{.23,.22,.20}*(.7f+.5f*f);if(n>.6f)sp=.5;break;}
@@ -122,6 +125,9 @@ static V gC(int g,float x,float y,float&sp){sp=.05;float n=pf(x,y,1,110,5),f=pf(
  case G_SNOW:c=mix(V{.43,.49,.60},V{.33,.40,.53},sst(.35f,.68f,n));sp=.25;break;
  case G_ICE:{Vor v=vor(x,y,1,240,.9f);float cr=fabsf(pf(x,y,2,248,5)-.5f);c=mix(V{.10,.20,.29},V{.17,.29,.38},sst(.35f,.65f,n));c=mix(c,V{.50,.62,.70},sst(.03f,0,cr)*.5f+sst(.06f,0,v.e)*.4f);c=mix(c,V{.42,.48,.58},sst(.56f,.70f,pf(x,y,2,260,4))*.8f);sp=1.3;break;}
  case G_PACK:{Vor v=vor(x,y,5,250,.9f);c=mix(V{.27,.29,.34},V{.15,.14,.145},sst(.40f,.62f,n));if(v.id>.80f&&v.d1<.36f)c=V{.20,.205,.22}*(.7f+.5f*f);break;}
+ case G_BASALT:{Vor v=vor(x,y,2,300,.85f);c=V{.105,.088,.090}*(.55f+.75f*v.id);float hot=sst(.52f,.66f,pf(x,y,1,340,3));c=mix(c,V{.022,.016,.016},sst(.07f,.0f,v.e));c=mix(c,V{2.4,.50,.045},sst(.035f,0,v.e)*hot);sp=.28;return c*(.75f+.5f*f);}
+ case G_LAVA:{Vor v=vor(x+pf(x,y,1,320,3)*.5f,y,1,310,.95f);float cr=sst(.05f,.30f,v.e+(pf(x,y,3,315,3)-.5f)*.25f);c=mix(V{2.3,.66,.07},V{1.35,.20,.02},sst(.35f,.65f,n));c=mix(c,V{.115,.050,.045}*(.6f+.8f*f),cr*.93f);sp=.05;return c;}
+ case G_PLANK:{float X=x*3;int r=floorf(X);float o=ph(r,1,24,330)*2,Y=(y+o)/2.f;float id=ph(r,(int)floorf(Y),24,331);float fx=X-r;float e=min(fx,1-fx)/3;float gr=pf(x*1.f,y,1,335,3)*.0f+pn(x*24,y*2,192,336);c=mix(V{.17,.105,.062},V{.085,.056,.038},id)*(.62f+.65f*gr);c=mix(c,V{.02,.014,.012},sst(.018f,.004f,e));c=mix(c,V{.05,.035,.028},sst(.58f,.72f,n)*.7f);sp=.10;break;}
  default:c=mix(V{.085,.062,.043},V{.06,.066,.036},sst(.4f,.65f,n));}return c*(.7f+.6f*f);}
 static void ground(int g,const char*nm){int W=1024,H=512,ss=2;vector<float> im(W*H*3);float S=64;V c={.612372f,.612372f,.5f},L=norm(c*.55f-V{.7071f,-.7071f,0}*.85f+V{0,0,1.1f});
  #pragma omp parallel for schedule(dynamic,8)
@@ -157,5 +163,5 @@ int main(int c,char**v){initMats();
  for(int act=0;act<3;act++){string p=act==0?"":act==1?"d_":"s_";SAND=act==1;SNOW=act==2;auto T=[&](Scene x){return act==1?rm(x,DES):x;};
   if(sel(c,v,p+"twall")&&(act>0||c>1)){Out O(p+"twall",180,290,90,235);for(int i=0;i<4;i++){CLIPX=i&1?0:.503f;CLIPY=i&1?.503f:0;O.put(T(twall(i&1,i>1)),0,false,2);}CLIPX=CLIPY=0;}
   if(act){one(p+"ttower",420,560,130,460,{T(ttower())});one(p+"gatehouse",620,520,270,390,{T(gatehouse())});}}SAND=SNOW=0;
- const char*gn[]={"g_grass","g_dirt","g_cobble","g_flag","g_marble","g_forest","g_sand","g_slab","g_snow","g_ice","g_pack"};for(int i=0;i<NG;i++)if(sel(c,v,gn[i]))ground(i,gn[i]);
+ const char*gn[]={"g_grass","g_dirt","g_cobble","g_flag","g_marble","g_forest","g_sand","g_slab","g_snow","g_ice","g_pack","g_basalt","g_lava","g_plank"};for(int i=0;i<NG;i++)if(sel(c,v,gn[i]))ground(i,gn[i]);
 }
