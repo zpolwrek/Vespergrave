@@ -13,6 +13,8 @@ Three acts, each with its own town, zones and boss. Killing an act's boss opens 
 
 Each townsperson has one quest: gather drops from a zone's enemies, find something lost in a zone, hunt a named champion, or kill the act's boss. They pay experience, gold and sometimes an item, and can be done again on every difficulty.
 
+The off hand can hold a shield, a quiver (with a bow or crossbow), a second weapon (with a melee weapon), a second wand (with a staff or wand), a tome or an idol. The first three only work beside the right main weapon, and make Strike hit twice.
+
 Every town has a training building with straw dummies that never break: one on its own, and three small ones together for area skills. A damage meter and a log of every hit show while you are inside.
 
 Every town has a stash. Its first tab is free, and each new difficulty you unlock puts one more tab on sale (`STASH_COST` in `js/data.js`).

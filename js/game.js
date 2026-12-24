@@ -14,6 +14,8 @@ const Game={
   DIFFS.forEach((d,i)=>{if(!p.zones[i])p.zones[i]=[];p.acts[i]=d.open?ACTS.length-1:p.acts[i]||0;p.bossDone[i]=p.bossDone[i]||0;});while(p.maxDiff<DIFFS.length-1&&p.bossDone[p.maxDiff]&1<<ACTS.length-1)p.maxDiff++;
   p.damn=clamp(Math.round(p.damn)||1,1,DAMN.max);
   if(!p.stash)p.stash=[Array(BAG).fill(null)];
+  // before 0.0.71 weapons did all of the work, with nothing in the off hand to add to them
+  if(p.v<3){p.v=3;delete p.shops;for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat()])if(it&&it.slot==='weapon'&&it.dmin){it.dmin=Math.max(1,Math.round(it.dmin*MAINHAND));it.dmax=Math.max(2,Math.round(it.dmax*MAINHAND));}}
   return p;},
  get diff(){return DAMNED[this.p.diff][this.p.damn||1];},
  get home(){return ACTS[this.p.chap].town;},
@@ -118,7 +120,7 @@ const Game={
   if(s.pw.noonfan&&(id==='slash'&&s.rg===2||id==='arrow'||id==='volley')&&(this.pcd.noon=(this.pcd.noon||0)+1)%4===0){for(let i=0;i<5;i++)this.shot({x:p.x+ca*.6,y:p.y+sa*.6,a:a+(i-2)*.17,sp:14.5,l:.75,r:.36,m:.8,el:'fire',c:'255,205,90',k:'sun',pierce:1,sub:1,style:'range'});Snd.play('fire');}
   if(this.artsCast(id,a,mx,my,m,r))return;
   switch(id){
-  case'slash':if(s.rg===2){this.arrow(a,1,{basic:1,mana:1,l:.62});Snd.play('shoot');}else if(s.rg){this.shot({x:p.x+ca*.5,y:p.y+sa*.5,a,sp:12,l:.85,r:.32,m:.9,el:'basic',c:'190,120,255',k:'orb',mana:1});Snd.play('shoot');}else{this.fx.push({t:'arc',x:p.x,y:p.y,a,l:.2,a0:.95,R:1.5*this.rch(),c:'235,225,210',a:a,q:0});if(arc(1.5*this.rch(),.95,1,'basic',{kb:.7}))p.mp=Math.min(s.maxMp,p.mp+3);this.smash(p.x+ca,p.y+sa,1);}break;
+  case'slash':if(s.off)this.later(.1,()=>this.offStrike(a));if(s.rg===2){this.arrow(a,1,{basic:1,mana:1,l:.62});Snd.play('shoot');}else if(s.rg){this.shot({x:p.x+ca*.5,y:p.y+sa*.5,a,sp:12,l:.85,r:.32,m:.9,el:'basic',c:'190,120,255',k:'orb',mana:1});Snd.play('shoot');}else{this.fx.push({t:'arc',x:p.x,y:p.y,a,l:.2,a0:.95,R:1.5*this.rch(),c:'235,225,210',a:a,q:0});if(arc(1.5*this.rch(),.95,1,'basic',{kb:.7}))p.mp=Math.min(s.maxMp,p.mp+3);this.smash(p.x+ca,p.y+sa,1);}break;
   case'cleave':this.fx.push({t:'arc',x:p.x,y:p.y,a,l:.26,a0:1.35,R:2.15*this.wide()*this.rch(),c:'255,70,45',big:1});arc(2.15*this.wide()*this.rch(),1.35,m,'phys',{kb:1.3});this.smash(p.x+ca,p.y+sa,1.6);break;
   case'leap':{const q=this.landing(mx,my,6.2);p.dashing={x0:p.x,y0:p.y,x1:q.x,y1:q.y,t:0,d:.42,leap:1,m};break;}
   case'warcry':p.buff=10;p.buffR=r;this.recalc();this.fx.push({t:'ring',x:p.x,y:p.y,l:.6,R:5*this.aoe(),c:'255,120,60'});for(const e of this.near(p.x,p.y,4.5*this.aoe())){const b=Math.atan2(e.y-p.y,e.x-p.x);if(!e.d.boss){e.kx+=Math.cos(b)*9;e.ky+=Math.sin(b)*9;}this.stun(e,.7);}this.shake=8;Snd.play('roar');break;
@@ -135,6 +137,9 @@ const Game={
   case'drain':{const q=this.clampTo(mx,my,7);const l=this.near(q.x,q.y,1.7*this.aoe()).slice(0,5);Snd.play('dark');this.fx.push({t:'ring',x:q.x,y:q.y,l:.4,R:1.7*this.aoe(),c:'200,20,40'});for(const e of l){const h=e.hp;this.strike(e,m,'grave',{kb:0});this.heal(Math.min(h,Math.max(0,h-e.hp))*.34*(1+.08*s.rank('marrow')));for(let i=0;i<10;i++)this.fx.push({t:'soul',x:e.x,y:e.y,l:.5+i*.03,dl:i*.03,o:rnd(-.6,.6),c:'220,25,45'});}break;}
   case'curse':{const q=this.clampTo(mx,my,8);this.fx.push({t:'curse',x:q.x,y:q.y,l:1.2,R:2.7*this.aoe()});for(const e of this.near(q.x,q.y,2.7*this.aoe())){e.curse=6;e.curseA=.2+.07*r;e.slow=Math.max(e.slow,6);e.burn=Math.max(e.burn,6);e.burnD=Math.max(e.burnD,(s.dmin+s.dmax)/2*(1+s.dmg/100)*(1+s.spell/100)*m);this.alert(e);}Snd.play('dark');break;}
   }},
+ // Strike goes on to the other hand: a second arrow, bolt or cut
+ offStrike(a0){const p=this.p,s=this.st;if(p.dead||!s.off)return;const k=s.pw.lefthand?1:OFFHAND,a=a0+(s.rg?rnd(-.05,.05):0),ca=Math.cos(a),sa=Math.sin(a);if(s.rg===2){this.arrow(a,k,{basic:1,l:.62});Snd.play('shoot');}else if(s.rg){this.shot({x:p.x+ca*.5+sa*.25,y:p.y+sa*.5-ca*.25,a,sp:12,l:.85,r:.28,m:.9*k,el:'basic',c:'90,170,255',k:'orb'});Snd.play('shoot');}
+  else{const R=1.5*this.rch();this.fx.push({t:'arc',x:p.x,y:p.y,a:a+.35,l:.18,a0:.85,R:R*.88,c:'200,215,240'});for(const e of this.near(p.x,p.y,R))if(dist(e,p)<.75||angDiff(Math.atan2(e.y-p.y,e.x-p.x),a)<.95)this.strike(e,k,'basic',{kb:.3});Snd.play('swing');}},
  landing(x,y,max){const p=this.p,q=this.clampTo(x,y,max);let bx=p.x,by=p.y;for(let i=20;i>0;i--){const X=lerp(p.x,q.x,i/20),Y=lerp(p.y,q.y,i/20);if(this.w.free(X,Y,.24)&&this.w.reached(X,Y)&&this.w.roomy(X,Y)){bx=X;by=Y;break;}}return{x:bx,y:by};},
  smash(){},
  shot(o){if(o.k==='arrow'&&!o.min&&(this.st.pw.pierce||this.st.pw.skewer||Math.random()<.08*this.st.rank('fletch')))o.pierce=1;if(!o.sub&&this.st.pw.triad)for(const q of[-.2,.2])this.shot({...o,a:o.a+q,m:o.m*.45,sub:1,mana:0,ex:o.ex?o.ex*.7:0});this.projs.push({t:0,hits:new Set(),z:48,...o,...(o.min||o.en?{}:{r:(o.r||.3)*(1+this.st.size/100),sz:1+this.st.size/100}),vx:Math.cos(o.a)*o.sp,vy:Math.sin(o.a)*o.sp});},

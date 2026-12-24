@@ -111,7 +111,7 @@ for(const k in SKILLS)SKILLS[k].id=k;
 const ROW_REQ={0:0,.5:1,1:3,1.5:4,2:6,2.5:8,3:10},MAX_RANK=5;
 // ---------------------------------------------------------------- items
 const SLOTS=['helm','amulet','weapon','chest','shield','gloves','belt','boots','ring1','ring2'];
-const SLOT_NAME={weapon:'Weapon',shield:'Shield',helm:'Helm',chest:'Armor',gloves:'Gloves',boots:'Boots',belt:'Belt',ring:'Ring',ring1:'Ring',ring2:'Ring',amulet:'Amulet'};
+const SLOT_NAME={weapon:'Weapon',shield:'Off hand',helm:'Helm',chest:'Armor',gloves:'Gloves',boots:'Boots',belt:'Belt',ring:'Ring',ring1:'Ring',ring2:'Ring',amulet:'Amulet'};
 // base types: [names by tier], icon(s) by tier half
 const BASES=[
  {k:'sword',slot:'weapon',names:['Notched Sword','Pilgrim Blade','Longsword','Knight\u2019s Sword','Headsman\u2019s Sword','Reliquary Blade'],ic:['sword','sword2'],dm:1,sp:1.25,w:3},
@@ -120,7 +120,15 @@ const BASES=[
  {k:'staff',slot:'weapon',names:['Gnarled Staff','Ash Staff','Hexwood Staff','Violet Staff','Elder Staff','Staff of the Choir'],ic:['staff','staff'],dm:1.05,sp:1.05,w:2,ranged:1,imp:{spell:12}},
  {k:'wand',slot:'weapon',names:['Bone Wand','Finger-Bone Wand','Skull Wand','Grim Wand','Ossein Wand','Saint\u2019s Femur'],ic:['wand','wand'],dm:.82,sp:1.4,w:2,ranged:1,imp:{mpRegen:1}},
  {k:'bow',slot:'weapon',names:['Crooked Bow','Short Bow','Hunting Bow','Longbow','Yew Warbow','Bow of the Vigil'],ic:['bow','bow2'],dm:.95,sp:1.22,w:2.5,ranged:2,imp:{crit:3}},
- {k:'shield',slot:'shield',names:['Plank Shield','Round Shield','Iron Targe','Heater Shield','Tower Shield','Aegis of Bells'],ic:['shield','shield2'],ar:1.2,w:3},
+ {k:'shield',slot:'shield',noun:'Shield',names:['Plank Shield','Round Shield','Iron Targe','Heater Shield','Tower Shield','Aegis of Bells'],ic:['shield','shield2'],ar:1.2,w:3},
+ // the rest of what the off hand can hold (the slot is still called shield inside, so that old saves keep working). need = the main weapon it
+ // works with: 0 melee, 1 staves and wands, 2 bows; without one it does nothing. Those also double Strike. roll = the affixes it can have,
+ // and mul = how strong they are next to those on other gear, so that a shield is still worth wearing
+ {k:'quiver',slot:'shield',noun:'Quiver',need:2,names:['Bark Quiver','Hide Quiver','Hunter\u2019s Quiver','War Quiver','Warden\u2019s Quiver','Quiver of the Vigil'],ic:['o_quiver','o_quiver'],w:1.5,imp:{as:5},own:{range:.55},mul:.6,roll:['range','dmg','crit','critD','as','ms','bleed','size','leech','hp'],rn:['Flight','Volley','Nest']},
+ {k:'dagger',slot:'shield',noun:'Off-hand weapon',need:0,names:['Paring Knife','Dirk','Parrying Dagger','Stiletto','Misericorde','Widow\u2019s Needle'],ic:['o_dagger','o_dagger'],dm:.22,w:1.5,own:{crit:.5},mul:.6,roll:['melee','dmg','crit','critD','as','bleed','leech','size','hp','thorns'],rn:['Sting','Whisper','Tooth']},
+ {k:'offwand',slot:'shield',noun:'Off-hand wand',need:1,names:['Twig Wand','Birch Rod','Hazel Wand','Bone Rod','Silver Wand','Candle-Bearer\u2019s Wand'],ic:['o_wand','o_wand'],dm:.22,w:1.5,own:{spell:.4},mul:.6,roll:['magic','spell','crit','critD','as','mp','mpRegen','area','cdr','size'],rn:['Spark','Murmur','Finger']},
+ {k:'tome',slot:'shield',noun:'Tome',names:['Damp Hymnal','Prayer Book','Book of Hours','Grimoire','Black Psalter','Canon of the Quiet'],ic:['o_tome','o_tome'],w:1.3,own:{mp:1,cdr:.6},mul:.7,roll:['magic','spell','mp','mpRegen','cdr','area','hp','crit'],rn:['Verses','Testament','Script']},
+ {k:'idol',slot:'shield',noun:'Idol',names:['Carved Doll','Bone Idol','Saint\u2019s Effigy','Horned Idol','Reliquary','Household God'],ic:['o_idol','o_idol'],w:1.3,own:{ally:1,hpRegen:.6},mul:.8,roll:['ally','hp','hpRegen','mp','mpRegen','cdr','armorP','mf','area'],rn:['Keeper','Vigil','Witness']},
  {k:'helm',slot:'helm',names:['Iron Cap','Kettle Helm','Bascinet','Visored Helm','Great Helm','Crown of Horns'],ic:['helm','helm2'],ar:.7,w:3},
  {k:'cloth',slot:'chest',names:['Traveler\u2019s Tunic','Quilted Coat','Acolyte Robe','Shroud Robe','Vesper Robe','Hierophant Robe'],ic:['armor','armor'],ar:.9,look:0,w:1.2,imp:{mp:10}},
  {k:'leather',slot:'chest',names:['Worn Leathers','Studded Leather','Ring Mail','Brigandine','Hunter\u2019s Mail','Nightstalker Mail'],ic:['armor2','armor2'],ar:1.25,look:1,w:1.2},
@@ -134,7 +142,7 @@ const BASES=[
  {k:'flail',act:0,slot:'weapon',names:['Sexton\u2019s Flail','Toller\u2019s Flail','Bell Flail','Dirge Flail','Vesper Flail','Hollowmere Knell'],ic:['g_flail','g_flail'],dm:1.22,sp:1.04,w:6,own:{cdr:.7}},
  {k:'crossbow',act:0,slot:'weapon',names:['Poacher\u2019s Crossbow','Gaol Crossbow','Bell-Tower Crossbow','Gallows Crossbow','Inquisitor\u2019s Crossbow','The Last Argument'],ic:['g_crossbow','g_crossbow'],dm:1.32,sp:.92,w:3.5,ranged:2,own:{crit:.8}},
  {k:'veil',act:0,slot:'helm',names:['Mourning Veil','Widow\u2019s Veil','Black Cowl','Cantor\u2019s Cowl','Penitent\u2019s Cowl','Veil of the Quiet'],ic:['g_veil','g_veil'],ar:.62,w:6,own:{mp:.8}},
- {k:'coffin',act:0,slot:'shield',names:['Coffin Lid','Grave Board','Pall Shield','Ossuary Door','Crypt Door','Lid of the Last Rite'],ic:['g_coffin','g_coffin'],ar:1.15,w:6,own:{hp:.7}},
+ {k:'coffin',act:0,slot:'shield',noun:'Shield',names:['Coffin Lid','Grave Board','Pall Shield','Ossuary Door','Crypt Door','Lid of the Last Rite'],ic:['g_coffin','g_coffin'],ar:1.15,w:6,own:{hp:.7}},
  {k:'khopesh',act:1,slot:'weapon',names:['Bronze Khopesh','Reaper\u2019s Khopesh','Tomb Khopesh','Guard\u2019s Khopesh','Royal Khopesh','Khopesh of Kings'],ic:['g_khopesh','g_khopesh'],dm:1.06,sp:1.2,w:6,own:{critD:.8}},
  {k:'sunrod',act:1,slot:'weapon',names:['Reed Rod','Sun Rod','Temple Rod','Gilded Rod','Noon Rod','Rod of the Dead Sun'],ic:['g_sunrod','g_sunrod'],dm:1.08,sp:1.06,w:3.5,ranged:1,own:{spell:.8}},
  {k:'hornbow',act:1,slot:'weapon',names:['Goat-Horn Bow','Caravan Bow','Gilded Bow','Charioteer\u2019s Bow','Royal Horn Bow','Bow of the Nine Suns'],ic:['g_hornbow','g_hornbow'],dm:.86,sp:1.42,w:3.5,ranged:2,own:{as:.8}},
@@ -174,6 +182,10 @@ const AFF={
  gf:{pre:'Miser\u2019s',suf:'of Greed',a:10,b:1.2,t:v=>`+${v}% gold found`,s:['ring','amulet','belt','boots','gloves']},
  mf:{pre:'Lucky',suf:'of Omens',a:6,b:.7,t:v=>`+${v}% better chance of rare gear`,s:['ring','amulet','boots','helm']}};
 const SIZE_CAP=75;
+// the share of its damage that Strike does again with the off hand
+const OFFHAND=.3;
+// main weapons do this share of what they did before there was an off hand to add to them
+const MAINHAND=.82;
 const RARE_A=['Dread','Raven','Grim','Blood','Bone','Gloom','Ash','Hollow','Plague','Viper','Sorrow','Storm','Carrion','Doom','Night','Wraith'];
 const RARE_B={weapon:['Bite','Song','Reaver','Fang','Edge','Wrath'],shield:['Ward','Bulwark','Aegis'],helm:['Crown','Visage','Cowl','Brow'],chest:['Shell','Shroud','Carapace','Mantle'],gloves:['Grasp','Clutch','Fist'],boots:['Tread','Stride','Track'],belt:['Coil','Girdle','Lash'],ring:['Loop','Knot','Band','Eye'],amulet:['Charm','Locket','Noose','Heart']};
 // powers a relic can carry (pw), and what the tooltip says about them
@@ -191,6 +203,7 @@ const POWERS={explode:'Slain enemies burst in black fire.',skill:'+1 to every sk
  packlord:'You can keep one more of every companion you raise or call.',kinship:'While you have an ally, it takes 30% of every blow meant for you.',
  split:'Heartseeker splits in two on the first enemy it hits.',jaws:'Iron Jaws sets two traps at once, and you can keep twice as many.',spin:'Widowmaker has no cooldown, reaches 30% further and spins for one second longer.',stride:'Gravefall, Headlong and Shade Step recover twice as fast.',
  giant:'Every third swing of Strike, Red Harvest or Open Vein reaches 60% further.',ripple:'One in four bursts from your area skills ripples outward, striking again 50% wider for 40% of the damage.',
+ lefthand:'Your off hand strikes as hard as your main hand.',fletcher:'Scattered Flight looses three more arrows.',overflow:'Your skills cost 25% less mana.',warband:'Your allies attack 35% faster.',
  swell:'Black Rain, Dead of Winter, Rot Bloom and Green Mercy spread 10% wider each second, up to 40%.'};
 // each relic drops in one act
 const RELICS=[
@@ -254,7 +267,14 @@ const RELICS=[
  {act:1,n:'The Flood That Never Came',b:'amulet',af:{area:2,spell:1.6,mp:1.4},pw:'ripple',l:'Ashkar prayed for water for nine years. Something heard, and is still on its way.'},
  {act:1,n:'What the Horizon Keeps',b:'ring',af:{size:1.7,area:1.7,crit:1.2},l:'Hold it at arm\u2019s length. It is further than that.'},
  {act:2,n:'A Drift, Left Alone',b:'helm',af:{area:1.9,magic:1.6,hp:1.3},pw:'swell',l:'It was a handful of snow on Monday.'},
- {act:2,n:'The Harpooner\u2019s Promise',b:'greatbow',af:{size:2.1,range:1.6,critD:1.4},pw:'pierce',l:'One shaft each, he said. Look at the size of them.'}];
+ {act:2,n:'The Harpooner\u2019s Promise',b:'greatbow',af:{size:2.1,range:1.6,critD:1.4},pw:'pierce',l:'One shaft each, he said. Look at the size of them.'},
+ // for the off hand
+ {act:0,n:'Somebody Else\u2019s Knife',b:'dagger',af:{melee:1.1,bleed:1.4,crit:.8},pw:'gash',l:'There is a name on the handle. It is not yours. It is not finished.'},
+ {act:0,n:'The Abbot\u2019s Marginalia',b:'tome',af:{mp:1.6,spell:1.2,mpRegen:1.3},pw:'overflow',l:'The scripture is ordinary. Read the notes.'},
+ {act:1,n:'The Quiet Brother',b:'dagger',af:{as:1.1,dmg:1.1,leech:.9},pw:'lefthand',l:'Twin blades. The other one took all the credit.'},
+ {act:1,n:'Second Opinion',b:'offwand',af:{magic:1.1,spell:.7,crit:.8},pw:'lefthand',l:'It has never once agreed with the first.'},
+ {act:2,n:'The Goose That Would Not Land',b:'quiver',af:{range:1.1,critD:1.1,as:.9},pw:'fletcher',l:'Every feather is from the same bird. She is still up there.'},
+ {act:2,n:'Small God of the Pass',b:'idol',af:{ally:2,hp:1.6,cdr:1.4},pw:'warband',l:'Leave it something to eat. It remembers who did.'}];
 // carried by the boss of each act and found nowhere else
 const SOVEREIGN={
  boss:[

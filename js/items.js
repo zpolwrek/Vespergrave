@@ -11,7 +11,8 @@ function makeItem(il,rar,slot,baseKey,act=Game.w&&Game.w.z.pit?irnd(0,2):Game.p?
  if(rar===3&&!rel){const c=RELICS.filter(r=>r.act===act&&(!slot||BASE[r.b].slot===slot)&&(!baseKey||r.b===baseKey)&&(BASE[r.b].min||0)<=il);if(c.length){rel=pick(c);}else rar=2;}
  const b=rel?BASE[rel.b]:baseKey?BASE[baseKey]:weighted(BASES.filter(b=>(b.act===undefined||b.act===act)&&(!slot||b.slot===slot)&&(b.min||0)<=il),x=>x.w),t=tierOf(il),q=RAR[rar].m;
  const it={id:++UID,b:b.k,slot:b.slot,r:rar,il,req:clamp(il-2,1,PT_LEVEL),name:b.names[t],ic:b.ic[t>=3?1:0],af:{}};
- if(b.slot==='weapon'){const a=G.weapon(il)*b.dm*q*rnd(.93,1.08);it.dmin=Math.max(1,Math.round(a*.75));it.dmax=Math.max(2,Math.round(a*1.25));it.sp=b.sp;if(b.ranged)it.rg=b.ranged;}
+ if(b.slot==='weapon'){const a=G.weapon(il)*MAINHAND*b.dm*q*rnd(.93,1.08);it.dmin=Math.max(1,Math.round(a*.75));it.dmax=Math.max(2,Math.round(a*1.25));it.sp=b.sp;if(b.ranged)it.rg=b.ranged;}
+ if(b.slot==='shield'&&b.dm){const a=G.weapon(il)*b.dm*q*rnd(.93,1.08);it.dmin=Math.max(1,Math.round(a*.75));it.dmax=Math.max(2,Math.round(a*1.25));it.sp=1.2;it.off=1;}
  if(b.ar)it.ar=Math.max(1,Math.round(G.armor(il)*b.ar*q*rnd(.92,1.1)));
  if(b.look!==undefined)it.look=b.look;
  if(b.imp)for(const k in b.imp)it.af[k]=(it.af[k]||0)+b.imp[k];
@@ -20,18 +21,22 @@ function makeItem(il,rar,slot,baseKey,act=Game.w&&Game.w.z.pit?irnd(0,2):Game.p?
  if(rel){it.name=rel.n;it.lore=rel.l;if(rel.pw){it.pw=rel.pw;it.pt=POWERS[rel.pw];}for(const k in rel.af)it.af[k]=Math.round(((it.af[k]||0)+rollAff(k,il,rel.af[k]))*10)/10;return it;}
  let n=rar===0?0:rar===1?irnd(1,2):irnd(3,4);
  if(rar===0&&(b.slot==='ring'||b.slot==='amulet')){rar=it.r=1;n=1;}
- const pool=Object.keys(AFF).filter(k=>AFF[k].s.includes(b.slot)&&(!AFF[k].on||AFF[k].on(b))),got=[];
- while(n-->0&&pool.length){const k=pool.splice(irnd(0,pool.length-1),1)[0];got.push(k);it.af[k]=Math.round(((it.af[k]||0)+rollAff(k,il))*10)/10;}
+ const pool=Object.keys(AFF).filter(k=>(b.roll?b.roll.includes(k):AFF[k].s.includes(b.slot)&&(!AFF[k].on||AFF[k].on(b)))),got=[];
+ while(n-->0&&pool.length){const k=pool.splice(irnd(0,pool.length-1),1)[0];got.push(k);it.af[k]=Math.round(((it.af[k]||0)+rollAff(k,il,b.mul||1))*10)/10;}
  if(rar===1)it.name=(got[1]?AFF[got[1]].pre+' ':'')+it.name+' '+AFF[got[0]].suf;
- if(rar===2)it.name=pick(RARE_A)+' '+pick(RARE_B[b.slot]);
+ if(rar===2)it.name=pick(RARE_A)+' '+pick(b.rn||RARE_B[b.slot]);
  it.type=b.names[t];return it;}
 function itemValue(it){return Math.max(1,Math.round((6+it.il*4.2)*[1,2.2,5,12,20,45][it.r]*(it.slot==='weapon'||it.slot==='chest'?1.35:1)));}
 const buyPrice=it=>itemValue(it)*4;
 function itemScore(it){if(!it)return 0;let s=(it.dmin?(it.dmin+it.dmax)/2*it.sp*5:0)+(it.ar||0)*2;for(const k in it.af)s+=it.af[k]/(AFF[k].a+AFF[k].b*it.il)*8*Math.pow(1.1,it.il);return s;}
+// what to call an item, and whether what the off hand holds works with the main weapon in eq
+const nounOf=it=>BASE[it.b]?.noun||SLOT_NAME[it.slot];
+const NEEDS=['a melee weapon','a staff or wand','a bow or crossbow'];
+const offFits=(it,eq)=>{const n=it&&BASE[it.b]?.need;return n===undefined||n===(eq.weapon?.rg||0);};
 // ---------------------------------------------------------------- derived player stats
 function calcStats(p){
- const s={hp:0,mp:0,armorP:0,dmg:0,spell:0,crit:5,critD:50,as:0,ms:0,leech:0,hpRegen:.8,mpRegen:2.2,cdr:0,thorns:0,gf:0,mf:0,melee:0,range:0,magic:0,bleed:0,ally:0,size:0,area:0,ar:0,dmin:2,dmax:4,sp:1.2,rg:0,pw:{},look:0};
- for(const k of SLOTS){const it=p.eq[k];if(!it)continue;for(const a in it.af)s[a]+=it.af[a];if(it.ar)s.ar+=it.ar;if(it.dmin){s.dmin=it.dmin;s.dmax=it.dmax;s.sp=it.sp;s.rg=it.rg||0;}if(it.look!==undefined)s.look=it.look;if(it.pw)s.pw[it.pw]=(s.pw[it.pw]||0)+1;}
+ const s={hp:0,mp:0,armorP:0,dmg:0,spell:0,crit:5,critD:50,as:0,ms:0,leech:0,hpRegen:.8,mpRegen:2.2,cdr:0,thorns:0,gf:0,mf:0,melee:0,range:0,magic:0,bleed:0,ally:0,size:0,area:0,ar:0,off:0,dmin:2,dmax:4,sp:1.2,rg:0,pw:{},look:0};
+ for(const k of SLOTS){const it=p.eq[k];if(!it)continue;if(k==='shield'){if(!offFits(it,p.eq))continue;if(BASE[it.b]?.need!==undefined)s.off=1;}for(const a in it.af)s[a]+=it.af[a];if(it.ar)s.ar+=it.ar;if(it.off){s.dmin+=it.dmin;s.dmax+=it.dmax;}else if(it.dmin){s.dmin=it.dmin;s.dmax=it.dmax;s.sp=it.sp;s.rg=it.rg||0;}if(it.look!==undefined)s.look=it.look;if(it.pw)s.pw[it.pw]=(s.pw[it.pw]||0)+1;}
  const plus=(s.pw.skill||0)+2*(s.pw.skill2||0),R=k=>{const r=p.sk[k]||0;return r?r+plus:0;};s.rank=R;
  s.dmg+=6*R('might');s.crit+=3*R('crit');s.critD+=12*R('crit');s.leech+=1.2*R('blood');s.as+=4*R('speed')+(Game.art?.frz||0)*3*R('frenzy');s.ms+=3*R('speed')+(Game.art?.frz||0)*R('frenzy');s.hpRegen+=.8*R('life');s.mpRegen+=.7*R('mind');s.ms+=2*R('runup');s.bleed+=8*R('barbs');s.armorP+=12*R('armor')+7*R('bark');s.hpRegen+=.9*R('bark');
  const l=p.lvl;s.dmin+=l*.7;s.dmax+=l*.9;s.maxHp=Math.round((92+13*l+1.15*l*l*.35+s.hp)*(1+.07*R('life')));s.maxMp=Math.round((58+5*l+s.mp)*(1+.09*R('mind')));
@@ -39,7 +44,7 @@ function calcStats(p){
  s.armor=Math.round((s.ar+l*2)*(1+s.armorP/100));s.crit=Math.min(75,s.crit);s.cdr=Math.min(50,s.cdr);s.leech=Math.min(15,s.leech);s.size=Math.min(SIZE_CAP,s.size);s.area=Math.min(SIZE_CAP,s.area);
  s.speed=3.85*(1+Math.min(60,s.ms)/100);s.aspd=s.sp*(1+s.as/100);
  s.red=a=>clamp(a.armor/(a.armor+G.armorHalf(Math.min(l,PT_LEVEL))),0,.78);s.redNow=s.red(s);
- s.dps=(s.dmin+s.dmax)/2*(1+(s.dmg+(s.rg===2?s.range:s.rg?s.magic:s.melee))/100)*s.aspd*(1+s.crit/100*s.critD/100);
+ s.dps=(s.dmin+s.dmax)/2*(1+(s.dmg+(s.rg===2?s.range:s.rg?s.magic:s.melee))/100)*s.aspd*(1+s.crit/100*s.critD/100)*(1+(s.off?s.pw.lefthand?1:OFFHAND:0));
  return s;}
-function newPlayer(name){const p={id:Saves.newId(),name:name||'Warden',lvl:1,xp:0,gold:60,pts:1,sk:{},bar:[null,null,null,null,null,null],eq:{},bag:Array(BAG).fill(null),stash:[Array(BAG).fill(null)],pot:{hp:5,mp:4},v:2,chap:0,zones:DIFFS.map(()=>[]),acts:DIFFS.map(d=>d.open?ACTS.length-1:0),bossDone:DIFFS.map(()=>0),diff:0,maxDiff:0,damn:1,kills:0,deaths:0,won:0,buff:0,buffR:0,seen:{},time:0};
+function newPlayer(name){const p={id:Saves.newId(),name:name||'Warden',lvl:1,xp:0,gold:60,pts:1,sk:{},bar:[null,null,null,null,null,null],eq:{},bag:Array(BAG).fill(null),stash:[Array(BAG).fill(null)],pot:{hp:5,mp:4},v:3,chap:0,zones:DIFFS.map(()=>[]),acts:DIFFS.map(d=>d.open?ACTS.length-1:0),bossDone:DIFFS.map(()=>0),diff:0,maxDiff:0,damn:1,kills:0,deaths:0,won:0,buff:0,buffR:0,seen:{},time:0};
  for(const s of SLOTS)p.eq[s]=null;const w=makeItem(1,0,null,'sword');w.name='Notched Sword';p.eq.weapon=w;p.eq.chest=makeItem(1,0,null,'cloth');return p;}

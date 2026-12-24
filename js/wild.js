@@ -12,7 +12,7 @@ Object.assign(Game,{
  wildCast(id,a,mx,my,m,r){const p=this.p,w=this.w,k=SKILLS[id],ca=Math.cos(a),sa=Math.sin(a);
   switch(id){
   case'arrow':this.arrow(a,m,{r:.36,l:.8,split:this.st.pw.split?1:0});Snd.play('shoot');return true;
-  case'volley':{const n=k.n(r);for(let i=0;i<n;i++)this.arrow(a+(i-(n-1)/2)*.12,m,{l:.62});Snd.play('shoot');Snd.play('swing');return true;}
+  case'volley':{const n=k.n(r)+(this.st.pw.fletcher?3:0);for(let i=0;i<n;i++)this.arrow(a+(i-(n-1)/2)*.12,m,{l:.62});Snd.play('shoot');Snd.play('swing');return true;}
   case'rain':{const q=this.clampTo(mx,my,9);this.mine.push({k:'rain',x:q.x,y:q.y,r:2.6*this.aoe(),t:0,l:4.2,tick:.35,m,S:Array.from({length:16},()=>{const b=rnd(TAU),d=Math.sqrt(Math.random())*2.4*this.aoe();return{x:Math.cos(b)*d,y:Math.sin(b)*d,o:Math.random()};})});Snd.play('shoot');Snd.play('swing');return true;}
   case'trap':{const q=this.landing(mx,my,6),L=this.mine.filter(o=>o.k==='trap'&&!o.shut);const two=this.st.pw.jaws,set=(x,y)=>this.mine.push({k:'trap',x,y,t:0,l:40,m});for(let i=0;i<=L.length+(two?1:0)-k.n(r)*(two?2:1);i++)L[i].t=L[i].l;if(two){const u=w.open(q.x-sa*.75,q.y+ca*.75),v=w.open(q.x+sa*.75,q.y-ca*.75);set(u.x,u.y);set(v.x,v.y);}else set(q.x,q.y);Snd.play('hit');return true;}
   case'mark':{let b=3,t=null;for(const e of this.near(mx,my,3))if(!e.d.still){const d=Math.hypot(e.x-mx,e.y-my)-(e.d.boss?1:0);if(d<b){b=d;t=e;}}if(!t){UI.warn('No enemy there');this.refund(id);return true;}

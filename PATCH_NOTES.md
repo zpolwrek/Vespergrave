@@ -2,6 +2,18 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.71 (2026-12-24)
+**The shield slot is now the off hand.** Shields work as before and are still the only choice there with armor. Five new kinds of item can go in it instead:
+- **Quivers** (with a bow or crossbow): ranged damage and attack speed.
+- **Off-hand weapons** (with a melee weapon): their damage is added to your main weapon, with critical chance.
+- **Off-hand wands** (with a staff or wand): their damage is added to your main weapon, with skill damage.
+- **Tomes** (with anything): mana and faster cooldowns.
+- **Idols** (with anything): stronger allies and life per second.
+- Quivers, off-hand weapons and off-hand wands also make Strike hit a second time for 30% damage. Beside the wrong main weapon they do nothing, and are marked in red.
+- Main weapons do 18% less damage, including those already found, so an off-hand weapon or wand makes up for it and more, while a shield means giving up some damage for safety.
+- Six new relics: Somebody Else's Knife and The Abbot's Marginalia (Act I), The Quiet Brother and Second Opinion (Act II), The Goose That Would Not Land and Small God of the Pass (Act III).
+- The five new kinds of item drop in every act, and are sold by blacksmiths and the Lampless Man.
+
 ## 0.0.70 (2026-12-24)
 - Quitting to the main menu now turns off the developer options that stay on: Travel anywhere, Remove points and Spawn items.
 
