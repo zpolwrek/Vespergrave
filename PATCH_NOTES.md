@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.78 (2026-12-24)
+
+- The pause menu is shorter. The list of controls moved to its own Help window, along with the button to change them, and the remaining buttons are stacked in one column.
+
 ## 0.0.77 (2026-12-24)
 
 - Grasping Roots, Rot Bloom and Green Mercy have new art that matches the rest of the game. Thorned roots now tear up through broken earth, mushrooms swell and split open over rotting ground, and the grove grows ferns, pale lilies, bellflowers and mossy stones.

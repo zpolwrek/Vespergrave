@@ -202,3 +202,4 @@ body[data-drag=weapon] [data-eq=weapon],body[data-drag=shield] [data-eq=shield],
 .un.free{border-color:#e0705f;background:#2c1210;color:#ffc9bd}.un.free:hover{background:#5e241d}
 #modal .slides{margin-bottom:14px}
 #modal h2+.slides{margin-top:18px}
+#modal>div:has(>.btns.col){width:min(420px,92vw)}
