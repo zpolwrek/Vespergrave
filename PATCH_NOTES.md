@@ -2,6 +2,9 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.70 (2026-12-24)
+- Quitting to the main menu now turns off the developer options that stay on: Travel anywhere, Remove points and Spawn items.
+
 ## 0.0.69 (2026-12-24)
 - Gates, doors and portals now have to be clicked. Your character walks up to the one you clicked and goes through once right beside it. Walking over or past one no longer does anything.
 - The name of a way out lights up while the cursor is on it.

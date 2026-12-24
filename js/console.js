@@ -23,9 +23,10 @@ const Dev={open:false,edits:['level','reset','unlock','offerings','event','trave
  unlock(){const p=Game.p,Z=Object.keys(ZONES).filter(z=>!ZONES[z].town&&!ZONES[z].train);p.maxDiff=DIFFS.length-1;DIFFS.forEach((d,i)=>{p.acts[i]=ACTS.length-1;p.zones[i]=[...new Set([...p.zones[i],...Z])];});return`Every difficulty up to ${DIFFS[p.maxDiff].name}, every act and every fast travel point is open. Travel from the Waystone in any town.`;},
  offerings(v){const n=v===undefined?1:Number(v);if(!Number.isInteger(n)||n<1||n>99)throw'Give a whole number from 1 to 99, for example: offerings 3';const L=Game.offers();OFFER.forEach((_,i)=>L[i]+=n);
   return`Added ${n} of each. You now have:\n${OFFER.map((o,i)=>`  ${o.n}: ${L[i]}`).join('\n')}\n`+(!Game.diff.open?'The circle only answers in Hell. Type unlock if you have not reached it, then change difficulty at the Waystone.':Game.p.gate?'The way into Perdition is already open, in the shack outside the north wall of Hollowmere.':'Take them to the ritual circle in the shack outside the north wall of Hollowmere.');},
- // lasts until the page is reloaded
+ // the options that stay on once chosen: travel, refund and spawn. All of them go off when the player leaves for the main menu
+ off(){const L=[[Game.anywhere,'travel'],[UI.free,'refund'],[Codex.spawn,'spawn']].filter(q=>q[0]).map(q=>q[1]);Game.anywhere=UI.free=Codex.spawn=false;Codex.lv=0;if(L.length)this.print(`Back to the main menu, so these are off again: ${L.join(', ')}`);},
  travel(){Game.anywhere=!Game.anywhere;return Game.anywhere?'On. The Waystone can now take you to any zone in any act, and to Perdition.':'Off. The Waystone only goes to the first and third zone of each act.';},
- // lasts until the page is reloaded. The points come off in UI.unplan
+ // the points come off in UI.unplan
  refund(){UI.free=!UI.free;return UI.free?`On. Open Skills (${Keys.label('skills')}) and right-click any skill to take back one point.`:'Off. Confirmed points stay where they are again.';},
  spawn(){Codex.spawn=!Codex.spawn;if(UI.open.codex)Codex.draw();return Codex.spawn?`On. Open the item list (${Keys.label('codex')}) and use the buttons on any item.`:'Off. The item list is back to normal.';},
  event(v){const K=Object.keys(EVENTS).filter(k=>v==='all'||EVENTS[k].cmd===v);if(!K.length)throw`There is no event called "${v}". Use one of: ${Object.values(EVENTS).map(e=>e.cmd).join(', ')}, all`;const z=Game.w.z;if(z.town||z.train||z.pit)throw'Events only happen out in the zones. Leave town first.';
