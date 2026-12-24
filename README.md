@@ -14,6 +14,8 @@ A dark gothic action RPG that runs in the browser. Open `index.html` (double-cli
 | T | Return to town |
 | Esc | Menu, sound, quit |
 
+Everything except left click, right click and Esc can be changed under **Controls**, on the title screen or in the Esc menu. These are the defaults.
+
 ## Where to change things
 | File | What is in it |
 |---|---|
@@ -23,6 +25,7 @@ A dark gothic action RPG that runs in the browser. Open `index.html` (double-cli
 | `js/game.js` | Combat, abilities, enemy AI, loot, saving |
 | `js/render.js` | Isometric drawing, lighting, effects |
 | `js/ui.js` | Input, panels, HUD, tooltips |
+| `js/keys.js` | Key bindings and their defaults |
 
 ## Re-rendering the art
 Every sprite is a 3D model rendered ahead of time by the C++ programs in `art-source/`. You only need this to change the art. It needs g++ with OpenMP, and Python with numpy, scipy and Pillow.
