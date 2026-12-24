@@ -102,6 +102,11 @@ for a,sheet,L in ((1,'props',PROPS),(2,'props2',PROPS2),(3,'props3',PROPS3)):
     act(a); fr=[];an_={}
     for n in L: f,ax,ay=load(n); an_[n if a==1 else n[2:]]=[len(fr),len(f)]; fr+=[dig(k,ax,ay) for k in f]
     pack(sheet,fr,2048,an_)
+fr=[];an_={}  # the buried city (x_) and the frozen lake (y_), each in its act's palette
+for a,L in ((2,part('x_')),(3,part('y_'))):
+    act(a)
+    for n in L: f,ax,ay=load(n); an_[n[2:]]=[len(fr),len(f)]; fr+=[dig(k,ax,ay) for k in f]
+pack('props4',fr,2048,an_)
 act(1)
 f,ax,ay=load('icons'); names=re.findall(r'"([^"]+)"',open('icons.h').read().split(';')[0]); names=''.join(names).split(); assert len(names)==len(f),(len(names),len(f))
 im=np.zeros((96*((len(f)+7)//8),768,4),np.uint8)
@@ -110,6 +115,9 @@ Image.fromarray(im).save(A+'icons.webp',quality=92); META['icons']={'n':names,'c
 for a,L in ((1,GROUNDS),(2,GROUNDS2),(3,GROUNDS3)):
   act(a)
   for n in L: Image.fromarray(quant(ground(n))).save(A+f'g_{n}.webp',lossless=True,quality=60,method=4)
+act(3)  # open water between the ice: the ice texture, drowned
+w=ground('ice'); w=np.array([17,43,62])+(cv2.GaussianBlur(np.tile(w,(3,3,1)),(0,0),3)[w.shape[0]:2*w.shape[0],w.shape[1]:2*w.shape[1]]-w.mean((0,1)))*.28
+Image.fromarray(quant(np.clip(w,0,255).astype(np.float32))).save(A+'g_water.webp',lossless=True,quality=60,method=4)
 act(1)
 # ---- FX flipbooks
 rng=np.random.default_rng(7)

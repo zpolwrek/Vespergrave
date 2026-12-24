@@ -224,19 +224,22 @@ const ZONES={
  cathedral:{act:0,name:'The Ashen Cathedral',lv:[[7,11],[22,27],[36,41],[49,53]],amb:[82,66,72],mood:'cathedral',fog:.12,kind:'cathedral',mobs:['cultist','knight','wraith','skeleton','archer'],packs:19,champ:['boss'],prev:'crypt',wx:'ash'},
  // ---- Act II
  ashkar:{act:1,name:'Ashkar',sub:'The last well in the desert',amb:[136,112,96],mood:'desert',fog:.09,town:true},
- dunes:{act:1,name:'The Scorched Reach',lv:[[9,13],[24,29],[38,43],[51,55]],amb:[146,118,94],mood:'desert',fog:.20,kind:'open',mobs:['scarab','scarab','jackal','mummy','sunpriest'],packs:19,champ:['scarab','Khepra, Eater of Caravans'],next:'valley',prev:'ashkar',wx:'sand'},
- valley:{act:1,name:'Valley of Silent Kings',lv:[[10,15],[25,30],[39,44],[52,56]],amb:[132,100,90],mood:'desert',fog:.16,kind:'open',size:68,mobs:['mummy','jackal','sunpriest','scarab'],packs:22,champ:['jackal','Inpu, Warden of the Valley'],next:'pyramid',prev:'dunes',wx:'sand'},
+ dunes:{act:1,name:'The Scorched Reach',lv:[[9,13],[24,29],[38,43],[51,55]],amb:[146,118,94],mood:'desert',fog:.20,kind:'open',mobs:['scarab','scarab','jackal','mummy','sunpriest'],packs:19,champ:['scarab','Khepra, Eater of Caravans'],next:'city',prev:'ashkar',wx:'sand'},
+ city:{act:1,name:'Nekhara, the Buried City',lv:[[10,14],[25,29],[39,43],[52,55]],amb:[128,98,92],mood:'desert',fog:.18,kind:'city',size:62,mobs:['mummy','mummy','sunpriest','scarab','jackal','wraith'],packs:21,champ:['mummy','Tamsut, Who Kept the Gate'],next:'valley',prev:'dunes',wx:'sand'},
+ valley:{act:1,name:'Valley of Silent Kings',lv:[[10,15],[25,30],[39,44],[52,56]],amb:[132,100,90],mood:'desert',fog:.16,kind:'open',size:68,mobs:['mummy','jackal','sunpriest','scarab'],packs:22,champ:['jackal','Inpu, Warden of the Valley'],next:'pyramid',prev:'city',wx:'sand'},
  pyramid:{act:1,name:'The Sunless Pyramid',lv:[[12,17],[26,31],[40,45],[53,57]],amb:[84,68,56],mood:'pyramid',fog:.08,kind:'dungeon',mobs:['mummy','mummy','sunpriest','jackal','scarab','wraith'],packs:20,champ:['pharaoh'],prev:'valley'},
  // ---- Act III
  kaldra:{act:2,name:'Kaldra Refuge',sub:'Where the road gives up',amb:[92,100,126],mood:'cold',fog:.14,town:true,wx:'snow'},
- pass:{act:2,name:'The Howling Pass',lv:[[14,19],[28,33],[42,47],[55,58]],amb:[94,104,134],mood:'cold',fog:.24,kind:'open',mobs:['frostwolf','frostwolf','revenant','yeti','witch'],packs:19,champ:['yeti','Grandfather Hunger'],next:'caverns',prev:'kaldra',wx:'snow'},
- caverns:{act:2,name:'The Glacier\u2019s Throat',lv:[[15,20],[29,34],[43,48],[56,59]],amb:[62,76,104],mood:'glacier',fog:.12,kind:'dungeon',mobs:['revenant','revenant','witch','frostwolf','yeti','wraith'],packs:20,champ:['witch','Sigrun of the Black Ice'],next:'summit',prev:'pass'},
+ pass:{act:2,name:'The Howling Pass',lv:[[14,19],[28,33],[42,47],[55,58]],amb:[94,104,134],mood:'cold',fog:.24,kind:'open',mobs:['frostwolf','frostwolf','revenant','yeti','witch'],packs:19,champ:['yeti','Grandfather Hunger'],next:'mere',prev:'kaldra',wx:'snow'},
+ mere:{act:2,name:'The Glass Mere',lv:[[15,19],[29,33],[43,47],[55,58]],amb:[84,100,132],mood:'cold',fog:.28,kind:'open',size:64,mobs:['revenant','revenant','frostwolf','witch','wraith','yeti'],packs:21,champ:['revenant','Halvard, Still at the Oar'],next:'caverns',prev:'pass',wx:'snow'},
+ caverns:{act:2,name:'The Glacier\u2019s Throat',lv:[[15,20],[29,34],[43,48],[56,59]],amb:[62,76,104],mood:'glacier',fog:.12,kind:'dungeon',mobs:['revenant','revenant','witch','frostwolf','yeti','wraith'],packs:20,champ:['witch','Sigrun of the Black Ice'],next:'summit',prev:'mere'},
  summit:{act:2,name:'Mount Vharn',lv:[[17,22],[31,35],[45,49],[58,60]],amb:[98,110,142],mood:'cold',fog:.34,kind:'summit',mobs:['revenant','frostwolf','witch','yeti'],packs:13,champ:['titan'],prev:'caverns',wx:'blizzard',abyss:'19,26,42'}};
+// xp: what a kill in this act is worth, so that all its zones together carry you to the next act's level (not used in Hell)
 // An act opens when the boss of the act before it dies, separately on each difficulty.
 const ACTS=[
  {n:'Act I',name:'The Quiet Bells',town:'town',zones:['moor','wood','crypt','cathedral'],boss:'boss',won:'Up in Hollowmere, a bell rings that nobody pulled. South, past the end of the map, something under the sand answers it.'},
- {n:'Act II',name:'The Buried Sun',town:'ashkar',zones:['dunes','valley','pyramid'],boss:'pharaoh',won:'The desert is warm again by morning. Far north, on Mount Vharn, the snow has started falling upward.'},
- {n:'Act III',name:'The Winter That Walks',town:'kaldra',zones:['pass','caverns','summit'],boss:'titan',won:'The storm stops all at once. From the summit you can see every road you walked, and lamps being lit along them.'}];
+ {n:'Act II',xp:.76,name:'The Buried Sun',town:'ashkar',zones:['dunes','city','valley','pyramid'],boss:'pharaoh',won:'The desert is warm again by morning. Far north, on Mount Vharn, the snow has started falling upward.'},
+ {n:'Act III',xp:.76,name:'The Winter That Walks',town:'kaldra',zones:['pass','mere','caverns','summit'],boss:'titan',won:'The storm stops all at once. From the summit you can see every road you walked, and lamps being lit along them.'}];
 DIFFS.forEach((d,i)=>{if(d.lv)for(const z in ZONES)if(ZONES[z].lv)ZONES[z].lv[i]=[d.lv,d.lv];});
 const ZONE_ORDER=ACTS.flatMap(a=>a.zones);
 const LAMPLESS=['Pay first. Look after. That is the whole of the trade.','Something in this sack knows your name.','No refunds. The dead are strict about it.','You again. Or me again. One of us is following the other.'];
