@@ -53,7 +53,8 @@ const Game={
  // ------------------------------------------------------------ player abilities
  aim(){const p=this.p;return Math.atan2(this.mouse.wy-p.y,this.mouse.wx-p.x);},
  canCast(id,quiet){const p=this.p,k=SKILLS[id];if(p.dead||p.whirl||p.dashing)return false;if((p.cds[id]||0)>0){return false;}if(p.mp<k.mp){if(!quiet&&this.t-(this.nm||0)>1.2){this.nm=this.t;UI.warn('Not enough mana');Snd.play('deny');}return false;}return true;},
- use(id,opt={}){const p=this.p,s=this.st;if(p.act||!this.canCast(id))return false;const k=SKILLS[id];if(!k.base&&!s.rank(id))return false;const a=opt.a??this.aim();const mx=this.mouse.wx,my=this.mouse.wy;p.path=null;p.goal=null;p.dir=dirOf(a);p.mp-=k.mp;if(k.cd)p.cds[id]=(id==='dash'?4.5-.4*s.rank('dash'):k.cd)*(1-s.cdr/100);
+ use(id,opt={}){const p=this.p,s=this.st;if(p.act||!this.canCast(id))return false;const k=SKILLS[id];if(!k.base&&!s.rank(id))return false;const a=opt.a??this.aim();const mx=this.mouse.wx,my=this.mouse.wy;p.path=null;if(!(p.goal&&p.goal.k==='mob')||id==='dash'||id==='leap')p.goal=null; // spells do not interrupt auto-attack
+  p.dir=dirOf(a);p.mp-=k.mp;if(k.cd)p.cds[id]=(id==='dash'?4.5-.4*s.rank('dash'):k.cd)*(1-s.cdr/100);
   const melee=id==='slash'?!s.rg:['cleave','leap','whirl'].includes(id);const dur=id==='slash'||id==='cleave'?.62/s.aspd:Math.max(.26,.46/Math.sqrt(s.aspd));
   if(id==='dash'){this.doSkill(id,a,mx,my);return true;}
   p.act={id,a,mx,my,t:0,dur,hit:melee?.48:.55,done:false,tgt:opt.tgt};p.an=melee?'attack':'cast';p.at=0;if(melee)Snd.play('swing');return true;},
@@ -105,15 +106,19 @@ const Game={
   if(p.act){const a=p.act;a.t+=dt;p.at=Math.min(.999,a.t/a.dur);if(!a.done&&p.at>=a.hit){a.done=true;this.doSkill(a.id,a.a,a.mx,a.my);}if(a.t>=a.dur){p.act=null;p.an='idle';p.at=0;}else return;if(p.dashing||p.whirl)return;}
   // held inputs
   if(!UI.blocking()){for(const b of UI.heldSkills()){if(b&&this.canCast(b,true)&&this.use(b))return;}}
-  if(m.l&&!m.ui){if(this.keys.Shift){this.use('slash');return;}const h=m.tgt;if(h&&h.d&&!h.dead)p.goal={k:'mob',e:h};else if(!p.goal||p.goal.k==='move'||p.goal.k==='mob'){if((p.rep=(p.rep||0)-dt)<=0){p.rep=.09;this.moveTo(m.wx,m.wy);}}}
-  const g=p.goal;if(g){if(g.k==='mob'){if(g.e.dead){p.goal=null;p.path=null;}else{const R=s.rg?7.5:1.25+g.e.r;if(dist(p,g.e)<R&&(!s.rg||w.los(p.x,p.y,g.e.x,g.e.y))){p.path=null;const again=m.l;this.use('slash',{a:Math.atan2(g.e.y-p.y,g.e.x-p.x),tgt:g.e});if(again)p.goal=g;return;}if((p.rep=(p.rep||0)-dt)<=0){p.rep=.2;p.path=w.path(p.x,p.y,g.e.x,g.e.y);}}}
+  if(m.l){if(!m.ui&&(p.rep=(p.rep||0)-dt)<=0){p.rep=.09;this.moveTo(m.wx,m.wy);}} // left held: walk, never attack
+  else if(m.r&&!(p.goal&&p.goal.k==='mob')){if(this.attackAt()==='swing')return;} // right held: keep attacking
+  const g=p.goal;if(g){if(g.k==='mob'){if(g.e.dead){p.goal=null;p.path=null;}else{const R=s.rg?7.5:1.25+g.e.r;if(dist(p,g.e)<R&&(!s.rg||w.los(p.x,p.y,g.e.x,g.e.y))){p.path=null;this.use('slash',{a:Math.atan2(g.e.y-p.y,g.e.x-p.x),tgt:g.e});p.goal=g;return;}if((p.rep=(p.rep||0)-dt)<=0){p.rep=.2;p.path=w.path(p.x,p.y,g.e.x,g.e.y);}}}
    else if(g.k!=='move'){const o=g.o,R=g.k==='npc'?1.5:g.k==='way'?1.9:1.0;if(dist(p,o)<R||(!p.path&&dist(p,o)<R+1.2)){p.path=null;p.goal=null;p.dir=dirOf(Math.atan2(o.y-p.y,o.x-p.x));this.interact(g);}else if(!p.path)p.goal=null;}}
   if(p.path&&p.path.length){let mv=s.speed*(p.slow>0?.6:1)*dt;while(mv>0&&p.path.length){const q=p.path[0],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d<.02){p.path.shift();continue;}const st=Math.min(mv,d);const ox=p.x,oy=p.y;this.shift(p2(p),dx/d*st,dy/d*st);p.dir=dirOf(Math.atan2(dy,dx));mv-=st;if(Math.hypot(p.x-ox,p.y-oy)<st*.25){p.stuck=(p.stuck||0)+1;if(p.stuck>8){p.path=null;p.stuck=0;break;}break;}else p.stuck=0;if(d<=st+.02)p.path.shift();}
    if(p.path&&!p.path.length)p.path=null;if(p.an!=='walk'){p.an='walk';p.at=0;}p.at=(p.at+dt*s.speed/3.85*1.45)%1;}
   else{if(p.goal&&p.goal.k==='move')p.goal=null;if(p.an!=='idle'){p.an='idle';p.at=0;}p.at=(p.at+dt*.45)%1;}},
  moveTo(x,y){const p=this.p,q=this.w.path(p.x,p.y,x,y);if(q){p.path=q;p.goal={k:'move'};if(!this.mark||this.t-this.mark.t>.4||Math.hypot(this.mark.x-x,this.mark.y-y)>.6)this.mark={x,y,t:this.t};}},
  interact(g){if(g.k==='drop')this.take(g.o);if(g.k==='npc')UI.openNpc(g.o);if(g.k==='way')UI.openWay();if(g.k==='chest'){const c=g.o;if(c.open)return;c.open=1;Snd.play('equip');const lv=this.w.lvl,mf=this.st.mf;for(let i=0;i<irnd(1,3);i++)this.drop({item:makeItem(lv,rollRarity(mf,.9))},c.x+.4,c.y+.4);for(let i=0;i<3;i++)this.drop({gold:Math.round(G.gold(lv)*rnd(1,2.4))},c.x+.4,c.y+.4);if(Math.random()<.6)this.drop({pot:pick(['hp','mp'])},c.x+.4,c.y+.4);}},
- click(){const m=this.mouse,h=m.tgt,p=this.p;if(p.dead)return;if(h&&h.kind)p.goal={k:h.kind,o:h.o};if(h&&h.kind){if(dist(p,h.o)>1)p.path=this.w.path(p.x,p.y,h.o.x,h.o.y);}else if(h&&h.d)p.goal={k:'mob',e:h},p.rep=0;else{p.goal=null;p.rep=.09;if(!this.keys.Shift)this.moveTo(m.wx,m.wy);}},
+ // left click: walk there, or walk over and use a person, chest, waystone or dropped item. Enemies are ignored.
+ click(){const m=this.mouse,h=m.use,p=this.p;if(p.dead)return;if(h){p.goal={k:h.kind,o:h.o};if(dist(p,h.o)>1)p.path=this.w.path(p.x,p.y,h.o.x,h.o.y);}else{p.goal=null;p.rep=.09;this.moveTo(m.wx,m.wy);}},
+ // right click: chase and auto-attack the enemy at the cursor until it dies or the player moves. With no enemy there, or with Shift, swing on the spot.
+ attackAt(){const m=this.mouse,p=this.p;if(p.dead)return;let e=m.mob&&!m.mob.dead?m.mob:null;if(!e){let b=.9;for(const q of this.ents)if(!q.dead){const d=Math.hypot(q.x-m.wx,q.y-m.wy);if(d<b){b=d;e=q;}}}if(e&&!this.keys.Shift){p.goal={k:'mob',e};p.path=null;p.rep=0;return'chase';}p.goal=null;p.path=null;return this.use('slash')?'swing':null;},
  alert(e){if(e.state==='idle'){e.state='chase';for(const o of this.ents)if(o.state==='idle'&&!o.dead&&dist(o,e)<4.2)o.state='chase';if(e.elite||e.d.boss)Snd.play(e.d.boss?'roar':'growl');}},
  updateEnemy(e,dt){const p=this.p,w=this.w,d=e.d;if(e.dead){e.dead+=dt;e.at+=dt;return;}const D=dist(e,p);if(D>24)return;
   e.hit=Math.max(0,e.hit-dt);if(e.kx||e.ky){this.shift(e,e.kx*dt,e.ky*dt);const f=Math.exp(-dt*9);e.kx*=f;e.ky*=f;if(Math.abs(e.kx)+Math.abs(e.ky)<.05)e.kx=e.ky=0;}

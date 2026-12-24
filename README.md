@@ -5,9 +5,10 @@ A dark gothic action RPG that runs in the browser. Open `index.html` (double-cli
 ## Controls
 | Input | Action |
 |---|---|
-| Left click / hold | Move, attack, talk, pick up |
-| Right click, 1-5 | Cast the bound skill at the cursor |
-| Shift + click | Attack without moving |
+| Left click / hold | Move (through enemies too), talk, pick up |
+| Right click / hold | Auto-attack an enemy until it falls; left click breaks away |
+| 1-6 | Cast the bound skill at the cursor |
+| Shift + right click | Attack without moving |
 | Q / E | Life potion / mana potion |
 | I, K, M | Inventory, skills, map |
 | T | Return to town |
