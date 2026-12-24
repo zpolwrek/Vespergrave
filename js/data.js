@@ -400,6 +400,8 @@ const DROPS={normal:.09,elite:.65,champ:2,boss:4,chest:1.3};
 // The chance that a dropped item is at least this rare, before the difficulty, gear and a tougher enemy raise it (LUCK: how many times over again).
 // bossRelic, sovereign: how often an act boss leaves a relic, and one of his own Sovereign items once the first has been had. shop: how often a vendor has a rare
 const ODDS={relic:.004,rare:.03,magic:.36,bossRelic:.35,sovereign:.2,shop:.03,shopRing:.06},LUCK={normal:0,elite:1.4,champ:3,boss:5,chest:.5};
+// what the Lampless Man asks. His items sell for about 3.4 times a plain one on average, a relic for 12, so this must stay well above 3.4
+const GAMBLE=8;
 // ---------------------------------------------------------------- the stash
 // One tab for each difficulty, in the same order: the first is free, the rest go on sale once that difficulty is open
 const STASH_COST=[0,6000,30000,80000,175000];

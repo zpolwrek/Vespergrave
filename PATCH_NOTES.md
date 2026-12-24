@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.84 (2026-12-24)
+
+- The Lampless Man asks about twice as much for his unknown items. Selling what he gives you now returns less than half of what you paid on average, so buying a full bag from him to sell it no longer makes money. A lucky relic still sells for more than it cost.
+
 ## 0.0.83 (2026-12-24)
 
 - Six new Sovereign items for the off hand, two from each act boss:
