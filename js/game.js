@@ -23,7 +23,7 @@ const Game={
  get home(){return ACTS[this.p.chap].town;},
  // a zone can be reached by Waystone once walked to; the first of an act is open as soon as the act is
  known(z){const p=this.p,a=ZONES[z].act;return a<=p.acts[p.diff]&&(ACTS[a].zones[0]===z||p.zones[p.diff].includes(z));},
- start(p){this.p=Object.assign(p,{x:0,y:0,r:.3,path:null,act:null,cds:{},hit:0,inv:0,dead:0,dir:1,an:'idle',at:0});this.recalc();if(p.hp===undefined){p.hp=this.st.maxHp;p.mp=this.st.maxMp;}p.hp=Math.max(1,p.hp);this.running=true;this.enter(this.home);UI.refresh();},
+ start(p){this.p=Object.assign(p,{x:0,y:0,r:.3,path:null,act:null,cds:{},hit:0,inv:0,dead:0,dir:1,an:'idle',at:0});this.st=null;this.recalc();if(!Number.isFinite(p.hp))p.hp=this.st.maxHp;if(!Number.isFinite(p.mp))p.mp=this.st.maxMp;p.hp=Math.max(1,p.hp);this.running=true;this.enter(this.home);UI.refresh();},
  recalc(){const o=this.st;this.st=calcStats(this.p);if(o){this.p.hp=Math.min(this.p.hp,this.st.maxHp);this.p.mp=Math.min(this.p.mp,this.st.maxMp);}},
  // zones are generated from scratch on every entry
  enter(id,from){const z=ZONES[id],p=this.p;p.chap=z.act;const lvl=z.town?1:clamp(p.lvl,...z.lv[p.diff]);for(let i=0;i<12;i++){this.w=new World(id,lvl);if(this.w.sound)break;}this.ents=[];this.projs=[];this.fx=[];this.parts=[];this.drops=[];this.texts=[];this.areas=[];this.boss=null;p.path=null;p.act=null;p.whirl=null;p.goal=null;p.dashing=null;
