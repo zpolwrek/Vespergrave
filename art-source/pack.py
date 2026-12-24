@@ -50,9 +50,10 @@ def make_lut(P):
     for i in range(0,len(L),8192): o[i:i+8192]=((L[i:i+8192,None]-C[None])**2).sum(2).argmin(1)
     return P[o].reshape(64,64,64,3)
 CHARS=['hero0','hero1','hero2','skeleton','archer','ghoul','cultist','wraith','knight','boss','hound','spider']
-PROPS='tree grave statue gallows chapel smithy inn cottage stall well bonfire brazier lamp fence post gate mausoleum sarc altar chest bones rock stump bush cart pew candles waypoint stairs column spire banner barrel wall_c wall_k'.split()
+PROPS='tree grave statue gallows chapel smithy inn cottage stall well bonfire brazier lamp fence post gate mausoleum sarc altar chest bones rock stump bush cart pew candles waypoint stairs column spire banner barrel wall_c wall_k twall ttower gatehouse'.split()
 GROUNDS=['grass','dirt','cobble','flag','marble','forest']
-PAL=build_palette(CHARS+['npc_smith','npc_apoth','npc_curio','npc_priest']+PROPS,GROUNDS); LUT=make_lut(PAL)
+# the palette is kept once made, so that adding a sprite does not recolour the rest; delete palette.png to rebuild it
+PAL=np.array(Image.open('palette.png').convert('RGB'))[6::12,6::12].reshape(256,3) if os.path.exists('palette.png') else build_palette(CHARS+['npc_smith','npc_apoth','npc_curio','npc_priest']+PROPS,GROUNDS); LUT=make_lut(PAL)
 Image.fromarray(np.repeat(np.repeat(PAL.reshape(16,16,3),12,0),12,1)).save('palette.png')
 # ---- atlases
 def pack(name, frames, W, anims=None, dirs=1):

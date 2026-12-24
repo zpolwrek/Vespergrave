@@ -127,7 +127,7 @@ const ZONES={
  cathedral:{name:'The Ashen Cathedral',lv:[[12,16],[18,20],[24,26],[29,30]],amb:[82,66,72],mood:'cathedral',fog:.12,kind:'cathedral',mobs:['cultist','knight','wraith','skeleton','archer'],packs:19,champ:['boss',ENEMY.boss.name],prev:'crypt',ash:1}};
 const ZONE_ORDER=['moor','wood','crypt','cathedral'];
 const NPCS={
- smith:{name:'Garrick Voss',role:'Blacksmith',shop:'smith',x:13.4,y:13.9,lines:['Steel does not pray. That is why I trust it.','If it is dented, I will buy it. If it is haunted, I will buy it for less.','You smell of the moor. Good. Means you came back.']},
- apoth:{name:'Ysolde Fenn',role:'Apothecary',shop:'apoth',x:21.7,y:13.6,lines:['Red for the wounds. Blue for the whispers. Do not mix them.','I brewed this batch over a widow\u2019s candle. It should hold.','The rings? Their owners stopped needing fingers.']},
- curio:{name:'The Lampless Man',role:'Curiosities',shop:'curio',x:13.2,y:20.6,lines:['Pay first. Look after. That is the whole of the trade.','Something in this sack knows your name.','No refunds. The dead are strict about it.']},
- priest:{name:'Father Corvin',role:'Confessor',shop:'priest',x:20.6,y:9.2,lines:['Kneel, and I will take back what you have learned.','Malachar was crowned in my cathedral. I held the oil.','Every bell that rings up there is a man I buried.']}};
+ smith:{name:'Garrick Voss',role:'Blacksmith',shop:'smith',x:17.2,y:26.2,lines:['Steel does not pray. That is why I trust it.','If it is dented, I will buy it. If it is haunted, I will buy it for less.','You smell of the moor. Good. Means you came back.']},
+ apoth:{name:'Ysolde Fenn',role:'Apothecary',shop:'apoth',x:30.6,y:18,lines:['Red for the wounds. Blue for the whispers. Do not mix them.','I brewed this batch over a widow\u2019s candle. It should hold.','The rings? Their owners stopped needing fingers.']},
+ curio:{name:'The Lampless Man',role:'Curiosities',shop:'curio',x:21.8,y:33,lines:['Pay first. Look after. That is the whole of the trade.','Something in this sack knows your name.','No refunds. The dead are strict about it.']},
+ priest:{name:'Father Corvin',role:'Confessor',shop:'priest',x:27.4,y:17,lines:['Kneel, and I will take back what you have learned.','Malachar was crowned in my cathedral. I held the oil.','Every bell that rings up there is a man I buried.']}};

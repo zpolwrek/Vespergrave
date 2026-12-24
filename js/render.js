@@ -20,10 +20,10 @@ const R={cv:null,vg:null,sc:null,g:null,up:null,lc:null,W:0,H:0,zoom:1,dpr:1,ls:
   this.groundFx(g,t);
   // depth-sorted world
   const L=[];const vis=(x,y,l,t_,r,b)=>!(x+r<cx||x+l>cx+vw||y+b<cy||y+t_>cy+vh);const pX=isoX(p.x,p.y),pY=isoY(p.x,p.y);
-  for(const o of w.props){const X=isoX(o.x,o.y),Y=isoY(o.x,o.y),b=o.bb||(o.bb=sprBox('props',o.i));if(!vis(X,Y,b[0],b[1],b[0]+b[2],b[1]+b[3]))continue;let a=1;if(o.k>p.x+p.y+.05){const dx=pX-X,dy=pY-Y;if(o.wall){if(Math.abs(dx)<118&&dy<20&&dy>-150)a=.34;}else if(b[3]>150&&o.n!=='gate'&&dx>b[0]+24&&dx<b[0]+b[2]*.8&&dy-90<b[1]+b[3]-30&&dy>b[1]+30&&dy<10)a=o.n==='tree'?.5:.42;}o.al=o.al===undefined?a:lerp(o.al,a,.18);L.push({k:o.k,f:0,o,X,Y});}
-  const key=e=>{let k=e.x+e.y;for(const b of w.boxes){const dx=e.x-b.x,dy=e.y-b.y;if(Math.abs(dx)>b.hx+4||Math.abs(dy)>b.hy+4)continue;const front=dx>=b.hx*.9||dy>=b.hy*.9,bk=b.k;if(front&&dx>-b.hx-.3&&dy>-b.hy-.3){if(k<=bk)k=bk+.01;}else if(!front&&k>=bk)k=bk-.01;}return k;};
+  for(const o of w.props){const X=isoX(o.x,o.y),Y=isoY(o.x,o.y),b=o.bb||(o.bb=sprBox('props',o.i));if(!vis(X,Y,b[0],b[1],b[0]+b[2],b[1]+b[3]))continue;let a=1;if(o.k>p.x+p.y+.05){const dx=pX-X,dy=pY-Y;if(o.wall){if(Math.abs(dx)<118&&dy<20&&dy>b[1]+20)a=.34;}else if(b[3]>150&&o.n!=='gate'&&dx>b[0]+24&&dx<b[0]+b[2]*.8&&dy-90<b[1]+b[3]-30&&dy>b[1]+60&&dy<10)a=o.n==='tree'?.5:.42;}o.al=o.al===undefined?a:lerp(o.al,a,.18);L.push({k:o.k,f:0,o,X,Y});}
+  const key=e=>w.depth(e);
   for(const e of G_.ents){const X=isoX(e.x,e.y),Y=isoY(e.x,e.y);if(vis(X,Y,-230,-330,230,130))L.push({k:e.dead>1?e.x+e.y-.5:key(e),f:1,o:e,X,Y});}
-  for(const n of w.npcs){const X=isoX(n.x,n.y),Y=isoY(n.x,n.y);if(vis(X,Y,-90,-150,90,60))L.push({k:n.x+n.y,f:2,o:n,X,Y});}
+  for(const n of w.npcs){const X=isoX(n.x,n.y),Y=isoY(n.x,n.y);if(vis(X,Y,-90,-150,90,60))L.push({k:key(n),f:2,o:n,X,Y});}
   for(const h of w.chests)L.push({k:h.x+h.y,f:3,o:h,X:isoX(h.x,h.y),Y:isoY(h.x,h.y)});for(const d of G_.drops)L.push({k:d.x+d.y-.3,f:4,o:d,X:isoX(d.x,d.y),Y:isoY(d.x,d.y)});for(const e of w.exits)if(e.portal)L.push({k:e.x+e.y,f:6,o:e,X:isoX(e.x,e.y),Y:isoY(e.x,e.y)});
   L.push({k:key(p),f:5,o:p,X:pX,Y:pY});L.sort((a,b)=>a.k-b.k);this.list=L;
   for(const q of L)this.item(g,q,t);

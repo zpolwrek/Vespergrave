@@ -124,8 +124,10 @@ static Surf shadeMat(int m,V p,V n){const MD&M=MATS[m];Surf s={M.c,M.spec,M.glos
  return s;}
 static V envc(V r,V up,V L){float t=dot(r,up)*.5f+.5f;V c=mix(V{.03,.028,.035},V{.46,.50,.60},sst(.42f,.95f,t));c=c+V{1.3,1.15,.95}*powf(max(dot(r,L),0.f),10)*1.2f;c=c+V{.35,.2,.1}*sst(.35f,.1f,t)*.5f;return c;}
 struct View{int w,h,ax,ay;float S;int ss;float yaw;bool ground;float expo;};
-static float shadowRay(const Scene&s,V p,V L,float maxt,float k){Lst l;cullRay(s,p,L,l,.12f,true);if(!l.n)return 1;float t=.02f,res=1;int m;for(int i=0;i<48&&t<maxt;i++){float d=mapL(l,p+L*t,m);if(d<.002f)return 0;res=min(res,k*d/t);t+=clampf(d*.9f,.015f,.4f);}return clampf(res,0,1);}
+static float shadowRay(const Scene&s,V p,V L,float maxt,float k){Lst l;cullRay(s,p,L,l,.12f,true);if(!l.n)return 1;float t=.02f,res=1;int m;for(int i=0;i<80&&t<maxt;i++){float d=mapL(l,p+L*t,m);if(d<.002f)return 0;res=min(res,k*d/t);t+=clampf(d*.9f,.015f,.4f);}return clampf(res,0,1);}
 static float aoAt(const Scene&s,V p,V n,float R){Lst l;cullPt(s,p,l,R*2);if(!l.n)return 1;float o=0,w=1;int m;for(int i=1;i<=4;i++){float h=R*i/4;float d=mapL(l,p+n*h,m);o+=max(h-d,0.f)*w/R;w*=.72f;}return clampf(1-o*.62f,0,1);}
+// when set, only hits within this distance of the origin are kept: cuts a tileable slice out of a longer piece
+static float CLIPX=0,CLIPY=0;
 static void render(const Scene&s,const View&v,unsigned char*out){
  M3 Rm=rotZ(-v.yaw);float q=.70710678f;V r=mul(Rm,V{q,-q,0}),up=mul(Rm,V{-.35355f,-.35355f,.866025f}),c=mul(Rm,V{.612372f,.612372f,.5f});
  V L=norm(c*.55f-r*.85f+V{0,0,1.7f}),L2=norm(c*-.75f+r*.75f+V{0,0,.35f}),L3=norm(c*.7f+r*.8f+V{0,0,.1f});V zup={0,0,1};
@@ -139,7 +141,8 @@ static void render(const Scene&s,const View&v,unsigned char*out){
    float tg=v.ground?o.z/c.z:1e9;
    if(l.n){float t0=1e9;for(int i=0;i<l.n;i++){if(l.q[i]->sub)continue;t0=min(t0,dot(l.q[i]->c-o,dir)-l.q[i]->br-l.q[i]->k);}t=max(0.f,t0);
     for(int i=0;i<110&&t<tmax&&t<tg+.02f;i++){float d=mapL(l,o+dir*t,m);if(d<.0022f){hit=true;break;}t+=d*.82f;}
-    if(v.ground&&hit&&t>tg)hit=false;}
+    if(v.ground&&hit&&t>tg)hit=false;
+    if(hit){V p=o+dir*t;if((CLIPX>0&&fabsf(p.x)>CLIPX)||(CLIPY>0&&fabsf(p.y)>CLIPY))hit=false;}}
    if(hit){V p=o+dir*t;Lst ln;cullPt(s,p,ln,.05f);int mm;float e=.0035f;
     auto f=[&](V x){int k;return mapL(ln,x,k);};
     V n={f(p+V{e,0,0})-f(p-V{e,0,0}),f(p+V{0,e,0})-f(p-V{0,e,0}),f(p+V{0,0,e})-f(p-V{0,0,e})};n=norm(n);
@@ -156,7 +159,7 @@ static void render(const Scene&s,const View&v,unsigned char*out){
      if(u.emis>0)col=col+u.c*u.emis*(.4f+.6f*max(dot(n,c),0.f));}
     col=col*(v.expo*(u.emis>=1?.40f:.56f));if(u.emis<.3f){float g=dot(col,V{.3,.59,.11});col=mix(V{g,g,g},col,.80f);}auto tm=[](float x){x=max(0.f,x*(2.51f*x+.03f)/(x*(2.43f*x+.59f)+.14f));return powf(min(x,1.f),1/2.2f);};
     acc=acc+V{tm(col.x),tm(col.y),tm(col.z)};al+=1;}
-   else if(v.ground){V p=o+dir*tg;float d=sqrtf(p.x*p.x+p.y*p.y);if(d<rad+zmax*1.3f){float sh=shadowRay(s,p+V{0,0,.004f},L,5.f,5);float ao=aoAt(s,p,zup,.3f);float a=1-(.52f+.48f*sh)*(.35f+.65f*ao);if(a>.015f)al+=a*.9f;}}
+   else if(v.ground){V p=o+dir*tg;float d=sqrtf(p.x*p.x+p.y*p.y);if(d<rad+zmax*1.3f){float sh=shadowRay(s,p+V{0,0,.004f},L,10.f,5);float ao=aoAt(s,p,zup,.3f);float a=1-(.52f+.48f*sh)*(.35f+.65f*ao);if(a>.015f)al+=a*.9f;}}
   }
   float N=ss*ss;unsigned char*O=out+(py*v.w+px)*4;float A=al/N;
   // acc holds colour of solid samples only; shadow samples contribute black
