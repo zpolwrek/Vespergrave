@@ -54,6 +54,7 @@ Everything except left click, right click, Esc and F1 can be changed under **Con
 | `js/codex.js` | The in-game item list, built from the item tables |
 | `js/drag.js` | Dragging items between bag, body, stash, vendors and the ground |
 | `js/wild.js` | The Wild skill tree: arrows, traps, roots and the wolf |
+| `js/hits.js` | The damage numbers in skill tooltips, from the same formula as real hits |
 | `js/pit.js` | Perdition: the offerings, the shack and its ritual circle, Ozrakh and the Infernal items |
 | `js/training.js` | The training building: the dummies, the damage meter and log, and keeping track of which skill did the damage (`Game.cause`) |
 | `js/events.js` | Random events: calling stones (Hard and up), hired blades (Merciless), corrupted enemies (Nightmare) and packs from Perdition (Hell). Their chances are in `EVENTS` |

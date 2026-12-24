@@ -2,6 +2,11 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.81 (2026-12-24)
+
+- Skill tooltips now show the damage a hit will really do, with your gear, passives and current effects counted: the normal range, the critical range and chance, and any burning or bleeding. In the skill window, the next rank shows its numbers too, and points you have not confirmed are included.
+- Tooltips of skills you have not learned now include the extra ranks your gear would give them.
+
 ## 0.0.80 (2026-12-24)
 
 - "Sound settings" in the pause menu is now "Settings". It holds the volume sliders, map opacity, the sound switch and the button to change controls.
