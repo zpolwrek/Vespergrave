@@ -12,5 +12,15 @@ const Saves={
  write(p){try{localStorage.setItem(this.pre+p.id,JSON.stringify(p));return true;}catch(e){return false;}},
  remove(id){try{localStorage.removeItem(this.pre+id);}catch(e){}},
  rename(id,name){const p=this.list().find(p=>p.id===id);if(!p)return false;p.name=name;return this.write(p);},
+ // could these skills have been learned, one point at a time, by the rules of the trees as they are now?
+ validTree(sk){const own=k=>Object.hasOwn(SKILLS,k)&&!SKILLS[k].base,L=Object.keys(sk),got=new Set(),n=TREES.map(()=>0);if(L.some(k=>!own(k)||!Number.isInteger(sk[k])||sk[k]<1||sk[k]>MAX_RANK))return false;
+  for(let more=true;more;){more=false;for(const k of L){const s=SKILLS[k];if(got.has(k)||s.req&&!got.has(s.req)||n[s.t]<ROW_REQ[s.row])continue;got.add(k);n[s.t]+=sk[k];more=true;}}return got.size===L.length;},
+ // an update can change the trees or how many points a level gives. Skills that no longer fit are all unlearned, and the points always come out
+ // at one for each level up to PT_LEVEL. Returns what was put right: 'tree', 'points' or nothing
+ mend(p){const all=Math.min(p.lvl,PT_LEVEL),sum=()=>Object.values(p.sk).reduce((a,c)=>a+c,0);let r='';if(!p.sk||typeof p.sk!=='object')p.sk={};
+  for(const k in p.sk)if(p.sk[k]===0)delete p.sk[k];
+  if(!this.validTree(p.sk)||sum()>all){p.sk={};p.buff=0;r='tree';}
+  const left=all-sum();if(p.pts!==left){p.pts=left;r=r||'points';}
+  p.bar=Array.from({length:6},(_,i)=>{const k=p.bar&&p.bar[i];return k&&p.sk[k]&&SKILLS[k].type==='A'?k:null;});return r;},
  about(p){return`Level ${p.lvl}, ${ACTS[p.chap].n}, ${DAMNED[p.diff][p.damn||1].name}`;}
 };

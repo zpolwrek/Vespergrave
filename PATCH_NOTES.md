@@ -2,6 +2,11 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.58 (2026-12-24)
+- When a character is loaded, their skills and talent points are now checked against the current skill trees. If the skills could not be learned by today's rules, or cost more points than the character's level gives, they are all unlearned and every point is returned, with a message saying so.
+- A wrong number of unspent talent points is corrected to one point per level, up to level 60. Skills are kept when they are still valid.
+- This includes characters who skipped the passives added in 0.0.56: their skills are reset the next time they are loaded.
+
 ## 0.0.57 (2026-12-24)
 **Rarer loot**
 - Magic, rare and relic items drop less often everywhere. Before bonuses, a rare or better is now about a third as likely as it was, and so is a relic.

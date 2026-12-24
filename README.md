@@ -45,7 +45,7 @@ Everything except left click, right click, Esc and F1 can be changed under **Con
 | `js/arts.js` | Skills that linger, and the dead you raise |
 | `js/render.js` | Isometric drawing, lighting, effects |
 | `js/ui.js` | Input, panels, HUD, tooltips |
-| `js/saves.js` | Characters: listing, naming and storing them |
+| `js/saves.js` | Characters: listing, naming and storing them, and resetting skills that an update has made invalid (`mend`) |
 | `js/codex.js` | The in-game item list, built from the item tables |
 | `js/drag.js` | Dragging items between bag, body, stash, vendors and the ground |
 | `js/wild.js` | The Wild skill tree: arrows, traps, roots and the wolf |
