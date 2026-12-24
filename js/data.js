@@ -165,10 +165,14 @@ const AFF={
  leech:{pre:'Thirsting',suf:'of the Leech',a:1.5,b:.07,t:v=>`${v}% of damage returned as life`,s:['weapon','ring','amulet','gloves'],f:1},
  hpRegen:{pre:'Mending',suf:'of Rest',a:.6,b:.16,t:v=>`+${v} life per second`,s:['belt','chest','amulet','ring','helm'],f:1},
  mpRegen:{pre:'Quiet',suf:'of Stillness',a:.4,b:.07,t:v=>`+${v} mana per second`,s:['helm','amulet','ring','weapon'],f:1},
+ // how big things are, not how hard they hit. Game.rch and Game.aoe apply these; SIZE_CAP is the most that gear can add up to
+ size:{pre:'Sweeping',suf:'of the Giant',a:5,b:.2,t:v=>`+${v}% size of strikes and projectiles`,s:['weapon','gloves','ring','boots']},
+ area:{pre:'Spreading',suf:'of the Flood',a:4,b:.17,t:v=>`+${v}% area of effect`,s:['weapon','helm','amulet','belt']},
  cdr:{pre:'Tireless',suf:'of the Hourglass',a:3,b:.25,t:v=>`${v}% faster cooldowns`,s:['helm','amulet','belt','shield']},
  thorns:{pre:'Barbed',suf:'of Thorns',a:3,b:1.6,t:v=>`Attackers take ${v} damage`,s:['chest','shield','helm']},
  gf:{pre:'Miser\u2019s',suf:'of Greed',a:10,b:1.2,t:v=>`+${v}% gold found`,s:['ring','amulet','belt','boots','gloves']},
  mf:{pre:'Lucky',suf:'of Omens',a:6,b:.7,t:v=>`+${v}% better chance of rare gear`,s:['ring','amulet','boots','helm']}};
+const SIZE_CAP=75;
 const RARE_A=['Dread','Raven','Grim','Blood','Bone','Gloom','Ash','Hollow','Plague','Viper','Sorrow','Storm','Carrion','Doom','Night','Wraith'];
 const RARE_B={weapon:['Bite','Song','Reaver','Fang','Edge','Wrath'],shield:['Ward','Bulwark','Aegis'],helm:['Crown','Visage','Cowl','Brow'],chest:['Shell','Shroud','Carapace','Mantle'],gloves:['Grasp','Clutch','Fist'],boots:['Tread','Stride','Track'],belt:['Coil','Girdle','Lash'],ring:['Loop','Knot','Band','Eye'],amulet:['Charm','Locket','Noose','Heart']};
 // powers a relic can carry (pw), and what the tooltip says about them
@@ -184,7 +188,9 @@ const POWERS={explode:'Slain enemies burst in black fire.',skill:'+1 to every sk
  bloodlet:'Bleeding enemies feed you: you heal for 10% of the bleeding damage you deal.',contagion:'When a bleeding enemy dies, its wounds open on everything nearby.',
  echo:'One spell in five is cast a second time, for free.',conflux:'A spell of a different element from your last one deals 35% more damage.',stars:'Fallen Star brings two lesser stars down beside it.',
  packlord:'You can keep one more of every companion you raise or call.',kinship:'While you have an ally, it takes 30% of every blow meant for you.',
- split:'Heartseeker splits in two on the first enemy it hits.',jaws:'Iron Jaws sets two traps at once, and you can keep twice as many.',spin:'Widowmaker spins for one second longer.',stride:'Gravefall, Headlong and Shade Step recover twice as fast.'};
+ split:'Heartseeker splits in two on the first enemy it hits.',jaws:'Iron Jaws sets two traps at once, and you can keep twice as many.',spin:'Widowmaker spins for one second longer.',stride:'Gravefall, Headlong and Shade Step recover twice as fast.',
+ giant:'Every third swing of Strike, Red Harvest or Open Vein reaches 60% further.',ripple:'One in four bursts from your area skills ripples outward, striking again 50% wider for 40% of the damage.',
+ swell:'Black Rain, Dead of Winter, Rot Bloom and Green Mercy spread 10% wider each second, up to 40%.'};
 // each relic drops in one act
 const RELICS=[
  {act:0,n:'Mourning Star',b:'mace',af:{dmg:1.6,critD:1.4,hp:1},pw:'explode',l:'It fell the night the last bell cracked.'},
@@ -239,7 +245,15 @@ const RELICS=[
  {act:2,n:'Trapper\u2019s Locket',b:'amulet',af:{range:1.7,crit:1.4,hp:1.3},pw:'jaws',l:'A tooth from each foot he ever freed. None of them were his.'},
  {act:2,n:'Three Candles on the Ice',b:'ring',af:{magic:1.9,mpRegen:1.6,spell:1.2},pw:'conflux',l:'One burned blue, one burned white, and one is still burning.'},
  {act:2,n:'The Long Way Down',b:'boots',af:{ms:1.7,melee:1.5,armorP:1.4},pw:'stride',l:'He jumped. The mountain got out of the way.'},
- {act:2,n:'Mother of the Pack',b:'furs',af:{ally:1.9,hp:1.6,hpRegen:1.6},pw:'kinship',l:'They bring her what they catch. They stand where she points.'}];
+ {act:2,n:'Mother of the Pack',b:'furs',af:{ally:1.9,hp:1.6,hpRegen:1.6},pw:'kinship',l:'They bring her what they catch. They stand where she points.'},
+ // for bigger strikes and wider blasts
+ {act:0,n:'The Sexton\u2019s Long Reach',b:'flail',af:{size:2,melee:1.5,hp:1.3},pw:'giant',l:'He could ring the bell from the graveyard. He could reach you from there, too.'},
+ {act:0,n:'Sermon to the Back Row',b:'staff',af:{area:2,spell:1.7,mpRegen:1.5},l:'Nobody was ever too far away to hear it.'},
+ {act:0,n:'Hands Too Large',b:'gloves',af:{size:1.9,dmg:1.5,hp:1.3},l:'They were buried separately.'},
+ {act:1,n:'The Flood That Never Came',b:'amulet',af:{area:2,spell:1.6,mp:1.4},pw:'ripple',l:'Ashkar prayed for water for nine years. Something heard, and is still on its way.'},
+ {act:1,n:'What the Horizon Keeps',b:'ring',af:{size:1.7,area:1.7,crit:1.2},l:'Hold it at arm\u2019s length. It is further than that.'},
+ {act:2,n:'A Drift, Left Alone',b:'helm',af:{area:1.9,magic:1.6,hp:1.3},pw:'swell',l:'It was a handful of snow on Monday.'},
+ {act:2,n:'The Harpooner\u2019s Promise',b:'greatbow',af:{size:2.1,range:1.6,critD:1.4},pw:'pierce',l:'One shaft each, he said. Look at the size of them.'}];
 // carried by the boss of each act and found nowhere else
 const SOVEREIGN={
  boss:[

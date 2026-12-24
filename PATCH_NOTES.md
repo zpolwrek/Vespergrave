@@ -2,6 +2,17 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.61 (2026-12-24)
+**Two new stats that make attacks bigger.** Both can roll on magic and rare items, and both are listed on the inventory screen once you have any.
+- **Size of strikes and projectiles** (weapons, gloves, rings, boots): melee swings reach further, and arrows, bolts and other projectiles are larger. Auto-attack also starts from further away.
+- **Area of effect** (weapons, helms, amulets, belts): widens the radius of blasts, storms, traps, clouds, walls and every other skill or item power that covers an area.
+- Each can reach at most 75% from gear. What you see on screen grows with what gets hit.
+
+**Seven new relics** built around them:
+- Act I: The Sexton's Long Reach (every third swing reaches 60% further), Sermon to the Back Row, and Hands Too Large.
+- Act II: The Flood That Never Came (bursts can ripple outward and strike again, 50% wider), and What the Horizon Keeps.
+- Act III: A Drift, Left Alone (lasting area skills keep spreading), and The Harpooner's Promise.
+
 ## 0.0.60 (2026-12-24)
 **Every town has a Training Building.** Walk in through the door to find straw dummies with infinite life: a large one on its own, and three small ones close together, a bit away from it, for testing skills that hit an area.
 - **Damage meter:** damage per second, largest hit and the skill behind it, total damage, most damage in one second, average hit, number of hits, critical hit rate, most targets hit at once and time in combat. Below that, every skill's share of the damage. Reset starts it over and clears any burning or bleeding left on the dummies.
