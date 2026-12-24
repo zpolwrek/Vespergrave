@@ -108,8 +108,10 @@ const Game={
  // ------------------------------------------------------------ player abilities
  aim(){const p=this.p;return Math.atan2(this.mouse.wy-p.y,this.mouse.wx-p.x);},
  canCast(id,quiet){const p=this.p,k=SKILLS[id];if(p.dead||p.whirl||p.dashing)return false;if((p.cds[id]||0)>0){return false;}if(p.mp<this.cost(id)){if(!quiet&&this.t-(this.nm||0)>1.2){this.nm=this.t;UI.warn('Not enough mana');Snd.play('deny');}return false;}return true;},
+ // how long a skill takes to recover, with everything that shortens it
+ cdOf(id){const s=this.st;return(id==='whirl'?this.spinCd():id==='dash'?4.5-.4*s.rank('dash'):SKILLS[id].cd)*(1-s.cdr/100)*(s.pw.stride&&['leap','charge','dash'].includes(id)?.5:1)*(id==='charge'||id==='axe'?1-.06*s.rank('runup'):1);},
  use(id,opt={}){const p=this.p,s=this.st;if(p.act||!this.canCast(id))return false;const k=SKILLS[id];if(!k.base&&!s.rank(id))return false;const a=opt.a??this.aim();const mx=this.mouse.wx,my=this.mouse.wy;p.path=null;if(!(p.goal&&p.goal.k==='mob')||id==='dash'||id==='leap'||id==='charge')p.goal=null; // spells do not interrupt auto-attack
-  p.dir=dirOf(a);const free=s.pw.refrain&&!k.base&&Math.random()<.2;if(free)this.text(p.x,p.y,120,'Again','#e8c9ff',1);else p.mp-=this.cost(id);if(k.cd&&!free)p.cds[id]=(id==='whirl'?this.spinCd():id==='dash'?4.5-.4*s.rank('dash'):k.cd)*(1-s.cdr/100)*(s.pw.stride&&['leap','charge','dash'].includes(id)?.5:1)*(id==='charge'||id==='axe'?1-.06*s.rank('runup'):1);
+  p.dir=dirOf(a);const free=s.pw.refrain&&!k.base&&Math.random()<.2;if(free)this.text(p.x,p.y,120,'Again','#e8c9ff',1);else p.mp-=this.cost(id);if(k.cd&&!free)p.cds[id]=this.cdOf(id);
   const melee=id==='slash'?!s.rg:['cleave','leap','whirl','rend','axe','quake'].includes(id);const dur=id==='slash'||id==='cleave'||id==='rend'?.62/s.aspd:Math.max(.26,.46/Math.sqrt(s.aspd));
   if(id==='dash'||id==='charge'){this.doSkill(id,a,mx,my);return true;}
   p.act={id,a,mx,my,t:0,dur,hit:melee?.48:.55,done:false,tgt:opt.tgt};p.an=melee?'attack':'cast';p.at=0;if(melee)Snd.play('swing');return true;},
@@ -169,7 +171,7 @@ const Game={
   if(p.dashing){const d=p.dashing;d.t+=dt;const q=Math.min(1,d.t/d.d);p.x=lerp(d.x0,d.x1,q);p.y=lerp(d.y0,d.y1,q);p.z=Math.sin(q*Math.PI)*95;p.an='attack';p.at=q*.6;if(q>=1){p.z=0;p.dashing=null;this.fx.push({t:'ring',x:p.x,y:p.y,l:.45,R:2.5*this.wide()*this.aoe(),c:'255,190,120'});this.fx.push({t:'dust',x:p.x,y:p.y,l:.8});this.areaHit(p.x,p.y,2.4*this.wide(),d.m,'phys',{stun:.8,kb:1.4});this.shake=10;Snd.play('boom');}return;}
   if(p.whirl){const h=p.whirl;h.t+=dt;h.spin=(h.spin||0)+dt*22;p.dir=((Math.floor(h.spin)%8)+8)%8;p.an='attack';p.at=.58;const a=this.aim();if(Math.hypot(m.wx-p.x,m.wy-p.y)>.4)this.shift({get x(){return p.x;},set x(v){p.x=v;},get y(){return p.y;},set y(v){p.y=v;},r:.24},Math.cos(a)*s.speed*1.05*dt,Math.sin(a)*s.speed*1.05*dt);if(h.t>h.n*.2){h.n++;this.areaHit(p.x,p.y,this.spinR(),h.m,'phys',{fix:1,swing:1,kb:.35});Snd.play('swing');this.fx.push({t:'arc',x:p.x,y:p.y,a:h.spin*.8,l:.24,a0:2.4,R:this.spinR(),c:'255,90,60',big:1});}if(h.t>=h.d){p.whirl=null;p.an='idle';
    // still held: go straight into the next spin, without a break in the turning or the blows
-   if(!UI.blocking()&&UI.heldSkills().includes('whirl')&&s.rank('whirl')&&this.canCast('whirl',true)){p.mp-=this.cost('whirl');p.cds.whirl=this.spinCd()*(1-s.cdr/100);this.doSkill('whirl',a,m.wx,m.wy);Object.assign(p.whirl,{t:h.t-h.d,spin:h.spin,n:h.n*.2>h.d+.01?1:0});p.an='attack';}}return;}
+   if(!UI.blocking()&&UI.heldSkills().includes('whirl')&&s.rank('whirl')&&this.canCast('whirl',true)){p.mp-=this.cost('whirl');p.cds.whirl=this.cdOf('whirl');this.doSkill('whirl',a,m.wx,m.wy);Object.assign(p.whirl,{t:h.t-h.d,spin:h.spin,n:h.n*.2>h.d+.01?1:0});p.an='attack';}}return;}
   if(p.act){const a=p.act;a.t+=dt;p.at=Math.min(.999,a.t/a.dur);if(!a.done&&p.at>=a.hit){a.done=true;this.doSkill(a.id,a.a,a.mx,a.my);}if(a.t>=a.dur){p.act=null;p.an='idle';p.at=0;}else return;if(p.dashing||p.whirl)return;}
   // held inputs
   if(!UI.blocking()){for(const b of UI.heldSkills()){if(b&&this.canCast(b,true)&&this.use(b))return;}}

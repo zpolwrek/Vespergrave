@@ -35,7 +35,7 @@ const SKILLS={
  spear:{t:2,row:0,col:0,name:'Ossuary Lance',icon:'sk_spear',type:'A',mp:11,cd:0,el:'grave',m:r=>1.35+.3*r,d:r=>`A lance of bone flies toward the cursor, piercing every enemy for <b>${pct(1.35+.3*r)}</b> damage.`},
  ice:{t:2,row:0,col:2,name:'Rime Shards',icon:'sk_ice',type:'A',mp:11,cd:0,el:'cold',m:r=>.62+.12*r,d:r=>`Loose <b>${3+Math.floor(r/2)}</b> shards in a fan, each for <b>${pct(.62+.12*r)}</b> cold damage. Slows.`},
  life:{t:2,row:1,col:0,name:'Stubborn Flesh',icon:'ps_life',type:'P',d:r=>`<b>+${7*r}%</b> maximum life and <b>+${(.8*r).toFixed(1)}</b> life per second.`},
- dash:{t:2,row:1,col:1,name:'Shade Step',icon:'sk_dash',type:'A',mp:9,cd:4.5,d:r=>`Vanish and reappear at the cursor. Recovers in <b>${(4.5-.4*r).toFixed(1)}</b> seconds.`},
+ dash:{t:2,row:1,col:1,name:'Shade Step',icon:'sk_dash',type:'A',mp:9,cd:4.5,d:r=>`Vanish and reappear at the cursor. Recovers <b>${(.4*r).toFixed(1)}</b> seconds faster.`},
  nova:{t:2,row:1,col:2,req:'brittle',name:'Winter\u2019s Breath',icon:'sk_nova',type:'A',mp:20,cd:6,el:'cold',m:r=>1+.24*r,d:r=>`Freeze everything around you for <b>${(1.2+.2*r).toFixed(1)}</b> seconds and deal <b>${pct(1+.24*r)}</b> cold damage.`},
  drain:{t:2,row:2,col:0,req:'spear',name:'Leech Rite',icon:'sk_drain',type:'A',mp:12,cd:1.2,el:'grave',m:r=>1.2+.26*r,d:r=>`Tear blood from enemies at the cursor for <b>${pct(1.2+.26*r)}</b> damage and heal for a third of it.`},
  speed:{t:2,row:.5,col:1,req:'burst',name:'Pallbearer\u2019s Pace',icon:'ps_speed',type:'P',d:r=>`<b>+${3*r}%</b> movement speed and <b>+${4*r}%</b> attack speed.`},

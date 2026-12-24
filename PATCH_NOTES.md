@@ -2,6 +2,13 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.85 (2026-12-24)
+
+- The cooldown shade on the skill bar always starts full. With faster cooldowns it used to start part of the way down.
+- Cooldowns are easier to see: the icon turns grey while it recovers, a bright line marks how much is left, and the slot flashes when it is ready.
+- Skills and potions show the seconds left in the middle of the icon, to a tenth of a second. "Cooldown timers" in Settings turns this off.
+- Skill tooltips show the cooldown you really have, with everything that shortens it.
+
 ## 0.0.84 (2026-12-24)
 
 - The Lampless Man asks about twice as much for his unknown items. Selling what he gives you now returns less than half of what you paid on average, so buying a full bag from him to sell it no longer makes money. A lucky relic still sells for more than it cost.
