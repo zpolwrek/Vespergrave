@@ -3,7 +3,7 @@
 A dark gothic action RPG that runs in the browser. Open `index.html` (double-click it); no install, server or internet connection needed. Progress saves automatically in that browser, with up to 12 named characters, each with their own save.
 
 ## The game
-Three acts, each with its own town, zones and boss. Killing an act's boss opens the next act; killing the last one opens the next difficulty (Normal, Hard, Merciless, Nightmare, Hell). Hell is the endgame: every act and zone is open from the start, and all monsters are level 55. Damnation, a level from 0 to 10 picked at the Waystone, makes Hell harder for more experience and slightly rarer gear (`DAMN` in `js/data.js`). Talent points stop at level 60, but levels do not: each one past it still adds life, mana, damage and armor. Zones are rebuilt every time you enter them.
+Three acts, each with its own town, zones and boss. Killing an act's boss opens the next act; killing the last one opens the next difficulty (Normal, Hard, Merciless, Nightmare, Hell). Hell is the endgame: every act and zone is open from the start, and all monsters are level 55. Damnation, a level from 1 to 10 picked at the Waystone, doubles enemy life and damage in Hell with every step, for more experience and slightly rarer gear (`DAMN` in `js/data.js`). Talent points stop at level 60, but levels do not: each one past it still adds life, mana, damage and armor. Zones are rebuilt every time you enter them.
 
 | Act | Town | Zones | Boss |
 |---|---|---|---|

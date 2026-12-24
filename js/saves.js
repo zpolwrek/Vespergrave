@@ -12,5 +12,5 @@ const Saves={
  write(p){try{localStorage.setItem(this.pre+p.id,JSON.stringify(p));return true;}catch(e){return false;}},
  remove(id){try{localStorage.removeItem(this.pre+id);}catch(e){}},
  rename(id,name){const p=this.list().find(p=>p.id===id);if(!p)return false;p.name=name;return this.write(p);},
- about(p){return`Level ${p.lvl}, ${ACTS[p.chap].n}, ${DAMNED[p.diff][p.damn||0].name}`;}
+ about(p){return`Level ${p.lvl}, ${ACTS[p.chap].n}, ${DAMNED[p.diff][p.damn||1].name}`;}
 };
