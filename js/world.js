@@ -53,23 +53,30 @@ class World{
   // graveyard
   this.patch('dirt',39.4,38.6,4.4);for(let i=0;i<15;i++)this.prop('grave',(i*5+1)%4,35.8+(i%5)*1.7,36.2+Math.floor(i/5)*1.8,{b:.2});this.prop('mausoleum',0,42.6,43,{hx:1,hy:.8,b:1,by:.8});
   for(let i=0;i<11;i++)if(i<1||i>2)this.prop('fence',i===7?2:0,34.6+i,34.6,{b:.5,by:.12});for(let i=0;i<8;i++)this.prop('fence',i===5?3:1,34.1,35.1+i,{b:.12,by:.5});
-  // the shack nobody goes near, in a clearing outside the north wall. The wall has come down between x 12 and 15, and a track runs through
-  this.yard=[13.6,6.1,4.7,3.5];this.breach=[12,15];const inYard=(x,y,m)=>((x-13.6)/(4.7+m))**2+((y-6.1)/(3.5+m))**2<1;
-  this.patch('dirt',15,5.6,2);this.pathLine('dirt',21,20.6,16,15.8,1.2,.25);this.pathLine('dirt',16,15.8,13.5,10,1.3,.2);this.pathLine('dirt',13.5,10,14.9,6,1.2,.2);
-  H('shack',0,12.2,5.2,1.45,1.25);this.light(14.1,5.2,3.4,'255,60,40',20,.7);this.light(13.5,8.6,4.2,'120,140,190',30,.1);this.shackAt={x:15.3,y:5.6};
+  // the shack nobody goes near, in a clearing well outside the north wall. The wall has come down between x 12 and 15, and a track winds through the
+  // trees to it. North of 0 is off the map until addNorth, at the end, puts in N more rows
+  const N=9;this.breach=[12,15];const track=y=>{const t=clamp((A-y)/12,0,1);return 13.5+1.4*t-1.5*Math.sin(t*Math.PI);},
+   open=(x,y,m)=>((x-13.6)/(4.7+m))**2+((y+1.9)/(3.5+m))**2<1||y>-2-m&&y<A&&Math.abs(x-track(y))<1.5+m;
+  this.patch('dirt',15,-2.4,2);this.pathLine('dirt',21,20.6,16,15.8,1.2,.25);this.pathLine('dirt',16,15.8,13.5,10,1.3,.2);for(let y=10;y>-2;y-=.7)this.patch('dirt',track(y)+rnd(-.2,.2),y,1.2*rnd(.9,1.15));
+  H('shack',0,12.2,-2.8,1.45,1.25);this.light(14.1,-2.8,3.4,'255,60,40',20,.7);this.light(13.5,8.6,4.2,'120,140,190',30,.1);this.light(track(1),1,4,'120,140,190',30,.1);this.shackAt={x:15.3,y:-2.4};
+  this.prop('lamp',0,track(4.6)+1.5,4.6,{b:.12,glow:[14,-89]});this.light(track(4.6)+1.7,4.6,4.4,'255,185,100',90);this.prop('stump',0,track(1.6)-1.4,1.6);this.prop('bones',1,track(6.4)-1.1,6.4);
   this.townWall(A,B,gx);
   this.prop('breach',0,11,A,{hx:1,hy:.3,wall:1});this.prop('breach',1,16,A,{hx:1,hy:.3,wall:1});
   for(const[v,x,y]of[[2,12.9,11.1],[3,14.9,11.3],[4,12.3,8.9],[2,15.2,8.8]])this.prop('breach',v,x,y);
   // trees: a forest pressing against the outside, a few old ones within
   const clear=(x,y,d)=>this.props.every(p=>p.n!=='tree'||Math.hypot(p.x-x,p.y-y)>d);
-  for(let i=0;i<900;i++){const x=rnd(.4,this.W-.4),y=rnd(.4,this.H-.4);if(x>A-1.5&&x<B+1.5&&y>A-1.5&&y<B+1.5||inYard(x,y,.7)||x>11&&x<16&&y>5&&y<A)continue;if(Math.abs(x-gx)<2.6&&y>B||!clear(x,y,1.35))continue;if(Math.random()<.8)this.prop('tree',irnd(0,3),x,y);else this.prop(pick(['bush','rock']),irnd(0,1),x,y);}
+  for(let i=0;i<1050;i++){const x=rnd(.4,this.W-.4),y=rnd(.4-N,this.H-.4);if(x>A-1.5&&x<B+1.5&&y>A-1.5&&y<B+1.5||open(x,y,.7))continue;if(Math.abs(x-gx)<2.6&&y>B||!clear(x,y,1.35))continue;if(Math.random()<.8)this.prop('tree',irnd(0,3),x,y);else this.prop(pick(['bush','rock']),irnd(0,1),x,y);}
   for(const[x,y]of[[11.8,17.6],[12.4,27.6],[44,22],[44.2,32.6],[12.2,37.6],[18.4,44.6],[37.2,43.6]])this.prop('tree',irnd(0,3),x,y,{b:.2});
   for(let i=0;i<40;i++){const x=rnd(A+1.5,B-1.5),y=rnd(A+1.5,B-1.5);if(this.free(x,y,.5)&&Math.hypot(x-27.6,y-27.6)>9.5&&Math.abs(x-gx)>3&&!(x<18.5&&y<19))this.prop('bush',irnd(0,1),x,y);}
-  this.exits.push({x:gx,y:B+1.7,r:1,to:'moor',label:'The Weeping Moor'},{x:14.25,y:5.25,r:.55,to:'shack',label:'The Shack'});
-  this.finishTown(A,B,gx);}
- // nobody walks outside the wall, except on the short road beyond the gate and in the yard behind a breach
- finishTown(A,B,gx){const Q=this.yard,K=this.breach,out=(X,Y)=>Q&&(((X-Q[0])/Q[2])**2+((Y-Q[1])/Q[3])**2<1||X>K[0]&&X<K[1]&&Y>Q[1]&&Y<A+.5);this.gateIn={x:gx,y:B-3};
-  for(let y=0;y<this.GH;y++)for(let x=0;x<this.GW;x++){const X=x/2+.25,Y=y/2+.25;if((X<A||X>B||Y<A||Y>B)&&!(Math.abs(X-gx)<1.1&&Y>B-.5&&Y<B+2.6)&&!out(X,Y))this.grid[y*this.GW+x]=1;}
+  this.exits.push({x:gx,y:B+1.7,r:1,to:'moor',label:'The Weeping Moor'},{x:14.25,y:-2.75,r:.55,to:'shack',label:'The Shack'});
+  this.finishTown(A,B,gx);this.addNorth(N,open,A);}
+ // n more rows at the top of a finished town: everything in it moves down by n, and ok(x,y,0) says where one can walk between the new edge and the wall at A
+ addNorth(n,ok,A){const G=this.GW,old=this.grid;this.H+=n;this.GH+=n*2;this.grid=new Uint8Array(G*this.GH).fill(1);this.grid.set(old,G*n*2);this.tile=new Uint8Array(this.W*this.H).fill(1);this.seen=new Uint8Array(this.W*this.H);
+  for(let y=0;y<(A+n)*2-1;y++)for(let x=0;x<G;x++)if(ok(x/2+.25,y/2+.25-n,0))this.grid[y*G+x]=0;
+  for(const o of[...this.props,...this.lights,...this.patches,...this.exits,...this.npcs,this.spawn,this.gateIn,this.way,this.stash,this.shackAt])o.y+=n;for(const p of this.props){p.k+=n;if(p.y<A+n-.5&&p.b)this.blk(p.x,p.y,p.b,p.by||p.b);}}
+ // nobody walks outside the wall, except on the short road beyond the gate
+ finishTown(A,B,gx){const K=this.breach;this.gateIn={x:gx,y:B-3};
+  for(let y=0;y<this.GH;y++)for(let x=0;x<this.GW;x++){const X=x/2+.25,Y=y/2+.25;if((X<A||X>B||Y<A||Y>B)&&!(Math.abs(X-gx)<1.1&&Y>B-.5&&Y<B+2.6)&&!(K&&X>K[0]&&X<K[1]&&Y<A+.5))this.grid[y*this.GW+x]=1;}
   const[sx,sy]=STASH_AT[this.id];this.stash={x:sx,y:sy};this.blk(sx,sy,.34);this.light(sx,sy,2.6,'255,190,110',40,.45);
   const L=NPCS[this.id];for(const k in L){const n=L[k],a=ATLAS.npcs.a[n.s||k];this.npcs.push({k,...n,s:a[0],c:a[1],o:Math.random()*8});this.blk(n.x,n.y,.24);}
   for(const p of this.props)if(!p.hx&&!p.way)p.k=this.depth(p);}
