@@ -22,6 +22,7 @@ Every town has a stash. Its first tab is free, and each new difficulty you unloc
 | Right click / hold | Auto-attack an enemy until it falls; left click breaks away |
 | 1-6 | Cast the bound skill at the cursor |
 | Shift + right click | Attack without moving |
+| Drag an item | Move it, wear it, store it, sell it to an open vendor, or drop it on the ground |
 | Q / E | Life potion / mana potion |
 | I, K, M | Inventory, skills, map |
 | J | Journal of quests |
@@ -45,6 +46,7 @@ Everything except left click, right click, Esc and F1 can be changed under **Con
 | `js/ui.js` | Input, panels, HUD, tooltips |
 | `js/saves.js` | Characters: listing, naming and storing them |
 | `js/codex.js` | The in-game item list, built from the item tables |
+| `js/drag.js` | Dragging items between bag, body, stash, vendors and the ground |
 | `js/quests.js` | The quests and how they work |
 | `js/console.js` | The developer console and its commands |
 | `js/keys.js` | Key bindings and their defaults |
