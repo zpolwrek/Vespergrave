@@ -108,9 +108,9 @@ for a,L in ((2,part('x_')),(3,part('y_')),(1,part('z_'))):
     act(a)
     for n in L: f,ax,ay=load(n); an_[n[2:]]=[len(fr),len(f)]; fr+=[dig(k,ax,ay) for k in f]
 pack('props4',fr,2048,an_)
-fr=[];an_={}  # what the druid grows (w_). The ground patches crumble away at the edge, faint shadows go
+fr=[];an_={}  # what the druid grows, and the signs over people with an errand (w_). The ground patches crumble away at the edge, faint shadows go
 act(1); rg_=np.random.default_rng(5)
-for n in ('w_root','w_bloom','w_sprout','w_bed'):
+for n in ('w_root','w_bloom','w_sprout','w_bed','w_mark'):
     f,ax,ay=load(n); an_[n[2:]]=[len(fr),len(f)]
     for k in f:
         k=k.copy(); k[...,3][k[...,3]<26]=0; o,x,y=dig(k,ax,ay)

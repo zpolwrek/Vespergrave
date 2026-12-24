@@ -1,4 +1,4 @@
-# Packs only the flora sheet (roots, mushrooms, grove). Run from art-source after ./world w_
+# Packs only the flora sheet (roots, mushrooms, grove, errand signs). Run from art-source after ./world w_
 import re,json
 src=open('pack.py').read(); exec(src[:src.index("for a,L in ((1,CHARS)")]); act(1)
 i=src.index("fr=[];an_={}  # what the druid grows"); j=src.index("\n",src.index("pack('flora'",i)); exec(src[i:j])

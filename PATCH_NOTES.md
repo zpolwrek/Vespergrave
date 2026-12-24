@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.79 (2026-12-24)
+
+- The quest signs over people in town are now forged metal that slowly turns, instead of plain letters. Gold still means a quest to take or hand in, and dull iron a quest you have not finished.
+
 ## 0.0.78 (2026-12-24)
 
 - The pause menu is shorter. The list of controls moved to its own Help window, along with the button to change them, and the remaining buttons are stacked in one column.

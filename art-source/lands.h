@@ -126,6 +126,15 @@ static Scene dummy(float t,float s){Scene S;for(int i=0;i<2;i++)S.box(V{0,0,.05}
  for(int k=-1;k<=1;k+=2){V e{.135,k*.052f,1.45};for(int j=-1;j<=1;j+=2)S.cap(e+V{0,-.024f,-.024f*j},e+V{0,.024f,.024f*j},.0085,.0085,BLACK);}for(int i=0;i<5;i++)S.cap(V{.132,-.05f+.025f*i,1.352},V{.132,-.05f+.025f*i,1.378},.006,.006,BLACK);S.cap(V{.135,-.06,1.365},V{.135,.06,1.365},.007,.007,BLACK);
  S.cone(V{.12,0,.90},V{.215,0,.90},.165,.160,CWHITE);S.cone(V{.12,0,.90},V{.225,0,.90},.115,.112,CRED);S.cone(V{.12,0,.90},V{.235,0,.90},.068,.066,CWHITE);S.cone(V{.12,0,.90},V{.245,0,.90},.030,.028,CRED);S.tor(V{0,0,.68},.185,.018,PARCH);
  S.xf(rotZ(PI/4),V{0,0,0},b);V p{0,0,.10};S.xf(I3,-p,q);S.xf(mmul(rotZ(-PI/4),mmul(rotY(t),rotZ(PI/4))),p,q);S.scale(s);return S;}
+// ---- the signs over people with an errand: k 0 forged "!", 1 forged "?", turned a little by a
+static Scene markS(int k,int m,float a){Scene S;V u{.7071f*cosf(a)+.7071f*sinf(a),-.7071f*cosf(a)+.7071f*sinf(a),0},n{u.y,-u.x,0};auto P=[&](float x,float z){return u*x+V{0,0,z};};
+ // the point below is a cut stud with a collar
+ S.cone(P(0,.0),P(0,.075),.004,.066,m);S.cone(P(0,.075),P(0,.15),.066,.004,m);S.ns(.004,30);
+ if(k==0){S.cone(P(0,.20),P(0,.62),.020,.088,m);S.ns(.006,26);S.cone(P(0,.62),P(0,.72),.088,.004,m);S.tor(P(0,.245),.032,.013,m);}
+ else{const int N=17;V p{};for(int i=0;i<=N;i++){float t=(float)i/N,x,z;if(t<.74f){float b=(200.f-265.f*(t/.74f))*PI/180;x=.135f*cosf(b);z=.52f+.135f*sinf(b);}else{float q=(t-.74f)/.26f;float b=-65.f*PI/180;float x0=.135f*cosf(b),z0=.52f+.135f*sinf(b);x=x0*(1-q)*(1-q);z=z0-(z0-.215f)*q;}
+   V o=P(x,z);float r=.016f+.034f*sinf(min(1.f,t*1.25f)*PI*.72f);if(t>.8f)r*=1-.45f*(t-.8f)/.2f;if(i)S.cap(p,o,r,r,m,.012);p=o;}
+  S.cone(P(-.127f,.474),P(-.075f,.425),.018,.002,m,.008);S.cone(P(.04f,.65),P(.075f,.735),.024,.002,m,.012);S.tor(P(0,.235),.034,.012,m);}
+ return S;}
 // ---- what the druid's skills grow: roots, mushrooms and a grove, each in stages, with the ground they spread over (radius 2.2)
 static void lf(Scene&S,V a,V b,float w,int m){V d=b-a;float L=len(d);S.ell(mix(a,b,.5f),V{w,w*.28f,L*.55f},m,0,frameZ(d,V{0,0,1}));}
 static void clods(Scene&S,int&sd,float r,int n,float s){for(int i=0;i<n;i++){float a=R(sd)*6.283f,d=r*(.55f+.55f*R(sd));float z=s*(.6f+.8f*R(sd));S.ell(V{cosf(a)*d,sinf(a)*d,z*.15f},V{z,z*.8f,z*.6f},SOIL,.0f,rotZ(a));S.ns(.012,14);}}
@@ -188,6 +197,7 @@ static void lands(function<void(string,int,int,int,int,vector<Scene>,bool)> one)
  one("z_shack",620,560,300,390,{shack()},true);one("z_callstone",280,400,120,320,{callstone(0),callstone(1)},true);one("z_plank",140,190,70,150,{plankw(0),plankw(1),plankw(2)},false);
  {vector<Scene> v;for(int k=0;k<4;k++)for(float u:{.30f,.55f,.80f,1.f})v.push_back(rootS(k,u));one("w_root",190,210,95,165,v,true);v.clear();for(int k=0;k<3;k++)for(int st=0;st<5;st++)v.push_back(bloomS(k,st));one("w_bloom",170,170,85,120,v,true);v.clear();for(int k=0;k<5;k++)for(float g:{.40f,.72f,1.f})v.push_back(sproutS(k,g));one("w_sprout",160,150,80,105,v,true);
   one("w_bed",640,360,320,185,{bedS(0),bedS(1),bedS(2)},false);}
+ {vector<Scene> v;for(int q=0;q<3;q++)for(int i=0;i<9;i++)v.push_back(markS(q>0,q<2?OGOLD:DSTEEL,(i-4)*.17f));for(auto&S:v)S.scale(1.25f);one("w_mark",150,160,75,120,v,false);}
  one("z_hall",800,760,390,480,{hall(0)},true);SAND=1;one("x_hallsand",800,760,390,480,{hall(1)},true);SAND=0;SNOW=1;one("y_hallsnow",800,760,390,480,{hall(2)},true);SNOW=0;
  {vector<Scene> v;for(float z:{1.f,.70f})for(int i=-3;i<=3;i++)v.push_back(dummy(i*.085f,z));one("z_dummy",260,240,120,190,v,true);}
  one("h_spike",240,260,110,195,{bspike(0),bspike(1),bspike(2)},true);one("h_skulls",220,190,105,125,{skullpile(0),skullpile(1)},true);one("h_column",320,340,120,280,{hcolumn(0),hcolumn(1)},true);one("h_idol",300,300,130,225,{idol()},true);one("h_cage",260,280,110,225,{cageP()},true);one("h_cliff",140,200,70,50,{lcliff(0),lcliff(1),lcliff(2)},false);one("h_throne",300,380,130,295,{hthrone()},true);}
