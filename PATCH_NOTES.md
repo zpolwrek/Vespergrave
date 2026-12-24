@@ -2,6 +2,12 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.63 (2026-12-24)
+- The skill window has a **Confirm** button. Points you add are only a plan until you press it: they change nothing about your character and can be taken back freely.
+- Right-click a skill, or use the minus button on it, to take back a point. **Take back all** clears everything not yet confirmed. Points you have confirmed stay where they are.
+- Taking back a point also takes back any others that depended on it, and says which.
+- Closing the window keeps the plan, with a reminder that it is not confirmed.
+
 ## 0.0.62 (2026-12-24)
 Passives now come after a skill they do something for, and are unlocked through it.
 - **Steel:** Dead Weight (stunned enemies) now follows Gravefall, which stuns. The Wide Swing takes its old place after Red Harvest.

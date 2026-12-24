@@ -29,6 +29,7 @@ Every town has a stash. Its first tab is free, and each new difficulty you unloc
 | I, K, M | Inventory, skills, map |
 | J | Journal of quests |
 | L | List of every item and where it drops |
+| Click / right-click a skill | Add a talent point, or take back one that is not confirmed yet. Points take effect when you press Confirm |
 | Alt (hold) | Show gold labels, and items hidden by the loot filter |
 | T | Return to town |
 | Esc | Menu, sound, quit |
