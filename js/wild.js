@@ -3,7 +3,7 @@
 Object.assign(ALLY,{wolf:{sheet:'frostwolf',sp:5.6,r:.42,range:1.35,atk:.72,h:96,sc:1.22,from:'wolf',tint:'#c99c6a',el:'nature'}});
 Object.assign(Game,{
  // what a passive does for a companion: the wolf follows Alpha, the dead follow Shepherd of the Dead
- kin(kind){const R=this.st.rank,w=kind==='wolf',r=R(w?'pack':'shepherd');return{dmg:1+(w?.15:.12)*r,hp:1+.15*r,mend:w?.02+.008*r:.004+.01*r};},
+ kin(kind){const R=this.st.rank,w=kind==='wolf',r=R(w?'pack':'shepherd');const b=1+this.st.ally/100;return{dmg:(1+(w?.15:.12)*r)*b,hp:(1+.15*r)*b,mend:w?.02+.008*r:.004+.01*r};},
  arrow(a,m,o={}){const p=this.p;this.shot({x:p.x+Math.cos(a)*.5,y:p.y+Math.sin(a)*.5,a,sp:16,l:.72,r:.32,m,el:'arrow',c:'235,220,170',k:'arrow',ric:1,...o});},
  // an arrow that struck home may go on to somebody else
  ricochet(q,e){if(!q.ric||Math.random()>=.1*this.st.rank('ricochet'))return;let b=5.5,t=null;for(const f of this.near(e.x,e.y,5.5))if(f!==e&&!f.ward&&!q.hits.has(f)){const d=dist(f,e);if(d<b&&this.w.los(e.x,e.y,f.x,f.y)){b=d;t=f;}}if(!t)return;
@@ -11,10 +11,10 @@ Object.assign(Game,{
  refund(id){const p=this.p;p.mp=Math.min(this.st.maxMp,p.mp+SKILLS[id].mp);p.cds[id]=0;Snd.play('deny');},
  wildCast(id,a,mx,my,m,r){const p=this.p,w=this.w,k=SKILLS[id],ca=Math.cos(a),sa=Math.sin(a);
   switch(id){
-  case'arrow':this.arrow(a,m,{r:.36,l:.8});Snd.play('shoot');return true;
+  case'arrow':this.arrow(a,m,{r:.36,l:.8,split:this.st.pw.split?1:0});Snd.play('shoot');return true;
   case'volley':{const n=k.n(r);for(let i=0;i<n;i++)this.arrow(a+(i-(n-1)/2)*.12,m,{l:.62});Snd.play('shoot');Snd.play('swing');return true;}
   case'rain':{const q=this.clampTo(mx,my,9);this.mine.push({k:'rain',x:q.x,y:q.y,r:2.6,t:0,l:4.2,tick:.35,m,S:Array.from({length:16},()=>{const b=rnd(TAU),d=Math.sqrt(Math.random())*2.4;return{x:Math.cos(b)*d,y:Math.sin(b)*d,o:Math.random()};})});Snd.play('shoot');Snd.play('swing');return true;}
-  case'trap':{const q=this.landing(mx,my,6),L=this.mine.filter(o=>o.k==='trap'&&!o.shut);if(L.length>=k.n(r))L[0].t=L[0].l;this.mine.push({k:'trap',x:q.x,y:q.y,t:0,l:40,m});Snd.play('hit');return true;}
+  case'trap':{const q=this.landing(mx,my,6),L=this.mine.filter(o=>o.k==='trap'&&!o.shut);const two=this.st.pw.jaws,set=(x,y)=>this.mine.push({k:'trap',x,y,t:0,l:40,m});for(let i=0;i<=L.length+(two?1:0)-k.n(r)*(two?2:1);i++)L[i].t=L[i].l;if(two){const u=w.open(q.x-sa*.75,q.y+ca*.75),v=w.open(q.x+sa*.75,q.y-ca*.75);set(u.x,u.y);set(v.x,v.y);}else set(q.x,q.y);Snd.play('hit');return true;}
   case'mark':{let b=3,t=null;for(const e of this.near(mx,my,3))if(!e.d.still){const d=Math.hypot(e.x-mx,e.y-my)-(e.d.boss?1:0);if(d<b){b=d;t=e;}}if(!t){UI.warn('No enemy there');this.refund(id);return true;}
    for(const e of this.ents)e.mark=0;t.mark=10;t.markA=.2+.06*r;this.alert(t);this.fx.push({t:'ring',x:t.x,y:t.y,l:.4,R:1.2,c:'255,80,60'});Snd.play('click');return true;}
   case'swarm':{const L=this.mine.filter(o=>o.k==='swarm');if(L.length)L[0].t=99;this.mine.push({k:'swarm',x:p.x+ca*.8,y:p.y+sa*.8,gx:mx,gy:my,t:0,l:7,tick:.2,m});Snd.play('buzz');return true;}
@@ -28,7 +28,7 @@ Object.assign(Game,{
  // everything the wild has left standing or running in the zone
  wildMine(o,dt,due){const p=this.p,w=this.w,s=this.st;switch(o.k){
   case'rain':if(due){o.tick=.4;for(const e of this.near(o.x,o.y,o.r))this.strike(e,o.m,'arrow',{kb:0,noproc:1,from:o});if(Math.random()<.7)Snd.play('shoot');}break;
-  case'trap':if(!o.shut&&o.t>.35&&this.near(o.x,o.y,.62).some(e=>!e.ward)){o.shut=1;o.t=0;o.l=1.6;for(const e of this.near(o.x,o.y,1.5)){this.strike(e,o.m,'phys',{kb:0,from:o,stun:1.6});if(!e.dead&&e.d.bl){e.bleed=4;e.bleedD=Math.max(e.bleedD||0,(s.dmin+s.dmax)/2*(1+s.dmg/100)*(1+s.spell/100)*o.m*.12);}}this.sparks(o.x,o.y,.4,'255,220,160',12,3);this.shake=Math.max(this.shake,5);Snd.play('crit');}break;
+  case'trap':if(!o.shut&&o.t>.35&&this.near(o.x,o.y,.62).some(e=>!e.ward)){o.shut=1;o.t=0;o.l=1.6;for(const e of this.near(o.x,o.y,1.5)){this.strike(e,o.m,'phys',{kb:0,from:o,stun:1.6,style:'range'});if(!e.dead&&e.d.bl)this.bleed(e,(s.dmin+s.dmax)/2*(1+(s.dmg+s.range)/100)*(1+s.spell/100)*o.m*.12,4);}this.sparks(o.x,o.y,.4,'255,220,160',12,3);this.shake=Math.max(this.shake,5);Snd.play('crit');}break;
   case'swarm':{let b=8,t=null;for(const e of this.near(o.x,o.y,8))if(!e.ward&&(e.state!=='idle'||dist(e,o)<3)){const d=dist(e,o)-(e.mark>0?4:0);if(d<b){b=d;t=e;}}const gx=t?t.x:o.t<1?o.gx:p.x,gy=t?t.y:o.t<1?o.gy:p.y,d=Math.hypot(gx-o.x,gy-o.y),v=Math.min(d,5.4*dt);if(d>.05){o.x+=(gx-o.x)/d*v;o.y+=(gy-o.y)/d*v;}if(due){o.tick=.4;const L=this.near(o.x,o.y,1);for(const e of L)this.strike(e,o.m,'nature',{kb:0,noproc:1,from:o});if(L.length)Snd.play('buzz');}break;}
   case'grove':if(due){o.tick=.5;if(dist(p,o)<o.r&&p.hp<s.maxHp){this.heal(s.maxHp*o.heal*.5,true);this.fx.push({t:'soul',x:p.x,y:p.y,l:.6,o:rnd(-.6,.6),c:'150,255,130'});}for(const a of this.allies)if(!a.dead&&dist(a,o)<o.r)a.hp=Math.min(a.max,a.hp+a.max*o.heal*.5);for(const e of this.near(o.x,o.y,o.r))e.slow=Math.max(e.slow,.8);}break;
   case'spores':if(due){if(!o.ripe){o.ripe=1;this.areaHit(o.x,o.y,o.r,o.m,'nature',{kb:.5});this.fx.push({t:'ring',x:o.x,y:o.y,l:.45,R:o.r,c:'170,230,90'});for(let i=0;i<26;i++){const a=rnd(TAU),d=rnd(.2,1.6);this.parts.push({x:o.x+Math.cos(a)*d,y:o.y+Math.sin(a)*d,z:rnd(10,40),vx:Math.cos(a)*rnd(1,3),vy:Math.sin(a)*rnd(1,3),vz:rnd(20,90),g:60,l:rnd(.5,1),c:'175,235,95',r:rnd(3,7),add:1});}Snd.play('pop');}else for(const e of this.near(o.x,o.y,o.r)){this.strike(e,o.pm,'nature',{kb:0,noproc:1,from:o});e.slow=Math.max(e.slow,.7);}o.tick=.5;}break;

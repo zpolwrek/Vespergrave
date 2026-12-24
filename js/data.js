@@ -42,7 +42,7 @@ const SKILLS={
  curse:{t:2,row:2,col:2,name:'Black Benediction',icon:'sk_curse',type:'A',mp:16,cd:4,el:'grave',m:r=>.25+.07*r,d:r=>`Curse the ground at the cursor. Enemies are slowed, take <b>+${20+7*r}%</b> damage and wither for 6 seconds.`},
  death:{t:2,row:3,col:1,req:'curse',name:'Reaper\u2019s Due',icon:'ps_death',type:'P',d:r=>`Each kill restores <b>${(1.2*r).toFixed(1)}%</b> of your life and mana.`},
  // ---- added later. The code for these is in arts.js
- rend:{t:0,row:0,col:1,name:'Open Vein',icon:'sk_rend',type:'A',mp:7,cd:0,m:r=>.9+.2*r,d:r=>`Slash what stands before you for <b>${pct(.9+.2*r)}</b> damage. It bleeds for <b>${pct(1.6+.4*r)}</b> more over 5 seconds.`},
+ rend:{t:0,row:0,col:1,name:'Open Vein',icon:'sk_rend',type:'A',mp:7,cd:0,m:r=>.9+.2*r,d:r=>`Slash what stands before you for <b>${pct(.9+.2*r)}</b> damage. It bleeds for <b>${pct(1.6+.4*r)}</b> more over 5 seconds, and up to three wounds add together.`},
  charge:{t:0,row:0,col:3,name:'Headlong',icon:'sk_charge',type:'A',mp:10,cd:4,m:r=>1.6+.38*r,d:r=>`Charge toward the cursor, untouchable, trampling everything in the way for <b>${pct(1.6+.38*r)}</b> damage and stunning it.`},
  axe:{t:0,row:1,col:3,req:'charge',name:'The Long Arm',icon:'sk_axe',type:'A',mp:11,cd:.6,m:r=>.95+.22*r,d:r=>`Throw a spinning axe that cuts everything it passes for <b>${pct(.95+.22*r)}</b> damage, then comes back and does it again.`},
  bulwark:{t:0,row:2,col:3,name:'Wall of Spite',icon:'sk_bulwark',type:'A',mp:16,cd:14,m:r=>.6+.2*r,d:r=>`For 6 seconds take <b>${30+6*r}%</b> less damage, and whatever hurts you takes <b>${pct(.6+.2*r)}</b> damage in return.`},
@@ -121,8 +121,14 @@ const BASES=[
  {k:'furs',act:2,slot:'chest',names:['Wolf Furs','Trapper\u2019s Furs','Bear Furs','Brute Hide','Jarl\u2019s Mantle','Mantle of the Pass'],ic:['g_furs','g_furs'],ar:1.4,look:1,w:2.4,own:{hpRegen:.9}},
  {k:'wolf',act:2,slot:'helm',names:['Wolf Hood','Snarling Hood','Dire Hood','Fenrisk Hood','Alpha\u2019s Hood','Hood of the First Wolf'],ic:['g_wolf','g_wolf'],ar:.8,w:6,own:{hp:.7}}];
 const RAR=[{n:'Common',c:'#b9b2a6',m:1,g:'185,178,166'},{n:'Magic',c:'#7d9cff',m:1.12,g:'90,120,255'},{n:'Rare',c:'#f0d264',m:1.25,g:'240,205,80'},{n:'Relic',c:'#e8803a',m:1.42,g:'255,120,40'},{n:'Sovereign',c:'#ff6f8a',m:1.6,g:'255,60,95'}];
-// affixes: value = (a + b*ilvl) * roll
+// affixes: value = (a + b*ilvl) * roll. on = which base types can roll it, where the slot alone does not decide
 const AFF={
+ // for one way of fighting: Game.styleOf says which of these a hit counts as
+ melee:{pre:'Brutal',suf:'of the Butcher',a:8,b:1.15,t:v=>`+${v}% melee damage`,s:['weapon','ring','gloves'],on:b=>!b.ranged},
+ range:{pre:'Far-Sighted',suf:'of the Hunt',a:8,b:1.15,t:v=>`+${v}% ranged damage`,s:['weapon','ring','gloves'],on:b=>b.slot!=='weapon'||b.ranged===2},
+ magic:{pre:'Occult',suf:'of the Occult',a:8,b:1.15,t:v=>`+${v}% magic damage`,s:['weapon','ring','amulet','helm'],on:b=>b.slot!=='weapon'||b.ranged===1},
+ bleed:{pre:'Jagged',suf:'of Open Wounds',a:12,b:1.4,t:v=>`+${v}% bleeding damage`,s:['weapon','amulet','gloves','belt'],on:b=>b.ranged!==1},
+ ally:{pre:'Shepherding',suf:'of the Pack',a:6,b:.7,t:v=>`+${v}% damage and life for your allies`,s:['helm','amulet','belt','chest']},
  hp:{pre:'Hale',suf:'of the Ox',a:8,b:3.4,t:v=>`+${v} life`,s:['helm','chest','belt','shield','ring','amulet','boots','gloves']},
  mp:{pre:'Seeing',suf:'of the Well',a:6,b:1.7,t:v=>`+${v} mana`,s:['helm','chest','belt','ring','amulet','weapon']},
  armorP:{pre:'Warded',suf:'of the Wall',a:6,b:.7,t:v=>`+${v}% armor`,s:['helm','chest','shield','gloves','boots','belt']},
@@ -148,7 +154,13 @@ const POWERS={explode:'Slain enemies burst in black fire.',skill:'+1 to every sk
  shatter:'Your hits chill. Chilled enemies shatter into ice shards when they die.',frostbite:'Your hits chill. Chilled enemies take 35% more damage from you.',winter:'A blizzard follows you, slowing and cutting everything it touches.',
  pierce:'Your arrows pass through everything they hit.',deadeye:'Your arrows hit harder the farther they fly, up to 40% more.',
  skewer:'Your arrows pass through everything, and hit 25% harder for each enemy they pass through.',noonfan:'Every fourth time you loose arrows, five shafts of sunlight follow them.',
- stagfall:'Critical hits with arrows freeze the enemy and burst into shards of ice.'};
+ stagfall:'Critical hits with arrows freeze the enemy and burst into shards of ice.',
+ // these change how a style or a single skill plays
+ gash:'Your melee hits open wounds that bleed for 60% of the hit over 4 seconds. Three can add together.',barbed:'Your arrows are barbed. Enemies they hit bleed for 50% of the hit over 4 seconds. Three can add together.',hemo:'Bleeding enemies take 30% more damage from your hits.',
+ bloodlet:'Bleeding enemies feed you: you heal for 10% of the bleeding damage you deal.',contagion:'When a bleeding enemy dies, its wounds open on everything nearby.',
+ echo:'One spell in five is cast a second time, for free.',conflux:'A spell of a different element from your last one deals 35% more damage.',stars:'Fallen Star brings two lesser stars down beside it.',
+ packlord:'You can keep one more of every companion you raise or call.',kinship:'While you have an ally, it takes 30% of every blow meant for you.',
+ split:'Heartseeker splits in two on the first enemy it hits.',jaws:'Iron Jaws sets two traps at once, and you can keep twice as many.',spin:'Widowmaker spins for one second longer.',stride:'Gravefall, Headlong and Shade Step recover twice as fast.'};
 // each relic drops in one act
 const RELICS=[
  {act:0,n:'Mourning Star',b:'mace',af:{dmg:1.6,critD:1.4,hp:1},pw:'explode',l:'It fell the night the last bell cracked.'},
@@ -188,7 +200,22 @@ const RELICS=[
  {act:2,n:'A Breath, Held',b:'amulet',af:{cdr:1.8,mp:1.6,spell:1.5},pw:'skill',l:'It fogs from the inside.'},
  {act:0,n:'A Long Way from Home',b:'bow',af:{dmg:1.7,crit:1.4,ms:1},pw:'pierce',l:'Cut from the last tree on his father\u2019s land.'},
  {act:1,n:'The Caravan\u2019s Last Word',b:'hornbow',af:{as:1.7,dmg:1.5,leech:1},pw:'deadeye',l:'They heard the string before they saw the dune move.'},
- {act:2,n:'Widow\u2019s Watch',b:'greatbow',af:{dmg:1.8,critD:1.6,hp:1.2},pw:'rime',l:'She kept the pass alone for six winters. Nobody told her the war was over.'}];
+ {act:2,n:'Widow\u2019s Watch',b:'greatbow',af:{dmg:1.8,critD:1.6,hp:1.2},pw:'rime',l:'She kept the pass alone for six winters. Nobody told her the war was over.'},
+ // for one way of fighting
+ {act:0,n:'The Butcher\u2019s Daughter',b:'axe',af:{melee:1.6,bleed:1.8,dmg:1.4},pw:'gash',l:'She kept his apron, and his hours.'},
+ {act:0,n:'Leechwife\u2019s Thread',b:'amulet',af:{bleed:2,hp:1.4,leech:1.2},pw:'bloodlet',l:'She sewed them shut. Never all the way.'},
+ {act:0,n:'The Shepherd\u2019s Bell',b:'helm',af:{ally:2,hp:1.4,mp:1.3},pw:'packlord',l:'They come when it rings. They do not ask who is ringing.'},
+ {act:0,n:'Both Hands Full',b:'gloves',af:{range:1.8,as:1.4,crit:1.2},pw:'split',l:'One for the deer. One for whatever was following the deer.'},
+ {act:0,n:'Ash of a Dead Star',b:'wand',af:{magic:1.8,crit:1.4,mp:1.4},pw:'stars',l:'It fell alone. It has been calling the others since.'},
+ {act:1,n:'Ninety Small Cuts',b:'khopesh',af:{as:1.6,bleed:1.9,crit:1.3},pw:'hemo',l:'The sentence was a hundred. The headsman tired.'},
+ {act:1,n:'Quiver of the Sand Sea',b:'belt',af:{range:1.9,crit:1.2,hp:1.4},pw:'barbed',l:'Cut the heads from scorpions, then the tails, then the heads from arrows.'},
+ {act:1,n:'The Unfinished Sentence',b:'sunrod',af:{magic:1.9,cdr:1.5,mp:1.3},pw:'echo',l:'The priest died mid-word. The word did not.'},
+ {act:1,n:'Dervish\u2019s Face',b:'mask',af:{melee:1.8,leech:1.2,as:1.2},pw:'spin',l:'Painted on both sides, since nobody could say which was the front.'},
+ {act:2,n:'The Red Thaw',b:'cleaver',af:{melee:1.7,bleed:1.7,hp:1.3},pw:'contagion',l:'In spring the river ran that colour for a week.'},
+ {act:2,n:'Trapper\u2019s Locket',b:'amulet',af:{range:1.7,crit:1.4,hp:1.3},pw:'jaws',l:'A tooth from each foot he ever freed. None of them were his.'},
+ {act:2,n:'Three Candles on the Ice',b:'ring',af:{magic:1.9,mpRegen:1.6,spell:1.2},pw:'conflux',l:'One burned blue, one burned white, and one is still burning.'},
+ {act:2,n:'The Long Way Down',b:'boots',af:{ms:1.7,melee:1.5,armorP:1.4},pw:'stride',l:'He jumped. The mountain got out of the way.'},
+ {act:2,n:'Mother of the Pack',b:'furs',af:{ally:1.9,hp:1.6,hpRegen:1.6},pw:'kinship',l:'They bring her what they catch. They stand where she points.'}];
 // carried by the boss of each act and found nowhere else
 const SOVEREIGN={
  boss:[
