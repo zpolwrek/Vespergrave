@@ -1,0 +1,28 @@
+'use strict';
+// Developer console, opened with F1. The game is paused while it is open.
+// To add a command, add an entry to Dev.cmds: [how it is written, what it does, function(words) returning the line to print].
+const Dev={open:false,past:[],at:0,
+ cmds:{
+  level:['level 1-60','Set your character level',a=>Dev.level(a[0])],
+  unlock:['unlock','Open every difficulty, act and fast travel point',()=>Dev.unlock()],
+  help:['help','List the commands',()=>Object.values(Dev.cmds).map(c=>`${c[0].padEnd(12)}${c[1]}`).join('\n')],
+  clear:['clear','Empty this window',()=>{$('#devlog').textContent='';return'';}]},
+ // levels carry one talent point each. Going down takes them back, and unlearns every skill if too many are already spent
+ level(v){const p=Game.p,n=Number(v);if(!v||!Number.isInteger(n)||n<1||n>MAX_LEVEL)throw`Give a whole number from 1 to ${MAX_LEVEL}, for example: level 30`;const was=p.lvl;if(n===was)return`Already level ${n}.`;
+  p.lvl=n;p.xp=0;p.pts+=n-was;let note='';if(p.pts<0){p.pts=Math.max(0,p.pts+Object.values(p.sk).reduce((a,c)=>a+c,0));p.sk={};p.bar=p.bar.map(()=>null);Game.art={};Game.allies=[];note=' Your skills were unlearned, because more points were spent than this level has.';}
+  Game.recalc();if(!p.dead){p.hp=Game.st.maxHp;p.mp=Game.st.maxMp;}return`Level ${was} to ${n}. ${p.pts} talent point${p.pts===1?'':'s'} to spend.${note}`;},
+ // bosses are not marked as beaten, so their first-kill rewards are still there to earn
+ unlock(){const p=Game.p,Z=Object.keys(ZONES).filter(z=>!ZONES[z].town);p.maxDiff=DIFFS.length-1;DIFFS.forEach((d,i)=>{p.acts[i]=ACTS.length-1;p.zones[i]=[...new Set([...p.zones[i],...Z])];});return`Every difficulty up to ${DIFFS[p.maxDiff].name}, every act and every fast travel point is open. Travel from the Waystone in any town.`;},
+ print(s,c){if(!s)return;const L=$('#devlog'),d=document.createElement('div');d.textContent=s;if(c)d.className=c;L.append(d);L.scrollTop=L.scrollHeight;},
+ run(s){s=s.trim();if(!s)return;if(this.past[this.past.length-1]!==s)this.past.push(s);this.at=this.past.length;this.print('> '+s,'in');const[w,...a]=s.toLowerCase().split(/\s+/),c=Object.hasOwn(this.cmds,w)&&this.cmds[w];
+  try{if(!c)throw`No command called "${w}". Type help for the list.`;if((w==='level'||w==='unlock')&&!Game.running)throw'Load a character first, then open the console again.';const r=c[2](a);if(Game.running&&(w==='level'||w==='unlock')){Game.save();UI.dirty=true;$('#devlv').value=Game.p.lvl;}this.print(r);}catch(e){this.print(typeof e==='string'?e:'Error: '+e.message,'bad');}},
+ show(on){this.open=on;$('#dev').hidden=!on;if(on){UI.held={};Game.keys={};Game.mouse.l=Game.mouse.r=false;Game.paused=true;$('#devlv').value=Game.p?Game.p.lvl:1;if(!$('#devlog').firstChild)this.print('Type help for the list of commands. F1 or Esc closes this window.');$('#devin').focus();}
+  else{document.activeElement?.blur?.();Game.paused=!$('#modal').hidden;}},
+ init(){const el=document.createElement('section');el.id='dev';el.hidden=true;el.setAttribute('aria-label','Developer console');
+  el.innerHTML=`<div id="devlog" role="log"></div><form><span>&gt;</span><input id="devin" aria-label="Command" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div class="row"><label>Level <input id="devlv" type="number" min="1" max="${MAX_LEVEL}"></label><button class="btn" data-d="level">Set level</button><button class="btn" data-d="unlock">Unlock everything</button></div>`;document.body.append(el);
+  const i=$('#devin');$('form',el).onsubmit=e=>{e.preventDefault();this.run(i.value);i.value='';};el.onclick=e=>{const d=e.target.closest('[data-d]')?.dataset.d;if(d)this.run(d==='level'?'level '+$('#devlv').value:d);};
+  // the capture phase, so that nothing typed here reaches the game
+  addEventListener('keydown',e=>{if(e.code==='F1'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat&&!UI.cap)this.show(!this.open);return;}if(!this.open)return;e.stopImmediatePropagation();if(e.code==='Escape'){e.preventDefault();return this.show(false);}
+   if(!el.contains(e.target))i.focus();else if(e.target.id==='devlv'&&e.key==='Enter')this.run('level '+e.target.value);else if(e.target===i&&(e.key==='ArrowUp'||e.key==='ArrowDown')&&this.past.length){e.preventDefault();this.at=clamp(this.at+(e.key==='ArrowUp'?-1:1),0,this.past.length);i.value=this.past[this.at]||'';}},true);}
+};
+Dev.init();

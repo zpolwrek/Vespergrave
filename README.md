@@ -22,8 +22,9 @@ Three acts, each with its own town, zones and boss. Killing an act's boss opens 
 | I, K, M | Inventory, skills, map |
 | T | Return to town |
 | Esc | Menu, sound, quit |
+| F1 | Developer console: `level 30`, `unlock`, `help` |
 
-Everything except left click, right click and Esc can be changed under **Controls**, on the title screen or in the Esc menu. These are the defaults.
+Everything except left click, right click, Esc and F1 can be changed under **Controls**, on the title screen or in the Esc menu. These are the defaults.
 
 ## Where to change things
 | File | What is in it |
@@ -36,6 +37,7 @@ Everything except left click, right click and Esc can be changed under **Control
 | `js/arts.js` | Skills that linger, and the dead you raise |
 | `js/render.js` | Isometric drawing, lighting, effects |
 | `js/ui.js` | Input, panels, HUD, tooltips |
+| `js/console.js` | The developer console and its commands |
 | `js/keys.js` | Key bindings and their defaults |
 
 ## Re-rendering the art
