@@ -1,0 +1,36 @@
+# Vespergrave
+
+A dark gothic action RPG that runs in the browser. Open `index.html` (double-click it); no install, server or internet connection needed. Progress saves automatically in that browser.
+
+## Controls
+| Input | Action |
+|---|---|
+| Left click / hold | Move, attack, talk, pick up |
+| Right click, 1-5 | Cast the bound skill at the cursor |
+| Shift + click | Attack without moving |
+| Q / E | Life potion / mana potion |
+| I, K, M | Inventory, skills, map |
+| T | Return to town |
+| Esc | Menu, sound, quit |
+
+## Where to change things
+| File | What is in it |
+|---|---|
+| `js/data.js` | Balance curves, skills, item types, affixes, relics, enemies, zones, vendors |
+| `js/items.js` | Item rolling, prices, player stat formulas |
+| `js/world.js` | Zone generation, the town layout, collision, pathfinding |
+| `js/game.js` | Combat, abilities, enemy AI, loot, saving |
+| `js/render.js` | Isometric drawing, lighting, effects |
+| `js/ui.js` | Input, panels, HUD, tooltips |
+
+## Re-rendering the art
+Every sprite is a 3D model rendered ahead of time by the C++ programs in `art-source/`. You only need this to change the art. It needs g++ with OpenMP, and Python with numpy, scipy and Pillow.
+
+    cd art-source && mkdir -p out
+    g++ -O3 -march=native -ffast-math -fopenmp chars.cpp -o chars && ./chars
+    g++ -O3 -march=native -ffast-math -fopenmp world.cpp -o world && ./world
+    python3 pack.py
+
+`chars.cpp` holds the characters and their animation, `world.cpp` the buildings, props and ground, `icons.h` the item and skill icons.
+
+Fonts: Cardo and Crimson Text, both under the SIL Open Font License.

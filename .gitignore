@@ -1,0 +1,13 @@
+# Art pipeline build output (regenerate with the steps in README.md)
+art-source/out/
+art-source/chars
+art-source/world
+*.exe
+__pycache__/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vespergrave</title>
+<meta name="claude:search" content="Vespergrave is a dark gothic action RPG played in the browser, in the style of classic isometric hack-and-slash games. The player clicks to move, casts abilities at the cursor, fights undead through zones that regenerate on every visit, collects randomised gear, trades with town vendors and spends talent points in a three-branch skill tree.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="vig"></div>
+<div id="hurt"></div>
+<div id="hud" hidden>
+ <div id="bossbar" hidden><b></b><div><i></i></div></div>
+ <div id="mini"><canvas width="190" height="190"></canvas><span id="zname"></span></div>
+ <div id="zone"><h2></h2><p></p></div>
+ <div id="toast"></div><div id="warn"></div>
+ <div id="target"></div>
+ <div id="bar">
+  <div class="orb" id="hp" data-tip="hp"><div class="fill"></div><span></span></div>
+  <div id="mid">
+   <div id="buffs"></div>
+   <div id="slots"></div>
+   <div id="xp" data-tip="xp"><i></i></div>
+   <div id="menu"></div>
+  </div>
+  <div class="orb mana" id="mp" data-tip="mp"><div class="fill"></div><span></span></div>
+ </div>
+</div>
+<section id="left" class="panel" hidden></section>
+<section id="right" class="panel" hidden></section>
+<section id="skills" class="panel" hidden></section>
+<canvas id="bigmap" hidden></canvas>
+<div id="modal" hidden></div>
+<div id="tip" hidden></div>
+<div id="title">
+ <div id="tcol">
+  <h1>Vespergrave</h1>
+  <p id="tsub">The bells have stopped. Something under the cathedral is counting the quiet.</p>
+  <div id="tbtn"><div id="load"><i></i></div><p id="loadt">Lighting the candles</p></div>
+ </div>
+</div>
+<script src="js/atlas.js"></script>
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/items.js"></script>
+<script src="js/world.js"></script>
+<script src="js/game.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

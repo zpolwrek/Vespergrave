@@ -1,0 +1,42 @@
+'use strict';
+const BASE=Object.fromEntries(BASES.map(b=>[b.k,b]));
+let UID=Date.now()%1e9;
+const tierOf=l=>clamp(Math.floor((l-1)/3.2),0,5);
+function rollAff(id,il,mul=1){const a=AFF[id];let v=(a.a+a.b*il)*rnd(.75,1.1)*mul;return a.f?Math.round(v*10)/10:Math.max(1,Math.round(v));}
+function weighted(list,w){let s=0;for(const x of list)s+=w(x);let r=Math.random()*s;for(const x of list){r-=w(x);if(r<=0)return x;}return list[list.length-1];}
+function rollRarity(mf=0,bonus=0){const k=(1+mf/100)*(1+bonus),r=Math.random();if(r<.012*k)return 3;if(r<.085*k)return 2;if(r<.42*Math.sqrt(k)+bonus*.2)return 1;return 0;}
+function makeItem(il,rar,slot,baseKey){
+ il=Math.max(1,Math.round(il));let rel=null;
+ if(rar===3){const c=RELICS.filter(r=>(!slot||BASE[r.b].slot===slot)&&(!baseKey||r.b===baseKey)&&(BASE[r.b].min||0)<=il);if(c.length){rel=pick(c);}else rar=2;}
+ const b=rel?BASE[rel.b]:baseKey?BASE[baseKey]:weighted(BASES.filter(b=>(!slot||b.slot===slot)&&(b.min||0)<=il),x=>x.w),t=tierOf(il),q=RAR[rar].m;
+ const it={id:++UID,b:b.k,slot:b.slot,r:rar,il,req:Math.max(1,il-2),name:b.names[t],ic:b.ic[t>=3?1:0],af:{}};
+ if(b.slot==='weapon'){const a=G.weapon(il)*b.dm*q*rnd(.93,1.08);it.dmin=Math.max(1,Math.round(a*.75));it.dmax=Math.max(2,Math.round(a*1.25));it.sp=b.sp;if(b.ranged)it.rg=1;}
+ if(b.ar)it.ar=Math.max(1,Math.round(G.armor(il)*b.ar*q*rnd(.92,1.1)));
+ if(b.look!==undefined)it.look=b.look;
+ if(b.imp)for(const k in b.imp)it.af[k]=(it.af[k]||0)+b.imp[k];
+ if(rel){it.name=rel.n;it.lore=rel.l;if(rel.pw){it.pw=rel.pw;it.pt=rel.pt;}for(const k in rel.af)it.af[k]=Math.round(((it.af[k]||0)+rollAff(k,il,rel.af[k]))*10)/10;return it;}
+ let n=rar===0?0:rar===1?irnd(1,2):irnd(3,4);
+ if(rar===0&&(b.slot==='ring'||b.slot==='amulet')){rar=it.r=1;n=1;}
+ const pool=Object.keys(AFF).filter(k=>AFF[k].s.includes(b.slot)),got=[];
+ while(n-->0&&pool.length){const k=pool.splice(irnd(0,pool.length-1),1)[0];got.push(k);it.af[k]=Math.round(((it.af[k]||0)+rollAff(k,il))*10)/10;}
+ if(rar===1)it.name=(got[1]?AFF[got[1]].pre+' ':'')+it.name+' '+AFF[got[0]].suf;
+ if(rar===2)it.name=pick(RARE_A)+' '+pick(RARE_B[b.slot]);
+ it.type=b.names[t];return it;}
+function itemValue(it){return Math.max(1,Math.round((6+it.il*4.2)*[1,2.2,5,12][it.r]*(it.slot==='weapon'||it.slot==='chest'?1.35:1)));}
+const buyPrice=it=>itemValue(it)*4;
+function itemScore(it){if(!it)return 0;let s=(it.dmin?(it.dmin+it.dmax)/2*it.sp*5:0)+(it.ar||0)*2;for(const k in it.af)s+=it.af[k]/(AFF[k].a+AFF[k].b*it.il)*8*Math.pow(1.1,it.il);return s;}
+// ---------------------------------------------------------------- derived player stats
+function calcStats(p){
+ const s={hp:0,mp:0,armorP:0,dmg:0,spell:0,crit:5,critD:50,as:0,ms:0,leech:0,hpRegen:.8,mpRegen:2.2,cdr:0,thorns:0,gf:0,mf:0,ar:0,dmin:2,dmax:4,sp:1.2,rg:0,pw:{},look:0};
+ for(const k of SLOTS){const it=p.eq[k];if(!it)continue;for(const a in it.af)s[a]+=it.af[a];if(it.ar)s.ar+=it.ar;if(it.dmin){s.dmin=it.dmin;s.dmax=it.dmax;s.sp=it.sp;s.rg=it.rg||0;}if(it.look!==undefined)s.look=it.look;if(it.pw)s.pw[it.pw]=(s.pw[it.pw]||0)+1;}
+ const plus=s.pw.skill||0,R=k=>{const r=p.sk[k]||0;return r?r+plus:0;};s.rank=R;
+ s.dmg+=6*R('might');s.crit+=3*R('crit');s.critD+=12*R('crit');s.leech+=1.2*R('blood');s.as+=4*R('speed');s.ms+=3*R('speed');s.hpRegen+=.8*R('life');s.mpRegen+=.7*R('mind');s.armorP+=12*R('armor');
+ const l=p.lvl;s.dmin+=l*.7;s.dmax+=l*.9;s.maxHp=Math.round((92+13*l+1.15*l*l*.35+s.hp)*(1+.07*R('life')));s.maxMp=Math.round((58+5*l+s.mp)*(1+.09*R('mind')));
+ if(p.buff>0){s.dmg+=14+6*p.buffR;s.armorP+=20+8*p.buffR;}
+ s.armor=Math.round((s.ar+l*2)*(1+s.armorP/100));s.crit=Math.min(75,s.crit);s.cdr=Math.min(50,s.cdr);s.leech=Math.min(15,s.leech);
+ s.speed=3.85*(1+Math.min(60,s.ms)/100);s.aspd=s.sp*(1+s.as/100);
+ s.red=a=>clamp(a.armor/(a.armor+62*Math.pow(1.112,l)+20),0,.78);s.redNow=s.red(s);
+ s.dps=(s.dmin+s.dmax)/2*(1+s.dmg/100)*s.aspd*(1+s.crit/100*s.critD/100);
+ return s;}
+function newPlayer(name){const p={name:name||'Warden',lvl:1,xp:0,gold:60,pts:1,sk:{},bar:[null,null,null,null,null,null],eq:{},bag:Array(BAG).fill(null),pot:{hp:5,mp:4},zones:['moor'],torment:0,kills:0,deaths:0,won:0,buff:0,buffR:0,seen:{},time:0};
+ for(const s of SLOTS)p.eq[s]=null;const w=makeItem(1,0,null,'sword');w.name='Notched Sword';p.eq.weapon=w;p.eq.chest=makeItem(1,0,null,'cloth');return p;}
