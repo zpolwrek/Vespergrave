@@ -51,7 +51,7 @@ def make_lut(P):
     return P[o].reshape(64,64,64,3)
 import glob
 CHARS=['hero0','hero1','hero2','skeleton','archer','ghoul','cultist','wraith','knight','boss','hound','spider']
-CHARS2=['mummy','jackal','sunpriest','scarab','pharaoh']; CHARS3=['frostwolf','yeti','revenant','witch','titan']; CHARS4=['ozrakh','fiend','imp','hellhound']
+CHARS2=['mummy','jackal','sunpriest','scarab','pharaoh']; CHARS3=['frostwolf','yeti','revenant','witch','titan']; CHARS5=['assassin','merc']; CHARS4=['ozrakh','fiend','imp','hellhound']
 BIG={'boss':3072,'pharaoh':3072,'titan':4096,'ozrakh':4096}
 PROPS='tree grave statue gallows chapel smithy inn cottage stall well bonfire brazier lamp fence post gate mausoleum sarc altar chest bones rock stump bush cart pew candles waypoint stairs column spire banner barrel wall_c wall_k twall ttower gatehouse'.split()
 part=lambda p: sorted(os.path.basename(f)[:-4] for f in glob.glob(f'out/{p}*.bin'))
@@ -92,7 +92,7 @@ def an(l,d):
     o={};s=0
     for n,c in l:o[n]=[s,c];s+=c*d
     return o
-for a,L in ((1,CHARS),(2,CHARS2),(3,CHARS3),(4,CHARS4)):
+for a,L in ((1,CHARS),(2,CHARS2),(3,CHARS3),(4,CHARS4),(1,CHARS5)):
     act(a)
     for n in L: f,ax,ay=load(n); pack(n,[dig(k,ax,ay) for k in f],BIG.get(n,2048),an(PA if n[:4]=='hero' else EA,8),8)
 fr=[];an_={}

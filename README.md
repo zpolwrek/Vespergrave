@@ -29,7 +29,7 @@ Every town has a stash. Its first tab is free, and each new difficulty you unloc
 | L | List of every item and where it drops |
 | T | Return to town |
 | Esc | Menu, sound, quit |
-| F1 | Developer console: `level 30`, `reset skills`, `unlock`, `offerings`, `help` |
+| F1 | Developer console: `level 30`, `reset skills`, `unlock`, `offerings`, `event all`, `help` |
 
 Everything except left click, right click, Esc and F1 can be changed under **Controls**, on the title screen or in the Esc menu. These are the defaults.
 
@@ -49,6 +49,7 @@ Everything except left click, right click, Esc and F1 can be changed under **Con
 | `js/drag.js` | Dragging items between bag, body, stash, vendors and the ground |
 | `js/wild.js` | The Wild skill tree: arrows, traps, roots and the wolf |
 | `js/pit.js` | Perdition: the offerings, the shack and its ritual circle, Ozrakh and the Infernal items |
+| `js/events.js` | Random events: calling stones (Hard and up), hired blades (Merciless), corrupted enemies (Nightmare) and packs from Perdition (Hell). Their chances are in `EVENTS` |
 | `js/quests.js` | The quests and how they work |
 | `js/console.js` | The developer console and its commands |
 | `js/keys.js` | Key bindings and their defaults |

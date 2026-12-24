@@ -74,6 +74,14 @@ static Scene breach(int k){Scene S;int sd=k*37+11;auto stone=[&](V p,float s,int
  }else{int n=k==2?9:k==3?6:12;float r=k==4?.62f:.40f;for(int i=0;i<n;i++){float a=R(sd)*6.28f,q=r*sqrtf(R(sd));stone(V{cosf(a)*q,sinf(a)*q,(1-q/r)*.12f},.06f+.10f*R(sd),i%3==0?DSTONE:i%3==1?STONE:BRICK);}
   if(k==3){S.box(V{0,0,.16},V{.27,.20,.15},BRICK,.02,mmul(rotZ(.5),rotX(.35)));S.box(V{.02,.13,.27},V{.29,.21,.03},DSTONE,.012,mmul(rotZ(.5),rotX(.35)));}}
  return S;}
+// the calling stone: a black pillar with something written on it. k 0 is awake, 1 has been answered
+static Scene callstone(int k){Scene S;int sd=71;S.box(V{0,0,.06},V{.52,.52,.08},DSTONE,.03,rotZ(.12));S.ns(.02,8);S.box(V{0,0,.17},V{.38,.38,.07},DSTONE,.02,rotZ(.12));S.ns(.015,9);
+ for(int i=0;i<5;i++){float z=.24f+i*.42f,w=.235f-.024f*i;S.box(V{(R(sd)-.5f)*.03f,(R(sd)-.5f)*.03f,z+.21f},V{w,w,.215},BASALT,.03,rotZ(.12f+(i-2)*.05f));S.ns(.022,7);}
+ for(int j=-1;j<=1;j+=2)S.cone(V{j*.09f,-j*.09f,2.30},V{j*.20f,-j*.20f,2.74},.085,.004,BASALT,.02);S.cone(V{0,0,2.28},V{.02,.02,2.58},.10,.01,BASALT,.02);
+ int g=k?BLACK:E_RED;for(int i=0;i<4;i++){float z=.52f+i*.42f,w=.250f-.024f*i;for(int f=0;f<2;f++){auto P=[&](float a,float dz){return f?V{a,w,z+dz}:V{w,-a,z+dz};};V b=f?V{.012,.018,.12}:V{.018,.012,.12};S.box(P(0,0),b,g,.003,rotZ(.12f+(i-2)*.05f));float t=(i&1)?.06f:-.05f;S.cap(P(-.075,t),P(.075,t+((i+f)&1?.05f:-.05f)),.013,.013,g);if(i%3==0)S.cap(P(-.06,-t),P(.06,-t),.011,.011,g);}}
+ // a chain round it, and what earlier callers left
+ for(int i=0;i<22;i++){float a=i*2*PI/22;S.tor(V{cosf(a)*.33f,sinf(a)*.33f,1.02f+.05f*sinf(a*3)},.036,.011,RUST,mmul(rotZ(a),rotX(i&1?PI/2:0)));}
+ skull(S,V{.44,.20,.30},1.5,.5);skull(S,V{.12,.46,.29},1.4,1.2);skull(S,V{.50,-.16,.12},1.3,-.2);for(int i=0;i<4;i++){float a=.2f+i*.42f;V c=V{cosf(a)*.62f,sinf(a)*.62f,.02};S.cone(c,c+V{0,0,.10f+.03f*(i&1)},.030,.026,BONE);if(!k)S.ell(c+V{0,0,.16f+.03f*(i&1)},V{.016,.016,.035},E_FIRE);}return S;}
 // a hut nobody has mended: leaning boards, a hole in the roof, a door on one hinge. The door faces +x
 static Scene shack(){Scene S;int sd=23;float hx=1.45f,hy=1.25f,h=1.75f;S.box(V{0,0,h*.5f},V{hx-.08f,hy-.08f,h*.5f},BLACK,.01);S.box(V{0,0,.07},V{hx+.10f,hy+.10f,.10},DSTONE,.03);S.ns(.02,8);
  for(int i=0;i<13;i++){float x=-hx+.11f+i*(2*hx-.22f)/12,g=R(sd)*.16f;if(i==8)continue;S.box(V{x,hy,h*.5f-g*.5f},V{.098,.035,h*.5f-g*.5f},i%3?DWOOD:WOOD,.006,rotY((R(sd)-.5f)*.07f));}
@@ -108,5 +116,5 @@ static void lands(function<void(string,int,int,int,int,vector<Scene>,bool)> one)
  one("y_ship",760,620,360,430,{ship()},true);one("y_ridge",240,190,115,125,{ridge(0),ridge(1),ridge(2)},true);SNOW=0;
  SAND=1;one("x_ruin",760,560,360,370,{ruinH(0),ruinH(1)},true);one("x_arch",560,520,250,370,{cityArch(0),cityArch(1)},true);one("x_head",400,320,165,215,{kingHead()},true);SAND=0;
  one("z_breach",420,400,210,300,{breach(0),breach(1),breach(2),breach(3),breach(4)},true);
- one("z_shack",620,560,300,390,{shack()},true);one("z_plank",140,190,70,150,{plankw(0),plankw(1),plankw(2)},false);
+ one("z_shack",620,560,300,390,{shack()},true);one("z_callstone",280,400,120,320,{callstone(0),callstone(1)},true);one("z_plank",140,190,70,150,{plankw(0),plankw(1),plankw(2)},false);
  one("h_spike",240,260,110,195,{bspike(0),bspike(1),bspike(2)},true);one("h_skulls",220,190,105,125,{skullpile(0),skullpile(1)},true);one("h_column",320,340,120,280,{hcolumn(0),hcolumn(1)},true);one("h_idol",300,300,130,225,{idol()},true);one("h_cage",260,280,110,225,{cageP()},true);one("h_cliff",140,200,70,50,{lcliff(0),lcliff(1),lcliff(2)},false);one("h_throne",300,380,130,295,{hthrone()},true);}
