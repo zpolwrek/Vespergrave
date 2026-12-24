@@ -2,6 +2,9 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.64 (2026-12-24)
+- Developer console: added `refund` and a **Remove points** button. While it is on, right-clicking a skill, or using its minus button, takes back one confirmed point at once. Skills that needed that point are unlearned too, and their points returned.
+
 ## 0.0.63 (2026-12-24)
 - The skill window has a **Confirm** button. Points you add are only a plan until you press it: they change nothing about your character and can be taken back freely.
 - Right-click a skill, or use the minus button on it, to take back a point. **Take back all** clears everything not yet confirmed. Points you have confirmed stay where they are.
