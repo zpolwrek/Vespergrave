@@ -2,6 +2,14 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.47 (2026-12-24)
+- Zones no longer reset each time you enter them. Dead enemies, opened chests, explored map and items on the ground stay as you left them until you change difficulty, reset zones or restart the game.
+- If you leave during a fight with an act boss, he is back to full life when you return.
+- Changing difficulty now warns you first that every zone will be reset. Changing the Damnation level does the same if you have visited any zones.
+- Added a Reset zones button to the Waystone.
+- The Waystone now shows whether each act's boss has been killed on the current difficulty, and whether he is still dead.
+- Quests to kill something that is already dead now tell you to reset zones first.
+
 ## 0.0.46 (2026-12-24)
 - Removed the dirt track and the lights leading to the shack outside Hollowmere. The way through the wall and the trees is still open.
 

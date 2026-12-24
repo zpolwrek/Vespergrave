@@ -28,7 +28,7 @@ const Quests={
  foe(q){const c=ZONES[q.zone].champ;return(c[1]||ENEMY[c[0]].name).split(',')[0];},
  level(q){return ZONES[q.zone].lv[Game.p.diff][1];},
  pay(q){const l=this.level(q);return{xp:Math.round(G.xpNeed(Math.min(l,PT_LEVEL-1))*q.xp),gold:Math.round(G.gold(l)*q.gold/10)*10};},
- goal(q){const Z=ZONES[q.zone].name,n=this.book()[q.id]?.n||0;return q.type==='collect'?`${q.item}: ${n} of ${q.need}, from enemies in ${Z}`:q.type==='find'?`Find the ${q.item} in ${Z}`:`Kill ${this.foe(q)} in ${Z}`;},
+ goal(q){const Z=ZONES[q.zone].name,n=this.book()[q.id]?.n||0;return q.type==='collect'?`${q.item}: ${n} of ${q.need}, from enemies in ${Z}`:q.type==='find'?`Find the ${q.item} in ${Z}`:`Kill ${this.foe(q)} in ${Z}${this.at(q)<2&&Game.fallen(q)?'. Already dead there: reset zones at a Waystone first':''}`;},
  brief(q){const s=this.at(q),n=this.book()[q.id]?.n||0;return s===2?`Return to ${this.giver(q).name}`:q.type==='collect'?`${q.item} ${n}/${q.need}, ${ZONES[q.zone].name}`:q.type==='find'?`Find the ${q.item}, ${ZONES[q.zone].name}`:`Kill ${this.foe(q)}, ${ZONES[q.zone].name}`;},
  spoils(q){const r=this.pay(q),L=[`${r.gold.toLocaleString()} gold`];if(Game.p.lvl<MAX_LEVEL)L.unshift(`${r.xp.toLocaleString()} experience`);if(q.gift)L.push(q.gift===3?'a relic':'a rare item');return L.join(', ');},
  bonus(q){return q.type==='hunt'?`${this.foe(q)} will drop a relic.`:q.type==='boss'?`${this.foe(q)} will drop a Sovereign item.`:'';},
@@ -46,7 +46,7 @@ const Quests={
   let hit=false;for(const q of[...this.active('hunt',z),...this.active('boss',z)])if(q.type==='boss'?e.d.boss:e.champ){hit=true;setTimeout(()=>{if(Game.p&&this.at(q)===1)this.ready(q);},e.d.boss?0:700);}return hit;},
  take(d){const q=QUESTS[d.quest],b=this.book()[q.id];if(!b||b.s!==1)return true;b.n++;if(q.type==='find'||b.n>=q.need)this.ready(q);else{Snd.play('learn');Game.text(d.x,d.y,50,`${q.item} ${b.n}/${q.need}`,'#9fe8b0',1);UI.dirty=true;}return true;},
  // lay the lost things out, well away from where the player walks in
- place(s0){const w=Game.w;for(const q of this.active('find',w.id)){const far=s=>Math.hypot(s.x-s0.x,s.y-s0.y),L=w.spawns.slice().sort((a,b)=>far(b)-far(a)),s=L.length?pick(L.slice(0,Math.max(1,Math.ceil(L.length*.4)))):w.bossAt,o=w.open(s.x,s.y),X=w.reached(o.x,o.y)?o:w.open(w.bossAt.x,w.bossAt.y);Game.drops.push({quest:q.id,x0:X.x,y0:X.y,x:X.x,y:X.y,t:9});w.light(X.x,X.y,3.4,'120,255,170',14,.7);}},
+ place(s0){const w=Game.w;for(const q of this.active('find',w.id)){if(Game.drops.some(d=>d.quest===q.id&&!d.gone))continue;const far=s=>Math.hypot(s.x-s0.x,s.y-s0.y),L=w.spawns.slice().sort((a,b)=>far(b)-far(a)),s=L.length?pick(L.slice(0,Math.max(1,Math.ceil(L.length*.4)))):w.bossAt,o=w.open(s.x,s.y),X=w.reached(o.x,o.y)?o:w.open(w.bossAt.x,w.bossAt.y);Game.drops.push({quest:q.id,x0:X.x,y0:X.y,x:X.x,y:X.y,t:9});w.light(X.x,X.y,3.4,'120,255,170',14,.7);}},
  // ------------------------------------------------------------ what the player reads
  mark(npc){const q=this.of(npc);if(!q)return null;const s=this.at(q);return s===0?['!','#ffd34d']:s===2?['?','#ffd34d']:s===1?['?','#9a9184']:null;},
  card(npc){const q=this.of(npc);if(!q)return'';const s=this.at(q);if(s===3)return'';const b=this.bonus(q);

@@ -13,7 +13,7 @@ Object.assign(Game,{
  bossBrain(e,dt,D){e.ph=e.ph||0;return this['brain_'+e.k](e,dt,D);},
  cast(e,k,o={}){e.cast={k,t:0,s:0,...o};e.path=null;e.kx=e.ky=0;return true;},
  bossRage(e){const F=BOSS[e.k];e.ph++;Snd.play('roar');this.shake=14;this.fx.push({t:'ring',x:e.x,y:e.y,l:.8,R:6,c:F.c});UI.toast(F.say[e.ph-1],BOSS_HINT[e.k]?.[e.ph-1]||'');e.cd=.6;},
- callAdds(e,L){L.forEach((k,i)=>{const a=i/L.length*TAU,q=this.spawn(k,e.x+Math.cos(a)*3,e.y+Math.sin(a)*3,e.lvl-1);if(q){q.state='chase';this.fx.push(BOSS[e.k].ice?{t:'nova',x:q.x,y:q.y,l:.6,R:.9}:{t:'curse',x:q.x,y:q.y,l:.8,R:.9});}});},
+ callAdds(e,L){L.forEach((k,i)=>{const a=i/L.length*TAU,q=this.spawn(k,e.x+Math.cos(a)*3,e.y+Math.sin(a)*3,e.lvl-1);if(q){q.state='chase';q.add=1;this.fx.push(BOSS[e.k].ice?{t:'nova',x:q.x,y:q.y,l:.6,R:.9}:{t:'curse',x:q.x,y:q.y,l:.8,R:.9});}});},
  slamMaybe(e,D){if(D<3.6&&e.cd<=0&&Math.random()<.45){const p=this.p;e.state='attack';e.sp='slam';e.an='attack';e.at=0;e.did=0;e.aa=Math.atan2(p.y-e.y,p.x-e.x);e.dir=dirOf(e.aa);return true;}return false;},
  face(e,a){e.aa=a;e.dir=dirOf(a);},
  // ------------------------------------------------------------ Act I: Malachar
