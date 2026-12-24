@@ -2,6 +2,9 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.50 (2026-12-24)
+- Comparing gear now also shows which unique effects you would gain or lose.
+
 ## 0.0.49 (2026-12-24)
 - The developer console now logs random events as they happen, with the time and zone. It also logs when a calling stone is touched and when it pays out.
 
