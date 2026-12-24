@@ -49,17 +49,16 @@ class World{
   this.prop('well',0,33.4,32.6,{b:.42});this.prop('waypoint',0,33.4,27.4,{k:59.5,way:1});this.way={x:33.4,y:27.4};this.light(33.4,27.4,4.4,'70,140,255',6,.3);
   this.prop('statue',0,21.6,20.4,{b:.35});this.prop('cart',0,37.6,24.6,{b:.5,by:.35});this.prop('gallows',0,31.8,42.8,{b:.3});
   for(const[v,x,y]of[[1,18.3,18.8],[0,18.6,25.4],[1,36.8,18.6],[0,44,18.2],[0,17,34.4],[1,39.4,29.2]])this.prop('barrel',v,x,y,{b:v?.35:.2});
-  for(const[x,y]of[[23.6,23.6],[31.2,23.4],[24.4,31.4],[30.8,31.6],[25.4,36.4],[30.6,40.4],[25.4,43.6],[16.1,13],[37.4,32],[19.4,36.2],[35.8,20]]){this.prop('lamp',0,x,y,{b:.12,glow:[14,-89]});this.light(x+.2,y,4.1,'255,185,100',90);}
+  for(const[x,y]of[[23.6,23.6],[31.2,23.4],[24.4,31.4],[30.8,31.6],[25.4,36.4],[30.6,40.4],[25.4,43.6],[37.4,32],[19.4,36.2],[35.8,20]]){this.prop('lamp',0,x,y,{b:.12,glow:[14,-89]});this.light(x+.2,y,4.1,'255,185,100',90);}
   // graveyard
   this.patch('dirt',39.4,38.6,4.4);for(let i=0;i<15;i++)this.prop('grave',(i*5+1)%4,35.8+(i%5)*1.7,36.2+Math.floor(i/5)*1.8,{b:.2});this.prop('mausoleum',0,42.6,43,{hx:1,hy:.8,b:1,by:.8});
   for(let i=0;i<11;i++)if(i<1||i>2)this.prop('fence',i===7?2:0,34.6+i,34.6,{b:.5,by:.12});for(let i=0;i<8;i++)this.prop('fence',i===5?3:1,34.1,35.1+i,{b:.12,by:.5});
-  // the shack nobody goes near, in a clearing well outside the north wall. The wall has come down between x 12 and 15, and a track winds through the
-  // trees to it. North of 0 is off the map until addNorth, at the end, puts in N more rows
+  // the shack nobody goes near, in a clearing well outside the north wall. The wall has come down between x 12 and 15, and a gap in the
+  // trees winds from there to it, with nothing to mark the way. North of 0 is off the map until addNorth, at the end, puts in N more rows
   const N=9;this.breach=[12,15];const track=y=>{const t=clamp((A-y)/12,0,1);return 13.5+1.4*t-1.5*Math.sin(t*Math.PI);},
    open=(x,y,m)=>((x-13.6)/(4.7+m))**2+((y+1.9)/(3.5+m))**2<1||y>-2-m&&y<A&&Math.abs(x-track(y))<1.5+m;
-  this.patch('dirt',15,-2.4,2);this.pathLine('dirt',21,20.6,16,15.8,1.2,.25);this.pathLine('dirt',16,15.8,13.5,10,1.3,.2);for(let y=10;y>-2;y-=.7)this.patch('dirt',track(y)+rnd(-.2,.2),y,1.2*rnd(.9,1.15));
-  H('shack',0,12.2,-2.8,1.45,1.25);this.light(14.1,-2.8,3.4,'255,60,40',20,.7);this.light(13.5,8.6,4.2,'120,140,190',30,.1);this.light(track(1),1,4,'120,140,190',30,.1);this.shackAt={x:15.3,y:-2.4};
-  this.prop('lamp',0,track(4.6)+1.5,4.6,{b:.12,glow:[14,-89]});this.light(track(4.6)+1.7,4.6,4.4,'255,185,100',90);this.prop('stump',0,track(1.6)-1.4,1.6);this.prop('bones',1,track(6.4)-1.1,6.4);
+  H('shack',0,12.2,-2.8,1.45,1.25);this.light(14.1,-2.8,3.4,'255,60,40',20,.7);this.shackAt={x:15.3,y:-2.4};
+  this.prop('stump',0,track(1.6)-1.4,1.6);this.prop('bones',1,track(6.4)-1.1,6.4);
   this.townWall(A,B,gx);
   this.prop('breach',0,11,A,{hx:1,hy:.3,wall:1});this.prop('breach',1,16,A,{hx:1,hy:.3,wall:1});
   for(const[v,x,y]of[[2,12.9,11.1],[3,14.9,11.3],[4,12.3,8.9],[2,15.2,8.8]])this.prop('breach',v,x,y);

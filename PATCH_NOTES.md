@@ -2,6 +2,9 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.46 (2026-12-24)
+- Removed the dirt track and the lights leading to the shack outside Hollowmere. The way through the wall and the trees is still open.
+
 ## 0.0.45 (2026-12-24)
 - Added these patch notes, with entries for every earlier version.
 
