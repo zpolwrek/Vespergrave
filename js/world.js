@@ -42,30 +42,34 @@ class World{
   this.pathLine('cobble',gx,30,gx,45,2.3);this.pathLine('dirt',gx,45,gx,55,2.2,.2);this.pathLine('dirt',34,30,39,35.5,1.7,.3);this.pathLine('dirt',21,31,16.5,33,1.7,.3);this.pathLine('dirt',22,33,18.5,40,1.6,.3);
   // tall buildings stand against the back walls, so that they never hide a vendor; low things go in front
   const H=(n,v,x,y,hx,hy)=>this.prop(n,v,x,y,{hx,hy,b:hx,by:hy});
-  H('chapel',0,22.6,14.6,3.45,1.8);H('smithy',0,15.6,22.2,2.1,2.75);H('cottage',0,32,14.4,1.9,1.45);H('inn',0,40.4,15,2.95,1.95);H('cottage',1,14.6,32.6,1.9,1.45);H('cottage',1,16.4,40.6,1.9,1.45);H('cottage',0,42,27.4,1.9,1.45);
-  for(const[x,y,r]of[[26.8,14.8,5.2],[23,17.4,4.4],[40.6,17.8,5],[44,15,3.6],[32.4,16.6,4.4],[17.4,33,4],[19.2,41,4],[42,29.6,4]])this.light(x,y,r,'255,182,92',40);
+  H('chapel',0,24,14.6,3.45,1.8);H('smithy',0,15.6,22.2,2.1,2.75);H('cottage',0,32,14.4,1.9,1.45);H('inn',0,40.4,15,2.95,1.95);H('cottage',1,14.6,32.6,1.9,1.45);H('cottage',1,16.4,40.6,1.9,1.45);H('cottage',0,42,27.4,1.9,1.45);
+  for(const[x,y,r]of[[28.2,14.8,5.2],[24.4,17.4,4.4],[40.6,17.8,5],[44,15,3.6],[32.4,16.6,4.4],[17.4,33,4],[19.2,41,4],[42,29.6,4]])this.light(x,y,r,'255,182,92',40);
   this.light(15.4,24.4,5.4,'255,125,45',30);
   this.fire('bonfire',27.2,27);this.prop('stall',0,20.6,31.6,{b:.95,by:.7,hx:.95,hy:.7});this.light(20.6,32.4,4.4,'190,110,255',50);
   this.prop('well',0,33.4,32.6,{b:.42});this.prop('waypoint',0,33.4,27.4,{k:59.5,way:1});this.way={x:33.4,y:27.4};this.light(33.4,27.4,4.4,'70,140,255',6,.3);
   this.prop('statue',0,21.6,20.4,{b:.35});this.prop('cart',0,37.6,24.6,{b:.5,by:.35});this.prop('gallows',0,31.8,42.8,{b:.3});
-  for(const[v,x,y]of[[1,19,20.4],[0,18.6,25.4],[1,36.8,18.6],[0,44,18.2],[0,17,34.4],[1,39.4,29.2]])this.prop('barrel',v,x,y,{b:v?.35:.2});
-  for(const[x,y]of[[23.6,23.6],[31.2,23.4],[24.4,31.4],[30.8,31.6],[25.4,36.4],[30.6,40.4],[25.4,43.6],[37.4,32],[19.4,36.2],[35.8,20]]){this.prop('lamp',0,x,y,{b:.12,glow:[14,-89]});this.light(x+.2,y,4.1,'255,185,100',90);}
+  for(const[v,x,y]of[[1,18.3,18.8],[0,18.6,25.4],[1,36.8,18.6],[0,44,18.2],[0,17,34.4],[1,39.4,29.2]])this.prop('barrel',v,x,y,{b:v?.35:.2});
+  for(const[x,y]of[[23.6,23.6],[31.2,23.4],[24.4,31.4],[30.8,31.6],[25.4,36.4],[30.6,40.4],[25.4,43.6],[16.1,13],[37.4,32],[19.4,36.2],[35.8,20]]){this.prop('lamp',0,x,y,{b:.12,glow:[14,-89]});this.light(x+.2,y,4.1,'255,185,100',90);}
   // graveyard
   this.patch('dirt',39.4,38.6,4.4);for(let i=0;i<15;i++)this.prop('grave',(i*5+1)%4,35.8+(i%5)*1.7,36.2+Math.floor(i/5)*1.8,{b:.2});this.prop('mausoleum',0,42.6,43,{hx:1,hy:.8,b:1,by:.8});
   for(let i=0;i<11;i++)if(i<1||i>2)this.prop('fence',i===7?2:0,34.6+i,34.6,{b:.5,by:.12});for(let i=0;i<8;i++)this.prop('fence',i===5?3:1,34.1,35.1+i,{b:.12,by:.5});
-  // the shack nobody goes near
-  this.patch('dirt',22.6,41.4,1.7);this.pathLine('dirt',23,41.4,27.4,41,1.1,.25);H('shack',0,20.6,41.2,1.45,1.25);this.light(22.5,41.2,3.2,'255,60,40',20,.7);this.shackAt={x:23.6,y:41.3};
+  // the shack nobody goes near, in a clearing outside the north wall. The wall has come down between x 12 and 15, and a track runs through
+  this.yard=[13.6,6.1,4.7,3.5];this.breach=[12,15];const inYard=(x,y,m)=>((x-13.6)/(4.7+m))**2+((y-6.1)/(3.5+m))**2<1;
+  this.patch('dirt',15,5.6,2);this.pathLine('dirt',21,20.6,16,15.8,1.2,.25);this.pathLine('dirt',16,15.8,13.5,10,1.3,.2);this.pathLine('dirt',13.5,10,14.9,6,1.2,.2);
+  H('shack',0,12.2,5.2,1.45,1.25);this.light(14.1,5.2,3.4,'255,60,40',20,.7);this.light(13.5,8.6,4.2,'120,140,190',30,.1);this.shackAt={x:15.3,y:5.6};
   this.townWall(A,B,gx);
+  this.prop('breach',0,11,A,{hx:1,hy:.3,wall:1});this.prop('breach',1,16,A,{hx:1,hy:.3,wall:1});
+  for(const[v,x,y]of[[2,12.9,11.1],[3,14.9,11.3],[4,12.3,8.9],[2,15.2,8.8]])this.prop('breach',v,x,y);
   // trees: a forest pressing against the outside, a few old ones within
   const clear=(x,y,d)=>this.props.every(p=>p.n!=='tree'||Math.hypot(p.x-x,p.y-y)>d);
-  for(let i=0;i<900;i++){const x=rnd(.4,this.W-.4),y=rnd(.4,this.H-.4);if(x>A-1.5&&x<B+1.5&&y>A-1.5&&y<B+1.5)continue;if(Math.abs(x-gx)<2.6&&y>B||!clear(x,y,1.35))continue;if(Math.random()<.8)this.prop('tree',irnd(0,3),x,y);else this.prop(pick(['bush','rock']),irnd(0,1),x,y);}
-  for(const[x,y]of[[12.2,13],[17.4,12.4],[12.4,27.6],[44,22],[44.2,32.6],[12.2,37.6],[18.4,44.6],[37.2,43.6],[28.6,12.2]])this.prop('tree',irnd(0,3),x,y,{b:.2});
-  for(let i=0;i<40;i++){const x=rnd(A+1.5,B-1.5),y=rnd(A+1.5,B-1.5);if(this.free(x,y,.5)&&Math.hypot(x-27.6,y-27.6)>9.5&&Math.abs(x-gx)>3)this.prop('bush',irnd(0,1),x,y);}
-  this.exits.push({x:gx,y:B+1.7,r:1,to:'moor',label:'The Weeping Moor'},{x:22.65,y:41.25,r:.55,to:'shack',label:'The Shack'});
+  for(let i=0;i<900;i++){const x=rnd(.4,this.W-.4),y=rnd(.4,this.H-.4);if(x>A-1.5&&x<B+1.5&&y>A-1.5&&y<B+1.5||inYard(x,y,.7)||x>11&&x<16&&y>5&&y<A)continue;if(Math.abs(x-gx)<2.6&&y>B||!clear(x,y,1.35))continue;if(Math.random()<.8)this.prop('tree',irnd(0,3),x,y);else this.prop(pick(['bush','rock']),irnd(0,1),x,y);}
+  for(const[x,y]of[[11.8,17.6],[12.4,27.6],[44,22],[44.2,32.6],[12.2,37.6],[18.4,44.6],[37.2,43.6]])this.prop('tree',irnd(0,3),x,y,{b:.2});
+  for(let i=0;i<40;i++){const x=rnd(A+1.5,B-1.5),y=rnd(A+1.5,B-1.5);if(this.free(x,y,.5)&&Math.hypot(x-27.6,y-27.6)>9.5&&Math.abs(x-gx)>3&&!(x<18.5&&y<19))this.prop('bush',irnd(0,1),x,y);}
+  this.exits.push({x:gx,y:B+1.7,r:1,to:'moor',label:'The Weeping Moor'},{x:14.25,y:5.25,r:.55,to:'shack',label:'The Shack'});
   this.finishTown(A,B,gx);}
- // nobody walks outside the wall, except on the short road beyond the gate
- finishTown(A,B,gx){this.gateIn={x:gx,y:B-3};
-  for(let y=0;y<this.GH;y++)for(let x=0;x<this.GW;x++){const X=x/2+.25,Y=y/2+.25;if((X<A||X>B||Y<A||Y>B)&&!(Math.abs(X-gx)<1.1&&Y>B-.5&&Y<B+2.6))this.grid[y*this.GW+x]=1;}
+ // nobody walks outside the wall, except on the short road beyond the gate and in the yard behind a breach
+ finishTown(A,B,gx){const Q=this.yard,K=this.breach,out=(X,Y)=>Q&&(((X-Q[0])/Q[2])**2+((Y-Q[1])/Q[3])**2<1||X>K[0]&&X<K[1]&&Y>Q[1]&&Y<A+.5);this.gateIn={x:gx,y:B-3};
+  for(let y=0;y<this.GH;y++)for(let x=0;x<this.GW;x++){const X=x/2+.25,Y=y/2+.25;if((X<A||X>B||Y<A||Y>B)&&!(Math.abs(X-gx)<1.1&&Y>B-.5&&Y<B+2.6)&&!out(X,Y))this.grid[y*this.GW+x]=1;}
   const[sx,sy]=STASH_AT[this.id];this.stash={x:sx,y:sy};this.blk(sx,sy,.34);this.light(sx,sy,2.6,'255,190,110',40,.45);
   const L=NPCS[this.id];for(const k in L){const n=L[k],a=ATLAS.npcs.a[n.s||k];this.npcs.push({k,...n,s:a[0],c:a[1],o:Math.random()*8});this.blk(n.x,n.y,.24);}
   for(const p of this.props)if(!p.hx&&!p.way)p.k=this.depth(p);}
@@ -104,12 +108,13 @@ class World{
    if(i&&!arena){this.spawns.push({x,y,spot:1},{x:x+rnd(-2,2),y:y+rnd(-2,2)});if(i%2)this.prop('cairn',0,x+rnd(-1.5,1.5),y-r*.45,{b:.3});else this.prop('frozen',0,x+rnd(-1.5,1.5),y-r*.4,{b:.35});if(i===3||i===6)this.chests.push({x:x-1.2,y:y+.6,open:0});if(i%3===1)this.fire('brazier',x+r*.45,y-r*.2);}});
   for(let i=0;i<10;i++){const a=i/10*TAU+.3;const X=E[0]+Math.cos(a)*7.4,Y=E[1]+Math.sin(a)*7.4;if(X+Y>E[0]+E[1]+6)continue;this.prop('column',i%3===0?1:0,X,Y,{b:.28});}this.prop('throne',0,E[0]-5,E[1]-5,{b:.9});this.light(E[0]-4.4,E[1]-4.4,6,'110,185,255',60,.3);for(const q of[-1,1])this.light(E[0]+q*5,E[1]-q*5,5.5,'110,185,255',40,.3);this.light(E[0],E[1],7,'150,190,255',60,.2);
   this.portalExit(S[0]+(flip?0:1.4),S[1]+(flip?1.4:0),this.z.prev,1);}
- townWall(A,B,gx){const seg=(v,x,y)=>{const t=v>1;this.prop('twall',v,x,y,{wall:1,flames:t?[v===2?[-27,-98]:[27,-98]]:null});if(t)this.light(x+(v===3?.7:0),y+(v===2?.7:0),4.8,'255,145,65',70);};
+ townWall(A,B,gx){const K=this.breach;const seg=(v,x,y)=>{const t=v>1;this.prop('twall',v,x,y,{wall:1,flames:t?[v===2?[-27,-98]:[27,-98]]:null});if(t)this.light(x+(v===3?.7:0),y+(v===2?.7:0),4.8,'255,145,65',70);};
   // no torch where a building would stand in front of it
   const seen=(x,y)=>this.boxes.every(b=>b.hx<1.5||b.k<x+y||Math.abs(isoX(x,y)-isoX(b.x,b.y))>(b.hx+b.hy)*TW+50||isoY(b.x,b.y)-isoY(x,y)+98>500);
-  for(let i=0;i<B-A;i++){const c=A+i+.5,t=i%4===1;seg(t&&seen(c,A)?2:0,c,A);seg(t&&seen(A,c)?3:1,A,c);seg(1,B,c);if(Math.abs(c-gx)>2.4)seg(0,c,B);}
-  const m=(A+B)/2;for(const[x,y]of[[A,A],[B,A],[A,B],[B,B],[m-9,A],[m+9,A],[A,m-9],[A,m+9],[B,m-9],[B,m+9],[m-9,B],[m+9,B]])this.prop('ttower',0,x,y,{hx:.8,hy:.8,b:.85});
+  for(let i=0;i<B-A;i++){const c=A+i+.5,t=i%4===1;if(!K||c<K[0]-2||c>K[1]+2)seg(t&&seen(c,A)?2:0,c,A);seg(t&&seen(A,c)?3:1,A,c);seg(1,B,c);if(Math.abs(c-gx)>2.4)seg(0,c,B);}
+  const m=(A+B)/2;for(const[x,y]of[[A,A],[B,A],[A,B],[B,B],...(K?[]:[[m-9,A]]),[m+9,A],[A,m-9],[A,m+9],[B,m-9],[B,m+9],[m-9,B],[m+9,B]])this.prop('ttower',0,x,y,{hx:.8,hy:.8,b:.85,...(K&&x===A&&y===A?{k:2*A+1.02}:{})});
   for(const c of[A,B]){this.blk((A+B)/2,c,(B-A)/2,.4);this.blk(c,(A+B)/2,.4,(B-A)/2);}
+  if(K)for(let y=A-1;y<A+1;y+=.5)for(let x=K[0];x<K[1];x+=.5)this.grid[Math.floor(y*2)*this.GW+Math.floor(x*2)]=0;
   for(let y=B-1;y<=B+1;y+=.5)for(let x=gx-1;x<=gx+1;x+=.5){const g=Math.floor(y*2)*this.GW+Math.floor(x*2);this.grid[g]=0;}
   this.prop('gatehouse',0,gx,B,{hx:2.55,hy:.5,flames:[[-140,-137],[31,-51]]});for(const s of[-1,1])this.blk(gx+s*1.85,B,.7);this.light(gx-1.3,B+1,4.4,'255,150,70',90);this.light(gx+1.3,B+1,4.4,'255,150,70',90);this.light(gx,B-1.4,3.6,'255,150,70',40);}
  // ---- outdoor wilderness

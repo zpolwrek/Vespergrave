@@ -62,7 +62,18 @@ static Scene ship(){Scene S;int sd=17;const float L=2.9f,W=.82f;auto P=[&](float
  for(int i=0;i<12;i++){float a=i*PI/6+.2f;V p={cosf(a)*(L*1.02f),sinf(a)*1.12f,.0};S.box(p,V{.34f+.2f*R(sd),.24f+.12f*R(sd),.09},ICE,.02,mmul(rotZ(R(sd)*3),rotY((R(sd)-.3f)*.7f)));}return S;}
 // ice heaved up where the lake cracked
 static Scene ridge(int k){Scene S;int sd=k*29+7;int n=k==2?5:8;for(int i=0;i<n;i++){float x=(i-(n-1)*.5f)*(k==2?.22f:.24f);float h=.30f+.55f*R(sd)*(1-fabsf(x)*.6f);S.box(V{x+.10f*R(sd),(R(sd)-.5f)*.45f,h*.55f},V{.09f+.06f*R(sd),.22f+.16f*R(sd),h},i%4==2?E_ICE:ICE,.015,mmul(rotZ((R(sd)-.5f)*1.6f+k*.5f),rotY(.35f+.5f*R(sd))));}S.ell(V{0,0,0},V{.95,.52,.12},SNOWM);S.ns(.04,5);return S;}
-// ---- the shack in Hollowmere (prefix z_) and Perdition (prefix h_)
+// ---- the shack outside Hollowmere, the broken wall (prefix z_) and Perdition (prefix h_)
+// where the town wall has come down (z_breach): the two broken ends, each two tiles long, and the stone that fell out of it
+static Scene breach(int k){Scene S;int sd=k*37+11;auto stone=[&](V p,float s,int m){S.box(p+V{0,0,s*.55f},V{s*(1.f+.5f*R(sd)),s*(.7f+.3f*R(sd)),s*(.55f+.2f*R(sd))},m,.02,mmul(rotZ(R(sd)*3.1f),mmul(rotX((R(sd)-.5f)*.9f),rotY((R(sd)-.5f)*.9f))));S.ns(.012,9);};
+ if(k<2){float d=k?-1.f:1.f;const int N=11;float e[N];for(int i=0;i<N;i++){float t=(i+.5f)/N;e[i]=.98f-1.45f*powf(t,1.35f)+(R(sd)-.5f)*.20f;}
+  for(int i=0;i<N;i++){float z0=i*2.f/N,h=1.f/N,E=e[i];S.box(V{d*(E-1.f)*.5f,0,z0+h},V{(E+1.f)*.5f,.24,h+.002f},BRICK,.006);
+   // the core of the wall, packed with rougher stone, sticks out past the facing
+   if(i<N-1)for(int j=-1;j<=1;j++){float s=.085f+.05f*R(sd);S.box(V{d*(E+.02f+.07f*R(sd)),j*.14f,z0+h},V{s,.075,.085},j?BRICK:STONE,.02,mmul(rotZ((R(sd)-.5f)*.7f),rotY((R(sd)-.5f)*.5f)));S.ns(.012,9);}}
+  S.box(V{d*-.06f,0,.12},V{.94,.31,.14},DSTONE,.02);S.box(V{d*-.80f,0,2.02},V{.22,.30,.055},DSTONE,.015);for(int j=-1;j<=1;j+=2){S.box(V{d*-.97f,j*.19f,2.24},V{.24,.08,.18},BRICK,.008);if(j<0)S.box(V{d*-.97f,j*.19f,2.44},V{.26,.10,.03},DSTONE,.008);}
+  for(int i=0;i<26;i++){float u=R(sd),x=.55f+1.05f*u,y=(R(sd)-.5f)*(1.0f+.7f*u);stone(V{d*x,y,(1-u)*.30f*(1-fabsf(y))},.075f+.10f*R(sd)*(1.2f-u*.6f),i%3==0?DSTONE:i%3==1?STONE:BRICK);}
+ }else{int n=k==2?9:k==3?6:12;float r=k==4?.62f:.40f;for(int i=0;i<n;i++){float a=R(sd)*6.28f,q=r*sqrtf(R(sd));stone(V{cosf(a)*q,sinf(a)*q,(1-q/r)*.12f},.06f+.10f*R(sd),i%3==0?DSTONE:i%3==1?STONE:BRICK);}
+  if(k==3){S.box(V{0,0,.16},V{.27,.20,.15},BRICK,.02,mmul(rotZ(.5),rotX(.35)));S.box(V{.02,.13,.27},V{.29,.21,.03},DSTONE,.012,mmul(rotZ(.5),rotX(.35)));}}
+ return S;}
 // a hut nobody has mended: leaning boards, a hole in the roof, a door on one hinge. The door faces +x
 static Scene shack(){Scene S;int sd=23;float hx=1.45f,hy=1.25f,h=1.75f;S.box(V{0,0,h*.5f},V{hx-.08f,hy-.08f,h*.5f},BLACK,.01);S.box(V{0,0,.07},V{hx+.10f,hy+.10f,.10},DSTONE,.03);S.ns(.02,8);
  for(int i=0;i<13;i++){float x=-hx+.11f+i*(2*hx-.22f)/12,g=R(sd)*.16f;if(i==8)continue;S.box(V{x,hy,h*.5f-g*.5f},V{.098,.035,h*.5f-g*.5f},i%3?DWOOD:WOOD,.006,rotY((R(sd)-.5f)*.07f));}
@@ -96,5 +107,6 @@ static void lands(function<void(string,int,int,int,int,vector<Scene>,bool)> one)
  s("wall",140,190,70,150,{iwallb(0),iwallb(1),iwallb(2)},false);s("cliff",140,360,70,50,{cliff(0),cliff(1),cliff(2)},false);
  one("y_ship",760,620,360,430,{ship()},true);one("y_ridge",240,190,115,125,{ridge(0),ridge(1),ridge(2)},true);SNOW=0;
  SAND=1;one("x_ruin",760,560,360,370,{ruinH(0),ruinH(1)},true);one("x_arch",560,520,250,370,{cityArch(0),cityArch(1)},true);one("x_head",400,320,165,215,{kingHead()},true);SAND=0;
+ one("z_breach",420,400,210,300,{breach(0),breach(1),breach(2),breach(3),breach(4)},true);
  one("z_shack",620,560,300,390,{shack()},true);one("z_plank",140,190,70,150,{plankw(0),plankw(1),plankw(2)},false);
  one("h_spike",240,260,110,195,{bspike(0),bspike(1),bspike(2)},true);one("h_skulls",220,190,105,125,{skullpile(0),skullpile(1)},true);one("h_column",320,340,120,280,{hcolumn(0),hcolumn(1)},true);one("h_idol",300,300,130,225,{idol()},true);one("h_cage",260,280,110,225,{cageP()},true);one("h_cliff",140,200,70,50,{lcliff(0),lcliff(1),lcliff(2)},false);one("h_throne",300,380,130,295,{hthrone()},true);}

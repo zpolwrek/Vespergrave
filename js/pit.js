@@ -1,5 +1,5 @@
 'use strict';
-// Perdition, and the way in: the offerings the act bosses drop in Damnation, the shack in Hollowmere with its ritual circle,
+// Perdition, and the way in: the offerings the act bosses drop in Damnation, the shack outside Hollowmere with its ritual circle,
 // the zone itself, Ozrakh, and the Infernal items he guards.
 const OFFER=[
  {n:'The King\u2019s Black Seal',ic:'k_seal',l:'The wax is still warm. So is the skull.'},
@@ -64,7 +64,7 @@ Object.assign(Game,{
  // ------------------------------------------------------------ offerings and the circle
  offers(){const p=this.p;return p.offer||(p.offer=[0,0,0]);},
  dropOffer(e){const z=this.w.z;if(!this.diff.open||z.pit||Math.random()>=offerChance(this.p.damn))return;this.drop({offer:z.act},e.x,e.y);setTimeout(()=>Snd.play('offering'),1500);},
- takeOffer(d){const L=this.offers();L[d.offer]++;Snd.play('offering');const miss=OFFER.filter((_,i)=>!L[i]).length;UI.toast(OFFER[d.offer].n,miss?`${3-miss} of 3 kinds. Something in Hollowmere wants these.`:'You have one of each. Take them to the shack in Hollowmere.');this.save();},
+ takeOffer(d){const L=this.offers();L[d.offer]++;Snd.play('offering');const miss=OFFER.filter((_,i)=>!L[i]).length;UI.toast(OFFER[d.offer].n,miss?`${3-miss} of 3 kinds. Something in Hollowmere wants these.`:'You have one of each. Take them to the shack outside the north wall of Hollowmere.');this.save();},
  ritual(){const L=this.offers(),p=this.p,w=this.w;if(!w.rite||p.gate||!this.diff.open||L.some(n=>!n))return;for(let i=0;i<3;i++)L[i]--;p.gate=1;UI.open.left=null;UI.dirty=true;w.rite.t0=this.t;Snd.play('bell');Snd.play('dark');this.save();
   setTimeout(()=>{if(this.w!==w||!this.running)return;w.openGate();w.exits[w.exits.length-1].hush=1;this.shake=18;this.boom(w.rite.x,w.rite.y,1.6);this.fx.push({t:'ring',x:w.rite.x,y:w.rite.y,l:.9,R:4,c:'255,70,30'});Snd.play('boom');Snd.play('portal');UI.toast('The floor remembers how to open','Step into the circle. If you die down there, it closes.');},2600);},
  // ------------------------------------------------------------ rewards
