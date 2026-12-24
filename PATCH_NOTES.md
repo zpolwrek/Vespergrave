@@ -2,6 +2,9 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.76 (2026-12-24)
+- The volume sliders and the sound on/off button have moved from the pause menu to a window of their own, opened with **Sound settings**.
+
 ## 0.0.75 (2026-12-24)
 - The level of the zone is shown under its name below the minimap. Towns and other places without monsters show none.
 
