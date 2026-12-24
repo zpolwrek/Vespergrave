@@ -214,10 +214,10 @@ const DIFFS=[
  {name:'Nightmare',hp:1.55,dmg:1.45,xp:3.4,boss:.82,mf:100,d:'Hollowmere has already buried your coffin, empty.'},
  // the endgame: open = every act and zone is open from the start, lv = one monster level everywhere, loot = levels added to what drops, bhp = boss life
  {name:'Hell',hp:5,bhp:3.6,dmg:2.2,xp:4.5,boss:.8,mf:200,open:1,lv:55,loot:8,d:'There is no road left to walk, only the things at the end of it.'}];
-// Damnation: a level the player picks for Hell. 1 is Hell's own numbers. Each level after it multiplies enemy life and damage
-// by hp and dmg again, and adds xp (a share of Hell's experience) and mf (points of rarity bonus)
-const DAMN={max:10,hp:2,dmg:2,xp:.25,mf:10};
-const DAMNED=DIFFS.map(D=>Array.from({length:DAMN.max+1},(_,n)=>{if(!D.open)return D;const k=Math.max(0,n-1),h=DAMN.hp**k;return{...D,name:`${D.name}, Damnation ${k+1}`,hp:D.hp*h,bhp:D.bhp*h,dmg:D.dmg*DAMN.dmg**k,xp:D.xp*(1+DAMN.xp*k),mf:D.mf+DAMN.mf*k};}));
+// Damnation: a level the player picks for Hell. hp and dmg are [level 1, growth]: level 1 multiplies Hell's own numbers by the first,
+// and every level after it by the second again, so the last levels climb fastest. xp (a share of Hell's) and mf are added per level
+const DAMN={max:10,hp:[1.25,1.27],dmg:[1.1,1.22],xp:.25,mf:10};
+const DAMNED=DIFFS.map(D=>Array.from({length:DAMN.max+1},(_,i)=>{if(!D.open)return D;const n=Math.max(1,i),h=DAMN.hp[0]*DAMN.hp[1]**(n-1);return{...D,name:`${D.name}, Damnation ${n}`,hp:D.hp*h,bhp:D.bhp*h,dmg:D.dmg*DAMN.dmg[0]*DAMN.dmg[1]**(n-1),xp:D.xp*(1+DAMN.xp*n),mf:D.mf+DAMN.mf*n};}));
 // ---------------------------------------------------------------- zones
 const ZONES={
  // ---- Act I
