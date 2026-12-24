@@ -3,7 +3,7 @@
 A dark gothic action RPG that runs in the browser. Open `index.html` (double-click it); no install, server or internet connection needed. Progress saves automatically in that browser.
 
 ## The game
-Three acts, each with its own town, zones and boss. Killing an act's boss opens the next act; killing the last one opens the next difficulty (Normal, Hard, Merciless, Nightmare). Zones are rebuilt every time you enter them.
+Three acts, each with its own town, zones and boss. Killing an act's boss opens the next act; killing the last one opens the next difficulty (Normal, Hard, Merciless, Nightmare, Hell). Hell is the endgame: every act and zone is open from the start, and all monsters are level 55. Zones are rebuilt every time you enter them.
 
 | Act | Town | Zones | Boss |
 |---|---|---|---|

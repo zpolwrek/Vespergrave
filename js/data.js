@@ -182,12 +182,14 @@ const ELITE={
 const ELITE_NAMES=['Gorrach','Vessa Thorn','Old Marrow','Skarn','The Weeper','Ulric Half-Hung','Mother Tallow','Brann the Unburied','Sister Ichor','Knuckle','Pale Osric','Threnody','Nebet the Dry','Old Sandtongue','Skadi Half-Face','Hrimgar','The Ninth Son','Widow Frost'];
 // ---------------------------------------------------------------- difficulties
 // hp/dmg/xp multiply enemies on top of their level; boss scales boss damage again, so that their blows stay survivable; mf is bonus % chance of rare gear.
-// Each zone's lv lists its [lowest, highest] monster level for each difficulty, in this order.
+// Each zone's lv lists its [lowest, highest] monster level for each difficulty, in this order (Hell sets its own).
 const DIFFS=[
  {name:'Normal',hp:1,dmg:1,xp:1,boss:1,mf:0,d:'The dead are slow to wake.'},
  {name:'Hard',hp:1.15,dmg:1.1,xp:1.9,boss:.94,mf:25,d:'They have learned your name.'},
  {name:'Merciless',hp:1.4,dmg:1.25,xp:2.6,boss:.88,mf:60,d:'They no longer sleep between visits.'},
- {name:'Nightmare',hp:1.55,dmg:1.45,xp:3.4,boss:.82,mf:100,d:'Hollowmere has already buried your coffin, empty.'}];
+ {name:'Nightmare',hp:1.55,dmg:1.45,xp:3.4,boss:.82,mf:100,d:'Hollowmere has already buried your coffin, empty.'},
+ // the endgame: open = every act and zone is open from the start, lv = one monster level everywhere, loot = levels added to what drops, bhp = boss life
+ {name:'Hell',hp:5,bhp:3.6,dmg:2.2,xp:4.5,boss:.8,mf:200,open:1,lv:55,loot:8,d:'There is no road left to walk, only the things at the end of it.'}];
 // ---------------------------------------------------------------- zones
 const ZONES={
  // ---- Act I
@@ -211,6 +213,7 @@ const ACTS=[
  {n:'Act I',name:'The Quiet Bells',town:'town',zones:['moor','wood','crypt','cathedral'],boss:'boss',won:'Up in Hollowmere, a bell rings that nobody pulled. South, past the end of the map, something under the sand answers it.'},
  {n:'Act II',name:'The Buried Sun',town:'ashkar',zones:['dunes','valley','pyramid'],boss:'pharaoh',won:'The desert is warm again by morning. Far north, on Mount Vharn, the snow has started falling upward.'},
  {n:'Act III',name:'The Winter That Walks',town:'kaldra',zones:['pass','caverns','summit'],boss:'titan',won:'The storm stops all at once. From the summit you can see every road you walked, and lamps being lit along them.'}];
+DIFFS.forEach((d,i)=>{if(d.lv)for(const z in ZONES)if(ZONES[z].lv)ZONES[z].lv[i]=[d.lv,d.lv];});
 const ZONE_ORDER=ACTS.flatMap(a=>a.zones);
 const LAMPLESS=['Pay first. Look after. That is the whole of the trade.','Something in this sack knows your name.','No refunds. The dead are strict about it.','You again. Or me again. One of us is following the other.'];
 const NPCS={
