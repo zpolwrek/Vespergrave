@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.48 (2026-12-24)
+- The Waystone now only goes to towns and to the first and third zone of each act. The second and fourth zones have to be reached on foot.
+- Developer console: added `travel` and a **Travel anywhere** button, which let the Waystone go to any zone.
+
 ## 0.0.47 (2026-12-24)
 - Zones no longer reset each time you enter them. Dead enemies, opened chests, explored map and items on the ground stay as you left them until you change difficulty, reset zones or restart the game.
 - If you leave during a fight with an act boss, he is back to full life when you return.

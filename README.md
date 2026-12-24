@@ -3,7 +3,7 @@
 A dark gothic action RPG that runs in the browser. Open `index.html` (double-click it); no install, server or internet connection needed. Progress saves automatically in that browser, with up to 12 named characters, each with their own save.
 
 ## The game
-Three acts, each with its own town, zones and boss. Killing an act's boss opens the next act; killing the last one opens the next difficulty (Normal, Hard, Merciless, Nightmare, Hell). Hell is the endgame: every act and zone is open from the start, and all monsters are level 55. Damnation, a level from 1 to 10 picked at the Waystone, raises enemy life and damage in Hell by a growing amount each step, for more experience and slightly rarer gear (`DAMN` in `js/data.js`). In Hell the act bosses can drop offerings. One of each opens Perdition from the shack outside the north wall of Hollowmere. Talent points stop at level 60, but levels do not: each one past it still adds life, mana, damage and armor. A zone stays as you left it until you change difficulty or Damnation level, reset zones at a Waystone, or restart the game.
+Three acts, each with its own town, zones and boss. Killing an act's boss opens the next act; killing the last one opens the next difficulty (Normal, Hard, Merciless, Nightmare, Hell). Hell is the endgame: every act and zone is open from the start, and all monsters are level 55. Damnation, a level from 1 to 10 picked at the Waystone, raises enemy life and damage in Hell by a growing amount each step, for more experience and slightly rarer gear (`DAMN` in `js/data.js`). In Hell the act bosses can drop offerings. One of each opens Perdition from the shack outside the north wall of Hollowmere. Talent points stop at level 60, but levels do not: each one past it still adds life, mana, damage and armor. A zone stays as you left it until you change difficulty or Damnation level, reset zones at a Waystone, or restart the game. Waystones only go to the first and third zone of each act.
 
 | Act | Town | Zones | Boss |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Every town has a stash. Its first tab is free, and each new difficulty you unloc
 | L | List of every item and where it drops |
 | T | Return to town |
 | Esc | Menu, sound, quit |
-| F1 | Developer console: `level 30`, `reset skills`, `unlock`, `offerings`, `event all`, `help` |
+| F1 | Developer console: `level 30`, `reset skills`, `unlock`, `offerings`, `event all`, `travel`, `help` |
 
 Everything except left click, right click, Esc and F1 can be changed under **Controls**, on the title screen or in the Esc menu. These are the defaults.
 
