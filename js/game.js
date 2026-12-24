@@ -146,7 +146,7 @@ const Game={
   for(const q of this.texts)q.t+=dt;this.texts=this.texts.filter(q=>q.t<.95);for(const d of this.drops){d.t+=dt;if(d.t>.45&&(d.gold||d.pot||d.quest||d.offer!==undefined)&&!p.dead&&dist(d,p)<1.35)this.take(d);}this.drops=this.drops.filter(d=>!d.gone);
   // exploration
   const R=9;for(let y=Math.max(0,Math.floor(p.y-R));y<Math.min(w.H,p.y+R);y++)for(let x=Math.max(0,Math.floor(p.x-R));x<Math.min(w.W,p.x+R);x++)if((x-p.x)**2+(y-p.y)**2<R*R)w.seen[y*w.W+x]=1;
-  if(this.lock>0)this.lock-=dt;else if(!p.dead&&!p.dashing)for(const e of w.exits)if(dist(e,p)>=e.r)e.hush=0;else if(!e.hush){if(e.to==='shack'&&!this.diff.open){e.hush=1;p.path=null;p.goal=null;Snd.play('deny');UI.toast('The door will not open','The shack can only be entered in Hell.');continue;}this.enter(e.to,w.id);return;}
+  if(this.lock>0)this.lock-=dt;else if(!p.dead&&!p.dashing)for(const e of w.exits)if(dist(e,p)>=e.r)e.hush=0;else if(!e.hush){if(e.to==='shack'&&!this.diff.open){e.hush=1;p.path=null;p.goal=null;Snd.play('deny');UI.toast('An ominous feeling makes you turn away');continue;}this.enter(e.to,w.id);return;}
   if(this.town){this.town.t+=dt;if(p.path||p.act||p.dead||p.hit>0){this.town=null;}else if(this.town.t>1.6){this.town=null;this.enter(this.home);return;}}
   if((this.sv=(this.sv||0)+dt)>12){this.sv=0;this.save();}},
  shift(e,dx,dy){if(e.d&&e.d.still)return;const w=this.w,r=Math.min(.24,e.r);if(w.free(e.x+dx,e.y,r))e.x+=dx;if(w.free(e.x,e.y+dy,r))e.y+=dy;},

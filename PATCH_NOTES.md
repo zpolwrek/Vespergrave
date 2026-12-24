@@ -2,6 +2,9 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.55 (2026-12-24)
+- Changed the message shown at the shack's door below Hell difficulty.
+
 ## 0.0.54 (2026-12-24)
 - The shack outside Hollowmere can now only be entered in Hell.
 
