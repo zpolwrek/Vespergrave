@@ -41,5 +41,5 @@ function calcStats(p){
  s.red=a=>clamp(a.armor/(a.armor+G.armorHalf(l)),0,.78);s.redNow=s.red(s);
  s.dps=(s.dmin+s.dmax)/2*(1+s.dmg/100)*s.aspd*(1+s.crit/100*s.critD/100);
  return s;}
-function newPlayer(name){const p={name:name||'Warden',lvl:1,xp:0,gold:60,pts:1,sk:{},bar:[null,null,null,null,null,null],eq:{},bag:Array(BAG).fill(null),stash:[Array(BAG).fill(null)],pot:{hp:5,mp:4},v:2,chap:0,zones:DIFFS.map(()=>[]),acts:DIFFS.map(d=>d.open?ACTS.length-1:0),bossDone:DIFFS.map(()=>0),diff:0,maxDiff:0,kills:0,deaths:0,won:0,buff:0,buffR:0,seen:{},time:0};
+function newPlayer(name){const p={id:Saves.newId(),name:name||'Warden',lvl:1,xp:0,gold:60,pts:1,sk:{},bar:[null,null,null,null,null,null],eq:{},bag:Array(BAG).fill(null),stash:[Array(BAG).fill(null)],pot:{hp:5,mp:4},v:2,chap:0,zones:DIFFS.map(()=>[]),acts:DIFFS.map(d=>d.open?ACTS.length-1:0),bossDone:DIFFS.map(()=>0),diff:0,maxDiff:0,kills:0,deaths:0,won:0,buff:0,buffR:0,seen:{},time:0};
  for(const s of SLOTS)p.eq[s]=null;const w=makeItem(1,0,null,'sword');w.name='Notched Sword';p.eq.weapon=w;p.eq.chest=makeItem(1,0,null,'cloth');return p;}

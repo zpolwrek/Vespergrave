@@ -1,10 +1,8 @@
 'use strict';
-const SAVE='vespergrave.save.v1';
 const Game={
  p:null,st:null,w:null,ents:[],projs:[],fx:[],parts:[],drops:[],texts:[],zones:[],running:false,paused:false,t:0,shake:0,cam:{x:0,y:0},mouse:{x:0,y:0,wx:0,wy:0,l:false,r:false},keys:{},hover:null,banner:0,flowT:0,pcd:{},art:{},allies:[],mine:[],queue:[],
  // ------------------------------------------------------------ session
- save(){if(!this.p)return;try{const q={...this.p};for(const k of['x','y','path','act','cds','hit','inv','dead','goal','hold','dir','an','at','dash','whirl','mark'])delete q[k];localStorage.setItem(SAVE,JSON.stringify(q));}catch(e){}},
- load(){try{const s=localStorage.getItem(SAVE);return s?this.migrate(JSON.parse(s)):null;}catch(e){return null;}},
+ save(){if(!this.p||!this.running)return;const q={...this.p};for(const k of['x','y','path','act','cds','hit','inv','dead','goal','hold','dir','an','at','dash','whirl','mark'])delete q[k];q.last=this.p.last=Date.now();if(Saves.write(q))this.noSave=0;else if(!this.noSave){this.noSave=1;UI.toast('Could not save','This browser\u2019s storage is full or turned off.');}},
  // saves from before 0.0.4 counted Torment levels instead of named difficulties
  migrate(p){if(p.diff===undefined){p.maxDiff=Math.min(3,p.won||0);p.diff=clamp(p.torment||0,0,p.maxDiff);delete p.torment;}
   // before 0.0.6 discovered zones were shared: keep them for Normal and every difficulty already beaten

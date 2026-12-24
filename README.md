@@ -1,6 +1,6 @@
 # Vespergrave
 
-A dark gothic action RPG that runs in the browser. Open `index.html` (double-click it); no install, server or internet connection needed. Progress saves automatically in that browser.
+A dark gothic action RPG that runs in the browser. Open `index.html` (double-click it); no install, server or internet connection needed. Progress saves automatically in that browser, with up to 12 named characters, each with their own save.
 
 ## The game
 Three acts, each with its own town, zones and boss. Killing an act's boss opens the next act; killing the last one opens the next difficulty (Normal, Hard, Merciless, Nightmare, Hell). Hell is the endgame: every act and zone is open from the start, and all monsters are level 55. Zones are rebuilt every time you enter them.
@@ -42,6 +42,7 @@ Everything except left click, right click, Esc and F1 can be changed under **Con
 | `js/arts.js` | Skills that linger, and the dead you raise |
 | `js/render.js` | Isometric drawing, lighting, effects |
 | `js/ui.js` | Input, panels, HUD, tooltips |
+| `js/saves.js` | Characters: listing, naming and storing them |
 | `js/quests.js` | The quests and how they work |
 | `js/console.js` | The developer console and its commands |
 | `js/keys.js` | Key bindings and their defaults |

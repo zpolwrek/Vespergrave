@@ -155,3 +155,8 @@ h1,h2,h3{font-family:Cardo,Georgia,serif;font-weight:700;margin:0;text-wrap:bala
 .quest{margin:0 0 14px;padding:12px 14px;border:1px solid #6b5439;background:#1b1411}.quest h3{margin:0 0 6px;color:var(--gold);font-size:20px;font-weight:600}.quest p{margin:0 0 8px;font-size:16px;line-height:1.35}.quest .goal{color:#bfe6c8}
 .quest .qr{display:flex;gap:12px;align-items:center;justify-content:space-between;color:#cbbda2;font-size:16px}.quest .qr .btn{flex:none}.quest .hot{background:#6b4a20;color:#fff;border-color:var(--gold)}
 .qact{margin:14px 0 2px;color:var(--gold);font-size:18px;font-weight:600}.q0 .g{color:#a89c8a}.q2 .g,.q2 small{color:#ffe08a}.q3 .g{color:#8b8172}
+/* characters on the title screen */
+#tbtn.wide{width:min(560px,100%)}#tbtn form{display:grid;gap:10px}#tbtn label{font-size:19px;color:#e6cf9a}#tbtn p{margin:0;font-size:18px;line-height:1.4;color:#d9cfbd}#tbtn .err{color:#ff9a82;font-size:17px}#tbtn .err:empty{display:none}
+#tbtn input{font:inherit;font-size:22px;padding:10px 12px;color:#fff;background:#0f0c0fe6;border:1px solid #6b5439;min-width:0}
+#tbtn .who{text-align:left;padding:10px 14px}#tbtn .who b{display:block;font-weight:600;overflow-wrap:anywhere}#tbtn .who small{display:block;font-size:16px;color:#b5a78f}
+#tbtn .chars{display:grid;gap:8px;max-height:min(46vh,430px);overflow-y:auto}#tbtn .char{display:flex;gap:6px}#tbtn .char .who{flex:1;min-width:0}#tbtn .char .btn:not(.who){font-size:17px;padding:8px 12px}#tbtn .bad{border-color:#a5402c;background:linear-gradient(#5c2018,#2c0f0b)}
