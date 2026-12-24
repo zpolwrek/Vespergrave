@@ -189,7 +189,7 @@ const POWERS={explode:'Slain enemies burst in black fire.',skill:'+1 to every sk
  bloodlet:'Bleeding enemies feed you: you heal for 10% of the bleeding damage you deal.',contagion:'When a bleeding enemy dies, its wounds open on everything nearby.',
  echo:'One spell in five is cast a second time, for free.',conflux:'A spell of a different element from your last one deals 35% more damage.',stars:'Fallen Star brings two lesser stars down beside it.',
  packlord:'You can keep one more of every companion you raise or call.',kinship:'While you have an ally, it takes 30% of every blow meant for you.',
- split:'Heartseeker splits in two on the first enemy it hits.',jaws:'Iron Jaws sets two traps at once, and you can keep twice as many.',spin:'Widowmaker spins for one second longer.',stride:'Gravefall, Headlong and Shade Step recover twice as fast.',
+ split:'Heartseeker splits in two on the first enemy it hits.',jaws:'Iron Jaws sets two traps at once, and you can keep twice as many.',spin:'Widowmaker has no cooldown, reaches 30% further and spins for one second longer.',stride:'Gravefall, Headlong and Shade Step recover twice as fast.',
  giant:'Every third swing of Strike, Red Harvest or Open Vein reaches 60% further.',ripple:'One in four bursts from your area skills ripples outward, striking again 50% wider for 40% of the damage.',
  swell:'Black Rain, Dead of Winter, Rot Bloom and Green Mercy spread 10% wider each second, up to 40%.'};
 // each relic drops in one act

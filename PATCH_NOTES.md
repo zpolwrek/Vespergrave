@@ -2,6 +2,9 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.68 (2026-12-24)
+- Dervish's Face now removes Widowmaker's cooldown and makes it reach 30% further, as well as making it spin for one second longer. This applies to masks already found.
+
 ## 0.0.67 (2026-12-24)
 - Fixed the item list leaving out the strike size and area of effect stats on the seven relics added in 0.0.61, which left stray commas in their descriptions. Searching the list for either stat now finds them.
 
