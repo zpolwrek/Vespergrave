@@ -2,6 +2,14 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.62 (2026-12-24)
+Passives now come after a skill they do something for, and are unlocked through it.
+- **Steel:** Dead Weight (stunned enemies) now follows Gravefall, which stuns. The Wide Swing takes its old place after Red Harvest.
+- **Ash & Storm:** Dry Tinder (burning enemies) now follows Funeral Tide, which sets them alight. Kindled Marrow takes its old place after Pyre Bolt.
+- **The Grave:** Cold Trail now follows Shade Step, and Pallbearer's Pace takes its old place. The Long Night (cold damage) now follows Winter's Breath, and Numb Fingers (slowed enemies) follows Black Benediction.
+- **The Wild:** Blood Moon (called allies) is now unlocked by Call the Old Wolf instead of Green Mercy.
+- Characters whose skills no longer fit get them reset, with every point returned, the next time they are loaded.
+
 ## 0.0.61 (2026-12-24)
 **Two new stats that make attacks bigger.** Both can roll on magic and rare items, and both are listed on the inventory screen once you have any.
 - **Size of strikes and projectiles** (weapons, gloves, rings, boots): melee swings reach further, and arrows, bolts and other projectiles are larger. Auto-attack also starts from further away.
