@@ -25,6 +25,7 @@ Every town has a stash. Its first tab is free, and each new difficulty you unloc
 | Q / E | Life potion / mana potion |
 | I, K, M | Inventory, skills, map |
 | J | Journal of quests |
+| L | List of every item and where it drops |
 | T | Return to town |
 | Esc | Menu, sound, quit |
 | F1 | Developer console: `level 30`, `unlock`, `help` |
@@ -43,6 +44,7 @@ Everything except left click, right click, Esc and F1 can be changed under **Con
 | `js/render.js` | Isometric drawing, lighting, effects |
 | `js/ui.js` | Input, panels, HUD, tooltips |
 | `js/saves.js` | Characters: listing, naming and storing them |
+| `js/codex.js` | The in-game item list, built from the item tables |
 | `js/quests.js` | The quests and how they work |
 | `js/console.js` | The developer console and its commands |
 | `js/keys.js` | Key bindings and their defaults |
