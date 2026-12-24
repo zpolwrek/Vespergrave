@@ -16,8 +16,10 @@ function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.heig
 const IMG={};
 const IMG_LIST=['hero0','hero1','hero2','skeleton','archer','ghoul','cultist','wraith','knight','boss','hound','spider','npcs','props','icons','fx','fog','g_grass','g_dirt','g_cobble','g_flag','g_marble','g_forest'];
 function loadImages(onProg){let n=0;return Promise.all(IMG_LIST.map(k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{IMG[k]=i;onProg(++n/IMG_LIST.length);ok();};i.onerror=()=>no(new Error('Could not load assets/'+k+'.webp'));i.src='assets/'+k+'.webp';})));}
-function spr(g,sheet,idx,x,y,s=1){const f=ATLAS[sheet].f,i=idx*6,w=f[i+2],h=f[i+3];g.drawImage(IMG[sheet],f[i],f[i+1],w,h,x+f[i+4]*s,y+f[i+5]*s,w*s,h*s);}
-function sprBox(sheet,idx){const f=ATLAS[sheet].f,i=idx*6;return[f[i+4],f[i+5],f[i+2],f[i+3]];}
+// Sprites are stored at ART pixels per world unit. Callers work in world units; spr snaps to whole art pixels.
+const ART=ATLAS.scale;
+function spr(g,sheet,idx,x,y,s=1){const f=ATLAS[sheet].f,i=idx*6,w=f[i+2],h=f[i+3];g.imageSmoothingEnabled=false;g.drawImage(IMG[sheet],f[i],f[i+1],w,h,(Math.round(x*ART)+Math.round(f[i+4]*s))/ART,(Math.round(y*ART)+Math.round(f[i+5]*s))/ART,Math.max(1,Math.round(w*s))/ART,Math.max(1,Math.round(h*s))/ART);g.imageSmoothingEnabled=true;}
+function sprBox(sheet,idx){const f=ATLAS[sheet].f,i=idx*6;return[f[i+4]/ART,f[i+5]/ART,f[i+2]/ART,f[i+3]/ART];}
 function frameOf(sheet,anim,dir,t){const m=ATLAS[sheet],a=m.a[anim]||m.a.idle;return a[0]+dir*a[1]+clamp(Math.floor(t*a[1]),0,a[1]-1);}
 const propIdx=(n,v=0)=>ATLAS.props.a[n][0]+v;
 // soft radial glow sprites, one per colour

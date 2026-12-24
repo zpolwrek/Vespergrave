@@ -1,14 +1,21 @@
 'use strict';
-const R={cv:null,g:null,lc:null,W:0,H:0,zoom:1,dpr:1,ls:4,
- init(){this.cv=document.getElementById('view');this.g=this.cv.getContext('2d',{alpha:false});this.lc=mkCanvas(4,4);addEventListener('resize',()=>this.resize());this.resize();},
- resize(){this.dpr=Math.min(1.5,devicePixelRatio||1);this.W=innerWidth;this.H=innerHeight;this.cv.width=Math.round(this.W*this.dpr);this.cv.height=Math.round(this.H*this.dpr);this.zoom=clamp(Math.max(this.H/800,this.W/1700),.72,1.9);const vw=this.W/this.zoom,vh=this.H/this.zoom;this.vw=vw;this.vh=vh;this.lc.width=Math.ceil(vw/this.ls);this.lc.height=Math.ceil(vh/this.ls);},
+// The scene is drawn on a small canvas of about 600 lines (R.sc), enlarged with hard pixels, and only then shown
+// on the full-size canvas (R.cv), where text and health bars are added at full sharpness.
+const R={cv:null,vg:null,sc:null,g:null,up:null,lc:null,W:0,H:0,zoom:1,dpr:1,ls:4,
+ init(){this.cv=document.getElementById('view');this.vg=this.cv.getContext('2d',{alpha:false});this.sc=mkCanvas(4,4);this.g=this.sc.getContext('2d',{alpha:false});this.up=mkCanvas(4,4);this.lc=mkCanvas(4,4);this.dither=this.mkDither();addEventListener('resize',()=>this.resize());this.resize();},
+ resize(){this.dpr=Math.min(1.5,devicePixelRatio||1);this.W=innerWidth;this.H=innerHeight;this.cv.width=Math.round(this.W*this.dpr);this.cv.height=Math.round(this.H*this.dpr);this.setZoom(clamp(Math.max(this.H/800,this.W/1700),.72,3));},
+ setZoom(z){this.zoom=z;const lw=this.sc.width=Math.ceil(this.W/z*ART),lh=this.sc.height=Math.ceil(this.H/z*ART);this.vw=lw/ART;this.vh=lh/ART;this.lc.width=Math.ceil(this.vw/this.ls);this.lc.height=Math.ceil(this.vh/this.ls);
+  this.k=Math.max(1,Math.ceil(z*this.dpr/ART-.02));this.up.width=lw*this.k;this.up.height=lh*this.k;},
+ // faint 4x4 ordered-dither screen, so that light and fog break up like the sprites do
+ mkDither(){const B=[0,14,3,13,11,5,8,6,12,2,15,1,7,9,4,10],c=mkCanvas(4,4),h=c.getContext('2d');B.forEach((v,i)=>{const a=(v+.5)/16-.5;h.fillStyle=a<0?`rgba(0,0,0,${-a*.14})`:`rgba(255,240,220,${a*.05})`;h.fillRect(i%4,i>>2,1,1);});return c;},
+ present(){const v=this.vg,u=this.up;let s=this.sc;if(this.k>1){const h=u.getContext('2d');h.imageSmoothingEnabled=false;h.drawImage(s,0,0,u.width,u.height);s=u;}const z=this.zoom*this.dpr;v.setTransform(1,0,0,1,0,0);v.globalAlpha=1;v.globalCompositeOperation='source-over';v.imageSmoothingEnabled=true;v.imageSmoothingQuality='high';v.drawImage(s,0,0,this.vw*z,this.vh*z);},
  // camera is locked to the player, who always stands in the middle of the screen
- cam(){const p=Game.p;return{x:isoX(p.x,p.y)-this.vw/2,y:isoY(p.x,p.y)-48-this.vh/2};},
+ cam(){const p=Game.p;return{x:isoX(p.x,p.y)-this.W/this.zoom/2,y:isoY(p.x,p.y)-48-this.H/this.zoom/2};},
  toWorld(mx,my){const c=this.cam();return unIso(mx/this.zoom+c.x,my/this.zoom+c.y);},
- draw(){const g=this.g,G_=Game,w=G_.w,p=G_.p,t=G_.t;const c=this.cam();let sx=0,sy=0;if(G_.shake>0&&!UI.calm){sx=rnd(-1,1)*G_.shake*.6;sy=rnd(-1,1)*G_.shake*.6;}const cx=c.x+sx,cy=c.y+sy,vw=this.vw,vh=this.vh;this.cx=cx;this.cy=cy;const z=this.zoom*this.dpr;
-  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='#050406';g.fillRect(0,0,this.cv.width,this.cv.height);g.setTransform(z,0,0,z,-cx*z,-cy*z);g.imageSmoothingQuality='medium';
+ draw(){const g=this.g,G_=Game,w=G_.w,p=G_.p,t=G_.t;const c=this.cam();let sx=0,sy=0;if(G_.shake>0&&!UI.calm){sx=rnd(-1,1)*G_.shake*.6;sy=rnd(-1,1)*G_.shake*.6;}const cx=Math.round((c.x+sx)*ART)/ART,cy=Math.round((c.y+sy)*ART)/ART,vw=this.vw,vh=this.vh;this.cx=cx;this.cy=cy;const z=ART;
+  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='#050406';g.fillRect(0,0,this.sc.width,this.sc.height);g.setTransform(z,0,0,z,-cx*z,-cy*z);g.imageSmoothingEnabled=false;
   // ground
-  for(let j=Math.floor(cy/512);j<=Math.floor((cy+vh)/512);j++)for(let i=Math.floor(cx/1024);i<=Math.floor((cx+vw)/1024);i++){const k=w.chunk(i,j);if(k)g.drawImage(k,i*1024,j*512,1024.5,512.5);}
+  for(let j=Math.floor(cy/512);j<=Math.floor((cy+vh)/512);j++)for(let i=Math.floor(cx/1024);i<=Math.floor((cx+vw)/1024);i++){const k=w.chunk(i,j);if(k)g.drawImage(k,i*1024,j*512,1024,512);}
   for(const d of w.decals){const X=isoX(d.x,d.y),Y=isoY(d.x,d.y);if(X<cx-90||X>cx+vw+90||Y<cy-60||Y>cy+vh+60)continue;g.globalAlpha=.85;spr(g,'fx',d.i,X,Y,d.s);}g.globalAlpha=1;
   this.groundFx(g,t);
   // depth-sorted world
@@ -22,11 +29,12 @@ const R={cv:null,g:null,lc:null,W:0,H:0,zoom:1,dpr:1,ls:4,
   for(const q of L)this.item(g,q,t);
   this.light(g,cx,cy,t);this.emissive(g,L,t);
   // weather
-  g.setTransform(this.dpr,0,0,this.dpr,0,0);const W=this.W,H=this.H;const fz=1100,fi=IMG.fog;g.globalAlpha=w.z.fog;for(let l=0;l<2;l++){const s=fz+l*660,ox=-Math.round(((cx*this.zoom*(.9+l*.2)+t*(14+l*11))%s)+s)%s,oy=-Math.round(((cy*this.zoom*(.9+l*.2)+t*5*(l?-1:1))%s)+s)%s;g.globalAlpha=w.z.fog*(l?.5:.7);for(let y=oy;y<H;y+=s)for(let x=ox;x<W;x+=s)g.drawImage(this.fogT(w.z.mood),x,y,s,s);}g.globalAlpha=1;
+  g.setTransform(1,0,0,1,0,0);const W=this.sc.width,H=this.sc.height;const fz=1100,fi=IMG.fog;g.globalAlpha=w.z.fog;for(let l=0;l<2;l++){const s=fz+l*660,ox=-Math.round(((cx*z*(.9+l*.2)+t*(14+l*11))%s)+s)%s,oy=-Math.round(((cy*z*(.9+l*.2)+t*5*(l?-1:1))%s)+s)%s;g.globalAlpha=w.z.fog*(l?.5:.7);for(let y=oy;y<H;y+=s)for(let x=ox;x<W;x+=s)g.drawImage(this.fogT(w.z.mood),x,y,s,s);}g.globalAlpha=1;
   if(w.z.rain){g.strokeStyle='rgba(170,185,215,.17)';g.lineWidth=1;g.beginPath();for(let i=0;i<130;i++){const q=(i*.618034)%1,x=((i*97.3-t*150-cx*.6)%(W+80)+W+80)%(W+80),y=((q*H*3+t*(820+q*380)-cy*.6)%(H+60)+H+60)%(H+60);g.moveTo(x,y);g.lineTo(x-4,y+19);}g.stroke();}
   if(w.z.ash){for(let i=0;i<60;i++){const q=(i*.618034)%1,x=((i*131-t*(12+q*20)-cx*.7+Math.sin(t*.7+i)*20)%W+W)%W,y=((q*H*3+t*(18+q*26)-cy*.7)%H+H)%H;g.fillStyle=i%5?'rgba(150,140,140,.32)':'rgba(255,130,50,.7)';g.fillRect(x,y,1.5+q*1.6,1.5+q*1.6);}}
-  g.setTransform(z,0,0,z,-cx*z,-cy*z);this.overlays(g,L,t);
-  if(G_.fade>0){g.setTransform(1,0,0,1,0,0);g.fillStyle=`rgba(3,2,4,${Math.min(1,G_.fade)})`;g.fillRect(0,0,this.cv.width,this.cv.height);}},
+  if(!this.dp)this.dp=g.createPattern(this.dither,'repeat');g.fillStyle=this.dp;g.fillRect(0,0,W,H);
+  this.present();const v=this.vg,s=this.zoom*this.dpr;v.setTransform(s,0,0,s,-cx*s,-cy*s);this.overlays(v,L,t);
+  if(G_.fade>0){v.setTransform(1,0,0,1,0,0);v.fillStyle=`rgba(3,2,4,${Math.min(1,G_.fade)})`;v.fillRect(0,0,this.cv.width,this.cv.height);}},
  fogT(m){const k='fog_'+m;if(this[k])return this[k];const c=mkCanvas(512,512),h=c.getContext('2d');h.drawImage(IMG.fog,0,0);h.globalCompositeOperation='source-in';h.fillStyle={town:'#8d8496',moor:'#8f9ab4',wood:'#7c9488',crypt:'#6e7a96',cathedral:'#8a6a66'}[m];h.fillRect(0,0,512,512);return this[k]=c;},
  ell(g,x,y,r){g.beginPath();g.ellipse(isoX(x,y),isoY(x,y),r*90.5,r*45.25,0,0,TAU);},
  groundFx(g,t){const G_=Game;const m=G_.mark;if(m&&t-m.t<.45){const q=(t-m.t)/.45;g.strokeStyle=`rgba(230,200,140,${.7*(1-q)})`;g.lineWidth=2;this.ell(g,m.x,m.y,.34*(1-q)+.06);g.stroke();}
@@ -48,7 +56,7 @@ const R={cv:null,g:null,lc:null,W:0,H:0,zoom:1,dpr:1,ls:4,
   L(p.x,p.y,7,'225,205,178',40,.95);for(const q of w.lights){const f=1-q.fl*.13*(Math.sin(t*9+q.s)*.5+Math.sin(t*17+q.s*3)*.5+1)*.6;L(q.x,q.y,q.r*(.96+.04*f),q.c,q.z,f);}
   for(const q of Game.projs)L(q.x,q.y,q.k==='fire'?3:1.9,q.c,q.z,.75);for(const f of Game.fx){if(f.dl>0)continue;const k=1-(f.t0||0)/f.l;if(f.t==='boom')L(f.x,f.y,4.5*f.s,'255,150,70',20,k);else if(f.t==='bolt')L(f.x,f.y,5,'160,190,255',40,k*1.2);else if(f.t==='zap')L((f.x+f.x1)/2,(f.y+f.y1)/2,3.6,'140,170,255',40,k);else if(f.t==='nova')L(f.x,f.y,5,'140,210,255',20,k);else if(f.t==='flame')L(f.x,f.y,1.8,'255,130,50',20,Math.min(1,k*2)*.5);else if(f.t==='level')L(f.x,f.y,6,'255,215,130',40,k);}
   for(const d of Game.drops)if(d.item&&d.item.r>=2)L(d.x,d.y,1.8,RAR[d.item.r].g,10,.8);for(const e of Game.ents)if(!e.dead&&(e.burn>0))L(e.x,e.y,1.8,'255,130,50',40,.5);else if(e.d.boss&&!e.dead)L(e.x,e.y,4.4,'255,90,50',90,.55);
-  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='multiply';g.imageSmoothingEnabled=true;const z=this.zoom*this.dpr;g.drawImage(this.lc,0,0,this.lc.width*s*z,this.lc.height*s*z);g.globalCompositeOperation='source-over';g.setTransform(z,0,0,z,-cx*z,-cy*z);},
+  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='multiply';g.imageSmoothingEnabled=true;const z=ART;g.drawImage(this.lc,0,0,this.lc.width*s*z,this.lc.height*s*z);g.globalCompositeOperation='source-over';g.setTransform(z,0,0,z,-cx*z,-cy*z);},
  // everything that makes its own light is drawn after the darkness pass
  emissive(g,L,t){const G_=Game,w=G_.w;for(const q of L)if(q.f===0){const o=q.o;if(o.al<.6)continue;const P=G_.p,dx=isoX(P.x,P.y)-q.X,dy=isoY(P.x,P.y)-q.Y;if(dy>0&&dy<100&&Math.abs(dx)<62&&P.x+P.y>o.k)continue;if(o.flame){spr(g,'fx',Math.floor(t*18+o.x*7)%16,q.X+o.flame[0],q.Y+o.flame[1],o.flame[2]);}if(o.flames)for(const f of o.flames)spr(g,'fx',Math.floor(t*18+o.x*7)%16,q.X+f[0],q.Y+f[1]+8,.34);}
   g.globalCompositeOperation='lighter';

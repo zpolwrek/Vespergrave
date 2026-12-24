@@ -1,10 +1,61 @@
 # Packs raw renders (out/*.bin) into trimmed WebP atlases + js/atlas.js, and generates flipbook FX.
-import numpy as np, json, os, re, sys
+# Models are digitized on the way: see the section below.
+import numpy as np, json, os, re, sys, cv2
 from PIL import Image
 from scipy.ndimage import gaussian_filter, zoom
 from sheet_view import load
-A='../assets/'; META={}
-def pack(name, frames, W, anims=None, dirs=1, q=88):
+A='../assets/'
+# ---- digitizing: the late-90s look. Shrink to about 600 lines per screen, sharpen, cut hard pixel edges,
+# then squeeze everything into one shared 256-colour palette with ordered dithering.
+SC=0.75          # art pixels per world unit; renders are 1.0. js reads this from ATLAS.scale
+SHARP,CONTRAST,SATURATION,DITHER=0.85,1.13,1.06,13
+META={'scale':SC}
+# 4x4 threshold matrix with equal row and column sums: plain Bayer leaves scanlines when the screen is scaled
+BAYER=(np.array([[0,14,3,13],[11,5,8,6],[12,2,15,1],[7,9,4,10]])+.5)/16-.5
+def lab(c): return cv2.cvtColor((np.asarray(c,np.float32)/255).reshape(1,-1,3),cv2.COLOR_RGB2LAB)[0]
+def grade(c):  # c: float RGB 0..255
+    g=c@np.array([.3,.59,.11],np.float32); c=g[...,None]+(c-g[...,None])*SATURATION
+    return np.clip((c-70)*CONTRAST+70,0,255)
+def shrink(a,ax=0,ay=0):
+    '''4:3 area reduction with the anchor kept on a pixel corner; returns colour, alpha and new anchor'''
+    l,t=(-ax)%4,(-ay)%4; h,w=a.shape[:2]; a=np.pad(a,((t,(-(h+t))%4),(l,(-(w+l))%4),(0,0))).astype(np.float32)
+    al=a[...,3:]/255; p=np.concatenate([a[...,:3]*al,al],2); p=cv2.resize(p,(p.shape[1]*3//4,p.shape[0]*3//4),interpolation=cv2.INTER_AREA)
+    al=p[...,3]; c=p[...,:3]/np.maximum(al,1e-3)[...,None]
+    b=cv2.GaussianBlur(p,(0,0),.9); b=b[...,:3]/np.maximum(b[...,3],1e-3)[...,None]; c=c+(c-b)*SHARP
+    return grade(np.clip(c,0,255)),al,(ax+l)*3//4,(ay+t)*3//4
+def parts(c,al):
+    '''solid pixels lose their soft edges, baked shadows keep three dithered levels'''
+    lum=c.max(2); solid=(al>.8)|((al>.46)&(lum>26)); sh=np.where(solid|(lum>26),0,al)
+    h,w=al.shape; d=np.tile(BAYER,(h//4+1,w//4+1))[:h,:w]; return solid,np.clip(np.round(sh*4+d*.9),0,3)/4*255
+LUT=None
+def quant(c):
+    h,w=c.shape[:2]; d=np.tile(BAYER,(h//4+1,w//4+1))[:h,:w,None]; q=(np.clip(c+d*DITHER,0,255)/4).astype(int); return LUT[q[...,0],q[...,1],q[...,2]]
+def dig(a,ax=0,ay=0):
+    c,al,ax,ay=shrink(a,ax,ay); solid,sh=parts(c,al); o=np.zeros(al.shape+(4,),np.uint8); o[...,:3]=quant(c)*solid[...,None]; o[...,3]=np.where(solid,255,sh); return o,ax,ay
+def build_palette(sheets,grounds):
+    rng=np.random.default_rng(1); S=[]
+    for n in sheets:
+        f,ax,ay=load(n); ix=np.unique(np.linspace(0,len(f)-1,min(len(f),14)).astype(int)); v=[]
+        for i in ix: c,al,_,_=shrink(f[i]); v.append(c[al>.9])
+        v=np.concatenate(v); S.append(v[rng.integers(0,len(v),9000)])
+    for n in grounds: v=ground(n).reshape(-1,3); S.append(v[rng.integers(0,len(v),14000)])
+    X=lab(np.concatenate(S)); X=X*np.array([1,1.5,1.5],np.float32)  # guard hue, so small saturated areas get entries
+    cv2.setRNGSeed(3); _,_,C=cv2.kmeans(X,254,None,(3,30,.2),1,cv2.KMEANS_PP_CENTERS); C=C/np.array([1,1.5,1.5],np.float32)
+    P=np.clip(cv2.cvtColor(C[None],cv2.COLOR_LAB2RGB)[0]*255+.5,0,255).astype(np.uint8); P=P[np.argsort(P.sum(1))]
+    return np.concatenate([[[0,0,0]],P,[[255,255,255]]]).astype(np.uint8)
+def ground(n):
+    a=np.fromfile(f'out/g_{n}.rgb',np.uint8).reshape(512,1024,3).astype(np.float32); a=cv2.copyMakeBorder(a,16,16,16,16,cv2.BORDER_WRAP); a=cv2.resize(a,None,fx=.75,fy=.75,interpolation=cv2.INTER_AREA); a=a+(a-cv2.GaussianBlur(a,(0,0),.9))*SHARP*.7; return grade(np.clip(a[12:-12,12:-12],0,255))
+def make_lut(P):
+    g=(np.stack(np.meshgrid(*[np.arange(64)]*3,indexing='ij'),-1).reshape(-1,3)*4+2).astype(np.float32); L=lab(g); C=lab(P); o=np.empty(len(L),int)
+    for i in range(0,len(L),8192): o[i:i+8192]=((L[i:i+8192,None]-C[None])**2).sum(2).argmin(1)
+    return P[o].reshape(64,64,64,3)
+CHARS=['hero0','hero1','hero2','skeleton','archer','ghoul','cultist','wraith','knight','boss','hound','spider']
+PROPS='tree grave statue gallows chapel smithy inn cottage stall well bonfire brazier lamp fence post gate mausoleum sarc altar chest bones rock stump bush cart pew candles waypoint stairs column spire banner barrel wall_c wall_k'.split()
+GROUNDS=['grass','dirt','cobble','flag','marble','forest']
+PAL=build_palette(CHARS+['npc_smith','npc_apoth','npc_curio','npc_priest']+PROPS,GROUNDS); LUT=make_lut(PAL)
+Image.fromarray(np.repeat(np.repeat(PAL.reshape(16,16,3),12,0),12,1)).save('palette.png')
+# ---- atlases
+def pack(name, frames, W, anims=None, dirs=1):
     """frames: list of (img RGBA array, ax, ay)"""
     rec=[]
     for a,ax,ay in frames:
@@ -19,30 +70,29 @@ def pack(name, frames, W, anims=None, dirs=1, q=88):
     im=np.zeros((y+rh,W,4),np.uint8); f=[]
     for (a,ox,oy),(px,py) in zip(rec,pos):
         h,w=a.shape[:2]; im[py:py+h,px:px+w]=a; f+= [px,py,w,h,ox,oy]
-    Image.fromarray(im).save(A+name+'.webp',quality=q,method=4,alpha_quality=90)
+    Image.fromarray(im).save(A+name+'.webp',lossless=True,quality=60,method=4)
     META[name]={'a':anims or {}, 'd':dirs, 'f':f}; print(name,im.shape,os.path.getsize(A+name+'.webp')//1024,'KB')
 PA=[('idle',6),('walk',10),('attack',7),('cast',6),('death',8)]; EA=[('idle',4),('walk',8),('attack',7),('death',7)]
 def an(l,d):
     o={};s=0
     for n,c in l:o[n]=[s,c];s+=c*d
     return o
-for n in ['hero0','hero1','hero2','skeleton','archer','ghoul','cultist','wraith','knight','boss','hound','spider']:
-    f,ax,ay=load(n); pack(n,[(k,ax,ay) for k in f],4096 if n=='boss' else 3072 if n=='knight' else 2560,an(PA if n[:4]=='hero' else EA,8),8,86)
+for n in CHARS:
+    f,ax,ay=load(n); pack(n,[dig(k,ax,ay) for k in f],3072 if n=='boss' else 2048,an(PA if n[:4]=='hero' else EA,8),8)
 fr=[]
 an_={}
 for n in ['smith','apoth','curio','priest']:
-    f,ax,ay=load('npc_'+n); an_[n]=[len(fr),len(f)]; fr+=[(k,ax,ay) for k in f]
+    f,ax,ay=load('npc_'+n); an_[n]=[len(fr),len(f)]; fr+=[dig(k,ax,ay) for k in f]
 pack('npcs',fr,1024,an_)
 fr=[];an_={}
-for n in 'tree grave statue gallows chapel smithy inn cottage stall well bonfire brazier lamp fence post gate mausoleum sarc altar chest bones rock stump bush cart pew candles waypoint stairs column spire banner barrel wall_c wall_k'.split():
-    f,ax,ay=load(n); an_[n]=[len(fr),len(f)]; fr+=[(k,ax,ay) for k in f]
-pack('props',fr,2048,an_,1,90)
+for n in PROPS:
+    f,ax,ay=load(n); an_[n]=[len(fr),len(f)]; fr+=[dig(k,ax,ay) for k in f]
+pack('props',fr,2048,an_)
 f,ax,ay=load('icons'); names=re.findall(r'"([^"]+)"',open('icons.h').read().split(';')[0]); names=''.join(names).split(); assert len(names)==len(f),(len(names),len(f))
 im=np.zeros((96*((len(f)+7)//8),768,4),np.uint8)
 for i,k in enumerate(f): im[i//8*96:i//8*96+96,i%8*96:i%8*96+96]=k
 Image.fromarray(im).save(A+'icons.webp',quality=92); META['icons']={'n':names,'cols':8,'rows':im.shape[0]//96}
-for n in ['grass','dirt','cobble','flag','marble','forest']:
-    Image.fromarray(np.fromfile(f'out/g_{n}.rgb',np.uint8).reshape(512,1024,3)).save(A+f'g_{n}.webp',quality=86)
+for n in GROUNDS: Image.fromarray(quant(ground(n))).save(A+f'g_{n}.webp',lossless=True,quality=60,method=4)
 # ---- FX flipbooks
 rng=np.random.default_rng(7)
 def pnoise(h,w,cy,cx): # tileable smooth noise
@@ -76,6 +126,9 @@ for i in range(5):
 mk=[]
 for i in range(4):
     w,h=320,160; n=.55*pnoise(h,w,6,9)+.3*pnoise(h,w,14,22)+.15*pnoise(h,w,40,70); y,x=np.mgrid[0:h,0:w]; r=np.hypot((x-w/2)/(w/2),(y-h/2)/(h/2)); a=np.clip((.80-r+(n-.5)*.85)*4.5,0,1)*np.clip((1-r)*9,0,1); o=np.zeros((h,w,4)); o[...,3]=a; mk.append(((o*255).astype(np.uint8),w//2,h//2))
-pack('fx',fl+ex+sm+bl+mk,1024,{'flame':[0,16],'boom':[16,14],'smoke':[30,3],'blood':[33,5],'mask':[38,4]},1,90)
+def digfx(a,ax,ay): # flames and smoke stay translucent, in eight dithered steps
+    c,al,ax,ay=shrink(a,ax,ay); h,w=al.shape; d=np.tile(BAYER,(h//4+1,w//4+1))[:h,:w]; al=np.clip(np.round(al*8+d*.9),0,8)/8; o=np.zeros((h,w,4),np.uint8); o[...,:3]=np.clip(c+d[...,None]*DITHER,0,255)//12*12; o[...,3]=al*255; o[al==0]=0; return o,ax,ay
+def soft(a,ax,ay): c,al,ax,ay=shrink(a,ax,ay); return np.dstack([np.zeros_like(c),al*255]).astype(np.uint8),ax,ay
+pack('fx',[digfx(*f) for f in fl+ex+sm+bl]+[soft(*f) for f in mk],1024,{'flame':[0,16],'boom':[16,14],'smoke':[30,3],'blood':[33,5],'mask':[38,4]})
 n=.5*pnoise(512,512,3,3)+.3*pnoise(512,512,8,8)+.2*pnoise(512,512,20,20); o=np.ones((512,512,4)); o[...,3]=np.clip((n-.42)*2.4,0,1); Image.fromarray((o*255).astype(np.uint8)).save(A+'fog.webp',quality=70)
 open('../js/atlas.js','w').write('// generated by art-source/pack.py\nwindow.ATLAS='+json.dumps(META,separators=(',',':'))+';\n')

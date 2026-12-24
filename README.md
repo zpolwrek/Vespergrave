@@ -28,12 +28,14 @@ Everything except left click, right click and Esc can be changed under **Control
 | `js/keys.js` | Key bindings and their defaults |
 
 ## Re-rendering the art
-Every sprite is a 3D model rendered ahead of time by the C++ programs in `art-source/`. You only need this to change the art. It needs g++ with OpenMP, and Python with numpy, scipy and Pillow.
+Every sprite is a 3D model rendered ahead of time by the C++ programs in `art-source/`. You only need this to change the art. It needs g++ with OpenMP, and Python with numpy, scipy, Pillow and opencv-python.
 
     cd art-source && mkdir -p out
     g++ -O3 -march=native -ffast-math -fopenmp chars.cpp -o chars && ./chars
     g++ -O3 -march=native -ffast-math -fopenmp world.cpp -o world && ./world
     python3 pack.py
+
+The late-90s look comes from `pack.py`, which shrinks each render, sharpens it, cuts hard edges and dithers it into one shared 256-colour palette (saved as `palette.png`). `SHARP`, `CONTRAST`, `SATURATION` and `DITHER` near the top adjust it. `js/render.js` then draws the scene at about 600 lines and enlarges it.
 
 `chars.cpp` holds the characters and their animation, `world.cpp` the buildings, props and ground, `icons.h` the item and skill icons.
 
