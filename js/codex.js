@@ -3,7 +3,8 @@
 // so an item added to those tables shows up here without any more work.
 const Codex={
  act:'all',kind:'all',q:'',
- word:{melee:'melee damage',range:'ranged damage',magic:'magic damage',bleed:'bleeding damage',ally:'damage and life for your allies',hp:'life',mp:'mana',armorP:'armor',dmg:'damage',spell:'skill damage',crit:'critical chance',critD:'critical damage',as:'attack speed',ms:'movement speed',leech:'life from hits',hpRegen:'life per second',mpRegen:'mana per second',cdr:'faster cooldowns',thorns:'thorns',gf:'gold found',mf:'better chance of rare gear'},
+ // a name for every stat in AFF: one without a name here leaves a gap in the list
+ word:{melee:'melee damage',range:'ranged damage',magic:'magic damage',bleed:'bleeding damage',ally:'damage and life for your allies',size:'size of strikes and projectiles',area:'area of effect',hp:'life',mp:'mana',armorP:'armor',dmg:'damage',spell:'skill damage',crit:'critical chance',critD:'critical damage',as:'attack speed',ms:'movement speed',leech:'life from hits',hpRegen:'life per second',mpRegen:'mana per second',cdr:'faster cooldowns',thorns:'thorns',gf:'gold found',mf:'better chance of rare gear'},
  // words only, so that a search matches the start of a word and does not care about apostrophes
  plain(s){return' '+s.toLowerCase().replace(/[\u2018\u2019']/g,'').replace(/[^a-z0-9]+/g,' ').trim();},
  zones(i){return ACTS[i].zones.map(z=>ZONES[z].name).join(', ');},

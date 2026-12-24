@@ -2,6 +2,9 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.67 (2026-12-24)
+- Fixed the item list leaving out the strike size and area of effect stats on the seven relics added in 0.0.61, which left stray commas in their descriptions. Searching the list for either stat now finds them.
+
 ## 0.0.66 (2026-12-24)
 - Hold down Widowmaker's key to keep spinning without a break. Each spin still costs its mana, and letting go finishes the one in progress.
 - Widowmaker's cooldown is now 1.5 seconds (was 3), so that it is ready again before a spin ends.
