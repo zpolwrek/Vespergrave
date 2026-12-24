@@ -2,6 +2,14 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.56 (2026-12-24)
+**22 new passive skills** across the four trees, each with its own icon. Active skills in a column now always have a passive between them.
+- **Steel:** Dead Weight, The Wide Swing, No Standing Still, Scar Tissue and Long Grudge.
+- **Ash & Storm:** Dry Tinder, Banked Coals, Ash in the Lungs, Smell of Rain, The Far Fork and Gathering Dark.
+- **The Grave:** Cold Trail, Brittle, Numb Fingers, The Long Night, Thick Marrow and Packed Earth.
+- **The Wild:** Grey Goose, Thorned Earth, Barbed Iron, Long Season and Blood Moon.
+- Skills that needed the active skill above them now need the passive in between. Skills you have already learned stay learned and can still be ranked up.
+
 ## 0.0.55 (2026-12-24)
 - Changed the message shown at the shack's door below Hell difficulty.
 

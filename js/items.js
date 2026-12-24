@@ -33,7 +33,7 @@ function calcStats(p){
  const s={hp:0,mp:0,armorP:0,dmg:0,spell:0,crit:5,critD:50,as:0,ms:0,leech:0,hpRegen:.8,mpRegen:2.2,cdr:0,thorns:0,gf:0,mf:0,melee:0,range:0,magic:0,bleed:0,ally:0,ar:0,dmin:2,dmax:4,sp:1.2,rg:0,pw:{},look:0};
  for(const k of SLOTS){const it=p.eq[k];if(!it)continue;for(const a in it.af)s[a]+=it.af[a];if(it.ar)s.ar+=it.ar;if(it.dmin){s.dmin=it.dmin;s.dmax=it.dmax;s.sp=it.sp;s.rg=it.rg||0;}if(it.look!==undefined)s.look=it.look;if(it.pw)s.pw[it.pw]=(s.pw[it.pw]||0)+1;}
  const plus=(s.pw.skill||0)+2*(s.pw.skill2||0),R=k=>{const r=p.sk[k]||0;return r?r+plus:0;};s.rank=R;
- s.dmg+=6*R('might');s.crit+=3*R('crit');s.critD+=12*R('crit');s.leech+=1.2*R('blood');s.as+=4*R('speed')+(Game.art?.frz||0)*3*R('frenzy');s.ms+=3*R('speed');s.hpRegen+=.8*R('life');s.mpRegen+=.7*R('mind');s.armorP+=12*R('armor')+7*R('bark');s.hpRegen+=.9*R('bark');
+ s.dmg+=6*R('might');s.crit+=3*R('crit');s.critD+=12*R('crit');s.leech+=1.2*R('blood');s.as+=4*R('speed')+(Game.art?.frz||0)*3*R('frenzy');s.ms+=3*R('speed');s.hpRegen+=.8*R('life');s.mpRegen+=.7*R('mind');s.ms+=2*R('runup');s.bleed+=8*R('barbs');s.armorP+=12*R('armor')+7*R('bark');s.hpRegen+=.9*R('bark');
  const l=p.lvl;s.dmin+=l*.7;s.dmax+=l*.9;s.maxHp=Math.round((92+13*l+1.15*l*l*.35+s.hp)*(1+.07*R('life')));s.maxMp=Math.round((58+5*l+s.mp)*(1+.09*R('mind')));
  if(p.buff>0){s.dmg+=14+6*p.buffR;s.armorP+=20+8*p.buffR;}
  s.armor=Math.round((s.ar+l*2)*(1+s.armorP/100));s.crit=Math.min(75,s.crit);s.cdr=Math.min(50,s.cdr);s.leech=Math.min(15,s.leech);
