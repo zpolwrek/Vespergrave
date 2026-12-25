@@ -2,10 +2,10 @@
 // Key bindings. Keys are stored by physical position (KeyboardEvent.code); extra mouse buttons are Mouse3 to Mouse5.
 // Left click, right click and Esc are fixed.
 const BIND_LIST=[
- ['skill1','Skill 1','Digit1'],['skill2','Skill 2','Digit2'],['skill3','Skill 3','Digit3'],['skill4','Skill 4','Digit4'],['skill5','Skill 5','Digit5'],['skill6','Skill 6','Digit6'],
+ ['skill1','Skill 1','Digit1'],['skill2','Skill 2','Digit2'],['skill3','Skill 3','Digit3'],['skill4','Skill 4','Digit4'],['skill5','Skill 5','Digit5'],['skill6','Skill 6','Digit6'],['skill7','Skill 7','Digit7'],['skill8','Skill 8','Digit8'],
  ['hp','Life potion','KeyQ'],['mp','Mana potion','KeyE'],['portal','Return to town','KeyT'],['inv','Inventory','KeyI'],['skills','Skill tree','KeyK'],['map','Map','KeyM'],['quests','Journal','KeyJ'],['codex','Item list','KeyL'],['dance','Dance','KeyG'],['stand','Attack in place (hold)','Shift'],['labels','Show all loot and gold (hold)','Alt']];
 // spare keys that also work, unless the player has bound them to something else
-const SPARE={KeyB:'inv',KeyC:'inv',KeyS:'skills',Tab:'map',Space:'close',Numpad1:'skill1',Numpad2:'skill2',Numpad3:'skill3',Numpad4:'skill4',Numpad5:'skill5',Numpad6:'skill6'};
+const SPARE={KeyB:'inv',KeyC:'inv',KeyS:'skills',Tab:'map',Space:'close',Numpad1:'skill1',Numpad2:'skill2',Numpad3:'skill3',Numpad4:'skill4',Numpad5:'skill5',Numpad6:'skill6',Numpad7:'skill7',Numpad8:'skill8'};
 const Keys={store:'vespergrave.keys',map:{},layout:null,
  defaults(){return Object.fromEntries(BIND_LIST.map(b=>[b[0],b[2]]));},
  load(){this.map=this.defaults();try{const s=JSON.parse(localStorage.getItem(this.store)||'{}');const m={...this.map};for(const k in m)if(typeof s[k]==='string')m[k]=s[k];

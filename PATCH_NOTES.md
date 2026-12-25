@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.114 (2026-12-25)
+
+- Two more skill slots, on keys 7 and 8. Both keys can be changed under Settings, Change controls. Characters and loadouts saved before this keep their bars, with the new slots empty.
+
 ## 0.0.113 (2026-12-25)
 
 - Each character can save up to 3 skill loadouts, down from 8.

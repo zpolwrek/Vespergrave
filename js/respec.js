@@ -27,7 +27,7 @@ Object.assign(UI,{re:null,
   p.bar=this.barFor(p.sk,had,R.lo?R.lo.bar:p.bar);
   if(!p.sk.warcry)p.buff=0;if(!p.sk.whirl)p.whirl=null;this.open.skills=0;Snd.play('learn');this.render();Game.save();this.toast('Skills changed',c?`${c.toLocaleString()} gold paid.`:'No points were taken back, so it was free.');},
  // a skill bar with only skills in sk on it. Those not in had are new, and go into free slots
- barFor(sk,had,bar){const b=bar.map(k=>k&&sk[k]?k:null);for(const k in sk)if(!had[k]&&SKILLS[k].type==='A'&&!b.includes(k)){const i=b.indexOf(null);if(i>=0)b[i]=k;}return b;},
+ barFor(sk,had,bar){const b=Array.from({length:SKILL_SLOTS},(_,i)=>bar[i]&&sk[bar[i]]?bar[i]:null);for(const k in sk)if(!had[k]&&SKILLS[k].type==='A'&&!b.includes(k)){const i=b.indexOf(null);if(i>=0)b[i]=k;}return b;},
  // ---------------------------------------------------------- loadouts
  // why a loadout cannot be loaded, or nothing when it can
  buildBad(q){const all=this.reLeft()+Object.values(this.re.sk).reduce((a,b)=>a+b,0),n=Object.values(q.sk).reduce((a,b)=>a+b,0);return!Saves.validTree(q.sk)?'This no longer fits the trees':n>all?`This needs ${n} talent points, and you have ${all}`:'';},

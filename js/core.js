@@ -1,6 +1,8 @@
 'use strict';
 // shown in the top left corner: raise it with every commit so it matches the git tag
-const VERSION='0.0.113';document.getElementById('ver').textContent='v'+VERSION;
+const VERSION='0.0.114';document.getElementById('ver').textContent='v'+VERSION;
+// how many skills fit on the bar. Each needs a key in BIND_LIST
+const SKILL_SLOTS=8;
 // ---------------------------------------------------------------- helpers
 const TAU=Math.PI*2,TW=64,TH=32; // half-tile size on screen
 const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);

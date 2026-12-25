@@ -24,7 +24,7 @@ Every town has a stash. Its first tab is free, and each new difficulty you unloc
 |---|---|
 | Left click / hold | Move (through enemies too), talk, pick up, go through a gate, door or portal |
 | Right click / hold | Auto-attack an enemy until it falls; left click breaks away |
-| 1-6 | Cast the bound skill at the cursor |
+| 1-8 | Cast the bound skill at the cursor |
 | Shift + right click | Attack without moving |
 | Drag an item | Move it, wear it, store it, sell it to an open vendor, or drop it on the ground |
 | Q / E | Life potion / mana potion |
