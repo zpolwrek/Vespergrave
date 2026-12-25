@@ -2,6 +2,12 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.11 (2026-12-25)
+
+- Blink and Run of the Stag moved to the middle of their trees. They now need 10 points in the tree.
+- To make room, Skybrand and Forked Tongue moved up a row in Ash & Storm, and so did Iron Jaws, Barbed Iron and Mark of the Hunt in The Wild. Hawk's Patience moved down a row.
+- If your skills no longer fit the trees, all your points come back.
+
 ## 0.1.0-pre.10 (2026-12-25)
 
 - First balance pass over the new gear and skills. Ten builds were run through the same simulated fights in this version and in 0.0.114, from level 4 to Hell, and most now take about as long to win as they used to.
