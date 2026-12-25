@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.88 (2026-12-24)
+
+- Vampiric enemies heal far less on Normal: 60% of the damage they deal in Act I (was 250%), 120% in Act II and 180% in Act III. From Hard on they heal as before.
+
 ## 0.0.87 (2026-12-24)
 
 - The streak of a melee swing now follows the weapon. It used to sweep the opposite way for Strike, Red Harvest, Open Vein and the Unburied Templar.

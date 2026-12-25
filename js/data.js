@@ -330,6 +330,9 @@ const ENEMY={
  boss:{name:'Malachar, the Hollow King',hp:67,dmg:1.95,sp:2.1,r:.8,range:2.7,atk:1.25,cd:.8,xp:30,snd:'roar',h:225,heavy:1,boss:1}};
 const ELITE={
  swift:{n:'Swift',c:'255,230,120'},vampiric:{n:'Vampiric',c:'230,30,50'},molten:{n:'Molten',c:'255,110,30'},stone:{n:'Stoneclad',c:'170,170,180'},storm:{n:'Stormbound',c:'90,150,255'},rime:{n:'Rimebound',c:'130,220,255'}};
+// how much a Vampiric enemy heals for each point of damage it does: by act on Normal, then everywhere else. At 2.5 it can outheal a new
+// character who fights hand to hand, so Normal works up to it
+const VAMP=[.6,1.2,1.8],VAMP_FULL=2.5;
 const ELITE_NAMES=['Gorrach','Vessa Thorn','Old Marrow','Skarn','The Weeper','Ulric Half-Hung','Mother Tallow','Brann the Unburied','Sister Ichor','Knuckle','Pale Osric','Threnody','Nebet the Dry','Old Sandtongue','Skadi Half-Face','Hrimgar','The Ninth Son','Widow Frost'];
 // ---------------------------------------------------------------- difficulties
 // hp/dmg/xp multiply enemies on top of their level; boss scales boss damage again, so that their blows stay survivable; mf is bonus % chance of rare gear.
