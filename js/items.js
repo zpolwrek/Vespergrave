@@ -12,7 +12,7 @@ function makeItem(il,rar,slot,baseKey,act=Game.w&&Game.w.z.pit?irnd(0,2):Game.p?
  if(rar===3&&!rel){const c=RELICS.filter(r=>r.act===act&&(!slot||BASE[r.b].slot===slot)&&(!baseKey||r.b===baseKey)&&(BASE[r.b].min||0)<=il);if(c.length){rel=pick(c);}else rar=2;}
  const b=rel?BASE[rel.b]:baseKey?BASE[baseKey]:weighted(BASES.filter(b=>(b.act===undefined||b.act===act)&&(!slot||b.slot===slot)&&(b.min||0)<=il),x=>x.w),t=tierOf(il),q=RAR[rar].m;
  const it={id:++UID,b:b.k,slot:b.slot,r:rar,il,req:clamp(il-2,1,PT_LEVEL),name:b.names[t],ic:b.ic[t>=3?1:0],af:{}};
- if(b.slot==='weapon'){const a=G.weapon(il)*MAINHAND*b.dm*q*rnd(.93,1.08);it.dmin=Math.max(1,Math.round(a*.75));it.dmax=Math.max(2,Math.round(a*1.25));it.sp=b.sp;if(b.ranged)it.rg=b.ranged;if(b.sl!==undefined)it.sl=slAt(b,il,rar,Math.random());}
+ if(b.slot==='weapon'){const a=G.weapon(il)*MAINHAND*b.dm*q*rnd(.93,1.08);it.dmin=Math.max(1,Math.round(a*.75));it.dmax=Math.max(2,Math.round(a*1.25));it.sp=b.sp;if(b.ranged)it.rg=b.ranged;if(b.sl!==undefined){it.sl=slAt(b,il,rar,Math.random());it.el=rel&&rel.sel||b.sel||pick(SPELL_EL);}}
  if(b.slot==='shield'&&b.dm){const a=G.weapon(il)*b.dm*q*rnd(.93,1.08);it.dmin=Math.max(1,Math.round(a*.75));it.dmax=Math.max(2,Math.round(a*1.25));it.sp=1.2;it.off=1;}
  if(b.ar)it.ar=Math.max(1,Math.round(G.armor(il)*b.ar*q*rnd(.92,1.1)));
  if(b.look!==undefined)it.look=b.look;
@@ -22,7 +22,7 @@ function makeItem(il,rar,slot,baseKey,act=Game.w&&Game.w.z.pit?irnd(0,2):Game.p?
  if(rel){it.name=rel.n;it.lore=rel.l;if(rel.pw){it.pw=rel.pw;it.pt=POWERS[rel.pw];}for(const k in rel.af)it.af[k]=Math.round(((it.af[k]||0)+rollAff(k,il,rel.af[k]*(b.two?1.3:1)))*10)/10;return it;}
  let n=rar===0?0:rar===1?irnd(1,2):irnd(3,4);
  if(rar===0&&(b.slot==='ring'||b.slot==='amulet')){rar=it.r=1;n=1;}
- const pool=Object.keys(AFF).filter(k=>(b.roll?b.roll.includes(k):AFF[k].s.includes(b.slot)&&(!AFF[k].on||AFF[k].on(b))&&(!b.arm||!AFF[k].arm||AFF[k].arm.includes(b.arm)))),got=[];
+ const pool=Object.keys(AFF).filter(k=>(b.roll?b.roll.includes(k):AFF[k].s.includes(b.slot)&&(!AFF[k].on||AFF[k].on(b))&&(!it.el||!/^sl/.test(k)||k==='sl'+it.el)&&(!b.arm||!AFF[k].arm||AFF[k].arm.includes(b.arm)))),got=[];
  while(n-->0&&pool.length){const k=weighted(pool,k=>AFF[k].w||1);pool.splice(pool.indexOf(k),1);got.push(k);it.af[k]=Math.round(((it.af[k]||0)+rollAff(k,il,b.mul||1))*10)/10;}
  if(rar===1)it.name=(got[1]?AFF[got[1]].pre+' ':'')+it.name+' '+AFF[got[0]].suf;
  if(rar===2)it.name=pick(RARE_A)+' '+pick(b.rn||RARE_B[b.slot]);
@@ -51,7 +51,7 @@ const AVOID_CAP=50,DR_CAP=75;
 const BARRIER={wait:6,fill:3};
 function calcStats(p){
  const s={hp:0,mp:0,armorP:0,dmg:0,dphys:0,dfire:0,dstorm:0,dcold:0,dnature:0,dgrave:0,dlight:0,barrier:0,dodge:0,block:0,dr:0,rphys:0,rfire:0,rstorm:0,rcold:0,rnature:0,rgrave:0,rlight:0,crit:5,critD:50,as:0,ms:0,leech:0,hpRegen:.8,mpRegen:2.2,cdr:0,thorns:0,mcd:0,gf:0,mf:0,melee:0,range:0,magic:0,bleed:0,ally:0,size:0,area:0,ar:0,off:0,dmin:2,dmax:4,sp:1.2,rg:0,wel:'phys',sl:0,slfire:0,slstorm:0,slcold:0,slnature:0,slgrave:0,pw:{},look:0};
- for(const k of SLOTS){const it=p.eq[k];if(!it)continue;if(k==='shield'){if(!offFits(it,p.eq))continue;if(BASE[it.b]?.need!==undefined)s.off=1;}for(const a in it.af)s[a]+=it.af[a];if(it.ar)s.ar+=it.ar;if(it.off){s.dmin+=it.dmin;s.dmax+=it.dmax;}else if(it.dmin){s.dmin=it.dmin;s.dmax=it.dmax;s.sp=it.sp;s.rg=it.rg||0;s.sl+=it.sl||0;s.wel=BASE[it.b]&&BASE[it.b].el||'phys';}if(it.look!==undefined)s.look=it.look;if(it.pw)s.pw[it.pw]=(s.pw[it.pw]||0)+1;}
+ for(const k of SLOTS){const it=p.eq[k];if(!it)continue;if(k==='shield'){if(!offFits(it,p.eq))continue;if(BASE[it.b]?.need!==undefined)s.off=1;}for(const a in it.af)s[a]+=it.af[a];if(it.ar)s.ar+=it.ar;if(it.off){s.dmin+=it.dmin;s.dmax+=it.dmax;}else if(it.dmin){s.dmin=it.dmin;s.dmax=it.dmax;s.sp=it.sp;s.rg=it.rg||0;if(it.sl)s[it.el?'sl'+it.el:'sl']+=it.sl;s.wel=BASE[it.b]&&BASE[it.b].el||it.el||'phys';}if(it.look!==undefined)s.look=it.look;if(it.pw)s.pw[it.pw]=(s.pw[it.pw]||0)+1;}
  const R=k=>{const r=p.sk[k]||0;return r?r+plusTo(k,s.pw):0;};s.rank=R;
  const ga=Game.art||{},two=isTwo(p.eq.weapon)&&!s.rg;
  s.dphys+=8*R('might')+(two?40*R('colossus'):0);s.size+=two?20*R('colossus'):0;s.dfire+=30*R('pyre');s.dstorm+=30*R('eye');s.dgrave+=11*R('gloom')+30*R('deep');s.dcold+=30*R('deep');s.dnature+=30*R('beast');s.ally+=30*R('lord');if(R('lord'))s.pw.packlord=(s.pw.packlord||0)+1;
@@ -68,5 +68,5 @@ function calcStats(p){
  // what Strike does each second to one enemy, counted as Game.hitMul counts it: staves and wands do .9 of a hit, and arrows have Steady Hand
  {const bow=s.rg===2,cr=Math.min(100,s.crit+(bow?3*R('steady'):0));s.dps=(s.dmin+s.dmax)/2*(1+(s.dmg+s['d'+s.wel]+(bow?s.range+12*R('steady'):s.rg?s.magic:s.melee))/100)*(s.rg===1?.9:1)*s.aps*(1+cr/100*s.critD/100)*(1+s.offK*(s.pw.trine?3:1));}
  return s;}
-function newPlayer(name){const p={id:Saves.newId(),name:name||'Warden',lvl:1,xp:0,gold:60,pts:1,sk:{},bar:Array(SKILL_SLOTS).fill(null),builds:[],eq:{},bag:Array(BAG).fill(null),stash:[Array(BAG).fill(null)],pot:{hp:5,mp:4},v:11,chap:0,zones:DIFFS.map(()=>[]),acts:DIFFS.map(d=>d.open?ACTS.length-1:0),bossDone:DIFFS.map(()=>0),diff:0,maxDiff:0,damn:1,kills:0,deaths:0,won:0,buff:0,buffR:0,seen:{},time:0};
+function newPlayer(name){const p={id:Saves.newId(),name:name||'Warden',lvl:1,xp:0,gold:60,pts:1,sk:{},bar:Array(SKILL_SLOTS).fill(null),builds:[],eq:{},bag:Array(BAG).fill(null),stash:[Array(BAG).fill(null)],pot:{hp:5,mp:4},v:12,chap:0,zones:DIFFS.map(()=>[]),acts:DIFFS.map(d=>d.open?ACTS.length-1:0),bossDone:DIFFS.map(()=>0),diff:0,maxDiff:0,damn:1,kills:0,deaths:0,won:0,buff:0,buffR:0,seen:{},time:0};
  for(const s of SLOTS)p.eq[s]=null;const w=makeItem(1,0,null,'sword');w.name='Notched Sword';p.eq.weapon=w;p.eq.chest=makeItem(1,0,null,'cloth');return p;}

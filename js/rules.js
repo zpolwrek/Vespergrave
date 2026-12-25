@@ -6,7 +6,7 @@ const ELEM={phys:{n:'Physical',c:'#f1e9dc',t:'#d9cbb2'},fire:{n:'Fire',c:'#ff9a4
 // what code passes as the element of a hit can also say how it was dealt: arrow and basic are physical, unless the weapon says otherwise
 const elemOf=(el,st)=>ELEM[el]?el:el==='basic'&&st&&st.wel||'phys';
 // the bolt a magic weapon throws
-const ORB={grave:'190,120,255',cold:'150,215,255',light:'255,225,130'};
+const ORB={fire:'255,140,55',storm:'130,165,255',nature:'150,225,95',grave:'190,120,255',cold:'150,215,255',light:'255,225,130'};
 // what enemies hit with: their missiles by kind, then the enemies whose own blows are not physical. Corrupted ones hit with what corrupted them
 const SHOT_EL={arrow:'phys',hex:'grave',spark:'storm',spear:'fire',sun:'light',frost:'cold',shard:'cold'};
 const FOE_EL={wraith:'grave',spider:'nature',titan:'cold',ozrakh:'fire',hellhound:'fire',imp:'fire'},ELITE_EL={molten:'fire',storm:'storm',rime:'cold'};
@@ -44,9 +44,11 @@ const SKILL_INFO={
 // A spell does not use weapon damage. Its damage comes from its level: the points in it, plus what a magic weapon and some items add. Each level
 // is worth SPELL.g times the one before. sm on a spell is its share of that. A companion's life grows with the level of its spell in the same way
 const SPELL={base:8.2,g:1.285,life:{zombie:.42,archers:.28,golem:1.75,wolf:1.2}},SPORE=.17;
+// the elements a magic weapon can be made for. It raises only the spells of that one (it.el), and its bolts are of it unless its base says otherwise
+const SPELL_EL=['fire','storm','cold','nature','grave'];
 const spellDmg=L=>SPELL.base*Math.pow(SPELL.g,L-1);
 const spellLife=L=>lifeAt(Math.max(1,3.05*(L-3)))*(1+.6*clamp((L-1)/20,0,1));
-// levels a magic weapon gives to every spell: none at item level 1 and about 20 at 60. lucky = 0 to 1, how well it rolled
+// levels a magic weapon gives to the spells of its element: none at item level 1 and about 20 at 60. lucky = 0 to 1, how well it rolled
 const slAt=(b,il,rar,lucky)=>Math.max(0,Math.floor(19*(il-1)/59+(b.sl||0)*Math.min(1,il/20)+[0,.3,.6,1,1.5,2][rar]+lucky-.5));
 // the level of a spell with r points for somebody with the stats s
 const spellLvl=(id,r,s)=>r+(s?s.sl+(s['sl'+SKILL_INFO[id]?.el]||0):0);

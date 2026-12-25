@@ -15,7 +15,7 @@ Object.assign(POWERS,{hellrift:'Every fifth melee hit splits the ground, and fir
  hungry:'Your arrows always leap on to another enemy, up to three times, 20% weaker each time.',verbatim:'One spell in three is cast a second time, for free.'});
 const INFERNAL=[
  {n:'The Door That Opened',b:'cleaver',ic:'i_door',af:{dphys:2.2,melee:2.4,critD:2.2,leech:1.6},pw:'hellrift',l:'It was never a sword. It was the crack he came through.'},
- {n:'First Fire',b:'staff',ic:'i_fire',af:{magic:2.8,dfire:2.6,mp:2,cdr:1.8},pw:'firstfire',l:'Every fire since has been a copy of it.'},
+ {n:'First Fire',b:'staff',sel:'fire',ic:'i_fire',af:{magic:2.8,dfire:2.6,mp:2,cdr:1.8},pw:'firstfire',l:'Every fire since has been a copy of it.'},
  {n:'What the Dark Drew Back',b:'greatbow',ic:'i_bow',af:{dphys:2.1,range:2.4,crit:2,as:1.6},pw:'judgement',l:'The string is not a string. Do not ask it to let go.'},
  {n:'Crown of the First Sinner',b:'helm',ic:'i_crown',af:{hp:2.4,armorP:2,cdr:1.6},pw:'skill2',l:'He was sorry. That was the sin.'},
  {n:'Skin of Ozrakh',b:'plate',ic:'i_skin',af:{hp:2.6,armorP:2.4,hpRegen:2.6,thorns:3.5},pw:'hellskin',l:'He has others. He grows them back.'},

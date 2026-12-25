@@ -2,6 +2,13 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.14 (2026-12-25)
+
+- Every magic weapon now rolls an element: fire, lightning, cold, nature or shadow. Its levels only go to spells of that element, not to all spells, and its basic attack deals that element too.
+- Sun rods are always for fire spells and icicle wands always for cold spells. A few relics have a fixed element that suits them, such as First Fire.
+- If a magic weapon rolls extra spell levels, they are for its own element.
+- Magic weapons you already have get the element of their bonuses, or the one your character has the most points in.
+
 ## 0.1.0-pre.13 (2026-12-25)
 
 - Under Glass gives a barrier of 6% of your maximum life for each point, up from 4%. Enemies that hit you now burn for 4 seconds, and the burn grows with your spell level and fire damage. Hits you dodge or block do not count.

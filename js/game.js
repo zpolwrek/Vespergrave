@@ -4,7 +4,7 @@ const Game={
  // ------------------------------------------------------------ session
  save(){if(!this.p||!this.running)return;const q={...this.p};for(const k of['x','y','path','act','cds','hit','inv','dead','goal','hold','dir','an','at','dance','dash','whirl','mark'])delete q[k];q.last=this.p.last=Date.now();if(Saves.write(q))this.noSave=0;else if(!this.noSave){this.noSave=1;UI.toast('Could not save','This browser\u2019s storage is full or turned off.');}},
  // saves from before 0.0.4 counted Torment levels instead of named difficulties
- migrate(p){if(p.diff===undefined){p.maxDiff=Math.min(3,p.won||0);p.diff=clamp(p.torment||0,0,p.maxDiff);delete p.torment;}
+ migrate(p){const from=p.v||0,sk0={...p.sk};if(p.diff===undefined){p.maxDiff=Math.min(3,p.won||0);p.diff=clamp(p.torment||0,0,p.maxDiff);delete p.torment;}
   // before 0.0.6 discovered zones were shared: keep them for Normal and every difficulty already beaten
   if(typeof p.zones[0]==='string'){const z=p.zones;p.zones=DIFFS.map((_,i)=>i===0||i<p.maxDiff?[...z]:['moor']);}
   // before 0.0.11 there was one act and gear grew faster: rescale gear, open Act II wherever Malachar is already dead
@@ -28,11 +28,14 @@ const Game={
   if(p.v<7){p.v=7;for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat(),...Object.values(p.shops||{}).flat()])if(it&&it.af&&it.af.spell){const k=it.slot==='weapon'?['melee','magic','range'][it.rg||0]:it.af.melee?'melee':it.af.range?'range':'magic';it.af[k]=Math.round(((it.af[k]||0)+it.af.spell*1.28)*10)/10;delete it.af.spell;}}
   if(v7<8){p.v=8;for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat(),...Object.values(p.shops||{}).flat()])if(it&&it.af){const r=it.r===3&&RELICS.find(r=>r.n===it.name);if(r)it.b=r.b;if((it.b==='shield'||it.b==='coffin')&&!it.af.block)it.af={block:rollAff('block',it.il),...it.af};}}
   // some weapons now take both hands, and bows leave room only for a quiver: what no longer fits goes to the bag, or else to the stash
-  if(p.v<9){p.v=9;for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat(),...Object.values(p.shops||{}).flat()])if(it&&(it.b==='staff'||it.b==='sunrod')&&it.sl!==undefined)it.sl++;const o=p.eq.shield;if(o&&p.eq.weapon&&!offFits(o,p.eq))for(const B of[p.bag,...p.stash]){const j=B.indexOf(null);if(j>=0){B[j]=o;p.eq.shield=null;break;}}}
+  if(p.v<9){p.v=9;for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat(),...Object.values(p.shops||{}).flat()])if(from>5&&it&&(it.b==='staff'||it.b==='sunrod')&&it.sl!==undefined)it.sl++;const o=p.eq.shield;if(o&&p.eq.weapon&&!offFits(o,p.eq))for(const B of[p.bag,...p.stash]){const j=B.indexOf(null);if(j>=0){B[j]=o;p.eq.shield=null;break;}}}
   // the skill trees of 0.1.0: every point comes back, and Saves.mend counts them. Loadouts stay, but those that no longer fit cannot be loaded
   if(p.v<10){p.v=10;p.fresh=Object.keys(p.sk||{}).length?1:0;p.sk={};p.buff=0;}
   // damage on gear grows faster with item level since bonuses add up, and wands give a spell level more: older items catch up
-  if(p.v<11){p.v=11;const was={melee:1.15,range:1.15,magic:1.15,dmg:.8};for(const e in ELEM)was['d'+e]=1.35;for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat(),...Object.values(p.shops||{}).flat()])if(it&&it.af){for(const k in was)if(it.af[k])it.af[k]=Math.round(it.af[k]*(AFF[k].a+AFF[k].b*it.il)/(AFF[k].a+was[k]*it.il));if(it.b==='wand'&&it.sl!==undefined)it.sl++;}}
+  if(p.v<11){p.v=11;const was={melee:1.15,range:1.15,magic:1.15,dmg:.8};for(const e in ELEM)was['d'+e]=1.35;for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat(),...Object.values(p.shops||{}).flat()])if(it&&it.af){for(const k in was)if(it.af[k])it.af[k]=Math.round(it.af[k]*(AFF[k].a+AFF[k].b*it.il)/(AFF[k].a+was[k]*it.il));if(from>5&&it.b==='wand'&&it.sl!==undefined)it.sl++;}}
+  // magic weapons raise the spells of one element instead of all. Older ones get the one they were made for, or else the one this character has most points in
+  if(p.v<12){p.v=12;const n={};for(const k in sk0)if(SKILLS[k]?.sm&&SPELL_EL.includes(SKILL_INFO[k]?.el))n[SKILL_INFO[k].el]=(n[SKILL_INFO[k].el]||0)+sk0[k];const top=SPELL_EL.filter(e=>n[e]).sort((a,b)=>n[b]-n[a])[0];
+   for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat(),...Object.values(p.shops||{}).flat()])if(it&&it.sl!==undefined&&!it.el){const u=it.r>=3&&[...RELICS,...Object.values(SOVEREIGN).flat(),...INFERNAL].find(r=>r.n===it.name),by=t=>SPELL_EL.filter(e=>it.af[t+e]).sort((a,b)=>it.af[t+b]-it.af[t+a])[0];it.el=u&&u.sel||BASE[it.b].sel||by('sl')||by('d')||top||pick(SPELL_EL);}}
   return p;},
  get diff(){return DAMNED[this.p.diff][this.p.damn||1];},
  get home(){return ACTS[this.p.chap].town;},
