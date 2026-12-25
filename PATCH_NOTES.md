@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.86 (2026-12-24)
+
+- New in Settings: "Screen shake on critical hits" can be turned off. Slams, explosions and bosses still shake the screen.
+
 ## 0.0.85 (2026-12-24)
 
 - The cooldown shade on the skill bar always starts full. With faster cooldowns it used to start part of the way down.
