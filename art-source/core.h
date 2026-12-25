@@ -64,11 +64,14 @@ static void initMats(){auto s=[&](int m,V c,float sp,float gl,float me,float em,
  s(OGOLD,{.74,.38,.075},.85,26,.6,.10,.15,20); s(TURF,{.052,.066,.032},.03,8,0,0,1.,14); s(SOIL,{.082,.064,.048},.04,8,0,0,.9,10); s(FUNGUS,{.105,.052,.078},.45,20,0,0,.6,12); s(GILL,{.30,.235,.17},.05,8,0,0,.6,26);
  s(PARCH,{.56,.46,.30},.05,8,0,0,.3,14); s(MOSS,{.13,.17,.075},.03,8,0,0,1.,14); s(WAX,{.62,.56,.42},.3,14,0,.12,.1,10);
 }
-enum T{CAP,ELL,BOX,CONE,TOR};
+#ifndef PI
+#define PI 3.14159265f
+#endif
+enum T{CAP,ELL,BOX,CONE,TOR,CLOTH};
 struct Prim{int t;V a,b;float r1,r2;V h;M3 R;int m;float k;bool sub;float na,nf;float fold;int fn;float taper;V c;float br;};
 struct Scene{vector<Prim> p;float curK=0;
  void fin(Prim&q){switch(q.t){case CAP:q.c=(q.a+q.b)*.5f;q.br=len(q.a-q.b)*.5f+max(q.r1,q.r2);break;case CONE:q.c=(q.a+q.b)*.5f;q.br=sqrtf(powf(len(q.a-q.b)*.5f,2)+powf(max(q.r1,q.r2)*(1+q.fold),2));break;
-  case ELL:q.c=q.a;q.br=max(q.h.x,max(q.h.y,q.h.z));break;case BOX:q.c=q.a;q.br=len(q.h*(1+fabsf(q.taper)))+q.r1;break;case TOR:q.c=q.a;q.br=q.r1+q.r2;break;}q.br+=q.na;}
+  case ELL:q.c=q.a;q.br=max(q.h.x,max(q.h.y,q.h.z));break;case BOX:q.c=q.a;q.br=len(q.h*(1+fabsf(q.taper)))+q.r1;break;case TOR:q.c=q.a;q.br=q.r1+q.r2;break;case CLOTH:q.c=(q.a+q.b)*.5f;q.br=sqrtf(powf(len(q.a-q.b)*.5f,2)+powf(max(q.r1,q.r2),2))+q.h.x*2+fabsf(q.h.y)+fabsf(q.taper)*1.6f+.03f;break;}q.br+=q.na;}
  Prim& add(Prim q){fin(q);p.push_back(q);return p.back();}
  Prim base(int t,int m,float k){Prim q;memset(&q,0,sizeof q);q.t=t;q.m=m;q.k=k;q.R=I3;return q;}
  Prim& cap(V a,V b,float r1,float r2,int m,float k=0){Prim q=base(CAP,m,k);q.a=a;q.b=b;q.r1=r1;q.r2=r2;return add(q);}
@@ -77,6 +80,9 @@ struct Scene{vector<Prim> p;float curK=0;
  Prim& box(V a,V h,int m,float rd=.01f,M3 R=I3,float taper=0,float k=0){Prim q=base(BOX,m,k);q.a=a;q.h=h;q.r1=rd;q.R=R;q.taper=taper;return add(q);}
  Prim& cone(V a,V b,float r1,float r2,int m,float k=0,float fold=0,int fn=0){Prim q=base(CONE,m,k);q.a=a;q.b=b;q.r1=r1;q.r2=r2;q.fold=fold;q.fn=fn;return add(q);}
  Prim& tor(V a,float R0,float r,int m,M3 R=I3,float k=0){Prim q=base(TOR,m,k);q.a=a;q.r1=R0;q.r2=r;q.R=R;return add(q);}
+ // a hanging sheet of cloth from a (middle of the top edge) to b (middle of the hem). back = the way it faces, w0 and w1 = half its width at the
+ // top and the hem, amp = depth of the folds at the hem, wrap = how far the sides come forward round the body, belly = how far it sweeps out toward the hem
+ Prim& cloth(V a,V b,V back,float w0,float w1,float amp,int folds,float phase,float wrap,float belly,int m,float k=0){Prim q=base(CLOTH,m,k);V z=norm(b-a),x=norm(back-z*dot(back,z)),y=cross(z,x);q.a=a;q.b=b;q.R={x,y,z};q.r1=w0;q.r2=w1;q.h={amp,wrap,.011f};q.fn=folds;q.fold=phase;q.taper=belly;return add(q);}
  void ns(float na,float nf){Prim&q=p.back();q.na=na;q.nf=nf;fin(q);}
  void subl(){p.back().sub=true;}
  void xf(M3 R,V t,size_t from=0){for(size_t i=from;i<p.size();i++){Prim&q=p[i];q.a=mul(R,q.a)+t;q.b=mul(R,q.b)+t;q.R=mmul(R,q.R);fin(q);}}
@@ -92,6 +98,9 @@ static inline float sd(const Prim&q,V p){float d;switch(q.t){
    if(q.fold>0&&r>.001f){M3 F=frameZ(u);float an=atan2f(dot(rv,F.y),dot(rv,F.x));float f=1+q.fold*(sinf(an*q.fn)*.6f+sinf(an*(q.fn*2-1)+1.3f)*.4f)*clampf(t/L,0,1);r1*=f;r2*=f;}
    float x=t/L;float rr=mixf(r1,r2,clampf(x,0,1));float sl=(r2-r1)/L;float cs=1/sqrtf(1+sl*sl);float dr=(r-rr)*cs;float dz=max(-t,t-L);
    if(dr<0&&dz<0)d=max(dr,dz);else d=sqrtf(max(dr,0.f)*max(dr,0.f)+max(dz,0.f)*max(dz,0.f));if(q.fold>0)d*=.75f;break;}
+ case CLOTH:{V l=tmul(q.R,p-q.a);float L=len(q.b-q.a),v=clampf(l.z/L,0,1),w=mixf(q.r1,q.r2,powf(v,.8f)),u=clampf(l.y/w,-1,1),am=q.h.x*(.12f+.88f*v),wv=q.fn*PI*u+q.fold;
+   float X=q.taper*(.45f*sinf(v*PI)+1.5f*v*v*v)-q.h.y*u*u*(1-.45f*v)+am*(cosf(wv)+.35f*cosf(wv*1.7f+1.3f+v*2));float sl=am*q.fn*PI/w*1.1f,hem=L*(1-.035f*cosf(wv*1.f+.6f)*1.f-.02f*u*u);
+   V e={fabsf(l.x-X)/sqrtf(1+sl*sl)-q.h.z,fabsf(l.y)-w,max(-l.z,l.z-hem)};V g={max(e.x,0.f),max(e.y,0.f),max(e.z,0.f)};d=(len(g)+min(max(e.x,max(e.y,e.z)),0.f)-.006f)*.8f;break;}
  default:{V l=tmul(q.R,p-q.a);float x=sqrtf(l.x*l.x+l.y*l.y)-q.r1;d=sqrtf(x*x+l.z*l.z)-q.r2;}}
  if(q.na>0&&d<q.na*4)d+=(noise(p*q.nf)*.65f+noise(p*(q.nf*2.3f))*.35f-.5f)*2*q.na*.9f;
  return d;}

@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.101 (2026-12-24)
+
+- Capes are redrawn as real cloth, with soft folds, a collar and a hem that sweeps out when moving. This covers your character in all three armors, the act bosses, Fallen Templars, Bell Wraiths, frost witches, assassins, mercenaries and the townsfolk who wear one.
+
 ## 0.0.100 (2026-12-24)
 
 - Attacks per second and damage per second now show the real numbers, on the character sheet, on weapons and when comparing gear. They used to read about 40% too low. How fast and how hard you hit has not changed.

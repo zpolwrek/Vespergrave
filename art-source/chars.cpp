@@ -4,7 +4,7 @@
 enum Head{H_FACE,H_HOOD,H_SKULL,H_HELM,H_GREAT,H_GHOUL,H_CROWN,H_BALD,H_HAIR,H_SKHELM,H_MUMMY,H_JACKAL,H_PHARAOH,H_YETI,H_ICEHELM,H_WITCH,H_TITAN,H_TURBAN,H_DEMON};
 enum Wep{W_NONE,W_SWORD,W_AXE,W_STAFF,W_BOW,W_CLAW,W_SCYTHE,W_GREAT,W_HAMMER,W_MACE,W_LANTERN,W_KHOPESH,W_SPEAR,W_SUNSTAFF,W_ICESTAFF,W_ICEHAMMER,W_ICESWORD,W_HELL,W_DAGGER,W_XBOW};
 enum Off{O_NONE,O_SHIELD,O_ORB,O_BOOK,O_KITE,O_DAGGER};
-struct HP{float s=1,bulk=1;int torso=CGREY,arm=CGREY,leg=CGREY,boot=DLEATHER,glove=DLEATHER,skin=SKIN;int head=H_FACE,hoodm=CBLK,eye=-1;int robe=-1;int cape=-1;int wep=W_NONE,off=O_NONE;int paul=-1;bool spikes=false;bool ribs=false;bool plate=false;bool chain=false;int tab=-1;float hunch=0;bool floaty=false;int belt=DLEATHER;bool pouch=false;};
+struct HP{float s=1,bulk=1;int torso=CGREY,arm=CGREY,leg=CGREY,boot=DLEATHER,glove=DLEATHER,skin=SKIN;int head=H_FACE,hoodm=CBLK,eye=-1;int robe=-1;int cape=-1;int wep=W_NONE,off=O_NONE;int paul=-1;bool spikes=false;bool ribs=false;bool plate=false;bool chain=false;int tab=-1;float hunch=0;bool floaty=false;int belt=DLEATHER;bool pouch=false;float capeOut=0;/* room under the cape for whatever is on the back */};
 struct Pose{float hz=0,hx=0,hs=0,pitch=0,yaw=0,roll=0,hp=0,hy=0;V fL={0,0,0},fR={0,0,0};V hR={.12,.10,-.30},hL={.12,-.10,-.30};V wd={.8,0,.6};float sway=0;float fall=0,sink=0;float cast=0;};
 static V ik(V a,V&c,float l1,float l2,V hint){V d=c-a;float L=len(d);float mx=(l1+l2)*.995f;if(L>mx){d=d*(mx/L);c=a+d;L=mx;}V u=norm(d);float x=(l1*l1-l2*l2+L*L)/(2*L);float h=sqrtf(max(l1*l1-x*x,0.f));V n=hint-u*dot(hint,u);n=norm(n);return a+u*x+n*h;}
 static void horn(Scene&S,V a,V d,V up,float l,float r,int m){V p=a;for(int i=0;i<5;i++){V q=p+norm(d)*(l/5);S.cap(p,q,r*(1-i*.19f),r*(1-(i+1)*.19f),m,.01f);p=q;d=d+up*.42f;}}
@@ -99,8 +99,12 @@ static Scene human(const HP&H,const Pose&P){Scene S;float B=H.bulk;
   else{S.ell(c+V{0,0,-.03f},V{.25,.155,.035},DSTEEL,0,R);S.box(c+mul(R,V{.02,0,.03}),V{.16,.014,.012},GOLD,.004,R);S.box(c+mul(R,V{-.06,0,.03}),V{.014,.09,.012},GOLD,.004,R);}}
  if(H.off==O_ORB)S.sph(hL+V{0,0,.08},.045,E_PURP);
  if(H.off==O_BOOK){S.box(hL+V{.02,0,.04},V{.07,.09,.022},CRED,.006,rotY(-.4));S.box(hL+V{.022,0,.045},V{.062,.083,.018},PARCH,.004,rotY(-.4));}
- if(H.cape>=0){for(int i=-3;i<=3;i++){float y=i*.052f*B;V p=C(-.10f*B,y*.85f,.47f);V e={P.hx-.21f*B-fabsf(P.sway)*.10f-.03f*cosf(i*2.1f),y*1.75f+P.hs*1.6f+P.sway*.05f*sinf(i*1.3f),max(hipz-.50f+.018f*((i*i*7)%5),.05f)};V md=mix(p,e,.5)+V{-.045f*B-.02f*(i&1),0,0};S.cap(p,md,.034,.042,H.cape,.055);S.cap(md,e,.042,.036,H.cape,.055);S.ns(.007,13);}
-  S.cap(C(.03,-.13*B,.49),C(.03,.13*B,.49),.045,.045,H.cape,.05);}
+ if(H.cape>=0){ // one sheet from the shoulders to the hem, a rolled collar, and a clasp
+  float sw=fabsf(P.sway),rb=H.robe>=0?1.f:0.f,sp=rb*max(fabsf(P.fL.x-P.fR.x)*.22f,0.f);V top=C(-(.105f+.02f*rb+H.capeOut)*B,0,.505f),hem={P.hx-(.15f+.135f*rb+sp+H.capeOut*1.3f)*B-sw*.05f,P.hs*1.6f+P.sway*.03f,max(hipz-.53f,.045f)};
+  S.cloth(top,hem,V{-1,0,.0f},.182f*B,(.285f+.02f*sw)*B,.026f*B*(1-.3f*rb),3,1.1f+P.sway*2.2f,.085f*B,(.060f*B+.075f*sw)*(1-.65f*rb),H.cape);
+  for(int k=-1;k<=1;k+=2)S.ell(C(-.045f*B,k*.115f*B,.50f),V{.085f*B,.085f*B,.034f*B},H.cape,.03f,mmul(T,rotX(-k*.42f)));
+  if(H.capeOut>0)S.ell(C(-(.07f+H.capeOut*.62f)*B,0,.507f),V{(.055f+H.capeOut*.62f)*B,.172f*B,.030f*B},H.cape,.045f,T);
+  S.tor(C(-.012f,0,.525f),.088f*B,.026f*B,H.cape,mmul(T,rotY(.30f)),.03f);if(!H.floaty)S.sph(C(.083f*B,0,.497f),.019f*B,GOLD);}
  return S;}
 static void toppled(Scene&S,float t,bool back){ // death: topple over then settle
  float a=(back?-1.f:1.f)*PI*.5f*t*t;S.xf(rotY(a),V{(back?.30f:-.30f)*t,0,.10f*t});}
@@ -197,13 +201,13 @@ int main(int c,char**v){initMats();if(getenv("PV"))PV=true;vector<pair<string,fu
  {HP h;h.torso=GOLD;h.arm=CHITIN;h.leg=LINEN;h.boot=GOLD;h.glove=GOLD;h.skin=CHITIN;h.head=H_JACKAL;h.belt=GOLD;h.wep=W_KHOPESH;h.off=O_SHIELD;h.paul=GOLD;h.tab=LAPIS;h.bulk=1.12;h.s=1.10;add("jackal",[=]{sheet("jackal",260,260,130,175,EA,humB(h,sw));});}
  {HP h;h.torso=LINEN;h.arm=LINEN;h.robe=LINEN;h.head=H_HOOD;h.hoodm=CRED;h.eye=E_SUN;h.wep=W_SUNSTAFF;h.belt=GOLD;h.glove=GOLD;h.paul=GOLD;Style k;k.atk=1;k.hR={.16,.10,-.14};k.wd={.05,0,1};k.stride=.14;add("sunpriest",[=]{sheet("sunpriest",230,240,115,170,EA,humB(h,k));});}
  add("scarab",[=]{sheet("scarab",230,190,115,110,EA,scarab);});
- {HP h;h.torso=GOLD;h.arm=WRAP;h.leg=WRAP;h.boot=GOLD;h.glove=GOLD;h.head=H_PHARAOH;h.plate=true;h.paul=GOLD;h.wep=W_SUNSTAFF;h.bulk=1.22;h.tab=LAPIS;h.cape=LAPIS;h.robe=LINEN;h.belt=GOLD;h.s=1.85;Style k;k.stride=.16;k.hR={.18,.12,-.10};k.wd={.12,.05,1};add("pharaoh",[=]{sheet("pharaoh",470,520,235,345,EA,humB(h,k));});}
+ {HP h;h.torso=GOLD;h.arm=WRAP;h.leg=WRAP;h.boot=GOLD;h.glove=GOLD;h.head=H_PHARAOH;h.plate=true;h.paul=GOLD;h.wep=W_SUNSTAFF;h.bulk=1.22;h.tab=LAPIS;h.cape=LAPIS;h.robe=LINEN;h.belt=GOLD;h.capeOut=.03f;h.s=1.85;Style k;k.stride=.16;k.hR={.18,.12,-.10};k.wd={.12,.05,1};add("pharaoh",[=]{sheet("pharaoh",470,520,235,345,EA,humB(h,k));});}
  // ---- Act III: the mountain
  add("frostwolf",[=]{sheet("frostwolf",230,200,115,120,EA,[](string a,float t){Scene S=hound(a,t);S.remap({{FUR,WFUR},{E_RED,E_BLUE}});for(size_t i=0,n=S.p.size();i<n;i++)if(S.p[i].t==CONE&&S.p[i].m==BONE&&S.p[i].r1>.02f*1.08f)S.p[i].m=E_ICE;return S;});});
  {HP h;h.torso=WFUR;h.arm=WFUR;h.leg=WFUR;h.boot=WFUR;h.glove=WFUR;h.skin=ISTONE;h.head=H_YETI;h.belt=WFUR;h.wep=W_CLAW;h.hunch=.34;h.bulk=1.55;h.s=1.32;Style k;k.atk=3;k.crouch=.06;k.hR={.22,.12,-.26};k.hL={.24,-.12,-.24};k.stride=.20;add("yeti",[=]{sheet("yeti",330,320,165,215,EA,[=](string a,float t){Scene S=humB(h,k)(a,t);for(auto&q:S.p)if(q.m==WFUR&&q.t!=CONE&&q.na==0){q.na=.016;q.nf=11;S.fin(q);}return S;});});}
  {HP h;h.ribs=true;h.head=H_ICEHELM;h.wep=W_ICESWORD;h.off=O_SHIELD;h.tab=CBLUE;h.paul=ICE;h.s=1.02;add("revenant",[=]{sheet("revenant",230,230,115,160,EA,[=](string a,float t){Scene S=humB(h,sw)(a,t);S.remap({{DWOOD,ICE},{GOLD,ICE}});return S;});});}
  {HP h;h.torso=CBLUE;h.arm=CBLUE;h.robe=CBLUE;h.head=H_WITCH;h.hoodm=CBLUE;h.eye=E_BLUE;h.wep=W_ICESTAFF;h.belt=WFUR;h.cape=WFUR;h.glove=ISTONE;Style k;k.atk=1;k.hR={.16,.10,-.14};k.wd={.05,0,1};k.stride=.14;add("witch",[=]{sheet("witch",240,250,120,175,EA,humB(h,k));});}
- {HP h;h.torso=ISTONE;h.arm=ISTONE;h.leg=ISTONE;h.boot=ICE;h.glove=ICE;h.skin=ISTONE;h.head=H_TITAN;h.plate=true;h.paul=ICE;h.spikes=true;h.wep=W_ICEHAMMER;h.bulk=1.48;h.tab=WFUR;h.cape=WFUR;h.belt=WFUR;h.s=2.05;Style k;k.stride=.19;add("titan",[=]{sheet("titan",560,600,280,390,EA,[=](string a,float t){Scene S=humB(h,k)(a,t);for(auto&q:S.p)if(q.m==BONE)q.m=E_ICE;return S;});});}
+ {HP h;h.torso=ISTONE;h.arm=ISTONE;h.leg=ISTONE;h.boot=ICE;h.glove=ICE;h.skin=ISTONE;h.head=H_TITAN;h.plate=true;h.paul=ICE;h.spikes=true;h.wep=W_ICEHAMMER;h.bulk=1.48;h.tab=WFUR;h.cape=WFUR;h.belt=WFUR;h.capeOut=.06f;h.s=2.05;Style k;k.stride=.19;add("titan",[=]{sheet("titan",560,600,280,390,EA,[=](string a,float t){Scene S=humB(h,k)(a,t);for(auto&q:S.p)if(q.m==BONE)q.m=E_ICE;return S;});});}
  // ---- Perdition
  {HP h;h.torso=DEMON;h.arm=DEMON;h.leg=BASALT;h.boot=HHORN;h.glove=BASALT;h.skin=DEMON;h.head=H_DEMON;h.paul=BASALT;h.spikes=true;h.wep=W_HELL;h.bulk=1.62;h.hunch=.10;h.tab=CBLK;h.belt=HHORN;h.s=2.25;Style k;k.stride=.18;k.hR={.16,.13,-.24};k.hL={.16,-.15,-.26};add("ozrakh",[=]{sheet("ozrakh",860,760,430,500,EA,demB(h,k,1.25f,true));});}
  {HP h;h.torso=DEMON;h.arm=DEMON;h.leg=FUR;h.boot=HHORN;h.glove=DEMON;h.skin=DEMON;h.head=H_DEMON;h.paul=RUST;h.wep=W_AXE;h.bulk=1.22;h.hunch=.12;h.tab=CBLK;h.belt=DLEATHER;h.s=1.14;add("fiend",[=]{sheet("fiend",300,300,150,195,EA,demB(h,sw,0,false));});}
