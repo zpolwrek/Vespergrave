@@ -64,7 +64,7 @@ function calcStats(p){
  s.barrier=Math.round(s.barrier+s.maxHp*(.06*R('glass')+.05*R('comfort')));s.dodge=Math.min(AVOID_CAP,s.dodge);s.block=Math.min(AVOID_CAP+15*R('shut'),s.block);
  s.speed=3.85*(1+Math.min(60,s.ms)/100)*(ga.herd>0?1.5+.1*R('herd'):1);s.aspd=s.sp*(1+s.as/100);
  s.red=a=>clamp(a.armor/(a.armor+G.armorHalf(Math.min(l,PT_LEVEL))),0,.78);s.redNow=s.red(s);
- s.offK=s.off?FULLOFF(s.pw)?1:OFFHAND:0;s.offS=1+s.offK/2;s.aps=s.aspd/SWING;
+ s.offK=s.off?FULLOFF(s.pw)?1:OFFHAND:0;s.offM=s.offK*50;s.aps=s.aspd/SWING;
  // what Strike does each second to one enemy, counted as Game.hitMul counts it: staves and wands do .9 of a hit, and arrows have Steady Hand
  {const bow=s.rg===2,cr=Math.min(100,s.crit+(bow?3*R('steady'):0));s.dps=(s.dmin+s.dmax)/2*(1+(s.dmg+s['d'+s.wel]+(bow?s.range+12*R('steady'):s.rg?s.magic:s.melee))/100)*(s.rg===1?.9:1)*s.aps*(1+cr/100*s.critD/100)*(1+s.offK*(s.pw.trine?3:1));}
  return s;}

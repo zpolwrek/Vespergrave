@@ -2,6 +2,14 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.18 (2026-12-25)
+
+- Damage bonuses are now either "increased" or "more", and every item and skill says which. All increased damage that applies is added into one bonus. All more damage is added into a second one, which multiplies your damage after everything else.
+- More damage: curses, Mark of the Hunt, the off hand's bonus for abilities, burning with The Last Pyre and First Fire, and the powers for switching elements, for arrows that fly far or pass through enemies, and for off-hand hits on frozen enemies. These used to multiply each other. Everything else is increased damage.
+- Increased bleeding damage and increased ally damage are now added to the other increases instead of multiplying them. Shepherd of the Dead gives 16% per point instead of 12%, and Alpha 20% instead of 15%, to make up for it.
+- Curses and marks now also raise the burning and bleeding damage the enemy takes.
+- Skill tooltips explain both words.
+
 ## 0.1.0-pre.17 (2026-12-25)
 
 Balance pass over the whole game, tested with ten builds that each played from level 1 through Hell, and again with the best gear.

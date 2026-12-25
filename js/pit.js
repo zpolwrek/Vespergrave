@@ -8,9 +8,9 @@ const OFFER=[
 // how often an act boss leaves its offering, by Damnation level
 const offerChance=n=>Math.min(1,.25+.08*(n-1));
 RAR[5]={n:'Infernal',c:'#ff4a26',m:1.85,g:'255,50,12'};
-Object.assign(POWERS,{hellrift:'Every fifth melee hit splits the ground, and fire runs out along the wound.',firstfire:'Your magic sets enemies alight. Burning does three times the damage and spreads to anything near.',
+Object.assign(POWERS,{hellrift:'Every fifth melee hit splits the ground, and fire runs out along the wound.',firstfire:'Your magic sets enemies alight. Burning deals 200% more damage and spreads to anything near.',
  judgement:'Your arrows brand what they hit. Every sixth brings a pillar of fire down on everything branded.',skill2:'+2 to every castable skill you have learned.',
- hellskin:'Below half life you take 35% less damage and burn everything near you.',wrath:'Each kill gives +4% damage for 8 seconds, up to +60%.',
+ hellskin:'Below half life you take 35% less damage and burn everything near you.',wrath:'Each kill gives 4% increased damage for 8 seconds, up to 60%.',
  redhand:'Your off hand strikes as hard as your main hand, and follows Red Harvest and Open Vein as well as Strike.',match:'Your off hand throws bursting fire as hard as your main hand, and throws it after every spell as well as Strike.',
  hungry:'Your arrows always leap on to another enemy, up to three times, 20% weaker each time.',verbatim:'One spell in three is cast a second time, for free.'});
 const INFERNAL=[

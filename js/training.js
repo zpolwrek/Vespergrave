@@ -30,7 +30,7 @@ const Train={
  sway(e,dt){e.hp=e.max;if(e.stun>0&&(e.stun-=dt)<=0){e.stun=0;e.frozen=0;}const h=Math.min(dt,.04);e.sv+=((e.kx-e.ky)*22-e.sway*260-e.sv*7)*h;e.sway=clamp(e.sway+e.sv*h,-3.4,3.4);},
  frame(e){return(e.d.small?7:0)+3+clamp(Math.round(e.sway),-3,3);},
  // wounds already on the dummies would go on counting, so a reset clears those too
- reset(){this.m=this.fresh();for(const e of Game.ents)if(e.d.dummy){for(const k of['burn','burnD','bleed','bleedD','curse','mark','slow','stun','frozen','judged'])e[k]=0;e.state='idle';}this.dirty=1;},
+ reset(){this.m=this.fresh();for(const e of Game.ents)if(e.d.dummy){for(const k of['burn','burnD','burnMo','bleed','bleedD','bleedMo','curse','mark','slow','stun','frozen','judged'])e[k]=0;e.state='idle';}this.dirty=1;},
  clear(){this.log=[];this.shown=null;this.dirty=1;},
  clock(s){return`${Math.floor(s/60)}:${(s%60).toFixed(1).padStart(4,'0')}`;},
  paint(){const el=$('#train'),on=!!(Game.w&&Game.w.z.train);if(el.hidden===on)el.hidden=!on;if(!on||!this.dirty)return;const now=performance.now();if(now<this.due)return;this.due=now+110;this.dirty=0;

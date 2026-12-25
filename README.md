@@ -15,6 +15,8 @@ Each townsperson has one quest: gather drops from a zone's enemies, find somethi
 
 The off hand can hold a shield, a tome, an idol, a second weapon (with a melee weapon) or a second wand (with a wand). Bows and crossbows only leave room for a quiver, and two-handed weapons (staves, greatswords, greataxes, mauls and halberds) leave room for nothing. A quiver, second weapon or second wand makes Strike hit twice, and makes abilities of its kind stronger.
 
+Damage bonuses come in two kinds. All "increased" damage is added into one bonus. All "more" damage is added into a second one, which multiplies your damage after everything else.
+
 There are four skill trees. What opens each row is the number of points in that tree, and a few passives also ask for the skill they improve. Each tree ends in two masteries that need 30 points in it, and a character can have one mastery in total.
 
 Armor is cloth, leather or plate. Cloth can roll barrier, leather can roll dodge, and shields block.
