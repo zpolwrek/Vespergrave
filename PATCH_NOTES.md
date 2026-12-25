@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.99 (2026-12-24)
+
+- Widowmaker strikes more often the more attack speed you have: at +50% it strikes 13 times in a spin instead of 9, and at +100% 17 times. Its tooltip shows the number for your gear.
+
 ## 0.0.98 (2026-12-24)
 
 - Items that raise the level of your skills now only raise skills you cast. Passives stay at the rank you paid for.

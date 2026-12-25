@@ -23,7 +23,7 @@ const SKILLS={
  warcry:{t:0,row:1,col:2,req:'might',name:'Dread Bellow',icon:'sk_warcry',type:'A',mp:12,cd:16,d:r=>`Shout enemies back. For 10 seconds gain <b>+${14+6*r}%</b> damage and <b>+${20+8*r}%</b> armor.`},
  blood:{t:0,row:2,col:1,req:'armor',name:'Red Communion',icon:'ps_blood',type:'P',d:r=>`<b>${(1.2*r).toFixed(1)}%</b> of the damage you deal returns as life.`},
  crit:{t:0,row:2,col:2,name:'Executioner',icon:'ps_crit',type:'P',d:r=>`<b>+${3*r}%</b> critical chance and <b>+${12*r}%</b> critical damage.`},
- whirl:{t:0,row:3,col:0,req:'heft',name:'Widowmaker',icon:'sk_whirl',type:'A',mp:22,cd:1.5,m:r=>.62+.13*r,d:(r,x=0)=>`Spin toward the cursor for ${x?'<b>2.6</b>':'1.6'} seconds, striking all around you for <b>${pct(.62+.13*r)}</b> damage, ${x?'<b>14</b>':'nine'} times. Hold the key to keep spinning for as long as your mana lasts.`},
+ whirl:{t:0,row:3,col:0,req:'heft',name:'Widowmaker',icon:'sk_whirl',type:'A',mp:22,cd:1.5,m:r=>.62+.13*r,d:(r,x=0)=>`Spin toward the cursor for <b>${x?x[0]:1.6}</b> seconds, striking all around you for <b>${pct(.62+.13*r)}</b> damage, <b>${x?x[1]:9}</b> times. Attack speed adds strikes. Hold the key to keep spinning for as long as your mana lasts.`},
  fire:{t:1,row:0,col:0,name:'Pyre Bolt',icon:'sk_fire',type:'A',mp:10,cd:0,el:'fire',m:r=>1.3+.32*r,d:r=>`Hurl fire at the cursor. It bursts for <b>${pct(1.3+.32*r)}</b> fire damage.`},
  mind:{t:1,row:0,col:2,name:'Unblinking Eye',icon:'ps_mind',type:'P',d:r=>`<b>+${9*r}%</b> maximum mana and <b>+${(.7*r).toFixed(1)}</b> mana per second.`},
  flamewave:{t:1,row:1,col:0,req:'flame',name:'Funeral Tide',icon:'sk_flamewave',type:'A',mp:16,cd:1.6,el:'fire',m:r=>1.2+.3*r,d:r=>`A wave of flame rolls toward the cursor for <b>${pct(1.2+.3*r)}</b> fire damage and sets enemies alight.`},
@@ -108,7 +108,7 @@ const SKILLS={
 };
 for(const k in SKILLS)SKILLS[k].id=k;
 // what an item adds to a skill's numbers, passed to its description as x. w = the powers in effect (calcStats().pw)
-const GEAR_X={volley:w=>w.fletcher?3:0,zombie:w=>w.packlord?1:0,archers:w=>w.packlord?1:0,golem:w=>w.packlord?1:0,wolf:w=>w.packlord?1:0,trap:w=>w.jaws?1:0,whirl:w=>w.spin?1:0};
+const GEAR_X={volley:w=>w.fletcher?3:0,zombie:w=>w.packlord?1:0,archers:w=>w.packlord?1:0,golem:w=>w.packlord?1:0,wolf:w=>w.packlord?1:0,trap:w=>w.jaws?1:0,whirl:()=>[Game.whirlT(),Game.whirlN()]};
 // points needed in a tree before each row opens
 const ROW_REQ={0:0,.5:1,1:3,1.5:4,2:6,2.5:8,3:10},MAX_RANK=5;
 // ---------------------------------------------------------------- items

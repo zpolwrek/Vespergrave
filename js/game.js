@@ -118,6 +118,11 @@ const Game={
  // ------------------------------------------------------------ player abilities
  aim(){const p=this.p;return Math.atan2(this.mouse.wy-p.y,this.mouse.wx-p.x);},
  canCast(id,quiet){const p=this.p,k=SKILLS[id];if(p.dead||p.whirl||p.dashing)return false;if((p.cds[id]||0)>0){return false;}if(p.mp<this.cost(id)){if(!quiet&&this.t-(this.nm||0)>1.2){this.nm=this.t;UI.warn('Not enough mana');Snd.play('deny');}return false;}return true;},
+ // Widowmaker: how long it spins, how long between strikes, and how many that makes. Bonus attack speed counts in full; the weapon's own speed
+ // does not, so that a heavy one is no worse for it
+ whirlT(){return this.st.pw.spin?2.6:1.6;},
+ whirlEvery(){return .2/(1+Math.max(0,this.st.as)/100);},
+ whirlN(){return Math.floor(this.whirlT()/this.whirlEvery()+1e-6)+1;},
  // how long a skill takes to recover, with everything that shortens it
  cdOf(id){const s=this.st;return(id==='whirl'?this.spinCd():id==='dash'?4.5-.4*s.rank('dash'):SKILLS[id].cd)*(1-s.cdr/100)*(s.pw.stride&&['leap','charge','dash'].includes(id)?.5:1)*(id==='charge'||id==='axe'?1-.06*s.rank('runup'):1);},
  use(id,opt={}){const p=this.p,s=this.st;if(p.act||!this.canCast(id))return false;const k=SKILLS[id];if(!k.base&&!s.rank(id))return false;const a=opt.a??this.aim();const mx=this.mouse.wx,my=this.mouse.wy;p.path=null;if(!(p.goal&&p.goal.k==='mob')||id==='dash'||id==='leap'||id==='charge')p.goal=null; // spells do not interrupt auto-attack
@@ -139,7 +144,7 @@ const Game={
   case'cleave':this.fx.push({t:'arc',cut:1,x:p.x,y:p.y,a,l:.26,a0:1.35,R:2.15*this.wide()*this.rch(),c:'255,70,45',big:1});arc(2.15*this.wide()*this.rch(),1.35,m,'phys',{kb:1.3});this.smash(p.x+ca,p.y+sa,1.6);break;
   case'leap':{const q=this.landing(mx,my,6.2);p.dashing={x0:p.x,y0:p.y,x1:q.x,y1:q.y,t:0,d:.42,leap:1,m};break;}
   case'warcry':p.buff=10;p.buffR=r;this.recalc();this.fx.push({t:'ring',x:p.x,y:p.y,l:.6,R:5*this.aoe(),c:'255,120,60'});for(const e of this.near(p.x,p.y,4.5*this.aoe())){const b=Math.atan2(e.y-p.y,e.x-p.x);if(!e.d.boss){e.kx+=Math.cos(b)*9;e.ky+=Math.sin(b)*9;}this.stun(e,.7);}this.shake=8;Snd.play('roar');break;
-  case'whirl':p.whirl={t:0,d:s.pw.spin?2.6:1.6,n:0,m};break;
+  case'whirl':p.whirl={t:0,d:this.whirlT(),nx:0,m};break;
   case'fire':this.shot({x:p.x+ca*.5,y:p.y+sa*.5,a,sp:10.5,l:1.1,r:.34,m,el:'fire',c:'255,130,40',k:'fire',ex:1.35});Snd.play('fire');break;
   case'flamewave':for(let i=0;i<5;i++)for(let j=-3;j<=3;j++){const b=a+j*.17,d=.9+i*.85*this.aoe();this.fx.push({t:'flame',x:p.x+Math.cos(b)*d,y:p.y+Math.sin(b)*d,l:.6,dl:i*.075,s:(.75+i*.12)*Math.sqrt(this.aoe())});}for(const e of this.near(p.x,p.y,4.7*this.aoe()))if(angDiff(Math.atan2(e.y-p.y,e.x-p.x),a)<.62&&this.w.los(p.x,p.y,e.x,e.y))this.strike(e,m,'fire',{burn:.12});Snd.play('fire');break;
   case'bolt':{const q=this.clampTo(mx,my,9);this.boltFx(q.x,q.y);this.areaHit(q.x,q.y,1.2,m,'storm');Snd.play('thunder');this.shake=Math.max(this.shake,5);break;}
@@ -179,9 +184,9 @@ const Game={
  updatePlayer(dt){const p=this.p,s=this.st,w=this.w,m=this.mouse;if(p.dance){if(p.dead||p.path||p.goal||p.act||p.whirl||p.dashing||p.hit>0||this.town)p.dance=0;else p.dance+=dt;}if(p.dead){p.dead+=dt;p.at+=dt;return;}
   if(p.dashing&&p.dashing.charge)return this.chargeStep(dt);
   if(p.dashing){const d=p.dashing;d.t+=dt;const q=Math.min(1,d.t/d.d);p.x=lerp(d.x0,d.x1,q);p.y=lerp(d.y0,d.y1,q);p.z=Math.sin(q*Math.PI)*95;p.an='attack';p.at=q*.6;if(q>=1){p.z=0;p.dashing=null;this.fx.push({t:'ring',x:p.x,y:p.y,l:.45,R:2.5*this.wide()*this.aoe(),c:'255,190,120'});this.fx.push({t:'dust',x:p.x,y:p.y,l:.8});this.areaHit(p.x,p.y,2.4*this.wide(),d.m,'phys',{stun:.8,kb:1.4});this.shake=10;Snd.play('boom');}return;}
-  if(p.whirl){const h=p.whirl;h.t+=dt;h.spin=(h.spin||0)+dt*22;p.dir=((Math.floor(h.spin)%8)+8)%8;p.an='attack';p.at=.58;const a=this.aim();if(Math.hypot(m.wx-p.x,m.wy-p.y)>.4)this.shift({get x(){return p.x;},set x(v){p.x=v;},get y(){return p.y;},set y(v){p.y=v;},r:.24},Math.cos(a)*s.speed*1.05*dt,Math.sin(a)*s.speed*1.05*dt);if(h.t>h.n*.2){h.n++;this.areaHit(p.x,p.y,this.spinR(),h.m,'phys',{fix:1,swing:1,kb:.35});Snd.play('swing');this.fx.push({t:'arc',x:p.x,y:p.y,a:h.spin*.8,l:.24,a0:2.4,R:this.spinR(),c:'255,90,60',big:1});}if(h.t>=h.d){p.whirl=null;p.an='idle';
+  if(p.whirl){const h=p.whirl;h.t+=dt;const iv=this.whirlEvery();h.spin=(h.spin||0)+dt*22*Math.sqrt(.2/iv);p.dir=((Math.floor(h.spin)%8)+8)%8;p.an='attack';p.at=.58;const a=this.aim();if(Math.hypot(m.wx-p.x,m.wy-p.y)>.4)this.shift({get x(){return p.x;},set x(v){p.x=v;},get y(){return p.y;},set y(v){p.y=v;},r:.24},Math.cos(a)*s.speed*1.05*dt,Math.sin(a)*s.speed*1.05*dt);if(h.t>h.nx){h.nx+=iv;this.areaHit(p.x,p.y,this.spinR(),h.m,'phys',{fix:1,swing:1,kb:.35*iv/.2});Snd.play('swing');this.fx.push({t:'arc',x:p.x,y:p.y,a:h.spin*.8,l:.24,a0:2.4,R:this.spinR(),c:'255,90,60',big:1});}if(h.t>=h.d){p.whirl=null;p.an='idle';
    // still held: go straight into the next spin, without a break in the turning or the blows
-   if(!UI.blocking()&&UI.heldSkills().includes('whirl')&&s.rank('whirl')&&this.canCast('whirl',true)){p.mp-=this.cost('whirl');p.cds.whirl=this.cdOf('whirl');this.doSkill('whirl',a,m.wx,m.wy);Object.assign(p.whirl,{t:h.t-h.d,spin:h.spin,n:h.n*.2>h.d+.01?1:0});p.an='attack';}}return;}
+   if(!UI.blocking()&&UI.heldSkills().includes('whirl')&&s.rank('whirl')&&this.canCast('whirl',true)){p.mp-=this.cost('whirl');p.cds.whirl=this.cdOf('whirl');this.doSkill('whirl',a,m.wx,m.wy);Object.assign(p.whirl,{t:h.t-h.d,spin:h.spin,nx:h.nx-h.d});p.an='attack';}}return;}
   if(p.act){const a=p.act;a.t+=dt;p.at=Math.min(.999,a.t/a.dur);if(!a.done&&p.at>=a.hit){a.done=true;this.doSkill(a.id,a.a,a.mx,a.my);}if(a.t>=a.dur){p.act=null;p.an='idle';p.at=0;}else return;if(p.dashing||p.whirl)return;}
   // held inputs
   if(!UI.blocking()){for(const b of UI.heldSkills()){if(b&&this.canCast(b,true)&&this.use(b))return;}}
