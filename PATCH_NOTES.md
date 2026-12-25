@@ -2,6 +2,12 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.110 (2026-12-25)
+
+- A skill slot can be left empty. Click it on the bar and pick None.
+- The tooltip of the slot you clicked no longer covers the skills you can pick from.
+- Putting another point into a skill you took off the bar no longer puts it back. Only a newly learned skill goes into a free slot by itself.
+
 ## 0.0.109 (2026-12-25)
 
 - Portals from Perdition now have a 4% chance to give an Infernal item, up from 2%.
