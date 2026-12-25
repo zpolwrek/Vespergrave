@@ -2,6 +2,15 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.9 (2026-12-25)
+
+- Eight new relics for the new armor and two-handed weapons, seven of them with a new power.
+- A second weapon, second wand or quiver now helps abilities as well as Strike: melee abilities, spells or ranged abilities deal 15% more damage, or 50% more if your off hand hits as hard as your main hand.
+- The King's Last Order, The Cupbearer's Apology, A Splinter of the Pole and The Lesser Light only worked with Strike. They now work with melee abilities or spells too.
+- Boots can roll cooldown recovery for movement abilities.
+- Magic weapons can roll levels for the spells of one element.
+- Many relics now have melee, ranged, spell or elemental damage, barrier, dodge or damage reduction where they had plain damage or life. This only affects ones that drop from now on.
+
 ## 0.1.0-pre.8 (2026-12-25)
 
 - The skill trees are rebuilt. All your points come back when you load a character. Saved loadouts stay, and those that no longer fit are greyed out.

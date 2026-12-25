@@ -14,15 +14,15 @@ Object.assign(POWERS,{hellrift:'Every fifth melee hit splits the ground, and fir
  redhand:'Your off hand strikes as hard as your main hand, and follows Red Harvest and Open Vein as well as Strike.',match:'Your off hand throws bursting fire as hard as your main hand, and throws it after every spell as well as Strike.',
  hungry:'Your arrows always leap on to another enemy, up to three times, 20% weaker each time.',verbatim:'One spell in three is cast a second time, for free.'});
 const INFERNAL=[
- {n:'The Door That Opened',b:'cleaver',ic:'i_door',af:{dmg:2.6,melee:2.4,critD:2.2,leech:1.6},pw:'hellrift',l:'It was never a sword. It was the crack he came through.'},
- {n:'First Fire',b:'staff',ic:'i_fire',af:{magic:4.6,mp:2,cdr:1.8},pw:'firstfire',l:'Every fire since has been a copy of it.'},
- {n:'What the Dark Drew Back',b:'greatbow',ic:'i_bow',af:{dmg:2.5,range:2.4,crit:2,as:1.6},pw:'judgement',l:'The string is not a string. Do not ask it to let go.'},
+ {n:'The Door That Opened',b:'cleaver',ic:'i_door',af:{dphys:2.2,melee:2.4,critD:2.2,leech:1.6},pw:'hellrift',l:'It was never a sword. It was the crack he came through.'},
+ {n:'First Fire',b:'staff',ic:'i_fire',af:{magic:2.8,dfire:2.6,mp:2,cdr:1.8},pw:'firstfire',l:'Every fire since has been a copy of it.'},
+ {n:'What the Dark Drew Back',b:'greatbow',ic:'i_bow',af:{dphys:2.1,range:2.4,crit:2,as:1.6},pw:'judgement',l:'The string is not a string. Do not ask it to let go.'},
  {n:'Crown of the First Sinner',b:'helm',ic:'i_crown',af:{hp:2.4,armorP:2,cdr:1.6},pw:'skill2',l:'He was sorry. That was the sin.'},
  {n:'Skin of Ozrakh',b:'plate',ic:'i_skin',af:{hp:2.6,armorP:2.4,hpRegen:2.6,thorns:3.5},pw:'hellskin',l:'He has others. He grows them back.'},
  {n:'The Eye That Stayed Below',b:'ring',ic:'i_ring',af:{dmg:3,crit:1.8,as:1.4},pw:'wrath',l:'It watches your hand. It likes what it sees.'},
- {n:'What the Left Hand Did',b:'dagger',ic:'i_left',af:{melee:1.7,dmg:1.4,crit:1.3,leech:1.2},pw:'redhand',l:'The right hand swears it never knew.'},
+ {n:'What the Left Hand Did',b:'dagger',ic:'i_left',af:{melee:1.7,dphys:1.2,crit:1.3,leech:1.2},pw:'redhand',l:'The right hand swears it never knew.'},
  {n:'The Match',b:'offwand',ic:'i_match',af:{magic:1.8,critD:1.1,crit:1},pw:'match',l:'He kept it. In case it all went out.'},
- {n:'Arrows That Were Never Loosed',b:'quiver',ic:'i_loosed',af:{range:1.7,dmg:1.4,critD:1.4,as:1.2},pw:'hungry',l:'They have been waiting since before there were bows.'},
+ {n:'Arrows That Were Never Loosed',b:'quiver',ic:'i_loosed',af:{range:1.7,dphys:1.2,critD:1.4,as:1.2},pw:'hungry',l:'They have been waiting since before there were bows.'},
  {n:'His Own Account',b:'tome',ic:'i_account',af:{magic:2.6,cdr:1.6,mp:2.2},pw:'verbatim',l:'It is all true. That is the worst of it.'}];
 for(const q of INFERNAL)q.foe='ozrakh';
 Object.assign(ENEMY,{

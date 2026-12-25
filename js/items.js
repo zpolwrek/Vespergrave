@@ -50,7 +50,7 @@ const AVOID_CAP=50,DR_CAP=75;
 // how long the player has to go without being hurt before a barrier comes back, and how long it takes to fill, in seconds
 const BARRIER={wait:6,fill:3};
 function calcStats(p){
- const s={hp:0,mp:0,armorP:0,dmg:0,dphys:0,dfire:0,dstorm:0,dcold:0,dnature:0,dgrave:0,dlight:0,barrier:0,dodge:0,block:0,dr:0,rphys:0,rfire:0,rstorm:0,rcold:0,rnature:0,rgrave:0,rlight:0,crit:5,critD:50,as:0,ms:0,leech:0,hpRegen:.8,mpRegen:2.2,cdr:0,thorns:0,gf:0,mf:0,melee:0,range:0,magic:0,bleed:0,ally:0,size:0,area:0,ar:0,off:0,dmin:2,dmax:4,sp:1.2,rg:0,wel:'phys',sl:0,slfire:0,slstorm:0,slcold:0,slnature:0,slgrave:0,pw:{},look:0};
+ const s={hp:0,mp:0,armorP:0,dmg:0,dphys:0,dfire:0,dstorm:0,dcold:0,dnature:0,dgrave:0,dlight:0,barrier:0,dodge:0,block:0,dr:0,rphys:0,rfire:0,rstorm:0,rcold:0,rnature:0,rgrave:0,rlight:0,crit:5,critD:50,as:0,ms:0,leech:0,hpRegen:.8,mpRegen:2.2,cdr:0,thorns:0,mcd:0,gf:0,mf:0,melee:0,range:0,magic:0,bleed:0,ally:0,size:0,area:0,ar:0,off:0,dmin:2,dmax:4,sp:1.2,rg:0,wel:'phys',sl:0,slfire:0,slstorm:0,slcold:0,slnature:0,slgrave:0,pw:{},look:0};
  for(const k of SLOTS){const it=p.eq[k];if(!it)continue;if(k==='shield'){if(!offFits(it,p.eq))continue;if(BASE[it.b]?.need!==undefined)s.off=1;}for(const a in it.af)s[a]+=it.af[a];if(it.ar)s.ar+=it.ar;if(it.off){s.dmin+=it.dmin;s.dmax+=it.dmax;}else if(it.dmin){s.dmin=it.dmin;s.dmax=it.dmax;s.sp=it.sp;s.rg=it.rg||0;s.sl+=it.sl||0;s.wel=BASE[it.b]&&BASE[it.b].el||'phys';}if(it.look!==undefined)s.look=it.look;if(it.pw)s.pw[it.pw]=(s.pw[it.pw]||0)+1;}
  const R=k=>{const r=p.sk[k]||0;return r?r+plusTo(k,s.pw):0;};s.rank=R;
  const ga=Game.art||{},two=isTwo(p.eq.weapon)&&!s.rg;
@@ -64,7 +64,7 @@ function calcStats(p){
  s.barrier=Math.round(s.barrier+s.maxHp*(.04*R('glass')+.05*R('comfort')));s.dodge=Math.min(AVOID_CAP,s.dodge);s.block=Math.min(AVOID_CAP+15*R('shut'),s.block);
  s.speed=3.85*(1+Math.min(60,s.ms)/100)*(ga.herd>0?1.5+.1*R('herd'):1);s.aspd=s.sp*(1+s.as/100);
  s.red=a=>clamp(a.armor/(a.armor+G.armorHalf(Math.min(l,PT_LEVEL))),0,.78);s.redNow=s.red(s);
- s.offK=s.off?FULLOFF(s.pw)?1:OFFHAND:0;s.aps=s.aspd/SWING;
+ s.offK=s.off?FULLOFF(s.pw)?1:OFFHAND:0;s.offS=1+s.offK/2;s.aps=s.aspd/SWING;
  // what Strike does each second to one enemy, counted as Game.hitMul counts it: staves and wands do .9 of a hit, and arrows have Steady Hand
  {const bow=s.rg===2,cr=Math.min(100,s.crit+(bow?3*R('steady'):0));s.dps=(s.dmin+s.dmax)/2*(1+(s.dmg+s['d'+s.wel]+(bow?s.range+9*R('steady'):s.rg?s.magic:s.melee))/100)*(s.rg===1?.9:1)*s.aps*(1+cr/100*s.critD/100)*(1+s.offK*(s.pw.trine?3:1));}
  return s;}

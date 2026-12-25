@@ -13,7 +13,7 @@ Three acts, each with its own town, zones and boss. Killing an act's boss opens 
 
 Each townsperson has one quest: gather drops from a zone's enemies, find something lost in a zone, hunt a named champion, or kill the act's boss. They pay experience, gold and sometimes an item, and can be done again on every difficulty.
 
-The off hand can hold a shield, a tome, an idol, a second weapon (with a melee weapon) or a second wand (with a wand). Bows and crossbows only leave room for a quiver, and two-handed weapons (staves, greatswords, greataxes, mauls and halberds) leave room for nothing. A quiver, second weapon or second wand makes Strike hit twice.
+The off hand can hold a shield, a tome, an idol, a second weapon (with a melee weapon) or a second wand (with a wand). Bows and crossbows only leave room for a quiver, and two-handed weapons (staves, greatswords, greataxes, mauls and halberds) leave room for nothing. A quiver, second weapon or second wand makes Strike hit twice, and makes abilities of its kind stronger.
 
 There are four skill trees. What opens each row is the number of points in that tree, and a few passives also ask for the skill they improve. Each tree ends in two masteries that need 30 points in it, and a character can have one mastery in total.
 
