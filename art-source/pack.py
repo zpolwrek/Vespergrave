@@ -118,6 +118,9 @@ for n in ('w_root','w_bloom','w_sprout','w_bed','w_mark'):
             h,w=o.shape[:2]; dt=cv2.distanceTransform(np.pad((o[...,3]>0).astype(np.uint8),1),cv2.DIST_L2,3)[1:-1,1:-1]; m=gaussian_filter(rg_.random((h,w)),1.1); m=(m-m.min())/(m.max()-m.min()); o[(dt/26<m*.75+rg_.random((h,w))*.35-.1)]=0
         fr.append((o,x,y))
 pack('flora',fr,1024,an_)
+act(1); fr=[]  # the dance, one run of frames for each hero sheet
+for i in range(3): f,ax,ay=load(f'floss{i}'); fr+=[dig(k,ax,ay) for k in f]
+pack('floss',fr,1024,{f'hero{i}':[24*i,24] for i in range(3)})
 act(1)
 f,ax,ay=load('icons'); names=re.findall(r'"([^"]+)"',open('icons.h').read().split(';')[0]); names=''.join(names).split(); assert len(names)==len(f),(len(names),len(f))
 im=np.zeros((96*((len(f)+7)//8),768,4),np.uint8)

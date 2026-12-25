@@ -2,6 +2,12 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.91 (2026-12-24)
+
+- Every enemy now has a 1 in 100,000 chance to drop the Bone Dancer. Picking it up teaches you to dance the Floss. Press G to start and stop.
+- The dance is learned once for every character in your browser. Its key shows up under Controls once you know it.
+- New developer console command, `dance`: drops the Bone Dancer, or makes you forget the dance again.
+
 ## 0.0.90 (2026-12-24)
 
 - Taking gear off or unlearning skills now takes its effects with it. Companions beyond your limit leave, and companions, buffs, wards, curses and anything left standing end when you no longer know their skill.

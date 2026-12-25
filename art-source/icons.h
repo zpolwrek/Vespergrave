@@ -19,7 +19,9 @@ static const char* ICON_NAMES="sword sword2 axe mace staff wand helm helm2 armor
  // what the off hand can hold besides a shield
  "o_quiver o_dagger o_wand o_tome o_idol "
  // Sovereign and Infernal things for the off hand
- "u_cup u_psalm u_lesser u_twelve u_splinter u_names i_left i_match i_loosed i_account";
+ "u_cup u_psalm u_lesser u_twelve u_splinter u_names i_left i_match i_loosed i_account "
+ // a rare thing that teaches a dance
+ "e_floss";
 static M3 up2z={{1,0,0},{0,0,-1},{0,1,0}}; // maps local z -> screen up
 static void blade(Scene&S,V a,V b,float w,int m,float t=.014f){V d=b-a;M3 F=frameZ(d,V{d.y,-d.x,0});float L=len(d);S.box((a+b)*.5f,V{w,t,L/2},m,.003,F,.18);S.cone(b-norm(d)*.01f,b+norm(d)*(w*1.9f),w*.8f,.002,m);}
 static void swd(Scene&S,V a,V b,float w,int bl,int gu,int gem){V d=norm(b-a);V n={d.y,-d.x,0};S.cap(a,a+d*.17f,.026,.024,DLEATHER);S.sph(a-d*.02f,.045,gu);if(gem>=0)S.sph(a-d*.02f+V{0,0,.03},.03,gem);V g=a+d*.19f;S.cap(g-n*.14f,g+n*.14f,.028,.028,gu);S.sph(g-n*.15f,.036,gu);S.sph(g+n*.15f,.036,gu);blade(S,a+d*.2f,b,w,bl);blade(S,a+d*.2f+V{0,0,.008},mix(a,b,.82)+V{0,0,.008},w*.25f,DSTEEL,.012);}
@@ -234,4 +236,10 @@ static vector<Scene> icons(){vector<Scene> v;auto add=[&](function<void(Scene&)>
  add([&](Scene&S){fquiv(S,BASALT,HHORN,E_FIRE,E_SUN,HHORN,E_FIRE);V d=norm(V{.42f,1,0}),n{d.y,-d.x,0};for(int k=-1;k<=1;k+=2)for(int i=0;i<3;i++){V q=d*(-.32f+.17f*i)+n*(k*.11f);S.cone(q,q+n*(k*.12f)+d*.07f,.030,.002,HHORN);}V p=d*-.36f+V{0,0,.12};for(int i=0;i<6;i++){V e=p+d*.075f+n*((i&1)?.05f:-.05f);S.cap(p,e,.012,.012,E_FIRE);p=e+V{0,0,.006};}});
  // his own account: bound in his skin, with an eye that is not shut
  add([&](Scene&S){size_t q=ftome(S,DEMON,HHORN,BLACK);S.ell(V{.02,.02,.10},V{.150,.095,.030},BLACK);S.ell(V{.02,.02,.115},V{.115,.070,.030},E_SUN);S.ell(V{.02,.02,.140},V{.018,.062,.018},BLACK);for(int i=0;i<8;i++){float t=i*.785f+.39f;V e{cosf(t),sinf(t),0};V o{.02,.02,.10};S.cone(o+V{e.x*.15f,e.y*.10f,0},o+V{e.x*.22f,e.y*.19f,.02},.018,.002,HHORN);}for(int k=-1;k<=1;k+=2){V p{.18f*k,.35,.0};for(int i=0;i<5;i++){V e=p+V{k*(.035f-.014f*i),.036,.0};S.cap(p,e,.030f-.005f*i,.026f-.005f*i,HHORN,.006);p=e;}}S.cap(V{-.16,-.36,.06},V{-.17,-.45,.06},.016,.007,E_FIRE);S.cap(V{.10,-.36,.06},V{.09,-.42,.06},.014,.006,E_FIRE);tomeTurn(S,q);S.scale(.93f,q);});
+ // a little bone dancer with both arms thrown to one side, on a brass stand
+ add([&](Scene&S){S.cone(V{0,-.42,0},V{0,-.36,0},.20,.17,OGOLD);S.tor(V{0,-.36,0},.17,.014,OGOLD,rotX(PI/2));S.cap(V{0,-.37,-.05},V{.05,-.08,-.05},.012,.012,OGOLD);
+  iskull(S,V{-.05,.30,.02},.52,E_GREEN);S.cap(V{-.04,.19,0},V{.06,-.06,0},.020,.022,BONE);for(int i=0;i<4;i++){float y=.15f-.05f*i,x=-.03f+.02f*i;S.cap(V{x-.085f+.008f*i,y+.012f,.02},V{x+.085f-.008f*i,y-.012f,.02},.012,.012,BONE);}S.ell(V{.07,-.08,0},V{.075,.045,.05},BONE);
+  auto limb=[&](V a,V b,V c){S.cap(a,b,.018,.015,BONE);S.sph(b,.023,BONE);S.cap(b,c,.015,.012,BONE);S.sph(c,.026,BONE);};
+  limb(V{-.11,.15,.03},V{-.22,.04,.10},V{-.33,-.08,.12});limb(V{.05,.13,.0},V{-.06,.03,-.06},V{-.18,-.10,-.08});limb(V{.11,-.10,.0},V{.15,-.22,.05},V{.12,-.34,.02});limb(V{.03,-.10,.0},V{-.02,-.22,.05},V{-.07,-.34,.02});
+  for(int k=0;k<2;k++)arc(S,V{-.02,.06,-.02},.36f+.05f*k,3.5f,4.25f,.012,E_GREEN);});
  return v;}

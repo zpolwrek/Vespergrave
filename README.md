@@ -35,7 +35,7 @@ Every town has a stash. Its first tab is free, and each new difficulty you unloc
 | Alt (hold) | Show gold labels, and items hidden by the loot filter |
 | T | Return to town. A portal there leads back to where you were |
 | Esc | Menu: settings (sound, map opacity, cooldown timers, shake on critical hits, controls), help, quit |
-| F1 | Developer console: `level 30`, `reset skills`, `unlock`, `offerings`, `event all`, `travel`, `spawn`, `refund`, `help` |
+| F1 | Developer console: `level 30`, `reset skills`, `unlock`, `offerings`, `event all`, `travel`, `spawn`, `refund`, `dance`, `help` |
 
 Everything except left click, right click, Esc and F1 can be changed under **Controls**, on the title screen or in the Esc menu under Settings. These are the defaults.
 
@@ -54,6 +54,7 @@ Everything except left click, right click, Esc and F1 can be changed under **Con
 | `js/codex.js` | The in-game item list, built from the item tables |
 | `js/drag.js` | Dragging items between bag, body, stash, vendors and the ground |
 | `js/wild.js` | The Wild skill tree: arrows, traps, roots and the wolf |
+| `js/emote.js` | The dance: the trinket that teaches it, how rare that is (`DANCE.odds`) and the key |
 | `js/hits.js` | The damage numbers in skill tooltips, from the same formula as real hits |
 | `js/pit.js` | Perdition: the offerings, the shack and its ritual circle, Ozrakh and the Infernal items |
 | `js/training.js` | The training building: the dummies, the damage meter and log, and keeping track of which skill did the damage (`Game.cause`) |

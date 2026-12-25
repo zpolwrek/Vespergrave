@@ -5,7 +5,7 @@ enum Head{H_FACE,H_HOOD,H_SKULL,H_HELM,H_GREAT,H_GHOUL,H_CROWN,H_BALD,H_HAIR,H_S
 enum Wep{W_NONE,W_SWORD,W_AXE,W_STAFF,W_BOW,W_CLAW,W_SCYTHE,W_GREAT,W_HAMMER,W_MACE,W_LANTERN,W_KHOPESH,W_SPEAR,W_SUNSTAFF,W_ICESTAFF,W_ICEHAMMER,W_ICESWORD,W_HELL,W_DAGGER,W_XBOW};
 enum Off{O_NONE,O_SHIELD,O_ORB,O_BOOK,O_KITE,O_DAGGER};
 struct HP{float s=1,bulk=1;int torso=CGREY,arm=CGREY,leg=CGREY,boot=DLEATHER,glove=DLEATHER,skin=SKIN;int head=H_FACE,hoodm=CBLK,eye=-1;int robe=-1;int cape=-1;int wep=W_NONE,off=O_NONE;int paul=-1;bool spikes=false;bool ribs=false;bool plate=false;bool chain=false;int tab=-1;float hunch=0;bool floaty=false;int belt=DLEATHER;bool pouch=false;};
-struct Pose{float hz=0,hx=0,pitch=0,yaw=0,roll=0,hp=0,hy=0;V fL={0,0,0},fR={0,0,0};V hR={.12,.10,-.30},hL={.12,-.10,-.30};V wd={.8,0,.6};float sway=0;float fall=0,sink=0;float cast=0;};
+struct Pose{float hz=0,hx=0,hs=0,pitch=0,yaw=0,roll=0,hp=0,hy=0;V fL={0,0,0},fR={0,0,0};V hR={.12,.10,-.30},hL={.12,-.10,-.30};V wd={.8,0,.6};float sway=0;float fall=0,sink=0;float cast=0;};
 static V ik(V a,V&c,float l1,float l2,V hint){V d=c-a;float L=len(d);float mx=(l1+l2)*.995f;if(L>mx){d=d*(mx/L);c=a+d;L=mx;}V u=norm(d);float x=(l1*l1-l2*l2+L*L)/(2*L);float h=sqrtf(max(l1*l1-x*x,0.f));V n=hint-u*dot(hint,u);n=norm(n);return a+u*x+n*h;}
 static void horn(Scene&S,V a,V d,V up,float l,float r,int m){V p=a;for(int i=0;i<5;i++){V q=p+norm(d)*(l/5);S.cap(p,q,r*(1-i*.19f),r*(1-(i+1)*.19f),m,.01f);p=q;d=d+up*.42f;}}
 static void weapon(Scene&S,int w,V h,V d,V flat,float s){d=norm(d);M3 F=frameZ(d,flat);auto P=[&](float x,float y,float z){return h+F.x*x*s+F.y*y*s+F.z*z*s;};
@@ -30,7 +30,7 @@ static void weapon(Scene&S,int w,V h,V d,V flat,float s){d=norm(d);M3 F=frameZ(d
  case W_LANTERN:{S.cap(h,h+V{0,0,-.10f},.006,.006,DSTEEL);S.cone(h+V{0,0,-.24f},h+V{0,0,-.12f},.05,.04,E_FIRE);S.cone(h+V{0,0,-.12f},h+V{0,0,-.08f},.062,.012,DSTEEL);S.cone(h+V{0,0,-.26f},h+V{0,0,-.235f},.06,.06,DSTEEL);for(int i=0;i<4;i++){float a=i*PI/2;S.cap(h+V{cosf(a)*.053f,sinf(a)*.053f,-.24f},h+V{cosf(a)*.045f,sinf(a)*.045f,-.12f},.006,.006,DSTEEL);}break;}}
 }
 static Scene human(const HP&H,const Pose&P){Scene S;float B=H.bulk;
- float hipz=.62f+P.hz;V hip={P.hx,0,hipz};M3 T=mmul(rotZ(P.yaw),mmul(rotY(P.pitch+H.hunch),rotX(P.roll)));auto C=[&](float x,float y,float z){return hip+mul(T,V{x,y,z});};
+ float hipz=.62f+P.hz;V hip={P.hx,P.hs,hipz};M3 T=mmul(rotZ(P.yaw),mmul(rotY(P.pitch+H.hunch),rotX(P.roll)));auto C=[&](float x,float y,float z){return hip+mul(T,V{x,y,z});};
  M3 Hd=mmul(T,mmul(rotZ(P.hy),rotY(P.hp-H.hunch*.8f)));V hc=C(.02f,0,.565f)+mul(Hd,V{.02f,0,.07f});auto Q=[&](float x,float y,float z){return hc+mul(Hd,V{x,y,z});};
  bool sk=H.ribs;
  // head first (uses subtractive prims)
@@ -99,7 +99,7 @@ static Scene human(const HP&H,const Pose&P){Scene S;float B=H.bulk;
   else{S.ell(c+V{0,0,-.03f},V{.25,.155,.035},DSTEEL,0,R);S.box(c+mul(R,V{.02,0,.03}),V{.16,.014,.012},GOLD,.004,R);S.box(c+mul(R,V{-.06,0,.03}),V{.014,.09,.012},GOLD,.004,R);}}
  if(H.off==O_ORB)S.sph(hL+V{0,0,.08},.045,E_PURP);
  if(H.off==O_BOOK){S.box(hL+V{.02,0,.04},V{.07,.09,.022},CRED,.006,rotY(-.4));S.box(hL+V{.022,0,.045},V{.062,.083,.018},PARCH,.004,rotY(-.4));}
- if(H.cape>=0){for(int i=-3;i<=3;i++){float y=i*.052f*B;V p=C(-.10f*B,y*.85f,.47f);V e={P.hx-.21f*B-fabsf(P.sway)*.10f-.03f*cosf(i*2.1f),y*1.75f+P.sway*.05f*sinf(i*1.3f),max(hipz-.50f+.018f*((i*i*7)%5),.05f)};V md=mix(p,e,.5)+V{-.045f*B-.02f*(i&1),0,0};S.cap(p,md,.034,.042,H.cape,.055);S.cap(md,e,.042,.036,H.cape,.055);S.ns(.007,13);}
+ if(H.cape>=0){for(int i=-3;i<=3;i++){float y=i*.052f*B;V p=C(-.10f*B,y*.85f,.47f);V e={P.hx-.21f*B-fabsf(P.sway)*.10f-.03f*cosf(i*2.1f),y*1.75f+P.hs*1.6f+P.sway*.05f*sinf(i*1.3f),max(hipz-.50f+.018f*((i*i*7)%5),.05f)};V md=mix(p,e,.5)+V{-.045f*B-.02f*(i&1),0,0};S.cap(p,md,.034,.042,H.cape,.055);S.cap(md,e,.042,.036,H.cape,.055);S.ns(.007,13);}
   S.cap(C(.03,-.13*B,.49),C(.03,.13*B,.49),.045,.045,H.cape,.05);}
  return S;}
 static void toppled(Scene&S,float t,bool back){ // death: topple over then settle
@@ -124,6 +124,10 @@ static Pose poseFor(const HP&H,const Style&K,string an,float t){Pose P;P.hR=K.hR
    P.hR=lerpk(vector<V>{{.16,.06,-.16},{.12,.08,-.02},{.12,.07,.06},{.12,.07,.06},{.04,.08,.09},{.09,.08,.02},{.15,.07,-.12}},t);P.hL=P.hR+V{.20,-.05,.02};P.wd=lerpk(vector<V>{{.9,-.1,-.3},{1,0,-.05},{1,0,0},{1,0,.02},{1,0,.22},{1,0,.05},{.9,-.1,-.25}},t);P.pitch=lerpk(vector<float>{.04,.04,.06,.06,-.12,-.03,.03},t);P.fL={.15,0,0};P.fR={-.15,0,0};P.yaw=.1f;P.hy=-.1f;}
   if(H.floaty)P.hz+=.05;}
  if(an=="cast"){P.hL=lerpk(vector<V>{{.1,-.1,-.2},{.0,-.18,.05},{.02,-.16,.16},{.36,-.04,.08},{.38,-.02,.06},{.2,-.08,-.12}},t);P.hR=lerpk(vector<V>{{.08,.14,-.2},{-.04,.2,-.02},{-.08,.2,.05},{.05,.2,-.10},{.05,.2,-.15},{.08,.12,-.25}},t);P.wd=lerpk(vector<V>{{.7,.2,.7},{.1,.5,.9},{-.1,.5,.9},{-.1,.6,.6},{.1,.6,.5},{.6,.3,.6}},t);P.yaw=lerpk(vector<float>{0,-.35,-.45,.35,.4,.1},t);P.hy=-P.yaw;P.pitch=lerpk(vector<float>{0,-.08,-.12,.14,.14,.04},t);P.fL={.12,0,0};P.fR={-.1,0,0};}
+ if(an=="floss"){ // six beats: straight arms swing side to side against the hips, and the arm that crosses goes in front for three beats, then behind for three
+  float b=t*6;int i=(int)floorf(b);float u=b-i;u=u*u*(3-2*u);float s0=(i&1)?-1.f:1.f,s=mixf(s0,-s0,u);float f=(i%6)<3?1.f:-1.f,g=((i+1)%6)<3?1.f:-1.f;f=mixf(f,g,u);
+  float dip=1-fabsf(s);P.yaw=0;P.hy=0;P.hs=-.105f*s;P.roll=-.19f*s;P.pitch=.03f;P.hz=-.045f-.02f*dip;P.fL={.02,-.05,0};P.fR={.02,.05,0};
+  float front=.30f,back=-.24f;P.hR={s>0?mixf(.05f,.02f,s):mixf(.05f,f>0?front:back,-s),s*.42f-.10f+.09f*dip,-.45f+.05f*fabsf(s)};P.hL={s<0?mixf(.05f,.02f,-s):mixf(.05f,f>0?back:front,s),s*.42f+.10f-.09f*dip,-.45f+.05f*fabsf(s)};P.sway=.5f*s;}
  if(an=="death"){P.hR={.05f-.1f*t,.12f+.15f*t,-.25f+.2f*t};P.hL={.05,-.12f-.18f*t,-.25f+.1f*t};P.pitch=-.15f*sinf(t*PI);P.hp=.3f*t;P.hz=-.12f*sinf(min(t*1.4f,1.f)*PI);P.fL={.06f+.1f*t,0,0};P.fR={-.06,0,.03f*t};P.wd={.6,.8f*t+.1f,.6f-.5f*t};P.sway=.2f*(1-t);}
  return P;}
 struct Anim{const char*n;int c;bool loop;};
@@ -175,6 +179,11 @@ int main(int c,char**v){initMats();if(getenv("PV"))PV=true;vector<pair<string,fu
  {HP h;h.torso=CGREY;h.arm=CGREY;h.leg=DLEATHER;h.boot=LEATHER;h.glove=LEATHER;h.head=H_HAIR;h.cape=CBLK;h.wep=W_SWORD;h.pouch=true;h.belt=LEATHER;h.tab=CBLK;add("hero0",[=]{sheet("hero0",220,220,110,150,PA,humB(h,sw));});}
  {HP h;h.torso=LEATHER;h.arm=CHAIN;h.leg=DLEATHER;h.boot=DLEATHER;h.glove=LEATHER;h.head=H_HOOD;h.hoodm=CRED;h.cape=CRED;h.wep=W_SWORD;h.chain=true;h.pouch=true;h.paul=LEATHER;h.bulk=1.05;add("hero1",[=]{sheet("hero1",220,220,110,150,PA,humB(h,sw));});}
  {HP h;h.torso=STEEL;h.arm=CHAIN;h.leg=CHAIN;h.boot=DSTEEL;h.glove=DSTEEL;h.head=H_HELM;h.cape=CRED;h.wep=W_SWORD;h.plate=true;h.tab=CRED;h.paul=STEEL;h.bulk=1.14;add("hero2",[=]{sheet("hero2",220,220,110,150,PA,humB(h,sw));});}
+ // the dance, seen from the front only and with empty hands: one row of frames for each of the three
+ {vector<HP> L;HP h;h.torso=CGREY;h.arm=CGREY;h.leg=DLEATHER;h.boot=LEATHER;h.glove=LEATHER;h.head=H_HAIR;h.cape=CBLK;h.pouch=true;h.belt=LEATHER;h.tab=CBLK;L.push_back(h);
+  h=HP();h.torso=LEATHER;h.arm=CHAIN;h.leg=DLEATHER;h.boot=DLEATHER;h.glove=LEATHER;h.head=H_HOOD;h.hoodm=CRED;h.cape=CRED;h.chain=true;h.pouch=true;h.paul=LEATHER;h.bulk=1.05;L.push_back(h);
+  h=HP();h.torso=STEEL;h.arm=CHAIN;h.leg=CHAIN;h.boot=DSTEEL;h.glove=DSTEEL;h.head=H_HELM;h.cape=CRED;h.plate=true;h.tab=CRED;h.paul=STEEL;h.bulk=1.14;L.push_back(h);
+  for(int i=0;i<3;i++){HP q=L[i];string n="floss"+to_string(i);add(n,[=]{sheet(n,220,220,110,150,{{"floss",24,1}},humB(q,sw),1,1);});}}
  {HP h;h.ribs=true;h.head=H_SKHELM;h.wep=W_SWORD;h.off=O_SHIELD;h.tab=CRED;h.s=.97;add("skeleton",[=]{sheet("skeleton",220,220,110,150,EA,humB(h,sw));});}
  {HP h;h.ribs=true;h.head=H_SKULL;h.eye=E_GREEN;h.wep=W_BOW;h.tab=CGREEN;h.s=.97;Style k;k.atk=2;k.hL={.16,-.12,-.2};add("archer",[=]{sheet("archer",220,220,110,150,EA,humB(h,k));});}
  {HP h;h.torso=GHOUL;h.arm=GHOUL;h.leg=GHOUL;h.boot=GHOUL;h.glove=GHOUL;h.skin=GHOUL;h.head=H_GHOUL;h.wep=W_CLAW;h.hunch=.55;h.tab=CBLK;h.belt=DLEATHER;h.bulk=.95;Style k;k.atk=3;k.crouch=.08;k.hR={.20,.06,-.22};k.hL={.22,-.06,-.20};k.stride=.23;add("ghoul",[=]{sheet("ghoul",220,220,110,150,EA,humB(h,k));});}

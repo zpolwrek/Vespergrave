@@ -1,7 +1,7 @@
 'use strict';
 // Developer console, opened with F1. The game is paused while it is open.
 // To add a command, add an entry to Dev.cmds: [how it is written, what it does, function(words) returning the line to print].
-const Dev={open:false,edits:['level','reset','unlock','offerings','event','travel','spawn','refund'],past:[],at:0,
+const Dev={open:false,edits:['level','reset','unlock','offerings','event','travel','spawn','refund','dance'],past:[],at:0,
  cmds:{
   level:['level 30',`Set your character level, up to ${MAX_LEVEL}`,a=>Dev.level(a[0])],
   reset:['reset skills','Unlearn every skill and get the points back, free',a=>{if(a[0]&&a[0]!=='skills')throw`Only skills can be reset. Type: reset skills`;return Dev.reset();}],
@@ -11,6 +11,7 @@ const Dev={open:false,edits:['level','reset','unlock','offerings','event','trave
   travel:['travel','Let the Waystone take you to any zone, or stop it again',()=>Dev.travel()],
   spawn:['spawn','Add buttons to the item list that make any item, or remove them again',()=>Dev.spawn()],
   refund:['refund','Take back confirmed talent points by right-clicking skills, or stop it again',()=>Dev.refund()],
+  dance:['dance','Drop the trinket that teaches the dance, or forget the dance again',()=>{if(DANCE.known){DANCE.known=false;try{localStorage.removeItem(DANCE.key);}catch(e){}Game.p.dance=0;return'Forgotten. Type dance again to drop the trinket.';}Game.dropDance(Game.p.x,Game.p.y);return'It is on the ground beside you. Pick it up to learn the dance.';}],
   help:['help','List the commands',()=>Object.values(Dev.cmds).map(c=>`${c[0].padEnd(14)}${c[1]}`).join('\n')],
   clear:['clear','Empty this window',()=>{$('#devlog').textContent='';return'';}]},
  // levels carry one talent point each, up to PT_LEVEL. Going down takes them back, and unlearns every skill if too many are already spent
