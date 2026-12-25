@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.113 (2026-12-25)
+
+- Each character can save up to 3 skill loadouts, down from 8.
+
 ## 0.0.112 (2026-12-25)
 
 - Skill loadouts. In the Respec window you can save a skill tree under a name, up to 8 for each character. Pick one to load it, then confirm to change to it. That always costs the full respec price. Saving, renaming and deleting loadouts is free.

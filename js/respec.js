@@ -5,7 +5,7 @@
 // Loadouts are trees saved by name in Game.p.builds, each {n: name, sk: ranks, bar: the skill bar that went with it}. Saving, renaming and
 // deleting one is free and takes effect at once. Loading one only fills the copy, and confirming it costs the whole price whatever it changes.
 // UI.re.sel = which one was last loaded or saved, UI.re.lo = the loaded one, whose bar and price apply
-const BUILDS=8,BUILD_NAME=20;
+const BUILDS=3,BUILD_NAME=20;
 Object.assign(UI,{re:null,
  respecCost(){const p=Game.p;return Object.values(p.sk).reduce((a,b)=>a+b,0)*(8+p.lvl*4);},
  reMark(){return JSON.stringify([Game.p.sk,Game.p.pts,Game.p.lvl]);},
