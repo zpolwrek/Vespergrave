@@ -44,6 +44,8 @@ Object.assign(Game,{
  smallHit(el){const R=this.st.rank,A=this.art;return(A.grT>0?8*R('grudge'):0)+(A.trT>0?10*R('trail'):0)+(R('moon')&&this.allies.some(a=>!a.dead)?8*R('moon'):0)+(el==='cold'?9*R('longnight'):0)+(el==='nature'?9*R('thorned'):0)+(el==='storm'&&A.tmp?2*A.tmp*R('tempest'):0);},
  smallOn(e){const R=this.st.rank;return(e.stun>0?12*R('heft'):0)+(e.burn>0?10*R('tinder'):0)+(e.slow>0||e.stun>0&&e.frozen?10*R('brittle'):0);},
  smallGuard(src){const R=this.st.rank;return 3*R('scar')+(src&&src.burn>0?5*R('lungs'):0)+(src&&src.slow>0?5*R('numb'):0);},
+ // what Under Glass burns an enemy for, each second
+ glassBurn(){const s=this.st;return(s.dmin+s.dmax)/2*this.hitMul(this.mOf('glass',s.rank('glass')),'fire').k;},
  // all damage reduction against one element, in percent. Armor comes on top of it
  guard(src,el){const s=this.st;return Math.min(DR_CAP,s.dr+s['r'+el]+this.smallGuard(src));},
  cost(id){const k=SKILLS[id];return Math.round(k.mp*(k.el==='storm'?Math.max(.4,1-.08*this.st.rank('ions')):1)*(this.st.pw.overflow?.75:1));},

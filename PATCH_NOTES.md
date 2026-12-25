@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.13 (2026-12-25)
+
+- Under Glass gives a barrier of 6% of your maximum life for each point, up from 4%. Enemies that hit you now burn for 4 seconds, and the burn grows with your spell level and fire damage. Hits you dodge or block do not count.
+
 ## 0.1.0-pre.12 (2026-12-25)
 
 - Points in Blink now shorten its base cooldown instead of giving it cooldown recovery: 3.6, 3.2 and 2.8 seconds at 1, 2 and 3 points. Cooldown recovery from gear works on top of that.

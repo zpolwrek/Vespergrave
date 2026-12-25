@@ -26,6 +26,7 @@ const HITS={
  dash:(r,m)=>[{n:'Hit',m,el:'storm'}],
  burrow:(r,m)=>[{n:'Hit',m,el:'grave'}],
  shut:()=>[{n:'Each block',m:3,el:'phys'}],
+ glass:()=>[{dot:Game.glassBurn()*(Game.st.rank('pyre')?2:1),n:'Burning',t:4}],
  cinder:(r,m)=>[{n:'Burst',m,el:'fire'}]
 };
 Object.assign(Game,{

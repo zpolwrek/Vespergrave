@@ -61,7 +61,7 @@ function calcStats(p){
  if(p.buff>0){s.dmg+=14+6*p.buffR;s.armorP+=20+8*p.buffR;}
  s.armor=Math.round((s.ar+l*2)*(1+s.armorP/100));s.crit=Math.min(75,s.crit);s.leech=Math.min(15,s.leech);s.size=Math.min(SIZE_CAP,s.size);s.area=Math.min(SIZE_CAP,s.area);
  s.hpRegen+=s.maxHp*(.002*R('life')+.003*R('bark'));s.mpRegen+=s.maxMp*.003*R('mind');
- s.barrier=Math.round(s.barrier+s.maxHp*(.04*R('glass')+.05*R('comfort')));s.dodge=Math.min(AVOID_CAP,s.dodge);s.block=Math.min(AVOID_CAP+15*R('shut'),s.block);
+ s.barrier=Math.round(s.barrier+s.maxHp*(.06*R('glass')+.05*R('comfort')));s.dodge=Math.min(AVOID_CAP,s.dodge);s.block=Math.min(AVOID_CAP+15*R('shut'),s.block);
  s.speed=3.85*(1+Math.min(60,s.ms)/100)*(ga.herd>0?1.5+.1*R('herd'):1);s.aspd=s.sp*(1+s.as/100);
  s.red=a=>clamp(a.armor/(a.armor+G.armorHalf(Math.min(l,PT_LEVEL))),0,.78);s.redNow=s.red(s);
  s.offK=s.off?FULLOFF(s.pw)?1:OFFHAND:0;s.offS=1+s.offK/2;s.aps=s.aspd/SWING;
