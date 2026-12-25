@@ -2,6 +2,11 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.96 (2026-12-24)
+
+- The Bone Dancer drops under a rainbow, with a rainbow name and a sound of its own.
+- It has to be clicked to pick it up. Walking over it no longer takes it.
+
 ## 0.0.95 (2026-12-24)
 
 - Unlearning every skill at the confessor, oracle or hermit now asks first, and shows what it costs and how many points you get back.

@@ -7,7 +7,7 @@ DANCE.load();
 Object.assign(Game,{
  // called for everything that dies by the player's doing
  danceDrop(e){if(DANCE.known||this.drops.some(d=>d.dance&&!d.gone)||Math.random()>=DANCE.odds)return;this.dropDance(e.x,e.y);},
- dropDance(x,y){this.drop({dance:1},x,y);setTimeout(()=>Snd.play('sovereign'),700);UI.toast('Something is dancing on the ground','That almost never happens.');},
+ dropDance(x,y){this.drop({dance:1},x,y);Snd.play('rainbow');UI.toast('Something is dancing on the ground','That almost never happens.');},
  // starts and stops with the key. Walking, fighting, being hit or leaving also stops it
  dance(){const p=this.p;if(p.dance){p.dance=0;return;}if(!DANCE.known||p.dead||p.act||p.whirl||p.dashing||p.hit>0||this.town)return;p.path=null;p.goal=null;p.dance=.0001;}
 });

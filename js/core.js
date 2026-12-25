@@ -1,6 +1,6 @@
 'use strict';
 // shown in the top left corner: raise it with every commit so it matches the git tag
-const VERSION='0.0.95';document.getElementById('ver').textContent='v'+VERSION;
+const VERSION='0.0.96';document.getElementById('ver').textContent='v'+VERSION;
 // ---------------------------------------------------------------- helpers
 const TAU=Math.PI*2,TW=64,TH=32; // half-tile size on screen
 const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
@@ -65,6 +65,9 @@ const Snd={ctx:null,on:true,last:{},v:{master:70,music:70,sfx:70},KEY:'vespergra
   case'relic':[1,1.48,2.09,2.83,3.9].forEach((k,i)=>this.tone(t,2.6/(i*.6+1),110*k,109*k,.2/(i*.7+1),'sine',1));this.noise(t,.5,2600,500,.8,.12,'bandpass',1);
    [[.22,880],[.44,1318.5]].forEach(([d,f])=>{this.tone(t+d,1.9,f,f,.10,'sine',1);this.tone(t+d,1.2,f*2.01,f*2.01,.035,'sine',1);this.tone(t+d+.015,1.7,f*1.004,f*1.004,.05,'triangle',1);});break;
   // a sovereign item: the floor drops out, a choir of strings opens from minor into major, and bells come down over it
+  // the dance: a run of glass notes up two octaves, each a colour further, into a bright chord with sparks falling off it
+  case'rainbow':[0,2,4,7,9,12,14,16,19,21,24,26,28,31].forEach((n,i)=>{const f=392*Math.pow(2,n/12);this.tone(t+i*.062,.75,f,f,.075,'triangle',1);this.tone(t+i*.062,.5,f*2.003,f*2.003,.03,'sine',1);});
+   [392,493.9,587.3,740,987.8].forEach((f,i)=>{this.pad(t+.82,2.6,f,.042,3600,.16);this.tone(t+.86+i*.03,2,f*2,f*2,.03,'sine',1);});for(let i=0;i<12;i++){const f=pick([1568,1760,1975.5,2349.3,2637,3136]);this.tone(t+1+i*.12+rnd(.05),.5,f,f,.028,'sine',1);}break;
   // an infernal item: the sovereign's fall, then a low brass growl that never resolves
   case'infernal':this.tone(t,2.4,61.7,30.9,.6,'sine',1);this.noise(t,1.6,900,50,.5,.55,'lowpass',1);[[.35,65.4],[.35,92.5],[.8,130.8],[1.15,185],[1.5,261.6],[1.5,277.2]].forEach(([d,f])=>{this.tone(t+d,2.6-d*.5,f,f*.995,.085,'sawtooth',1);this.tone(t+d,2.6-d*.5,f*1.006,f,.07,'sawtooth',1);});this.noise(t+1.5,1.8,3000,400,.7,.12,'bandpass',1);break;
   case'offering':[1,1.06,1.5,2.12].forEach((k,i)=>this.tone(t+i*.12,1.9-i*.25,98*k,97*k,.15,'sine',1));this.noise(t,.9,500,90,1,.2,'lowpass',1);break;

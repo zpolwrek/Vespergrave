@@ -168,7 +168,7 @@ const Game={
   this.updateProj(dt);this.updateAreas(dt);this.cause=null;this.updateArena(dt);this.updateArts(dt);this.updatePit(dt);this.updateEvents(dt);
   for(const f of this.fx){if(f.dl>0){f.dl-=dt;continue;}f.t0=(f.t0||0)+dt;}this.fx=this.fx.filter(f=>(f.t0||0)<f.l);
   for(const q of this.parts){q.l-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;q.vz-=q.g*dt;if(q.z<0){q.z=0;q.vx*=.5;q.vy*=.5;q.vz=0;}}this.parts=this.parts.filter(q=>q.l>0);if(this.parts.length>700)this.parts.splice(0,this.parts.length-700);
-  for(const q of this.texts)q.t+=dt;this.texts=this.texts.filter(q=>q.t<.95);for(const d of this.drops){d.t+=dt;if(d.t>.45&&(d.gold||d.pot||d.quest||d.dance||d.offer!==undefined)&&!p.dead&&dist(d,p)<1.35)this.take(d);}this.drops=this.drops.filter(d=>!d.gone);
+  for(const q of this.texts)q.t+=dt;this.texts=this.texts.filter(q=>q.t<.95);for(const d of this.drops){d.t+=dt;if(d.t>.45&&(d.gold||d.pot||d.quest||d.offer!==undefined)&&!p.dead&&dist(d,p)<1.35)this.take(d);}this.drops=this.drops.filter(d=>!d.gone);
   // exploration
   const R=9;for(let y=Math.max(0,Math.floor(p.y-R));y<Math.min(w.H,p.y+R);y++)for(let x=Math.max(0,Math.floor(p.x-R));x<Math.min(w.W,p.x+R);x++)if((x-p.x)**2+(y-p.y)**2<R*R)w.seen[y*w.W+x]=1;
   if(this.town){this.town.t+=dt;if(p.path||p.act||p.dead||p.hit>0){this.town=null;}else if(this.town.t>1.6){this.town=null;this.openBack();this.enter(this.home);return;}}

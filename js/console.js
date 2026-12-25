@@ -30,7 +30,7 @@ const Dev={open:false,edits:['level','reset','unlock','offerings','event','trave
  // the points come off in UI.unplan
  refund(){UI.free=!UI.free;return UI.free?`On. Open Skills (${Keys.label('skills')}) and right-click any skill to take back one point.`:'Off. Confirmed points stay where they are again.';},
  dance(v){if(v==='forget'){if(!DANCE.known)return'You do not know the dance.';DANCE.known=false;try{localStorage.removeItem(DANCE.key);}catch(e){}Game.p.dance=0;return'Forgotten. Enemies can drop the Bone Dancer again.';}if(v)throw'Type dance, or dance forget';
-  Game.dropDance(Game.p.x,Game.p.y);return`The Bone Dancer is on the ground beside you. Walk over it to ${DANCE.known?'learn the dance again':'learn the dance'}.`;},
+  Game.dropDance(Game.p.x,Game.p.y);return`The Bone Dancer is on the ground beside you. Click it to ${DANCE.known?'learn the dance again':'learn the dance'}.`;},
  spawn(){Codex.spawn=!Codex.spawn;if(UI.open.codex)Codex.draw();return Codex.spawn?`On. Open the item list (${Keys.label('codex')}) and use the buttons on any item.`:'Off. The item list is back to normal.';},
  event(v){const K=Object.keys(EVENTS).filter(k=>v==='all'||EVENTS[k].cmd===v);if(!K.length)throw`There is no event called "${v}". Use one of: ${Object.values(EVENTS).map(e=>e.cmd).join(', ')}, all`;const z=Game.w.z;if(z.town||z.train||z.pit)throw'Events only happen out in the zones. Leave town first.';
   return K.map(k=>k==='stone'&&Game.w.caller&&Game.w.caller.s<3?'There is already a calling stone here.':Game['ev_'+k](Game.p,1)||`No room near here for: ${EVENTS[k].cmd}.`).join('\n');},
