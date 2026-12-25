@@ -25,12 +25,20 @@ const Game={
  travels(z){return this.anywhere||!!ZONES[z].town||[0,2].includes(ACTS[ZONES[z].act].zones.indexOf(z));},
  canGo(z){return this.anywhere||!!ZONES[z].town||this.travels(z)&&this.known(z);},
  known(z){const p=this.p,a=ZONES[z].act;return a<=p.acts[p.diff]&&(this.diff.open||ACTS[a].zones[0]===z||p.zones[p.diff].includes(z));},
- start(p){this.kept={};this.w=null;this.p=Object.assign(p,{x:0,y:0,r:.3,path:null,act:null,cds:{},hit:0,inv:0,dead:0,dir:1,an:'idle',at:0});this.st=null;this.pcd={};this.art={};this.allies=[];this.recalc();if(!Number.isFinite(p.hp))p.hp=this.st.maxHp;if(!Number.isFinite(p.mp))p.mp=this.st.maxMp;p.hp=Math.max(1,p.hp);this.running=true;this.enter(this.home);UI.refresh();},
+ start(p){this.kept={};this.back=null;this.w=null;this.p=Object.assign(p,{x:0,y:0,r:.3,path:null,act:null,cds:{},hit:0,inv:0,dead:0,dir:1,an:'idle',at:0});this.st=null;this.pcd={};this.art={};this.allies=[];this.recalc();if(!Number.isFinite(p.hp))p.hp=this.st.maxHp;if(!Number.isFinite(p.mp))p.mp=this.st.maxMp;p.hp=Math.max(1,p.hp);this.running=true;this.enter(this.home);UI.refresh();},
  recalc(){const o=this.st;this.st=calcStats(this.p);if(o){this.p.hp=Math.min(this.p.hp,this.st.maxHp);this.p.mp=Math.min(this.p.mp,this.st.maxMp);}},
  // a zone is generated the first time it is entered, and then kept as it was left until zones are reset. That happens when the difficulty
  // or Damnation level changes, from the Waystone, and when a character is loaded. Nothing of it is saved
  kept:{},
- resetZones(){this.kept={};},
+ resetZones(){this.closeBack();this.kept={};},
+ // the way back: returning to town leaves a portal where the player stood, and one in that town leading to it. Going back through closes both,
+ // and so do opening another and resetting the zones. back = {id, x, y: the spot, town}
+ back:null,
+ openBack(){const w=this.w,p=this.p;if(w.z.train||w.z.pit&&!p.gate)return;this.closeBack();let q={x:p.x,y:p.y};const b=w.bossAt;
+  // an unfinished boss fight starts over, so the way back must not end on top of it
+  if(b&&(!w.champDone||this.boss&&!this.boss.dead)&&Math.hypot(b.x-q.x,b.y-q.y)<10){q={x:w.spawn.x,y:w.spawn.y};let o=b,ok=0;for(const n of w.path(b.x,b.y,q.x,q.y)||[]){const N=Math.ceil(Math.hypot(n.x-o.x,n.y-o.y)/.5)||1;for(let i=1;i<=N&&!ok;i++){const x=lerp(o.x,n.x,i/N),y=lerp(o.y,n.y,i/N);if(Math.hypot(x-b.x,y-b.y)>=10&&w.reached(x,y)){q={x,y};ok=1;}}if(ok)break;o=n;}}
+  this.back={id:w.id,x:q.x,y:q.y,town:this.home};w.wayBack(q.x,q.y,this.home,ZONES[this.home].name);},
+ closeBack(){const b=this.back;this.back=null;if(!b)return;for(const w of[this.w,this.kept[b.id]&&this.kept[b.id].w])if(w){w.exits=w.exits.filter(e=>!e.ret);w.lights=w.lights.filter(l=>!l.ret);}if(this.p&&this.p.goal&&this.p.goal.o.ret)this.p.goal=null;},
  // put the zone being left away. The living go back to where they stood, and an unfinished boss fight will start over
  keepZone(){const w=this.w;if(!w||w.z.town||w.z.train||w.z.pit&&!this.p.gate)return;const B=this.boss,o=w.caller;if(B&&!B.dead)w.champDone=0;
   if(o&&o.s===1){for(const e of o.L)e.dead=1;o.s=0;o.L=[];}
@@ -38,9 +46,9 @@ const Game={
   for(const g of w.bands||[])Object.assign(g,{go:null,crumbs:[],wait:1.5});w.chunks.clear();this.kept[w.id]={w,ents,drops:this.drops.filter(d=>!d.gone)};},
  // whether what a quest wants killed is already dead in the zone as it stands
  fallen(q){const K=this.kept[q.zone];return!!K&&(q.type==='boss'?!!K.w.bossDead:q.type==='hunt'&&!!K.w.champDone&&!K.ents.some(e=>e.champ));},
- enter(id,from){if(id==='shack'&&!this.diff.open)id='town';const z=ZONES[id],p=this.p;p.chap=z.act;this.keepZone();const K=this.kept[id];delete this.kept[id];if(K)this.w=K.w;else for(let i=0,l=z.town?1:z.train?p.lvl:clamp(p.lvl,...z.lv[p.diff]);i<12;i++){this.w=new World(id,l);if(this.w.sound)break;}const lvl=this.w.lvl;this.ents=K?K.ents:[];this.projs=[];this.fx=[];this.parts=[];this.drops=K?K.drops:[];this.texts=[];this.areas=[];this.boss=null;this.arena=null;p.path=null;p.act=null;p.whirl=null;p.goal=null;p.dashing=null;
+ enter(id,from,at){if(id==='shack'&&!this.diff.open)id='town';const z=ZONES[id],p=this.p;p.chap=z.act;this.keepZone();const K=this.kept[id];delete this.kept[id];if(K)this.w=K.w;else for(let i=0,l=z.town?1:z.train?p.lvl:clamp(p.lvl,...z.lv[p.diff]);i<12;i++){this.w=new World(id,l);if(this.w.sound)break;}const lvl=this.w.lvl;this.ents=K?K.ents:[];this.projs=[];this.fx=[];this.parts=[];this.drops=K?K.drops:[];this.texts=[];this.areas=[];this.boss=null;this.arena=null;p.path=null;p.act=null;p.whirl=null;p.goal=null;p.dashing=null;
   let s=this.w.spawn;if(from&&!z.town){const e=this.w.exits.find(e=>e.to===from&&!e.back);if(e&&this.w.bossAt){s={x:this.w.bossAt.x,y:this.w.bossAt.y};for(let i=0;i<30&&!this.w.free(s.x,s.y,.3);i++){s.x+=rnd(-.8,.8);s.y+=rnd(-.8,.8);}}}if(from==='shack'&&this.w.shackAt)s=this.w.shackAt;else if(from&&ZONES[from].train&&this.w.hallAt)s=this.w.hallAt;else if(z.town&&from&&!ZONES[from].town&&this.w.gateIn)s=this.w.gateIn;this.brand=null;
-  s=this.w.open(s.x,s.y);p.x=s.x;p.y=s.y;p.inv=1.5;this.artsEnter();if(z.train)Train.enter();else if(!z.town){const zs=p.zones[p.diff];if(!zs.includes(id))zs.push(id);if(!K)this.populate(s);this.placeChamp(s);Quests.place(s);if(!K)this.rollEvents(s);}this.w.flowFrom(p.x,p.y);this.fade=1;UI.zone(z.name,z.sub?z.sub:`${this.diff.name}, monster level ${lvl}`);Snd.music(z.mood);Snd.play(z.sub?'bell':'portal');UI.closeAll(true);this.save();UI.miniReset();},
+  s=this.w.open((at||s).x,(at||s).y);if(this.back&&id===this.back.town&&this.kept[this.back.id]){const o=this.w.open(this.w.spawn.x-.3,this.w.spawn.y+2.3);this.w.wayBack(o.x,o.y,this.back.id,'Back to '+ZONES[this.back.id].name);}p.x=s.x;p.y=s.y;p.inv=1.5;this.artsEnter();if(z.train)Train.enter();else if(!z.town){const zs=p.zones[p.diff];if(!zs.includes(id))zs.push(id);if(!K)this.populate(s);this.placeChamp(s);Quests.place(s);if(!K)this.rollEvents(s);}this.w.flowFrom(p.x,p.y);this.fade=1;UI.zone(z.name,z.sub?z.sub:`${this.diff.name}, monster level ${lvl}`);Snd.music(z.mood);Snd.play(z.sub?'bell':'portal');UI.closeAll(true);this.save();UI.miniReset();},
  populate(s0){const w=this.w,z=w.z;const far=s=>Math.hypot(s.x-s0.x,s.y-s0.y)>9;const sp=w.spawns.filter(far).sort((a,b)=>(b.spot||0)-(a.spot||0)||Math.random()-.5);const used=[];let n=0,el=0;for(const s of sp){if(n>=z.packs)break;if(used.some(u=>Math.hypot(u.x-s.x,u.y-s.y)<4.6))continue;used.push(s);n++;const k=pick(z.mobs),k2=pick(z.mobs),elite=el<4&&Math.random()<.24;if(elite)el++;const c=elite?irnd(3,4):irnd(3,5);for(let i=0;i<c;i++){const kk=ENEMY[k].heavy&&i>1?pick(z.mobs.filter(m=>!ENEMY[m].heavy)):i<c-1?k:k2;this.spawn(kk,s.x+rnd(-1.5,1.5),s.y+rnd(-1.5,1.5),w.lvl);}if(elite)this.spawn(k,s.x,s.y,w.lvl+1,{elite:pick(Object.keys(ELITE)),name:pick(ELITE_NAMES)});}
   },
  // the boss or champion of the zone. Walking in right on top of where they stand puts it off until the next visit
@@ -163,7 +171,7 @@ const Game={
   for(const q of this.texts)q.t+=dt;this.texts=this.texts.filter(q=>q.t<.95);for(const d of this.drops){d.t+=dt;if(d.t>.45&&(d.gold||d.pot||d.quest||d.offer!==undefined)&&!p.dead&&dist(d,p)<1.35)this.take(d);}this.drops=this.drops.filter(d=>!d.gone);
   // exploration
   const R=9;for(let y=Math.max(0,Math.floor(p.y-R));y<Math.min(w.H,p.y+R);y++)for(let x=Math.max(0,Math.floor(p.x-R));x<Math.min(w.W,p.x+R);x++)if((x-p.x)**2+(y-p.y)**2<R*R)w.seen[y*w.W+x]=1;
-  if(this.town){this.town.t+=dt;if(p.path||p.act||p.dead||p.hit>0){this.town=null;}else if(this.town.t>1.6){this.town=null;this.enter(this.home);return;}}
+  if(this.town){this.town.t+=dt;if(p.path||p.act||p.dead||p.hit>0){this.town=null;}else if(this.town.t>1.6){this.town=null;this.openBack();this.enter(this.home);return;}}
   if((this.sv=(this.sv||0)+dt)>12){this.sv=0;this.save();}},
  shift(e,dx,dy){if(e.d&&(e.d.still||e.d.dummy))return;const w=this.w,r=Math.min(.24,e.r);if(w.free(e.x+dx,e.y,r))e.x+=dx;if(w.free(e.x,e.y+dy,r))e.y+=dy;},
  updatePlayer(dt){const p=this.p,s=this.st,w=this.w,m=this.mouse;if(p.dead){p.dead+=dt;p.at+=dt;return;}
@@ -184,7 +192,7 @@ const Game={
   else{if(p.goal&&p.goal.k==='move')p.goal=null;if(p.an!=='idle'){p.an='idle';p.at=0;}p.at=(p.at+dt*.45)%1;}},
  moveTo(x,y){const p=this.p,q=this.w.path(p.x,p.y,x,y);if(q){p.path=q;p.goal={k:'move'};if(!this.mark||this.t-this.mark.t>.4||Math.hypot(this.mark.x-x,this.mark.y-y)>.6)this.mark={x,y,t:this.t};}},
  // through a gate, door or portal. Only from right beside it, and only because it was clicked
- travel(e){const p=this.p;if(p.dead)return;if(e.to==='shack'&&!this.diff.open){Snd.play('deny');UI.toast('An ominous feeling makes you turn away');return;}this.enter(e.to,this.w.id);},
+ travel(e){const p=this.p;if(p.dead)return;if(e.to==='shack'&&!this.diff.open){Snd.play('deny');UI.toast('An ominous feeling makes you turn away');return;}if(e.ret&&this.w.z.town){const b=this.back;if(!b)return;this.enter(b.id,null,b);this.closeBack();this.fx.push({t:'ring',x:p.x,y:p.y,l:.8,R:1.8,c:'120,170,255'});return;}this.enter(e.to,this.w.id);},
  interact(g){if(g.k==='exit')return this.travel(g.o);if(g.k==='drop')this.take(g.o);if(g.k==='npc')UI.openNpc(g.o);if(g.k==='way')UI.openWay();if(g.k==='stash')UI.openStash();if(g.k==='rite')UI.openRite();if(g.k==='stone')this.callStone();if(g.k==='chest'){const c=g.o;if(c.open)return;c.open=1;Snd.play('equip');const lv=this.w.lvl+(this.diff.loot||0),mf=this.st.mf+this.diff.mf;for(let i=this.dropN('chest');i>0;i--)this.drop({item:makeItem(lv,rollRarity(mf,LUCK.chest))},c.x+.4,c.y+.4);for(let i=0;i<3;i++)this.drop({gold:Math.round(G.gold(lv)*rnd(1,2.4))},c.x+.4,c.y+.4);if(Math.random()<.6)this.drop({pot:pick(['hp','mp'])},c.x+.4,c.y+.4);}},
  // left click: walk there, or walk over and use a person, chest, waystone or dropped item. Enemies are ignored.
  click(){const m=this.mouse,h=m.use,p=this.p;if(p.dead)return;if(h){p.goal={k:h.kind,o:h.o};if(dist(p,h.o)>1)p.path=this.w.path(p.x,p.y,h.o.x,h.o.y);}else{p.goal=null;p.rep=.09;this.moveTo(m.wx,m.wy);}},

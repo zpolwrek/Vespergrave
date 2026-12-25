@@ -215,6 +215,8 @@ class World{
   this.portalExit(S.cx,S.y+1.2,this.z.prev,1);if(this.z.next)this.portalExit(E.cx,E.y+1.3,this.z.next,0);this.bossAt={x:E.cx,y:E.cy+.8};
   if(act)for(let i=0;i<16;i++){const r=pick(R);this.patch('dirt',r.x+rnd(r.w),r.y+rnd(r.h),rnd(1.1,2.1));}
   if(boss){this.prop('throne',0,E.x+1.9,E.cy,{b:.9});for(const q of[-1,1]){for(let k=0;k<4;k++)this.prop('column',0,E.x+3+k*3.6,E.cy+q*5.2,{b:.28});this.fire('brazier',E.x+4.2,E.cy+q*3);this.fire('brazier',E.x+E.w-2,E.cy+q*3);this.prop('statue',0,E.x+1.4,E.cy+q*3.4,{b:.4});this.prop('sarc',0,E.x+7,E.cy+q*6.2,{b:.5,by:.28});}this.bossAt={x:E.x+6.4,y:E.cy};}}
+ // the portal the player opens. ret marks it and its light, so that both can be taken away again
+ wayBack(x,y,to,label){this.exits.push({x,y,r:.8,to,label,back:1,ret:1,portal:1,c:'90,140,255'});this.light(x,y,4.4,'90,140,255',40,.4);this.lights[this.lights.length-1].ret=1;}
  portalExit(x,y,to,back){this.exits.push({x,y,r:.8,to,label:ZONES[to].name,back,portal:1});this.light(x,y,4.4,back?'255,170,90':'90,140,255',40,.4);}
  // ---- symmetrical nave with side chapels, ending in the throne hall
  genCathedral(){this.ground='marble';this.tile.fill(0);const m=30;this.carve(m-4,3,m+3,11);let y=12;const ch=[];

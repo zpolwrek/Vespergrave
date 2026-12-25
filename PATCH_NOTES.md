@@ -2,6 +2,12 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.89 (2026-12-24)
+
+- Returning to town now leaves a portal where you stood, and opens one in town that takes you back to that spot. Going back through it closes it, and returning to town again opens a new one.
+- If you leave during a boss fight, the fight starts over as before, and the portal brings you back a short way from the boss.
+- The portal is gone after the zones reset, after you quit, or once you open another one.
+
 ## 0.0.88 (2026-12-24)
 
 - Vampiric enemies heal far less on Normal: 60% of the damage they deal in Act I (was 250%), 120% in Act II and 180% in Act III. From Hard on they heal as before.
