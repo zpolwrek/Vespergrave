@@ -8,7 +8,7 @@ const ALLY={
 Object.assign(Game,{
  later(t,f){this.queue.push({t,f});},
  artsEnter(){this.mine=[];this.queue=[];const p=this.p;this.allies=this.allies.filter(a=>!a.dead);this.allies.forEach((a,i)=>{const b=i/this.allies.length*TAU,q=this.w.open(p.x+Math.cos(b)*1.2,p.y+Math.sin(b)*1.2);Object.assign(a,{x:q.x,y:q.y,path:null,tg:null,state:'follow',an:'idle',at:0});});},
- buffs(){const p=this.p,A=this.art,L=[],n=(k,ic)=>{const c=this.allies.filter(a=>a.kind===k&&!a.dead).length;if(c)L.push([ic,c]);};if(p.buff>0)L.push(['sk_warcry',Math.ceil(p.buff)]);if(A.bulw>0)L.push(['sk_bulwark',Math.ceil(A.bulw)]);if(A.frz>0)L.push(['ps_frenzy',A.frz]);if(A.wr>0)L.push(['i_ring',A.wr]);if(A.tmp>0)L.push(['ps_tempest',A.tmp]);if(A.grT>0)L.push(['ps_grudge',Math.ceil(A.grT)]);if(A.trT>0)L.push(['ps_mourn',Math.ceil(A.trT)]);if(A.wisps>0)for(const q of A.wispL)L.push(['sk_wisps',Math.ceil(q.t)]);if(A.cloud>0)for(const q of A.cloudL)L.push(['sk_cloud',Math.ceil(q.t)]);if(A.ward>0)L.push(['sk_ward',Math.ceil(A.wardT)]);n('zombie','sk_zombie');n('archer','sk_archers');n('golem','sk_golem');n('wolf','sk_wolf');n('spider','h_fang');return L;},
+ buffs(){const p=this.p,A=this.art,L=[],n=(k,ic)=>{const c=this.allies.filter(a=>a.kind===k&&!a.dead).length;if(c)L.push([ic,c]);};if(p.buff>0)L.push(['sk_warcry',Math.ceil(p.buff)]);if(A.bulw>0)L.push(['sk_bulwark',Math.ceil(A.bulw)]);if(A.frz>0)L.push(['ps_frenzy',A.frz]);if(A.wr>0)L.push(['i_ring',A.wr]);if(A.tmp>0)L.push(['ps_tempest',A.tmp]);if(A.grT>0)L.push(['ps_grudge',Math.ceil(A.grT)]);if(A.trT>0)L.push(['ps_mourn',Math.ceil(A.trT)]);if(A.herd>0)L.push(['sk_herd',Math.ceil(A.herd)]);if(A.wisps>0)for(const q of A.wispL)L.push(['sk_wisps',Math.ceil(q.t)]);if(A.cloud>0)for(const q of A.cloudL)L.push(['sk_cloud',Math.ceil(q.t)]);if(A.ward>0)L.push(['sk_ward',Math.ceil(A.wardT)]);n('zombie','sk_zombie');n('archer','sk_archers');n('golem','sk_golem');n('wolf','sk_wolf');n('spider','h_fang');return L;},
  // ------------------------------------------------------------ casting. Returns true when the skill is one of these
  artsCast(id,a,mx,my,m,r){const p=this.p,s=this.st,A=this.art,w=this.w,ca=Math.cos(a),sa=Math.sin(a),k=SKILLS[id];
   switch(id){
@@ -20,6 +20,9 @@ Object.assign(Game,{
   case'wisps':this.stack('wisp',{t:10*this.coals(),n:k.n(r),m,hit:new Map()});Snd.play('fire');return true;
   case'wall':{const q=this.clampTo(mx,my,8),L=[],n=Math.round(4*this.aoe());for(let i=-n;i<=n;i++){const x=q.x-sa*i*.62,y=q.y+ca*i*.62;if(w.free(x,y,.15))L.push({x,y,s:rnd(.8,1.15),o:rnd(16)});}this.mine.push({k:'wall',x:q.x,y:q.y,L,t:0,l:5*this.coals(),tick:.1,m});Snd.play('fire');return true;}
   case'effigy':{const q=this.landing(mx,my,7);this.mine.push({k:'effigy',x:q.x,y:q.y,t:0,l:9*this.coals(),tick:.3,m});this.fx.push({t:'dust',x:q.x,y:q.y,l:.7});Snd.play('fire');return true;}
+  // digging: the way there is walked under the ground, and burrowStep brings the player up at the end of it
+  case'burrow':{const q=this.landing(mx,my,6.5);p.dashing={burrow:1,x0:p.x,y0:p.y,x1:q.x,y1:q.y,t:0,d:Math.max(.28,Math.hypot(q.x-p.x,q.y-p.y)/13),m};p.dir=dirOf(a);p.path=null;this.fx.push({t:'dust',x:p.x,y:p.y,l:.7});Snd.play('boom');return true;}
+  case'herd':this.art.herd=4;this.recalc();p.slow=0;this.fx.push({t:'ring',x:p.x,y:p.y,l:.5,R:2,c:'150,220,110'});Snd.play('growl');return true;
   case'static':this.fx.push({t:'ring',x:p.x,y:p.y,l:.45,R:3.4*this.fork()*this.aoe(),c:'130,175,255'});Snd.play('zap');for(const e of this.near(p.x,p.y,3.2*this.fork()*this.aoe())){this.fx.push({t:'zap',x:p.x,y:p.y,x1:e.x,y1:e.y,l:.28});this.strike(e,m,'storm',{kb:.8});}return true;
   case'ball':this.mine.push({k:'ball',x:p.x+ca*.6,y:p.y+sa*.6,vx:ca*3.1,vy:sa*3.1,t:0,l:3.4,tick:.1,m});Snd.play('zap');return true;
   case'cloud':this.stack('cloud',{t:8,m,k:.3});Snd.play('thunder');return true;
@@ -31,28 +34,31 @@ Object.assign(Game,{
   case'ward':A.wardMax=A.ward=this.wardCap();A.wardT=12;Snd.play('bone');Snd.play('dark');this.fx.push({t:'ring',x:p.x,y:p.y,l:.5,R:1.5,c:'190,240,200'});return true;
   case'blizzard':{const q=this.clampTo(mx,my,9);this.mine.push({k:'blizzard',x:q.x,y:q.y,t:0,l:5,tick:.2,r:2.9*this.aoe(),m});Snd.play('ice');return true;}
   }return this.wildCast(id,a,mx,my,m,r);},
+ burrowStep(dt){const p=this.p,d=p.dashing;d.t+=dt;const q=Math.min(1,d.t/d.d);p.x=lerp(d.x0,d.x1,q);p.y=lerp(d.y0,d.y1,q);p.an='idle';p.at=0;p.inv=Math.max(p.inv,.12);if((d.k=(d.k||0)-dt)<=0){d.k=.07;this.fx.push({t:'dust',x:p.x,y:p.y,l:.55});}
+  for(let i=0;i<6;i++)this.parts.push({x:p.x+rnd(-.3,.3),y:p.y+rnd(-.3,.3),z:rnd(0,8),vx:rnd(-1,1),vy:rnd(-1,1),vz:rnd(60,150),g:320,l:rnd(.3,.55),c:pick(['88,66,46','60,44,32','120,96,70']),r:rnd(3,8)});
+  if(q>=1){p.dashing=null;this.fx.push({t:'dust',x:p.x,y:p.y,l:.9});this.fx.push({t:'ring',x:p.x,y:p.y,l:.45,R:2.3*this.aoe(),c:'170,120,235'});for(let j=0;j<6;j++)this.fx.push({t:'soul',x:p.x,y:p.y,l:.45+j*.03,dl:j*.02,o:rnd(-.7,.7),c:'170,120,235'});this.areaHit(p.x,p.y,2.2,d.m,'grave',{kb:.9});for(const e of this.near(p.x,p.y,2.2*this.aoe()))e.slow=Math.max(e.slow,3);this.shake=Math.max(this.shake,7);Snd.play('boom');Snd.play('bone');}},
  chargeStep(dt){const p=this.p,d=p.dashing;d.t+=dt;const q=Math.min(1,d.t/d.d);p.x=lerp(d.x0,d.x1,q);p.y=lerp(d.y0,d.y1,q);p.an='walk';p.at=(p.at+dt*4)%1;p.inv=Math.max(p.inv,.12);if(Math.random()<.7)this.parts.push({x:p.x,y:p.y,z:rnd(4,30),vx:rnd(-1,1),vy:rnd(-1,1),vz:rnd(20,70),g:120,l:rnd(.25,.45),c:'150,125,100',r:rnd(3,7)});for(const e of this.near(p.x,p.y,.95*this.rch()))if(!d.hits.has(e)){d.hits.add(e);this.strike(e,d.m,'phys',{stun:.7,kb:1.5});this.shake=Math.max(this.shake,5);}
   if(q>=1){p.dashing=null;p.an='idle';p.at=0;this.fx.push({t:'dust',x:p.x,y:p.y,l:.6});for(const e of this.near(p.x,p.y,1.3*this.rch()))if(!d.hits.has(e))this.strike(e,d.m,'phys',{stun:.7,kb:1.2});}},
  // ---- the small passives between skills. What they add to a blow, to a blow on this enemy, and take off one from src
  // both in percent
- smallHit(el){const R=this.st.rank,A=this.art;return(A.grT>0?5*R('grudge'):0)+(A.trT>0?6*R('trail'):0)+(R('moon')&&this.allies.some(a=>!a.dead)?5*R('moon'):0)+(el==='cold'?8*R('longnight'):0)+(el==='nature'?7*R('thorned'):0)+(el==='storm'&&A.tmp?A.tmp*R('tempest'):0);},
- smallOn(e){const R=this.st.rank;return(e.stun>0?8*R('heft'):0)+(e.burn>0?6*R('tinder'):0)+(e.slow>0||e.stun>0&&e.frozen?6*R('brittle'):0);},
- smallGuard(src){const R=this.st.rank;return 2*R('scar')+(src&&src.burn>0?4*R('lungs'):0)+(src&&src.slow>0?4*R('numb'):0);},
+ smallHit(el){const R=this.st.rank,A=this.art;return(A.grT>0?8*R('grudge'):0)+(A.trT>0?10*R('trail'):0)+(R('moon')&&this.allies.some(a=>!a.dead)?8*R('moon'):0)+(el==='cold'?8*R('longnight'):0)+(el==='nature'?7*R('thorned'):0)+(el==='storm'&&A.tmp?2*A.tmp*R('tempest'):0);},
+ smallOn(e){const R=this.st.rank;return(e.stun>0?12*R('heft'):0)+(e.burn>0?10*R('tinder'):0)+(e.slow>0||e.stun>0&&e.frozen?10*R('brittle'):0);},
+ smallGuard(src){const R=this.st.rank;return 3*R('scar')+(src&&src.burn>0?5*R('lungs'):0)+(src&&src.slow>0?5*R('numb'):0);},
  // all damage reduction against one element, in percent. Armor comes on top of it
  guard(src,el){const s=this.st;return Math.min(DR_CAP,s.dr+s['r'+el]+this.smallGuard(src));},
- cost(id){const k=SKILLS[id];return Math.round(k.mp*(k.el==='storm'?Math.max(.4,1-.05*this.st.rank('ions')):1)*(this.st.pw.overflow?.75:1));},
- wide(){return 1+.05*this.st.rank('swing');},
- fork(){return 1+.07*this.st.rank('farfork');},
- coals(){return 1+.08*this.st.rank('embers');},
- season(){return 1+.08*this.st.rank('season');},
+ cost(id){const k=SKILLS[id];return Math.round(k.mp*(k.el==='storm'?Math.max(.4,1-.08*this.st.rank('ions')):1)*(this.st.pw.overflow?.75:1));},
+ wide(){return 1+.2*this.st.rank('swing');},
+ fork(){return 1+.12*this.st.rank('farfork');},
+ coals(){return 1+.13*this.st.rank('embers');},
+ season(){return 1+.13*this.st.rank('season');},
  // what stands between the player and a blow
  artsGuard(d,src){const A=this.art,p=this.p;if(this.st.pw.kinship){const L=this.allies.filter(a=>!a.dead&&!(a.rise>0));if(L.length){this.hit(pick(L),d*.3,src);d*=.7;}}if(A.bulw>0){d*=1-(.3+.06*A.bulwR);if(src&&src.d&&!src.dead&&this.t>=(src.spiteT||0)){src.spiteT=this.t+.25;this.strike(src,.6+.2*A.bulwR,'phys',{noproc:1,kb:.6});}}
   if(A.ward>0){const b=Math.min(A.ward,d);A.ward-=b;d-=b;this.text(p.x,p.y,122,'Bone',"#bff0cc",.85);Snd.play('bone');if(A.ward<=0){A.ward=0;this.sparks(p.x,p.y,.8,'200,240,210',14,3);}}return d;},
- artsKill(e){const R=this.st.rank,A=this.art;this.hatch(e);if(this.st.pw.wrath){A.wr=Math.min(15,(A.wr||0)+1);A.wrT=8;}if(this.st.pw.contagion&&e.bleed>0&&e.bleedD){const L=this.near(e.x,e.y,3).filter(f=>f!==e&&!f.ward);for(const f of L){f.bleed=Math.max(f.bleed||0,5);f.bleedD=Math.max(f.bleedD||0,e.bleedD);this.blood(f,6);this.alert(f);}if(L.length)this.fx.push({t:'ring',x:e.x,y:e.y,l:.4,R:3,c:'200,25,35'});}if(R('frenzy')){A.frz=Math.min(5,(A.frz||0)+1);A.frzT=5;this.recalc();}if(R('cinder')&&e.burn>0){const x=e.x,y=e.y;this.later(.09,()=>{this.fx.push({t:'boom',x,y,l:.5,a:0,s:.85});Snd.play('boom');this.areaHit(x,y,1.8,this.mOf('cinder',R('cinder')),'fire',{noproc:1});});}},
+ artsKill(e){const R=this.st.rank,A=this.art;this.hatch(e);if(R('deep')&&(e.slow>0||e.curse>0||e.stun>0&&e.frozen)){const p=this.p,s=this.st;p.barr=Math.min(s.barrier,(p.barr||0)+s.barrier*.08);p.mp=Math.min(s.maxMp,p.mp+s.maxMp*.08);}if(this.st.pw.wrath){A.wr=Math.min(15,(A.wr||0)+1);A.wrT=8;}if(this.st.pw.contagion&&e.bleed>0&&e.bleedD){const L=this.near(e.x,e.y,3).filter(f=>f!==e&&!f.ward);for(const f of L){f.bleed=Math.max(f.bleed||0,5);f.bleedD=Math.max(f.bleedD||0,e.bleedD);this.blood(f,6);this.alert(f);}if(L.length)this.fx.push({t:'ring',x:e.x,y:e.y,l:.4,R:3,c:'200,25,35'});}if(R('frenzy')){A.frz=Math.min(5,(A.frz||0)+1);A.frzT=5;this.recalc();}if(R('cinder')&&e.burn>0){const x=e.x,y=e.y;this.later(.09,()=>{this.fx.push({t:'boom',x,y,l:.5,a:0,s:.85});Snd.play('boom');this.areaHit(x,y,1.8,this.mOf('cinder',R('cinder')),'fire',{noproc:1});});}},
  // ------------------------------------------------------------ the raised dead
  // what one cast calls: how many may stand at once, how much of the player's life each has, and how hard it hits
- callOf(kind){if(ALLY[kind].gear)return this.broodOf();const id=ALLY[kind].from,r=this.st.rank(id),k=SKILLS[id];return{r,n:r?k.n(r)+(this.st.pw.packlord?1:0):0,hp:SPELL.life[id]*spellLife(spellLvl(id,r,this.st)),m:this.mOf(id,r)};},
- wardCap(){return this.st.maxHp*(.25+.07*this.st.rank('ward'))*(1+.08*this.st.rank('marrow'));},
+ callOf(kind){if(ALLY[kind].gear)return this.broodOf();const id=ALLY[kind].from,r=this.st.rank(id),k=SKILLS[id];return{r,n:r?k.n(r)+(this.st.pw.packlord||0):0,hp:SPELL.life[id]*spellLife(spellLvl(id,r,this.st)),m:this.mOf(id,r)};},
+ wardCap(){return this.st.maxHp*(.3+.1*this.st.rank('ward'))*(1+.13*this.st.rank('marrow'));},
  // called whenever gear, ranks or level change: nothing cast earlier may be better than what the player could cast now. Skills no longer
  // known end, companions beyond the limit leave, and what was cast at a higher rank drops to the present one. True if a buff changed
  settle(){const s=this.st,R=s.rank,p=this.p,A=this.art,was=this.ranksWere||{},now=this.ranksWere={};let ch=false;
@@ -61,7 +67,7 @@ Object.assign(Game,{
   const W=(s.dmin+s.dmax)/2,W0=this.avgWas||W;this.avgWas=W;const spl=this.spellWas||{};this.spellWas={};for(const id in now)if(SKILLS[id].sm)this.spellWas[id]=spellLvl(id,now[id],s);
   const cut=id=>{const a=was[id],b=now[id],k=SKILLS[id];if(!b||!a)return 1;if(k.sm)return W0/W*Math.min(1,Math.pow(SPELL.g,this.spellWas[id]-(spl[id]??this.spellWas[id])));return a>b&&k.m?k.m(b)/k.m(a):1;};
   if(p.buff>0&&(!R('warcry')||p.buffR>R('warcry'))){ch=true;if(R('warcry'))p.buffR=R('warcry');else p.buff=0;}
-  if(A.frz>0&&!R('frenzy')){A.frz=A.frzT=0;ch=true;}if(!s.pw.wrath)A.wr=0;for(const[k,id]of[['tmp','tempest'],['grT','grudge'],['trT','trail']])if(A[k]&&!R(id))A[k]=0;
+  if(A.frz>0&&!R('frenzy')){A.frz=A.frzT=0;ch=true;}if(!s.pw.wrath)A.wr=0;for(const[k,id]of[['tmp','tempest'],['grT','grudge'],['trT','trail'],['herd','herd']])if(A[k]&&!R(id))A[k]=0;
   if(A.bulw>0){if(R('bulwark'))A.bulwR=Math.min(A.bulwR,R('bulwark'));else A.bulw=0;}
   if(A.ward>0){A.ward=R('ward')?Math.min(A.ward,this.wardCap()):0;A.wardMax=Math.min(A.wardMax,this.wardCap());}
   if(A.wisps>0){if(!now.wisps)A.wisps=0;else for(const q of A.wispL){q.m*=cut('wisps');q.n=Math.min(q.n,SKILLS.wisps.n(now.wisps));}}
@@ -69,14 +75,14 @@ Object.assign(Game,{
   if(p.whirl&&!now.whirl){p.whirl=null;p.an='idle';p.at=0;}if(p.act&&!SKILLS[p.act.id].base&&!now[p.act.id])p.act=null;
   if(this.mine){this.mine=this.mine.filter(o=>!(o.k in now)||now[o.k]);for(const o of this.mine)if(o.k in now){if(o.m)o.m*=cut(o.k);if(o.k==='grove')o.heal=Math.min(o.heal,.03+.008*now.grove);}
    const T=this.mine.filter(o=>o.k==='trap'&&!o.shut),n=now.trap?SKILLS.trap.n(now.trap)*(s.pw.jaws?2:1):0;for(let i=0;i<T.length-n;i++)T[i].t=T[i].l;}
-  for(const e of this.ents||[]){if(e.mark>0){if(now.mark)e.markA=Math.min(e.markA,.2+.06*now.mark);else e.mark=0;}if(e.curse>0){if(now.curse)e.curseA=Math.min(e.curseA,.2+.07*now.curse);else e.curse=0;}}
+  for(const e of this.ents||[]){if(e.mark>0){if(now.mark)e.markA=Math.min(e.markA,.2+.1*now.mark);else e.mark=0;}if(e.curse>0){if(now.curse)e.curseA=Math.min(e.curseA,.2+.07*now.curse);else e.curse=0;}}
   const left={};this.allies=(this.allies||[]).filter(a=>{if(a.dead)return true;const c=this.callOf(a.kind);if((left[a.kind]=(left[a.kind]||0)+1)>c.n){if(this.fx)this.fx.push({t:'dust',x:a.x,y:a.y,l:.8});return false;}const mx=c.hp*this.kin(a.kind).hp;if(Math.abs(mx-a.max)>.01){a.hp*=mx/a.max;a.max=mx;}a.m=c.m;return true;});
   return ch;},
  raise(kind){const{n:max,hp:life,m}=this.callOf(kind),p=this.p,w=this.w,d=ALLY[kind],K=this.kin(kind),beast=kind==='wolf',mine=this.allies.filter(a=>a.kind===kind&&!a.dead);for(const a of mine){a.m=m;a.max=life*K.hp;a.hp=a.max;}
   for(let i=mine.length;i<max;i++){const b=p.dir/8*TAU+i*2.4+rnd(.5),q=w.open(p.x+Math.cos(b)*1.4,p.y+Math.sin(b)*1.4),hp=life*K.hp;this.allies.push({kind,d,k:d.sheet,x:w.reached(q.x,q.y)?q.x:p.x,y:w.reached(q.x,q.y)?q.y:p.y,r:d.r,sc:d.sc,hp,max:hp,m,dir:p.dir,an:'idle',at:0,cd:rnd(.2,.6),state:'follow',rise:beast?0:.6,o:rnd(TAU)});this.fx.push({t:'dust',x:q.x,y:q.y,l:.8});this.fx.push(beast?{t:'ring',x:q.x,y:q.y,l:.6,R:1.6,c:'150,240,130'}:{t:'curse',x:q.x,y:q.y,l:.7,R:.8});}if(beast)return Snd.play('howl');Snd.play('dark');Snd.play('bone');},
  // enemies go for whichever is easier to reach, and a templar is hard to ignore
  foeOf(e,dt){const p=this.p;e.tgT=(e.tgT||0)-dt;if(p.dead)return p;if(e.tgT>0&&e.tg&&!e.tg.dead)return e.tg;e.tgT=.45;let b=dist(e,p),t=p;for(const a of this.allies)if(!a.dead&&!(a.rise>0)){const d=dist(e,a)*(a.kind==='golem'?.5:a.kind==='wolf'?.7:a.kind==='spider'?2.5:.9);if(d<b&&d<7&&this.w.los(e.x,e.y,a.x,a.y)){b=d;t=a;}}return e.tg=t;},
- hit(t,d,src){if(t===this.p)return this.hurt(d,src);if(t.dead)return;d*=.55*rnd(.88,1.12);if(t.kind!=='wolf'&&!t.d.gear)d*=1-.07*this.st.rank('earth');t.hp-=d;t.hit=.14;this.text(t.x,t.y,t.d.h,Math.round(d),'#b9c9b4',.8);this.sparks(t.x,t.y,.6,'160,200,165',4,2);if(t.hp<=0){t.dead=.001;t.at=0;Snd.play(t.kind==='wolf'?'growl':t.kind==='spider'?'hatch':'bone');this.fx.push({t:'curse',x:t.x,y:t.y,l:.6,R:.6});}},
+ hit(t,d,src){if(t===this.p)return this.hurt(d,src);if(t.dead)return;d*=.55*rnd(.88,1.12);if(t.kind!=='wolf'&&!t.d.gear)d*=1-.12*this.st.rank('earth');t.hp-=d;t.hit=.14;this.text(t.x,t.y,t.d.h,Math.round(d),'#b9c9b4',.8);this.sparks(t.x,t.y,.6,'160,200,165',4,2);if(t.hp<=0){t.dead=.001;t.at=0;Snd.play(t.kind==='wolf'?'growl':t.kind==='spider'?'hatch':'bone');this.fx.push({t:'curse',x:t.x,y:t.y,l:.6,R:.6});}},
  splash(x,y,r,d){for(const a of this.allies)if(!a.dead&&Math.hypot(a.x-x,a.y-y)<r+a.r)this.hit(a,d,null);},
  allyMove(a,x,y,dt){const w=this.w;let tx=x,ty=y;if(!w.walkLos(a.x,a.y,x,y)){a.pt=(a.pt||0)-dt;if(!a.path||a.pt<=0){a.pt=.6+rnd(.3);a.path=w.path(a.x,a.y,x,y);}while(a.path&&a.path.length&&Math.hypot(a.path[0].x-a.x,a.path[0].y-a.y)<.18)a.path.shift();if(!a.path||!a.path.length)return false;tx=a.path[0].x;ty=a.path[0].y;}else a.path=null;
   const b=Math.atan2(ty-a.y,tx-a.x),v=Math.min(a.d.sp*dt,Math.hypot(tx-a.x,ty-a.y));this.shift(a,Math.cos(b)*v,Math.sin(b)*v);a.dir=dirOf(b);a.an='walk';a.wk=((a.wk||0)+dt*a.d.sp/2.6*1.3)%1;a.at=a.wk;return true;},
@@ -89,7 +95,7 @@ Object.assign(Game,{
   const n=this.allies.length,b=i/n*TAU+.6,R=d.ranged?1.7:1.3,x=p.x+Math.cos(b)*R,y=p.y+Math.sin(b)*R,far=dist(a,p);if(far>2.6||a.go){a.go=far>1.9;if(this.allyMove(a,this.w.free(x,y,.24)?x:p.x,this.w.free(x,y,.24)?y:p.y,dt))return;}a.an='idle';a.at=(a.at+dt*.45)%1;},
  // ------------------------------------------------------------ every frame
  updateArts(dt){const p=this.p,w=this.w,A=this.art;for(const q of this.queue)q.t-=dt;const due=this.queue.filter(q=>q.t<=0);if(due.length){this.queue=this.queue.filter(q=>q.t>0);for(const q of due)q.f();}
-  if(A.frzT>0&&(A.frzT-=dt)<=0){A.frz=0;this.recalc();}if(A.wrT>0&&(A.wrT-=dt)<=0)A.wr=0;if(A.tmpT>0&&(A.tmpT-=dt)<=0)A.tmp=0;if(A.grT>0)A.grT-=dt;if(A.trT>0)A.trT-=dt;if(A.bulw>0)A.bulw-=dt;if(A.ward>0&&(A.wardT-=dt)<=0)A.ward=0;for(const e of this.ents)if(e.mark>0)e.mark-=dt;if(w.z.town||p.dead)return;
+  if(A.frzT>0&&(A.frzT-=dt)<=0){A.frz=0;this.recalc();}if(A.wrT>0&&(A.wrT-=dt)<=0)A.wr=0;if(A.tmpT>0&&(A.tmpT-=dt)<=0)A.tmp=0;if(A.grT>0)A.grT-=dt;if(A.trT>0)A.trT-=dt;if(A.herd>0){A.herd-=dt;p.slow=0;if(p.an==='walk'&&(A.hk=(A.hk||0)-dt)<=0){A.hk=.07;const sh='hero'+this.st.look;this.fx.push({t:'shade',x:p.x,y:p.y,l:.3,f:frameOf(sh,'walk',p.dir,p.at),sh});this.parts.push({x:p.x,y:p.y,z:rnd(5,60),vx:rnd(-.5,.5),vy:rnd(-.5,.5),vz:rnd(5,30),g:20,l:rnd(.4,.8),c:'150,220,110',r:rnd(2,5),add:1});}if(A.herd<=0)this.recalc();}if(A.bulw>0)A.bulw-=dt;if(A.ward>0&&(A.wardT-=dt)<=0)A.ward=0;for(const e of this.ents)if(e.mark>0)e.mark-=dt;if(w.z.town||p.dead)return;
   if(A.wisps>0){this.cause='wisps';A.wisps=this.age(A.wispL,dt);for(const o of this.wispAt())for(const e of this.near(o.x,o.y,.38*this.aoe()))if(this.t>=(o.q.hit.get(e)||0)){o.q.hit.set(e,this.t+.5);this.strike(e,o.q.m,'fire',{kb:.3,noproc:1,from:o});this.sparks(o.x,o.y,.7,'255,150,60',5,2);}}
   if(A.cloud>0){this.cause='cloud';A.cloud=this.age(A.cloudL,dt);for(const c of A.cloudL)if((c.k-=dt)<=0){c.k=.5;const L=this.near(p.x,p.y,6.5*this.fork()).filter(e=>e.state!=='idle'&&!e.ward);if(L.length){const e=pick(L);this.boltFx(e.x,e.y);this.areaHit(e.x,e.y,.9,c.m,'storm',{noproc:1,kb:.3});Snd.play('zap');}}}
   this.allies.forEach((a,i)=>{this.cause=a.d.from;this.updateAlly(a,dt,i);});this.allies=this.allies.filter(a=>!a.dead||a.dead<1.4);

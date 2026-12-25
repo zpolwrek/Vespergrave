@@ -23,6 +23,9 @@ const HITS={
  archers:(r,m)=>[{n:'Each arrow',m:m*Game.kin('archer').dmg,el:'grave',o:{min:1}}],
  golem:(r,m)=>[{n:'Each hit',m:m*Game.kin('golem').dmg,el:'grave',o:{min:1}}],
  wolf:(r,m)=>[{n:'Each bite',m:m*Game.kin('wolf').dmg,el:'nature',o:{min:1}}],
+ dash:(r,m)=>[{n:'Hit',m,el:'storm'}],
+ burrow:(r,m)=>[{n:'Hit',m,el:'grave'}],
+ shut:()=>[{n:'Each block',m:1.5,el:'phys'}],
  cinder:(r,m)=>[{n:'Burst',m,el:'fire'}]
 };
 Object.assign(Game,{
@@ -34,11 +37,11 @@ Object.assign(Game,{
    for(const h of L){if(!h)continue;if(h.dot){out.push({n:h.n,dot:h.dot,t:h.t});continue;}
     const{k:f,crit,critD}=this.hitMul(h.m,h.el,h.o),row={n:h.n,lo:s.dmin*f,hi:s.dmax*f,crit:Math.min(100,crit),cm:1+critD/100,x:h.x,quiet:h.quiet};out.push(row);
     const min=h.o&&h.o.min,sty=this.styleOf(h.el,h.o||{}),b=Math.max(h.o&&h.o.burn||0,h.el==='fire'?.08*s.rank('flame'):0,s.pw.sear?.14:0,s.pw.firstfire&&sty==='magic'?.12:0);
-    if(b&&!h.quiet)row.burn=(row.lo+row.hi)/2*b*(s.pw.firstfire?3:1);
+    if(b&&!h.quiet)row.burn=(row.lo+row.hi)/2*b*(s.pw.firstfire?3:1)*(s.rank('pyre')?2:1);
     if(h.bleed)row.bleed=[h.bleed[0]*(1+s.bleed/100),h.bleed[1]];
     if(h.side&&s.pw.triad)out.push({...row,n:'Side shots',lo:row.lo*.45,hi:row.hi*.45,burn:0,x:'',quiet:1});row.min=min;}
    // what may still be added, depending on the enemy
-   const R=s.rank,own=out.some(q=>q.lo&&!q.min),w=[R('heft')&&'stunned',R('tinder')&&'burning',(R('brittle')||s.pw.frostbite)&&'slowed',own&&s.pw.hemo&&'bleeding',own&&R('far')&&'distant',R('exec')&&'badly hurt'].filter(Boolean);
+   const R=s.rank,own=out.some(q=>q.lo&&!q.min),w=[R('heft')&&'stunned',R('tinder')&&'burning',(R('brittle')||s.pw.frostbite)&&'slowed',own&&s.pw.hemo&&'bleeding',own&&(R('far')||R('hunter'))&&'distant',R('exec')&&'badly hurt'].filter(Boolean);
    if(out.some(q=>q.lo))out.more=w;return out;}finally{this.st=o;}},
  hitText(L){const N=v=>Math.round(v).toLocaleString(),B=(a,b)=>N(a)===N(b)?`<b>${N(a)}</b>`:`<b>${N(a)}</b> to <b>${N(b)}</b>`;if(!L.length)return'';let h='<div class="hits">';
   for(const q of L){if(q.dot){h+=`<div><span>${q.n}</span><i><b>${N(q.dot)}</b> a second</i></div>`;continue;}

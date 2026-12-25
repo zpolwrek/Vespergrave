@@ -2,6 +2,21 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.8 (2026-12-25)
+
+- The skill trees are rebuilt. All your points come back when you load a character. Saved loadouts stay, and those that no longer fit are greyed out.
+- Rows now open with points spent in the tree, and hardly any skill asks for another one first. No branch is longer than two.
+- Each tree ends in two masteries. They need 30 points in that tree, and you can only have one mastery in total.
+- Every tree has a way to move:
+  - Shade Step moved to Ash & Storm and became Blink. It now strikes enemies with lightning where you leave and where you land.
+  - The Grave has Shallow Grave: dig through the ground to the cursor, out of reach of everything, and burst out in shadow damage.
+  - The Wild has Run of the Stag: move much faster for 4 seconds, and nothing can slow you.
+- New passives: Behind the Gate (block) in Steel, Under Glass (barrier) in Ash & Storm, Cage of Ribs (barrier) and No Lamp Lit (shadow damage) in The Grave, and Light on the Leaves (dodge) in The Wild.
+- Passives that restore life or mana every second now restore a share of your maximum.
+- Many skills now take 3 points or 1 instead of 5, and each point does more.
+- Brutality now raises physical damage instead of all damage. Cold Trail works after any movement ability.
+- 16 new icons.
+
 ## 0.1.0-pre.7 (2026-12-25)
 
 - New two-handed melee weapons: greatswords, greataxes, mauls and halberds. They hit much harder than one-handed weapons, and their other stats roll 50% higher.

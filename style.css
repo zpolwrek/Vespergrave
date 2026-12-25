@@ -105,10 +105,11 @@ h1,h2,h3{font-family:Cardo,Georgia,serif;font-weight:700;margin:0;text-wrap:bala
 .tree{position:relative;padding:10px 8px 12px;border:1px solid #35291f;background:radial-gradient(ellipse at 50% 0,rgba(var(--c),.16),transparent 62%),#0c0909}
 .tree h3{text-align:center;font-size:20px;color:rgb(var(--c));filter:brightness(1.35) saturate(.75)}
 .tree>p{margin:0 0 6px;text-align:center;font-style:italic;font-size:15px;color:var(--dim)}
-.tg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);--row:clamp(152px,calc((100vh - 441px)/3),176px);grid-template-rows:repeat(6,calc(var(--row)/2)) 76px}
-.tg svg{position:absolute;left:0;top:34px;width:100%;height:calc(var(--row)*3)}.tg line{vector-effect:non-scaling-stroke}
+.tg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);--row:clamp(144px,calc((100vh - 441px)/3.5),176px);grid-template-rows:repeat(7,calc(var(--row)/2)) 76px}
+.tg svg{position:absolute;left:0;top:34px;width:100%;height:calc(var(--row)*3.5)}.tg line{vector-effect:non-scaling-stroke}
 .node{position:relative;justify-self:center;align-self:start;margin-top:4px;width:60px;height:60px;padding:0;border:2px solid #4a3d31;background:#0a0808;box-shadow:inset 0 0 14px #000}
 .node.P{border-radius:50%;overflow:visible}.node.sm{width:42px;height:42px;margin-top:14px}.node.sm .ic{inset:3px}.node.sm em{font-size:13px;padding:1px 5px;transform:translate(-50%,-5px)}
+.node.P.mast{width:66px;height:66px;margin-top:10px;border-radius:12px;border-width:3px;transform:none}
 .node .ic{position:absolute;inset:5px;filter:grayscale(1) brightness(.42)}
 .node.can{border-color:#a8843e}.node.can .ic{filter:grayscale(.5) brightness(.75)}
 .node.on{border-color:rgb(var(--c));box-shadow:0 0 14px rgba(var(--c),.55),inset 0 0 12px #000}.node.on .ic{filter:none}
@@ -156,7 +157,7 @@ h1,h2,h3{font-family:Cardo,Georgia,serif;font-weight:700;margin:0;text-wrap:bala
 #load{height:10px;border:1px solid #6b5439;background:#0a0706}#load i{display:block;height:100%;width:0;background:linear-gradient(#f0b254,#93410f)}#loadt{margin:0;color:var(--dim)}
 @media(max-height:760px){.panel{max-height:calc(100vh - 42px);z-index:6}}
 /* shorter windows: the skill trees take the full height, over the bar at the bottom */
-@media(max-height:899px){#skills{max-height:calc(100vh - 42px);z-index:6}.tg{--row:clamp(132px,calc((100vh - 300px)/3),152px)}}
+@media(max-height:899px){#skills{max-height:calc(100vh - 42px);z-index:6}.tg{--row:clamp(132px,calc((100vh - 300px)/3.5),152px)}}
 @media(max-width:1200px){#trees{grid-template-columns:1fr 1fr}}
 @media(max-width:960px){#bar{transform:translateX(-50%) scale(.92);transform-origin:50% 100%}}
 @media(max-width:900px){#bar{transform:translateX(-50%) scale(.72);transform-origin:50% 100%}#right,#left{width:calc(100vw - 28px)}#mini{scale:.7;transform-origin:100% 0}#trees{grid-template-columns:1fr}}

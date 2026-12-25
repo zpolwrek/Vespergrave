@@ -13,7 +13,7 @@ const Saves={
  remove(id){try{localStorage.removeItem(this.pre+id);}catch(e){}},
  rename(id,name){const p=this.list().find(p=>p.id===id);if(!p)return false;p.name=name;return this.write(p);},
  // could these skills have been learned, one point at a time, by the rules of the trees as they are now?
- validTree(sk){const own=k=>Object.hasOwn(SKILLS,k)&&!SKILLS[k].base,L=Object.keys(sk);return!L.some(k=>!own(k)||!Number.isInteger(sk[k])||sk[k]<1||sk[k]>MAX_RANK)&&this.reachable(sk).size===L.length;},
+ validTree(sk){const own=k=>Object.hasOwn(SKILLS,k)&&!SKILLS[k].base,L=Object.keys(sk);return!L.some(k=>!own(k)||!Number.isInteger(sk[k])||sk[k]<1||sk[k]>maxOf(k))&&L.filter(k=>SKILLS[k].mast).length<2&&this.reachable(sk).size===L.length;},
  // the skills among these that the rules would let someone reach
  reachable(sk){const L=Object.keys(sk),got=new Set(),n=TREES.map(()=>0);
   for(let more=true;more;){more=false;for(const k of L){const s=SKILLS[k];if(got.has(k)||s.req&&!got.has(s.req)||n[s.t]<ROW_REQ[s.row])continue;got.add(k);n[s.t]+=sk[k];more=true;}}return got;},

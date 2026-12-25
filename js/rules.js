@@ -32,12 +32,12 @@ const SKILL_INFO={
  cloud:{c:'spell',el:'storm',tag:['Lasting'],A:()=>6.5*Game.fork()},
  spear:{c:'spell',el:'grave',tag:['Projectile'],R:()=>10.5},burst:{c:'spell',el:'grave',tag:['Area'],R:()=>9,A:()=>2.2*Game.aoe()},
  ice:{c:'spell',el:'cold',tag:['Projectile'],R:()=>9.4},zombie:{c:'spell',el:'grave',tag:['Summon']},
- dash:{c:'spell',tag:['Movement'],R:()=>5.6},nova:{c:'spell',el:'cold',tag:['Area'],A:()=>3.4*Game.aoe()},archers:{c:'spell',el:'grave',tag:['Summon']},
+ dash:{c:'spell',el:'storm',tag:['Movement','Area'],R:()=>5.6,A:()=>1.7*Game.aoe()},burrow:{c:'spell',el:'grave',tag:['Movement','Area'],R:()=>6.5,A:()=>2.2*Game.aoe()},herd:{c:'spell',tag:['Movement','Buff']},nova:{c:'spell',el:'cold',tag:['Area'],A:()=>3.4*Game.aoe()},archers:{c:'spell',el:'grave',tag:['Summon']},
  drain:{c:'spell',el:'grave',tag:['Area'],R:()=>7,A:()=>1.7*Game.aoe()},curse:{c:'spell',el:'grave',tag:['Area','Lasting'],R:()=>8,A:()=>2.7*Game.aoe()},
  ward:{c:'spell',tag:['Buff']},blizzard:{c:'spell',el:'cold',tag:['Area','Lasting'],R:()=>9,A:()=>2.9*Game.aoe()},golem:{c:'spell',el:'grave',tag:['Summon']},
  arrow:{c:'ranged',need:2,el:'phys',tag:['Arrow','Projectile'],R:()=>12.8},volley:{c:'ranged',need:2,el:'phys',tag:['Arrow','Projectile'],R:()=>9.9},
  rain:{c:'ranged',need:2,el:'phys',tag:['Arrow','Area','Lasting'],R:()=>9,A:()=>2.6*Game.aoe()},trap:{c:'ranged',el:'phys',tag:['Area'],R:()=>6,A:()=>1.5*Game.aoe()},
- cinder:{c:'passive',el:'fire'},mark:{c:'ranged',tag:['Lasting']},swarm:{c:'spell',el:'nature',tag:['Area','Lasting'],A:()=>Game.aoe()},
+ cinder:{c:'passive',el:'fire'},shut:{c:'passive',el:'phys'},mark:{c:'ranged',tag:['Lasting']},swarm:{c:'spell',el:'nature',tag:['Area','Lasting'],A:()=>Game.aoe()},
  roots:{c:'spell',el:'nature',tag:['Area'],R:()=>8,A:()=>2.2*Game.aoe()},spores:{c:'spell',el:'nature',tag:['Area','Lasting'],R:()=>8,A:()=>2.3*Game.aoe()},
  wolf:{c:'spell',el:'nature',tag:['Summon']},grove:{c:'spell',tag:['Area','Lasting'],R:()=>7,A:()=>2.7*Game.aoe()},hunt:{c:'spell',el:'nature',tag:['Area'],R:()=>11}};
 // ---------------------------------------------------------------- how spells grow
@@ -80,7 +80,7 @@ const Words={
  armed(id){const n=SKILL_INFO[id]&&SKILL_INFO[id].need,w=Game.p&&Game.p.eq.weapon;return n===undefined||!!w&&(w.rg||0)===n;},
  needs:id=>`Requires ${NEEDS[SKILL_INFO[id].need]}`,
  // the lines under a skill's name: what it is, what it costs, how far it goes
- skill(id){const k=SKILLS[id],q=SKILL_INFO[id];if(k.type==='P')return'<div class="t">Passive</div>';
+ skill(id){const k=SKILLS[id],q=SKILL_INFO[id];if(k.type==='P')return`<div class="t">${k.mast?'Mastery. You can only have one':'Passive'}</div>`;
   const c=catOf(id),el=id==='slash'?elemOf('basic',Game.st):q.el,L=[];if(k.mp)L.push(`${Game.cost(id)} mana`);if(k.cd)L.push(id==='whirl'&&!Game.spinCd()?'No cooldown':`${+Game.cdOf(id).toFixed(1)}s cooldown`);
   const M=[];if(q.R)M.push(`Range: ${metres(q.R())}`);if(q.A)M.push(`Radius: ${metres(q.A())}`);if(q.x){const x=q.x();M.push(`${x[0]}: ${metres(x[1])}`);}
   return`<div class="t">${CAT[c]}${el?`, <span style="color:${ELEM[el].t}">${ELEM[el].n}</span>`:''}</div>${q.tag?`<div class="tags">${q.tag.map(t=>`<i>${t}</i>`).join('')}</div>`:''}${L.length?`<div class="t">${L.join(', ')}</div>`:''}${M.length?`<div class="t">${M.join(', ')}</div>`:''}${q.need!==undefined?`<div class="${this.armed(id)?'t':'dn'}">${this.needs(id)}</div>`:''}${c==='spell'&&k.sm?`<div class="t">Spell level ${spellLvl(id,Math.max(1,Game.st.rank(id)),Game.st)}</div>`:''}`;}
