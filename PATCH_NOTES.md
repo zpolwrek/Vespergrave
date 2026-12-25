@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.106 (2026-12-24)
+
+- Hired Knives, the assassins that walk the zones from Merciless on, deal about 28% less damage. Their life, speed and shadow step are unchanged.
+
 ## 0.0.105 (2026-12-24)
 
 - The portal in the middle of a pack from Perdition now looks like the one in the shack: the same burning circle on the ground, the same portal standing in it, and candles around the edge. When it closes, the cold circle stays behind.
