@@ -23,7 +23,7 @@ const SKILLS={
  warcry:{t:0,row:1,col:2,req:'might',name:'Dread Bellow',icon:'sk_warcry',type:'A',mp:12,cd:16,d:r=>`Shout enemies back. For 10 seconds gain <b>+${14+6*r}%</b> damage and <b>+${20+8*r}%</b> armor.`},
  blood:{t:0,row:2,col:1,req:'armor',name:'Red Communion',icon:'ps_blood',type:'P',d:r=>`<b>${(1.2*r).toFixed(1)}%</b> of the damage you deal returns as life.`},
  crit:{t:0,row:2,col:2,name:'Executioner',icon:'ps_crit',type:'P',d:r=>`<b>+${3*r}%</b> critical chance and <b>+${12*r}%</b> critical damage.`},
- whirl:{t:0,row:3,col:0,req:'heft',name:'Widowmaker',icon:'sk_whirl',type:'A',mp:22,cd:1.5,m:r=>.62+.13*r,d:r=>`Spin toward the cursor for 1.6 seconds, striking all around you for <b>${pct(.62+.13*r)}</b> damage, eight times. Hold the key to keep spinning for as long as your mana lasts.`},
+ whirl:{t:0,row:3,col:0,req:'heft',name:'Widowmaker',icon:'sk_whirl',type:'A',mp:22,cd:1.5,m:r=>.62+.13*r,d:(r,x=0)=>`Spin toward the cursor for ${x?'<b>2.6</b>':'1.6'} seconds, striking all around you for <b>${pct(.62+.13*r)}</b> damage, ${x?'<b>14</b>':'nine'} times. Hold the key to keep spinning for as long as your mana lasts.`},
  fire:{t:1,row:0,col:0,name:'Pyre Bolt',icon:'sk_fire',type:'A',mp:10,cd:0,el:'fire',m:r=>1.3+.32*r,d:r=>`Hurl fire at the cursor. It bursts for <b>${pct(1.3+.32*r)}</b> fire damage.`},
  mind:{t:1,row:0,col:2,name:'Unblinking Eye',icon:'ps_mind',type:'P',d:r=>`<b>+${9*r}%</b> maximum mana and <b>+${(.7*r).toFixed(1)}</b> mana per second.`},
  flamewave:{t:1,row:1,col:0,req:'flame',name:'Funeral Tide',icon:'sk_flamewave',type:'A',mp:16,cd:1.6,el:'fire',m:r=>1.2+.3*r,d:r=>`A wave of flame rolls toward the cursor for <b>${pct(1.2+.3*r)}</b> fire damage and sets enemies alight.`},
@@ -57,11 +57,11 @@ const SKILLS={
  ball:{t:1,row:1,col:3,req:'farfork',name:'Wandering Star',icon:'sk_ball',type:'A',mp:20,cd:4,el:'storm',m:r=>.5+.13*r,d:r=>`Loose a slow orb toward the cursor. As it drifts it strikes up to 3 enemies at a time for <b>${pct(.5+.13*r)}</b> storm damage, three times a second.`},
  cloud:{t:1,row:2,col:3,req:'tempest',name:'Black Weather',icon:'sk_cloud',type:'A',mp:26,cd:14,el:'storm',m:r=>.9+.22*r,d:r=>`A storm follows you for 8 seconds and strikes a nearby enemy twice a second for <b>${pct(.9+.22*r)}</b> storm damage.`},
  conduit:{t:1,row:3,col:3,name:'Conduit',icon:'ps_conduit',type:'P',d:r=>`Storm skills have <b>+${3*r}%</b> critical chance, and their critical hits give back <b>${1+r}</b> mana.`},
- zombie:{t:2,row:0,col:3,name:'Raise the Drowned',icon:'sk_zombie',type:'A',mp:26,cd:8,m:r=>.8+.18*r,n:r=>2+Math.floor(r*.7),d:r=>`Call up to <b>${2+Math.floor(r*.7)}</b> drowned men out of the ground to fight beside you until they fall. Each hits for <b>${pct(.8+.18*r)}</b> damage and has <b>${35+5*r}%</b> of your life.`},
+ zombie:{t:2,row:0,col:3,name:'Raise the Drowned',icon:'sk_zombie',type:'A',mp:26,cd:8,m:r=>.8+.18*r,n:r=>2+Math.floor(r*.7),d:(r,x=0)=>`Call up to <b>${2+Math.floor(r*.7)+x}</b> drowned men out of the ground to fight beside you until they fall. Each hits for <b>${pct(.8+.18*r)}</b> damage and has <b>${35+5*r}%</b> of your life.`},
  burst:{t:2,row:0,col:1,name:'Grave Bloom',icon:'sk_burst',type:'A',mp:12,cd:.4,el:'grave',m:r=>1.5+.35*r,n:r=>1+Math.ceil(r/2),d:r=>`Burst up to <b>${1+Math.ceil(r/2)}</b> fallen bodies near the cursor, each for <b>${pct(1.5+.35*r)}</b> damage to everything around it.`},
- archers:{t:2,row:1,col:3,req:'earth',name:'Bone Choir',icon:'sk_archers',type:'A',mp:24,cd:8,m:r=>.75+.2*r,n:r=>1+Math.ceil(r/2),d:r=>`Raise up to <b>${1+Math.ceil(r/2)}</b> bone archers who stay behind you and shoot for <b>${pct(.75+.2*r)}</b> damage.`},
+ archers:{t:2,row:1,col:3,req:'earth',name:'Bone Choir',icon:'sk_archers',type:'A',mp:24,cd:8,m:r=>.75+.2*r,n:r=>1+Math.ceil(r/2),d:(r,x=0)=>`Raise up to <b>${1+Math.ceil(r/2)+x}</b> bone archers who stay behind you and shoot for <b>${pct(.75+.2*r)}</b> damage.`},
  shepherd:{t:2,row:2,col:3,name:'Shepherd of the Dead',icon:'ps_shepherd',type:'P',d:r=>`Your dead deal <b>+${12*r}%</b> damage, have <b>+${15*r}%</b> life and mend <b>${r}%</b> of it each second.`},
- golem:{t:2,row:3,col:3,name:'The Unburied Templar',icon:'sk_golem',type:'A',mp:40,cd:20,m:r=>2.4+.55*r,n:()=>1,d:r=>`Raise a fallen templar. He draws enemies to himself, has <b>${140+25*r}%</b> of your life and sweeps for <b>${pct(2.4+.55*r)}</b> damage.`},
+ golem:{t:2,row:3,col:3,name:'The Unburied Templar',icon:'sk_golem',type:'A',mp:40,cd:20,m:r=>2.4+.55*r,n:()=>1,d:(r,x=0)=>`Raise a fallen templar.${x?' You can keep <b>2</b>.':''} He draws enemies to himself, has <b>${140+25*r}%</b> of your life and sweeps for <b>${pct(2.4+.55*r)}</b> damage.`},
  ward:{t:2,row:3,col:0,name:'Bone Ward',icon:'sk_ward',type:'A',mp:24,cd:16,d:r=>`Bones circle you for 12 seconds and take the next <b>${25+7*r}%</b> of your life in damage for you.`},
  blizzard:{t:2,row:3,col:2,name:'Dead of Winter',icon:'sk_blizzard',type:'A',mp:30,cd:8,el:'cold',m:r=>.42+.1*r,d:r=>`Winter falls on the cursor for 5 seconds, cutting everything there for <b>${pct(.42+.1*r)}</b> cold damage twice a second. Slows.`},
  // ---- the hunter and the druid. The code for these is in wild.js
@@ -69,13 +69,13 @@ const SKILLS={
  far:{t:3,row:0,col:1,name:'Hawk\u2019s Patience',icon:'ps_far',type:'P',d:r=>`<b>+${8*r}%</b> damage to enemies more than four steps away.`},
  swarm:{t:3,row:0,col:2,name:'Grave Hornets',icon:'sk_swarm',type:'A',mp:18,cd:6,el:'nature',m:r=>.42+.1*r,d:r=>`Wake a swarm that hunts for 7 seconds, stinging whatever it settles on for <b>${pct(.42+.1*r)}</b> damage five times every 2 seconds.`},
  roots:{t:3,row:0,col:3,name:'Grasping Roots',icon:'sk_roots',type:'A',mp:14,cd:5,el:'nature',m:r=>1+.25*r,d:r=>`Roots burst from the ground at the cursor for <b>${pct(1+.25*r)}</b> damage and hold everything there for <b>${(1.2+.25*r).toFixed(1)}</b> seconds.`},
- volley:{t:3,row:1,col:0,req:'fletch',name:'Scattered Flight',icon:'sk_volley',type:'A',mp:13,cd:0,m:r=>.5+.1*r,n:r=>4+Math.floor(r/2),d:r=>`Loose <b>${4+Math.floor(r/2)}</b> arrows in a fan, each for <b>${pct(.5+.1*r)}</b> damage.`},
- trap:{t:3,row:1,col:1,name:'Iron Jaws',icon:'sk_trap',type:'A',mp:10,cd:2.5,m:r=>2+.5*r,n:r=>2+Math.floor(r/2),d:r=>`Set a trap at the cursor. It snaps shut on the first enemy to step in it, dealing <b>${pct(2+.5*r)}</b> damage, holding and bleeding everything close. Up to <b>${2+Math.floor(r/2)}</b> at once.`},
+ volley:{t:3,row:1,col:0,req:'fletch',name:'Scattered Flight',icon:'sk_volley',type:'A',mp:13,cd:0,m:r=>.5+.1*r,n:r=>4+Math.floor(r/2),d:(r,x=0)=>`Loose <b>${4+Math.floor(r/2)+x}</b> arrows in a fan, each for <b>${pct(.5+.1*r)}</b> damage.`},
+ trap:{t:3,row:1,col:1,name:'Iron Jaws',icon:'sk_trap',type:'A',mp:10,cd:2.5,m:r=>2+.5*r,n:r=>2+Math.floor(r/2),d:(r,x=0)=>`Set ${x?'<b>2</b> traps at the cursor. Each':'a trap at the cursor. It'} snaps shut on the first enemy to step in it, dealing <b>${pct(2+.5*r)}</b> damage, holding and bleeding everything close. Up to <b>${(2+Math.floor(r/2))*(x?2:1)}</b> at once.`},
  bark:{t:3,row:1,col:2,name:'Barkskin',icon:'ps_bark',type:'P',d:r=>`<b>+${7*r}%</b> armor and <b>+${(.9*r).toFixed(1)}</b> life per second.`},
  spores:{t:3,row:1,col:3,req:'thorned',name:'Rot Bloom',icon:'sk_spores',type:'A',mp:18,cd:5,el:'nature',m:r=>1.5+.35*r,d:r=>`Mushrooms swell at the cursor and burst for <b>${pct(1.5+.35*r)}</b> damage. The cloud they leave lasts 5 seconds, slowing and poisoning for <b>${pct(.25+.06*r)}</b> twice a second.`},
  steady:{t:3,row:2,col:0,req:'volley',name:'Steady Hand',icon:'ps_steady',type:'P',d:r=>`Your arrows deal <b>+${9*r}%</b> damage and have <b>+${3*r}%</b> critical chance.`},
  mark:{t:3,row:2,col:1,name:'Mark of the Hunt',icon:'sk_mark',type:'A',mp:6,cd:2,d:r=>`Mark the enemy nearest the cursor for 10 seconds. It takes <b>+${20+6*r}%</b> damage from you and your allies, and your wolf goes for it first.`},
- wolf:{t:3,row:2,col:2,req:'bark',name:'Call the Old Wolf',icon:'sk_wolf',type:'A',mp:30,cd:14,el:'nature',m:r=>2.1+.55*r,n:()=>1,d:r=>`A great wolf comes to hunt beside you until it falls. It has <b>${90+20*r}%</b> of your life and bites for <b>${pct(2.1+.55*r)}</b> damage. Casting again heals it.`},
+ wolf:{t:3,row:2,col:2,req:'bark',name:'Call the Old Wolf',icon:'sk_wolf',type:'A',mp:30,cd:14,el:'nature',m:r=>2.1+.55*r,n:()=>1,d:(r,x=0)=>`A great wolf comes to hunt beside you until it falls.${x?' You can keep <b>2</b>.':''} It has <b>${90+20*r}%</b> of your life and bites for <b>${pct(2.1+.55*r)}</b> damage. Casting again heals it.`},
  grove:{t:3,row:2,col:3,name:'Green Mercy',icon:'sk_grove',type:'A',mp:24,cd:18,d:r=>`Grow a grove at the cursor for 7 seconds. You and your allies heal <b>${(3+.8*r).toFixed(1)}%</b> of your life each second inside it, and enemies slow.`},
  rain:{t:3,row:3,col:0,req:'steady',name:'Black Rain',icon:'sk_rain',type:'A',mp:26,cd:9,m:r=>.5+.12*r,d:r=>`Arrows fall on the cursor for 4 seconds, striking everything there for <b>${pct(.5+.12*r)}</b> damage ten times.`},
  ricochet:{t:3,row:3,col:1,name:'Second Quarry',icon:'ps_ricochet',type:'P',d:r=>`Arrows that hit have a <b>${10*r}%</b> chance to leap to another enemy nearby.`},
@@ -107,6 +107,8 @@ const SKILLS={
  moon:{t:3,row:2.5,col:3,req:'wolf',name:'Blood Moon',icon:'ps_moon',type:'P',d:r=>`<b>+${5*r}%</b> damage while something you called fights beside you.`}
 };
 for(const k in SKILLS)SKILLS[k].id=k;
+// what an item adds to a skill's numbers, passed to its description as x. w = the powers in effect (calcStats().pw)
+const GEAR_X={volley:w=>w.fletcher?3:0,zombie:w=>w.packlord?1:0,archers:w=>w.packlord?1:0,golem:w=>w.packlord?1:0,wolf:w=>w.packlord?1:0,trap:w=>w.jaws?1:0,whirl:w=>w.spin?1:0};
 // points needed in a tree before each row opens
 const ROW_REQ={0:0,.5:1,1:3,1.5:4,2:6,2.5:8,3:10},MAX_RANK=5;
 // ---------------------------------------------------------------- items

@@ -2,6 +2,11 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.97 (2026-12-24)
+
+- Skill tooltips now count what your items add: the three extra arrows of The Goose That Would Not Land, extra companions, doubled Iron Jaws and Dervish's longer Widowmaker. The skills themselves already did this, but the tooltips left it out.
+- Widowmaker's tooltip says nine strikes, which is what it has always done.
+
 ## 0.0.96 (2026-12-24)
 
 - The Bone Dancer drops under a rainbow, with a rainbow name and a sound of its own.
