@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.1 (2026-12-25)
+
+- The first pre-release of 0.1.0, the overhaul of gear and skills. The game itself plays the same as 0.0.114.
+
 ## 0.0.114 (2026-12-25)
 
 - Two more skill slots, on keys 7 and 8. Both keys can be changed under Settings, Change controls. Characters and loadouts saved before this keep their bars, with the new slots empty.
