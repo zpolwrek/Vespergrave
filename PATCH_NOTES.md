@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.20 (2026-12-25)
+
+- New file, `MECHANICS.md`: how combat and gear work, with every skill, item type, element, keyword and modifier, and the formulas for damage and damage reduction. Nothing in the game itself changed.
+
 ## 0.1.0-pre.19 (2026-12-25)
 
 - Masteries now give 20% more damage instead of 30% or 40% increased damage. It multiplies everything you have, so taking one is a clear step up. This goes for Colossus, The Last Pyre, Eye of the Storm, The Deep Cold, First Huntsman, Skin of the Beast and Lord of the Drowned, which gives it to your allies.

@@ -21,6 +21,8 @@ There are four skill trees. What opens each row is the number of points in that 
 
 Armor is cloth, leather or plate. Cloth can roll barrier, leather can roll dodge, and shields block.
 
+`MECHANICS.md` has the details: every skill, item type and modifier, and the formulas behind damage.
+
 Every town has a training building with straw dummies that never break: one on its own, and three small ones together for area skills. A damage meter and a log of every hit show while you are inside.
 
 Every town has a stash. Its first tab is free, and each new difficulty you unlock puts one more tab on sale (`STASH_COST` in `js/data.js`).

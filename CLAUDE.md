@@ -13,5 +13,11 @@ Browser action RPG in plain JavaScript, with no build step. `README.md` says wha
 - Set `VERSION` at the top of `js/core.js` to the same number in the same commit. The game shows it in the top left corner.
 - Add an entry for the new version at the top of `PATCH_NOTES.md` in the same commit: `## <version> (<date>)`, then short bullets saying what changed for the player. The newest version always comes first.
 
+## Mechanics
+- `MECHANICS.md` describes combat and gear: skills, item types, elements, keywords, modifiers, and the formulas for damage and damage reduction. It has to match the code.
+- Update it in the same commit as any change to those things: a new, changed or removed skill, item, modifier, power, element or keyword, a formula, a limit, a drop chance, or the strength of enemies and difficulties.
+- Take names and numbers from the code, not from memory, and work out the examples again when a formula changes. Change the version in its first paragraph to the new one.
+- A change that touches none of this leaves the file alone.
+
 ## Saves
 - Characters saved by earlier versions have to keep working where possible. When a change alters what a save holds, convert old ones as they load.
