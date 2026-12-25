@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.105 (2026-12-24)
+
+- The portal in the middle of a pack from Perdition now looks like the one in the shack: the same burning circle on the ground, the same portal standing in it, and candles around the edge. When it closes, the cold circle stays behind.
+
 ## 0.0.104 (2026-12-24)
 
 - The packs from Perdition that turn up in Hell now have a portal in the middle of them, with new art. When the fight starts, more hounds, imps and fiends come through it for 10 seconds, about eight in all, and then it collapses. From Damnation 5 on they come a little faster.

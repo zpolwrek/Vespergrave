@@ -10,7 +10,7 @@ const HIRED=['Captain Maren Vex','Corso the Quiet','Ilse Two-Coins','The Magpie'
 Object.assign(ENEMY,{
  assassin:{name:'Hired Knife',hp:3.4,dmg:3.2,sp:3.9,r:.34,range:1.3,atk:.62,cd:.6,xp:1.8,snd:'hit',h:112,bl:1},
  merc:{name:'Mercenary Crossbowman',hp:4,dmg:2.9,sp:2.5,r:.38,range:8.2,atk:1.15,cd:1.2,xp:1.8,snd:'hit',ranged:'arrow',keep:3.6,h:118,bl:1}});
-const TAINT='196,96,255',RIFT={t:10,every:1.2,hp:1.5,dmg:1.7};
+const TAINT='196,96,255',RIFT={c:'255,60,24',t:10,every:1.2,hp:1.5,dmg:1.7};
 Object.assign(Game,{
  // each ev_ function sets its event up and returns a line for the developer console, or 0 if there was no room for it.
  // near: set by the console, to put it close to the player instead of well away
@@ -51,16 +51,16 @@ Object.assign(Game,{
  // ------------------------------------------------------------ Hell: a pack from Perdition, and the portal it came through. RIFT.t = how many
  // seconds more keeps coming once the fight starts, RIFT.every = seconds between one arrival and the next
  ev_breach(s0,near){const w=this.w,q=this.evSpot(s0,near?7:12,near);if(!q)return 0;const N=this.p.damn>4?3:2,lv=Math.max(w.lvl,PITLV[0]);
-  for(let i=0;i<6;i++)w.patches.push({t:'basalt',x:q.x+(i?rnd(-1.8,1.8):0),y:q.y+(i?rnd(-1.8,1.8):0),r:rnd(1.3,2),m:irnd(0,3)});for(let i=0;i<3;i++)w.patches.push({t:'lava',x:q.x+rnd(-1.2,1.2),y:q.y+rnd(-1.2,1.2),r:rnd(.45,.7),m:irnd(0,3)});w.chunks.clear();w.prop('skulls',0,q.x-1.1,q.y-1.1);w.light(q.x+.3,q.y+.3,6.4,'255,95,30',60,.7);
-  const rf={x:q.x,y:q.y,s:0,T:0,next:.5,n:0,lv,L:[],o:rnd(9),light:w.lights[w.lights.length-1]};(w.rifts=w.rifts||[]).push(rf);let i=0;
-  const add=(k,o={})=>{const a=.785+(i%2?-1:1)*(.35+.42*i++),e=this.spawn(k,q.x+Math.cos(a)*rnd(1.3,2.1),q.y+Math.sin(a)*rnd(1.3,2.1),lv,o);if(e){e.out=1;rf.L.push(e);e.max=e.hp*=2.4;e.dmg*=2.3;}};add('fiend',{elite:pick(['molten','molten','vampiric','swift']),name:pick(ELITE_NAMES)});for(let i=0;i<N;i++){add('hellhound');add('imp');}if(N>2)add('fiend');return`Portal from Perdition opened, with ${rf.L.length} enemies around it`;},
- riftStep(q,dt){const w=this.w,p=this.p;q.T+=dt;
+  for(let i=0;i<6;i++)w.patches.push({t:'basalt',x:q.x+(i?rnd(-1.8,1.8):0),y:q.y+(i?rnd(-1.8,1.8):0),r:rnd(1.3,2),m:irnd(0,3)});w.chunks.clear();for(let i=0;i<7;i++){const a=i/7*TAU+.2,x=q.x+Math.cos(a)*2.05,y=q.y+Math.sin(a)*2.05;if(!w.free(x,y,.15))continue;w.prop('candles',0,x,y);if(i%2)w.light(x,y,2.6,'255,150,70',6);}w.light(q.x,q.y,6,'255,70,30',40,.6);
+  const rf={x:q.x,y:q.y,s:0,T:0,next:.5,n:0,lv,L:[],sp:rnd(TAU),light:w.lights[w.lights.length-1]};(w.rifts=w.rifts||[]).push(rf);let i=0;
+  const add=(k,o={})=>{const a=i++*2.4+.6,e=this.spawn(k,q.x+Math.cos(a)*rnd(1.3,2.1),q.y+Math.sin(a)*rnd(1.3,2.1),lv,o);if(e){e.out=1;rf.L.push(e);e.max=e.hp*=2.4;e.dmg*=2.3;}};add('fiend',{elite:pick(['molten','molten','vampiric','swift']),name:pick(ELITE_NAMES)});for(let i=0;i<N;i++){add('hellhound');add('imp');}if(N>2)add('fiend');return`Portal from Perdition opened, with ${rf.L.length} enemies around it`;},
+ riftStep(q,dt){const w=this.w,p=this.p;if(q.s>2)return;q.T+=dt;q.sp+=dt*(q.s===2?.3:.95);
   if(q.s===0){if(!p.dead&&(q.L.some(e=>e.dead||e.state!=='idle')||dist(p,q)<7&&w.los(p.x,p.y,q.x,q.y))){q.s=1;q.T=0;for(const e of q.L)if(e.state==='idle')e.state='chase';Dev.log('Portal from Perdition: more are coming through');this.shake=Math.max(this.shake,8);this.fx.push({t:'ring',x:q.x,y:q.y,l:.8,R:4.2,c:'255,80,30'});Snd.play('portal');Snd.play('dark');UI.toast('The way is still open',`More are coming through. It will hold for ${RIFT.t} seconds.`);}return;}
   if(q.s===1){if(q.T>=RIFT.t){q.s=2;q.T=0;Snd.play('portal');Dev.log(`Portal from Perdition closed after ${q.n} more came through`);return;}
-   if((q.next-=dt)<=0){q.next=RIFT.every/(p.damn>4?1.25:1);const k=q.n%5===3?'fiend':pick(['hellhound','hellhound','imp']),a=.785+rnd(-1,1),e=this.spawn(k,q.x+.35,q.y+.35,q.lv);q.n++;if(e){e.out=e.pour=1;e.max=e.hp*=RIFT.hp;e.dmg*=RIFT.dmg;e.state='chase';e.born=.45;e.stun=.35;e.cd=.5;e.dir=dirOf(a);e.kx=Math.cos(a)*11;e.ky=Math.sin(a)*11;this.sparks(q.x+.3,q.y+.3,1,'255,130,40',14,4);this.fx.push({t:'ring',x:q.x+.4,y:q.y+.4,l:.45,R:1.7,c:'255,110,40'});Snd.play('growl');Snd.play('fire');}}return;}
+   if((q.next-=dt)<=0){q.next=RIFT.every/(p.damn>4?1.25:1);const k=q.n%5===3?'fiend':pick(['hellhound','hellhound','imp']),a=rnd(TAU),e=this.spawn(k,q.x+.1,q.y+.1,q.lv);q.n++;if(e){e.out=e.pour=1;e.max=e.hp*=RIFT.hp;e.dmg*=RIFT.dmg;e.state='chase';e.born=.45;e.stun=.35;e.cd=.5;e.dir=dirOf(a);e.kx=Math.cos(a)*11;e.ky=Math.sin(a)*11;this.sparks(q.x+.3,q.y+.3,1,'255,130,40',14,4);this.fx.push({t:'ring',x:q.x+.4,y:q.y+.4,l:.45,R:1.7,c:'255,110,40'});Snd.play('growl');Snd.play('fire');}}return;}
   if(q.T>=.7){q.s=3;this.boom(q.x,q.y,1.5);this.shake=Math.max(this.shake,9);this.fx.push({t:'dust',x:q.x,y:q.y,l:1});this.sparks(q.x,q.y,1.2,'255,120,40',26,5);Snd.play('boom');if(q.light){q.light.r=3.4;q.light.z=8;}}},
  // ------------------------------------------------------------ each frame, and what all of them leave behind
- updateEvents(dt){const w=this.w,o=w.caller;if(w.z.town)return;if(w.bands)for(const g of w.bands)this.roveBand(g,dt);if(w.rifts){for(const q of w.rifts)this.riftStep(q,dt);w.rifts=w.rifts.filter(q=>q.s<3);}if(o&&o.s===2&&o.L.every(e=>e.dead)&&!this.p.dead)this.payStone();
+ updateEvents(dt){const w=this.w,o=w.caller;if(w.z.town)return;if(w.bands)for(const g of w.bands)this.roveBand(g,dt);if(w.rifts){for(const q of w.rifts)this.riftStep(q,dt);}if(o&&o.s===2&&o.L.every(e=>e.dead)&&!this.p.dead)this.payStone();
   for(const e of this.ents)if(e.born>0)e.born-=dt;
   for(const e of this.ents)if(e.taint&&!e.dead&&dist(e,this.p)<16&&Math.random()<dt*22)this.parts.push({x:e.x+rnd(-.5,.5),y:e.y+rnd(-.5,.5),z:rnd(5,e.d.h*e.sc*.7),vx:rnd(-.2,.2),vy:rnd(-.2,.2),vz:rnd(25,70),g:0,l:rnd(.5,1),c:TAINT,r:rnd(2,6),add:1});},
  // the chance that something from Perdition is carrying an Infernal item: higher for the few that climb out than for the many below
@@ -74,9 +74,10 @@ Object.assign(R,{
  // one frame of a sprite with a colour laid over it
  tinted(g,sh,i,x,y,s,c){const f=ATLAS[sh].f,k=i*6,w=f[k+2],h=f[k+3],m=this.tc||(this.tc=mkCanvas(640,640)),q=m.getContext('2d');if(!w||w>640||h>640)return spr(g,sh,i,x,y,s);q.globalCompositeOperation='source-over';q.clearRect(0,0,w,h);q.drawImage(IMG[sh],f[k],f[k+1],w,h,0,0,w,h);q.globalCompositeOperation='source-atop';q.fillStyle=c;q.fillRect(0,0,w,h);
   g.imageSmoothingEnabled=false;g.drawImage(m,0,0,w,h,(Math.round(x*ART)+Math.round(f[k+4]*s))/ART,(Math.round(y*ART)+Math.round(f[k+5]*s))/ART,Math.max(1,Math.round(w*s))/ART,Math.max(1,Math.round(h*s))/ART);g.imageSmoothingEnabled=true;},
- // the portal from Perdition. It swells a little while things come through, and folds up when it closes
- rift(g,q,X,Y,t){const c=q.s===2?clamp(1-q.T/.7,0,1):1,s=.86*c*(q.s===1?1+.025*Math.sin(t*9):1);if(s<.03)return;const p=Game.p,dx=isoX(p.x,p.y)-X,dy=isoY(p.x,p.y)-Y;g.globalAlpha=dy<0&&dy>-190&&Math.abs(dx)<70?.55:1;spr(g,'rift',Math.floor(t*(q.s?17:10)+q.o)%ATLAS.rift.a.open[1],X,Y,s);g.globalAlpha=1;},
- eventGlow(g,L,t){for(const q of Game.w.rifts||[]){const X=isoX(q.x,q.y),Y=isoY(q.x,q.y),k=q.s===2?clamp(1-q.T/.7,0,1):1,v=(q.s?.62:.44)+.08*Math.sin(t*4+q.o);drawGlow(g,'255,96,30',X,Y-92*k,62*k,88*k,v);drawGlow(g,'255,70,24',X,Y+14,150*k,68*k,v*.7);}const o=Game.w.caller;if(o&&o.s<3){const X=isoX(o.x,o.y),Y=isoY(o.x,o.y),v=o.s?.9:.42+.14*Math.sin(t*2.4);drawGlow(g,'255,50,36',X,Y-85,42,92,v);drawGlow(g,'255,50,36',X,Y+2,86,42,v*.8);}
+ // the portal from Perdition: the same circle and the same portal as in the shack. Once it has closed, the cold circle stays on the ground
+ riftLit(q){return q.s>2?0:q.s===2?clamp(1-q.T/.7,0,1):1;},
+ riftGround(g,t){for(const q of Game.w.rifts||[]){const k=this.riftLit(q);this.circle(g,t,q,k,k>0,q.sp);}},
+ eventGlow(g,L,t){for(const q of Game.w.rifts||[]){const k=this.riftLit(q),X=isoX(q.x,q.y),Y=isoY(q.x,q.y);if(!k)continue;drawGlow(g,'255,60,25',X,Y,170,86,.5*k);this.portal(g,RIFT.c,X,Y,t*(q.s?1.6:1),k*(q.s===1?1.12+.05*Math.sin(t*9):1));}const o=Game.w.caller;if(o&&o.s<3){const X=isoX(o.x,o.y),Y=isoY(o.x,o.y),v=o.s?.9:.42+.14*Math.sin(t*2.4);drawGlow(g,'255,50,36',X,Y-85,42,92,v);drawGlow(g,'255,50,36',X,Y+2,86,42,v*.8);}
   for(const q of L)if(q.f===1&&!q.o.dead){const e=q.o;if(e.taint){drawGlow(g,TAINT,q.X,q.Y-2,70*e.sc,34*e.sc,.5+.12*Math.sin(t*3));drawGlow(g,TAINT,q.X,q.Y-e.d.h*e.sc*.55,44*e.sc,60*e.sc,.26);}}},
  eventLabels(g,t){const o=Game.w.caller,T=Game.mouse.tgt;if(!o||o.s>2||!(dist(o,Game.p)<7||T&&T.o===o))return;const n=o.L.filter(e=>!e.dead).length,s=o.s===2?`${n} left`:o.s?'':'Calling stone';if(!s)return;g.font='600 16px Crimson,serif';this.str(g,s,isoX(o.x,o.y),isoY(o.x,o.y)-190,T&&T.o===o?'#ffc9a8':'#e8806a');}
 });

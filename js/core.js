@@ -1,6 +1,6 @@
 'use strict';
 // shown in the top left corner: raise it with every commit so it matches the git tag
-const VERSION='0.0.104';document.getElementById('ver').textContent='v'+VERSION;
+const VERSION='0.0.105';document.getElementById('ver').textContent='v'+VERSION;
 // ---------------------------------------------------------------- helpers
 const TAU=Math.PI*2,TW=64,TH=32; // half-tile size on screen
 const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
@@ -16,7 +16,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
 // ---------------------------------------------------------------- images
 const IMG={};
-const IMG_LIST=['hero0','hero1','hero2','skeleton','archer','ghoul','cultist','wraith','knight','boss','hound','spider','mummy','jackal','sunpriest','scarab','pharaoh','frostwolf','yeti','revenant','witch','titan','ozrakh','fiend','imp','hellhound','assassin','merc','npcs','props','props2','props3','props4','props5','flora','rift','floss','icons','fx','fog','g_grass','g_dirt','g_cobble','g_flag','g_marble','g_forest','g_sand','g_slab','g_snow','g_ice','g_pack','g_water','g_basalt','g_lava','g_plank'];
+const IMG_LIST=['hero0','hero1','hero2','skeleton','archer','ghoul','cultist','wraith','knight','boss','hound','spider','mummy','jackal','sunpriest','scarab','pharaoh','frostwolf','yeti','revenant','witch','titan','ozrakh','fiend','imp','hellhound','assassin','merc','npcs','props','props2','props3','props4','props5','flora','floss','icons','fx','fog','g_grass','g_dirt','g_cobble','g_flag','g_marble','g_forest','g_sand','g_slab','g_snow','g_ice','g_pack','g_water','g_basalt','g_lava','g_plank'];
 function loadImages(onProg){let n=0;return Promise.all(IMG_LIST.map(k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{IMG[k]=i;onProg(++n/IMG_LIST.length);ok();};i.onerror=()=>no(new Error('Could not load assets/'+k+'.webp'));i.src='assets/'+k+'.webp';})));}
 // Sprites are stored at ART pixels per world unit. Callers work in world units; spr snaps to whole art pixels.
 const ART=ATLAS.scale;
