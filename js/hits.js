@@ -16,21 +16,21 @@ const HITS={
  bulwark:(r,m)=>[{n:'In return',m,el:'phys'}],
  rend:(r,m,s)=>[{n:'Hit',m,el:'phys',bleed:[Game.wound('melee')*(1.6+.4*r)/5,5]}],
  trap:(r,m)=>[{n:'Snap',m,el:'phys',o:{style:'range'},bleed:[Game.wound('range')*m*.12,4]}],
- curse:(r,m)=>[{dot:Game.wound()*m,n:'Withering',t:6}],
- spores:(r,m)=>[{n:'Burst',m,el:'nature'},{n:'Cloud, twice a second',m:.25+.06*r,el:'nature'}],
+ curse:(r,m)=>[{dot:Game.wound('magic')*m,n:'Withering',t:6}],
+ spores:(r,m)=>[{n:'Burst',m,el:'nature'},{n:'Cloud, twice a second',m:m*SPORE,el:'nature'}],
  burst:(r,m)=>[{n:'Each body',m,el:'grave'}],
  zombie:(r,m)=>[{n:'Each hit',m:m*Game.kin('zombie').dmg,el:'grave',o:{min:1}}],
  archers:(r,m)=>[{n:'Each arrow',m:m*Game.kin('archer').dmg,el:'grave',o:{min:1}}],
  golem:(r,m)=>[{n:'Each hit',m:m*Game.kin('golem').dmg,el:'grave',o:{min:1}}],
  wolf:(r,m)=>[{n:'Each bite',m:m*Game.kin('wolf').dmg,el:'nature',o:{min:1}}],
- cinder:r=>[{n:'Burst',m:.4+.2*r,el:'fire'}]
+ cinder:(r,m)=>[{n:'Burst',m,el:'fire'}]
 };
 Object.assign(Game,{
  // weapon damage before a skill's own share, as bleeding and withering use it
  wound(sty){const s=this.st;return(s.dmin+s.dmax)/2*(1+(s.dmg+(sty?s[sty]:0))/100)*(1+s.spell/100);},
  // rows for a skill if the player had the ranks in sk. Everything worn, called or shouted right now counts
- hits(id,sk){const k=SKILLS[id],o=this.st;if(!HITS[id]&&!(k.type==='A'&&k.m))return[];
-  try{const s=this.st=calcStats({...this.p,sk}),r=s.rank(id),L=(HITS[id]||((r,m)=>[{n:k.d(r).match(/twice|times|each/i)?'Each hit':'Hit',m,el:k.el||'phys'}]))(r,k.m?k.m(r):1,s),out=[];
+ hits(id,sk){const k=SKILLS[id],o=this.st;if(!HITS[id]&&!(k.type==='A'&&(k.m||k.sm)))return[];
+  try{const s=this.st=calcStats({...this.p,sk}),r=s.rank(id),L=(HITS[id]||((r,m)=>[{n:k.d(r).match(/twice|times|each/i)?'Each hit':'Hit',m,el:k.el||'phys'}]))(r,this.mOf(id,r,s),s),out=[];
    for(const h of L){if(!h)continue;if(h.dot){out.push({n:h.n,dot:h.dot,t:h.t});continue;}
     const{k:f,crit,critD}=this.hitMul(h.m,h.el,h.o),row={n:h.n,lo:s.dmin*f,hi:s.dmax*f,crit:Math.min(100,crit),cm:1+critD/100,x:h.x,quiet:h.quiet};out.push(row);
     const min=h.o&&h.o.min,sty=this.styleOf(h.el,h.o||{}),b=Math.max(h.o&&h.o.burn||0,h.el==='fire'?.08*s.rank('flame'):0,s.pw.sear?.14:0,s.pw.firstfire&&sty==='magic'?.12:0);

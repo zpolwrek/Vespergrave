@@ -20,6 +20,8 @@ const Game={
   if(p.v<4){p.v=4;const N=Object.fromEntries(RELICS.filter(r=>/^skillT/.test(r.pw)).map(r=>[r.n,r.pw]));for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat(),...Object.values(p.shops||{}).flat()])if(it&&N[it.name]){it.pw=N[it.name];it.pt=POWERS[it.pw];}}
   // 0.1.0: faster cooldowns became cooldown recovery
   if(p.v<5){p.v=5;for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat(),...Object.values(p.shops||{}).flat()])if(it&&it.af&&it.af.cdr)it.af.cdr=Math.round(it.af.cdr*15)/10;}
+  // and magic weapons raise the level of spells
+  if(p.v<6){p.v=6;for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat(),...Object.values(p.shops||{}).flat()]){const b=it&&BASE[it.b];if(b&&b.sl!==undefined){it.sl=slAt(b,it.il,it.r,.5);for(const k in b.own||{})if(/^sl/.test(k)&&!it.af[k])it.af[k]=rollAff(k,it.il,b.own[k]);}}}
   return p;},
  get diff(){return DAMNED[this.p.diff][this.p.damn||1];},
  get home(){return ACTS[this.p.chap].town;},
@@ -64,7 +66,10 @@ const Game={
  // up to three wounds of the same depth add together
  bleed(e,dps,t){const v=dps*(1+this.st.bleed/100),old=e.bleed>0?e.bleedD||0:0;e.bleed=Math.max(e.bleed||0,t);e.bleedD=Math.max(old,Math.min(old+v,v*3));},
  // everything that scales a hit apart from the enemy: k times the weapon roll, and the critical chance and bonus. Tooltips use it too
- hitMul(mult,el,o={}){const s=this.st,R=s.rank,E=elemOf(el,s);const sty=this.styleOf(el,o);let d=mult*(1+(s.dmg+(sty?s[sty]:0))/100);if(el!=='basic'&&!o.basic)d*=1+s.spell/100;if(E==='fire')d*=1+.09*R('flame');if(E==='storm')d*=1+.10*R('storm');if(el==='arrow')d*=1+.09*R('steady');d*=this.smallHit(E);if(s.pw.fullwell&&sty==='magic')d*=1+.3*clamp(this.p.mp/s.maxMp,0,1);if(this.art.wr>0)d*=1+.04*this.art.wr;return{k:d,crit:s.crit+(E==='storm'?3*R('conduit'):el==='arrow'?3*R('steady'):0),critD:s.critD};},
+ hitMul(mult,el,o={}){const s=this.st,R=s.rank,E=elemOf(el,s);
+  // what fights for the player has its own strength, which comes from the level of its spell and from ally damage (kin). Spiders come from an item
+  if(o.min&&!(o.from&&o.from.d&&o.from.d.gear))return{k:mult,crit:5,critD:50};
+  const sty=this.styleOf(el,o);let d=mult*(1+(s.dmg+(sty?s[sty]:0))/100);if(el!=='basic'&&!o.basic)d*=1+s.spell/100;if(E==='fire')d*=1+.09*R('flame');if(E==='storm')d*=1+.10*R('storm');if(el==='arrow')d*=1+.09*R('steady');d*=this.smallHit(E);if(s.pw.fullwell&&sty==='magic')d*=1+.3*clamp(this.p.mp/s.maxMp,0,1);if(this.art.wr>0)d*=1+.04*this.art.wr;return{k:d,crit:s.crit+(E==='storm'?3*R('conduit'):el==='arrow'?3*R('steady'):0),critD:s.critD};},
  rollHit(mult,el,o={}){const s=this.st,h=this.hitMul(mult,el,o),c=Math.random()*100<h.crit;return{d:rnd(s.dmin,s.dmax)*h.k*(c?1+h.critD/100:1),c};},
  strike(e,mult,el,o={}){if(!e||e.dead||e.under)return;if(e.ward){if(this.t>=(this.pcd.ward||0)){this.pcd.ward=this.t+.35;this.text(e.x,e.y,e.d.h*.8,'Warded','#ffd98a',1);Snd.play('bone');}return;}const{d:d0,c}=this.rollHit(mult,el,o),s=this.st,p=this.p,R=s.rank;let d=d0;if(e.curse>0)d*=1+e.curseA;if(e.mark>0)d*=1+e.markA;if(R('far')&&!o.min&&dist(e,p)>4)d*=1+.08*R('far');d*=this.smallOn(e);if(e.elite==='stone')d*=.68;if(s.pw.frostbite&&e.slow>0)d*=1.35;if(s.pw.hemo&&e.bleed>0&&!o.min)d*=1.3;if(e.hp<e.max*.4)d*=1+.08*R('exec');if(c&&el==='storm'&&R('conduit'))p.mp=Math.min(s.maxMp,p.mp+1+R('conduit'));this.damage(e,d,c,el);if(el==='storm'&&R('tempest')){this.art.tmp=Math.min(5,(this.art.tmp||0)+1);this.art.tmpT=4;}if(s.pw.rime||s.pw.shatter||s.pw.frostbite)e.slow=Math.max(e.slow,2.2);if(s.pw.sear){e.burn=Math.max(e.burn,3);e.burnD=Math.max(e.burnD,d0*.14);}
   if(s.pw.sunfall&&!o.noproc&&this.t>=(this.pcd.sun||0)&&Math.random()<.125){this.pcd.sun=this.t+.6;this.hazard({x:e.x,y:e.y,r:1.9,delay:.5,own:1,m:3,col:'255,175,60',meteor:1,small:1});}
@@ -119,12 +124,14 @@ const Game={
  areaHit(x,y,r,m,el,o={}){if(!o.fix)r*=this.aoe();if(this.st.pw.ripple&&!o.swing&&!o.noproc&&Math.random()<.25)this.later(.3,()=>{this.fx.push({t:'ring',x,y,l:.5,R:r*1.5,c:'150,215,255'});this.areaHit(x,y,r*1.5,m*.4,el,{fix:1,noproc:1,kb:.3});Snd.play('boom');});const l=this.near(x,y,r);for(const e of l)this.strike(e,m,el,{from:{x,y},...o});return l;},
  // ------------------------------------------------------------ player abilities
  aim(){const p=this.p;return Math.atan2(this.mouse.wy-p.y,this.mouse.wx-p.x);},
- canCast(id,quiet){const p=this.p,k=SKILLS[id];if(p.dead||p.whirl||p.dashing)return false;if((p.cds[id]||0)>0){return false;}if(p.mp<this.cost(id)){if(!quiet&&this.t-(this.nm||0)>1.2){this.nm=this.t;UI.warn('Not enough mana');Snd.play('deny');}return false;}return true;},
+ canCast(id,quiet){const p=this.p,k=SKILLS[id];if(p.dead||p.whirl||p.dashing)return false;if((p.cds[id]||0)>0){return false;}if(!Words.armed(id)){if(this.t-(this.nm||0)>1.2){this.nm=this.t;UI.warn(Words.needs(id));Snd.play('deny');}return false;}if(p.mp<this.cost(id)){if(!quiet&&this.t-(this.nm||0)>1.2){this.nm=this.t;UI.warn('Not enough mana');Snd.play('deny');}return false;}return true;},
  // Widowmaker: how long it spins, how long between strikes, and how many that makes. Bonus attack speed counts in full; the weapon's own speed
  // does not, so that a heavy one is no worse for it
  whirlT(){return this.st.pw.spin?2.6:1.6;},
  whirlEvery(){return .2/(1+Math.max(0,this.st.as)/100);},
  whirlN(){return Math.floor(this.whirlT()/this.whirlEvery()+1e-6)+1;},
+ // a skill's damage as a share of weapon damage, which is what strikes, projectiles and hazards count in. A spell's own damage is turned into one
+ mOf(id,r,s=this.st){const k=SKILLS[id];return k.sm?k.sm*spellDmg(spellLvl(id,r,s))/((s.dmin+s.dmax)/2):k.m?k.m(r):1;},
  // how long a skill takes to recover, with everything that shortens it
  cdOf(id){return(id==='whirl'?this.spinCd():SKILLS[id].cd)/(1+this.cdRec(id)/100);},
  // cooldown recovery in percent, all of it added up: 100 halves a cooldown, 200 leaves a third of it, and there is no limit
@@ -135,7 +142,7 @@ const Game={
   if(id==='dash'||id==='charge'){this.doSkill(id,a,mx,my);return true;}
   p.act={id,a,mx,my,t:0,dur,hit:melee?.48:.55,done:false,tgt:opt.tgt};p.an=melee?'attack':'cast';p.at=0;if(melee)Snd.play('swing');return true;},
  clampTo(x,y,max){const p=this.p,d=Math.hypot(x-p.x,y-p.y);if(d<=max)return{x,y};return{x:p.x+(x-p.x)/d*max,y:p.y+(y-p.y)/d*max};},
- doSkill(id,a,mx,my){const p=this.p,s=this.st;this.gi=s.pw.giant&&(id==='slash'&&!s.rg||id==='cleave'||id==='rend')&&(this.pcd.gi=(this.pcd.gi||0)+1)%3===0?1.6:1;const r=s.rank(id),k=SKILLS[id],ca=Math.cos(a),sa=Math.sin(a);let m=k.m?k.m(r):1;
+ doSkill(id,a,mx,my){const p=this.p,s=this.st;this.gi=s.pw.giant&&(id==='slash'&&!s.rg||id==='cleave'||id==='rend')&&(this.pcd.gi=(this.pcd.gi||0)+1)%3===0?1.6:1;const r=s.rank(id),k=SKILLS[id],ca=Math.cos(a),sa=Math.sin(a);let m=this.mOf(id,r);
   if(k.el&&id!=='wolf'){if(s.pw.conflux){if(this.lastEl&&this.lastEl!==k.el)m*=1.35;if(!this.echoing)this.lastEl=k.el;}if((s.pw.echo||s.pw.verbatim)&&!this.echoing&&Math.random()<(s.pw.verbatim?1/3:.2))this.later(.22,()=>{if(p.dead||this.w.z.town)return;this.echoing=1;this.doSkill(id,a,mx,my);this.echoing=0;});}
   if(s.off&&!this.echoing&&(s.pw.redhand&&(id==='cleave'||id==='rend')||s.pw.match&&k.el&&id!=='wolf'))this.later(.1,()=>this.offStrike(a));
   if(s.pw.lances&&(id==='slash'||id==='cleave')&&(this.pcd.n=(this.pcd.n||0)+1)%4===0){for(let i=0;i<10;i++)this.shot({x:p.x,y:p.y,a:a+i/10*TAU,sp:11,l:.55,r:.4,m:1.1,el:'grave',c:'255,150,90',k:'spear',pierce:1,sub:1});Snd.play('bone');}
@@ -159,7 +166,7 @@ const Game={
   case'nova':this.fx.push({t:'nova',x:p.x,y:p.y,l:.7,R:3.4*this.aoe()});for(const e of this.areaHit(p.x,p.y,3.4,m,'cold'))this.stun(e,1.2+.2*r),e.frozen=1;Snd.play('ice');Snd.play('boom');break;
   case'dash':{const q=this.landing(mx,my,5.6);this.fx.push({t:'shade',x:p.x,y:p.y,l:.45,f:frameOf('hero'+s.look,'walk',p.dir,.3),sh:'hero'+s.look});for(let i=0;i<14;i++)this.parts.push({x:lerp(p.x,q.x,i/14),y:lerp(p.y,q.y,i/14),z:rnd(20,80),vx:rnd(-.3,.3),vy:rnd(-.3,.3),vz:rnd(5,40),g:0,l:rnd(.3,.7),c:'70,110,220',r:rnd(4,10),add:1});p.x=q.x;p.y=q.y;p.inv=.3;p.path=null;if(s.rank('trail'))this.art.trT=4;Snd.play('dark');break;}
   case'drain':{const q=this.clampTo(mx,my,7);const l=this.near(q.x,q.y,1.7*this.aoe()).slice(0,5);Snd.play('dark');this.fx.push({t:'ring',x:q.x,y:q.y,l:.4,R:1.7*this.aoe(),c:'200,20,40'});for(const e of l){const h=e.hp;this.strike(e,m,'grave',{kb:0});this.heal(Math.min(h,Math.max(0,h-e.hp))*.34*(1+.08*s.rank('marrow')));for(let i=0;i<10;i++)this.fx.push({t:'soul',x:e.x,y:e.y,l:.5+i*.03,dl:i*.03,o:rnd(-.6,.6),c:'220,25,45'});}break;}
-  case'curse':{const q=this.clampTo(mx,my,8);this.fx.push({t:'curse',x:q.x,y:q.y,l:1.2,R:2.7*this.aoe()});for(const e of this.near(q.x,q.y,2.7*this.aoe())){e.curse=6;e.curseA=.2+.07*r;e.slow=Math.max(e.slow,6);e.burn=Math.max(e.burn,6);e.burnD=Math.max(e.burnD,(s.dmin+s.dmax)/2*(1+s.dmg/100)*(1+s.spell/100)*m);this.alert(e);}Snd.play('dark');break;}
+  case'curse':{const q=this.clampTo(mx,my,8);this.fx.push({t:'curse',x:q.x,y:q.y,l:1.2,R:2.7*this.aoe()});for(const e of this.near(q.x,q.y,2.7*this.aoe())){e.curse=6;e.curseA=.2+.07*r;e.slow=Math.max(e.slow,6);e.burn=Math.max(e.burn,6);e.burnD=Math.max(e.burnD,this.wound('magic')*m);this.alert(e);}Snd.play('dark');break;}
   }},
  // Strike goes on to the other hand: a second arrow, bolt or cut
  offStrike(a0){const p=this.p,s=this.st;if(p.dead||!s.off)return;const k=s.offK,a=a0+(s.rg?rnd(-.05,.05):0),ca=Math.cos(a),sa=Math.sin(a);if(s.rg===2){this.arrow(a,k,{basic:1,l:.62});Snd.play('shoot');}else if(s.rg){const o={x:p.x+ca*.5+sa*.25,y:p.y+sa*.5-ca*.25,sp:12,l:.85,r:.28,m:.9*k};if(s.pw.match){this.shot({...o,a,el:'fire',c:'255,130,40',k:'fire',ex:1.3});Snd.play('fire');}else{for(const z of s.pw.trine?[-.17,0,.17]:[0])this.shot({...o,a:a+z,el:'basic',c:'90,170,255',k:'orb'});Snd.play('shoot');}}

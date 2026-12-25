@@ -2,6 +2,15 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.4 (2026-12-25)
+
+- Spells no longer use weapon damage. Every spell has a level of its own, and its damage grows with it. The points you put in count, and so do magic weapons: staves, wands, sun rods and ice wands now add up to about 20 levels to your spells. Sun rods add more for fire spells and ice wands for cold ones.
+- The damage on a magic weapon is only used by its basic attack.
+- What you summon gets its life and damage from the level of its spell, not from your own life and damage. Your damage and critical bonuses no longer help it, but damage and life for your allies still does.
+- Red Harvest, Open Vein, The Long Arm, Widowmaker and Gravebreaker need a melee weapon. Heartseeker, Scattered Flight and Black Rain need a bow or crossbow. A skill you cannot use with what you hold is greyed out on the bar and says what it needs.
+- Weapons show whether their damage is melee, ranged or magic.
+- Magic weapons you already own get spell levels to match their item level and rarity.
+
 ## 0.1.0-pre.3 (2026-12-25)
 
 - "Faster cooldowns" is now Cooldown Recovery, and it has no limit. 100% halves a cooldown and 200% leaves a third of it. Items you already own are converted, and the numbers on them are half again as high to make up for how it works.
