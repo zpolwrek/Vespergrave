@@ -16,7 +16,7 @@ const HITS={
  bulwark:(r,m)=>[{n:'In return',m,el:'phys'}],
  rend:(r,m,s)=>[{n:'Hit',m,el:'phys',bleed:[Game.wound('melee')*(1.6+.4*r)/5,5]}],
  trap:(r,m)=>[{n:'Snap',m,el:'phys',o:{style:'range'},bleed:[Game.wound('range')*m*.12,4]}],
- curse:(r,m)=>[{dot:Game.wound('magic')*m,n:'Withering',t:6}],
+ curse:(r,m)=>[{dot:Game.wound('magic','grave')*m,n:'Withering',t:6}],
  spores:(r,m)=>[{n:'Burst',m,el:'nature'},{n:'Cloud, twice a second',m:m*SPORE,el:'nature'}],
  burst:(r,m)=>[{n:'Each body',m,el:'grave'}],
  zombie:(r,m)=>[{n:'Each hit',m:m*Game.kin('zombie').dmg,el:'grave',o:{min:1}}],
@@ -27,7 +27,7 @@ const HITS={
 };
 Object.assign(Game,{
  // weapon damage before a skill's own share, as bleeding and withering use it
- wound(sty){const s=this.st;return(s.dmin+s.dmax)/2*(1+(s.dmg+(sty?s[sty]:0))/100)*(1+s.spell/100);},
+ wound(sty,el='phys'){const s=this.st;return(s.dmin+s.dmax)/2*(1+(s.dmg+(sty?s[sty]:0)+s['d'+el])/100);},
  // rows for a skill if the player had the ranks in sk. Everything worn, called or shouted right now counts
  hits(id,sk){const k=SKILLS[id],o=this.st;if(!HITS[id]&&!(k.type==='A'&&(k.m||k.sm)))return[];
   try{const s=this.st=calcStats({...this.p,sk}),r=s.rank(id),L=(HITS[id]||((r,m)=>[{n:k.d(r).match(/twice|times|each/i)?'Each hit':'Hit',m,el:k.el||'phys'}]))(r,this.mOf(id,r,s),s),out=[];

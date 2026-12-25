@@ -12,7 +12,7 @@ Object.assign(Game,{
  // ------------------------------------------------------------ casting. Returns true when the skill is one of these
  artsCast(id,a,mx,my,m,r){const p=this.p,s=this.st,A=this.art,w=this.w,ca=Math.cos(a),sa=Math.sin(a),k=SKILLS[id];
   switch(id){
-  case'rend':this.fx.push({t:'arc',cut:1,x:p.x,y:p.y,a,l:.24,a0:.9,R:1.9*this.rch(),c:'190,20,30',big:1});for(const e of this.near(p.x,p.y,1.9*this.rch()))if(dist(e,p)<.75||angDiff(Math.atan2(e.y-p.y,e.x-p.x),a)<.95){this.strike(e,m,'phys',{kb:.4});if(!e.dead){this.bleed(e,(s.dmin+s.dmax)/2*(1+(s.dmg+s.melee)/100)*(1+s.spell/100)*(1.6+.4*r)/5,5);}}return true;
+  case'rend':this.fx.push({t:'arc',cut:1,x:p.x,y:p.y,a,l:.24,a0:.9,R:1.9*this.rch(),c:'190,20,30',big:1});for(const e of this.near(p.x,p.y,1.9*this.rch()))if(dist(e,p)<.75||angDiff(Math.atan2(e.y-p.y,e.x-p.x),a)<.95){this.strike(e,m,'phys',{kb:.4});if(!e.dead){this.bleed(e,this.wound('melee')*(1.6+.4*r)/5,5);}}return true;
   case'charge':{let L=0;const max=Math.min(7,Math.max(1.5,Math.hypot(mx-p.x,my-p.y)));while(L<max&&w.free(p.x+ca*(L+.15),p.y+sa*(L+.15),.24))L+=.15;while(L>.2&&!w.roomy(p.x+ca*L,p.y+sa*L))L-=.15;p.dashing={charge:1,x0:p.x,y0:p.y,x1:p.x+ca*Math.max(0,L),y1:p.y+sa*Math.max(0,L),t:0,d:Math.max(.12,L/15),m,hits:new Set()};p.dir=dirOf(a);p.path=null;Snd.play('swing');Snd.play('growl');return true;}
   case'axe':this.mine.push({k:'axe',x:p.x+ca*.4,y:p.y+sa*.4,vx:ca*11.5,vy:sa*11.5,t:0,l:4,out:.52,z:this.rch(),m,hits:new Set()});Snd.play('swing');return true;
   case'bulwark':A.bulw=6;A.bulwR=r;this.fx.push({t:'ring',x:p.x,y:p.y,l:.5,R:1.8,c:'255,90,70'});Snd.play('growl');return true;
@@ -34,8 +34,9 @@ Object.assign(Game,{
  chargeStep(dt){const p=this.p,d=p.dashing;d.t+=dt;const q=Math.min(1,d.t/d.d);p.x=lerp(d.x0,d.x1,q);p.y=lerp(d.y0,d.y1,q);p.an='walk';p.at=(p.at+dt*4)%1;p.inv=Math.max(p.inv,.12);if(Math.random()<.7)this.parts.push({x:p.x,y:p.y,z:rnd(4,30),vx:rnd(-1,1),vy:rnd(-1,1),vz:rnd(20,70),g:120,l:rnd(.25,.45),c:'150,125,100',r:rnd(3,7)});for(const e of this.near(p.x,p.y,.95*this.rch()))if(!d.hits.has(e)){d.hits.add(e);this.strike(e,d.m,'phys',{stun:.7,kb:1.5});this.shake=Math.max(this.shake,5);}
   if(q>=1){p.dashing=null;p.an='idle';p.at=0;this.fx.push({t:'dust',x:p.x,y:p.y,l:.6});for(const e of this.near(p.x,p.y,1.3*this.rch()))if(!d.hits.has(e))this.strike(e,d.m,'phys',{stun:.7,kb:1.2});}},
  // ---- the small passives between skills. What they add to a blow, to a blow on this enemy, and take off one from src
- smallHit(el){const R=this.st.rank,A=this.art;let m=1;if(A.grT>0)m+=.05*R('grudge');if(A.trT>0)m+=.06*R('trail');if(R('moon')&&this.allies.some(a=>!a.dead))m+=.05*R('moon');if(el==='cold')m*=1+.08*R('longnight');if(el==='nature')m*=1+.07*R('thorned');if(el==='storm'&&A.tmp)m*=1+.01*A.tmp*R('tempest');return m;},
- smallOn(e){const R=this.st.rank;return 1+(e.stun>0?.08*R('heft'):0)+(e.burn>0?.06*R('tinder'):0)+(e.slow>0||e.stun>0&&e.frozen?.06*R('brittle'):0);},
+ // both in percent
+ smallHit(el){const R=this.st.rank,A=this.art;return(A.grT>0?5*R('grudge'):0)+(A.trT>0?6*R('trail'):0)+(R('moon')&&this.allies.some(a=>!a.dead)?5*R('moon'):0)+(el==='cold'?8*R('longnight'):0)+(el==='nature'?7*R('thorned'):0)+(el==='storm'&&A.tmp?A.tmp*R('tempest'):0);},
+ smallOn(e){const R=this.st.rank;return(e.stun>0?8*R('heft'):0)+(e.burn>0?6*R('tinder'):0)+(e.slow>0||e.stun>0&&e.frozen?6*R('brittle'):0);},
  smallGuard(src){const R=this.st.rank;return(1-.02*R('scar'))*(src&&src.burn>0?1-.04*R('lungs'):1)*(src&&src.slow>0?1-.04*R('numb'):1);},
  cost(id){const k=SKILLS[id];return Math.round(k.mp*(k.el==='storm'?Math.max(.4,1-.05*this.st.rank('ions')):1)*(this.st.pw.overflow?.75:1));},
  wide(){return 1+.05*this.st.rank('swing');},

@@ -10,20 +10,20 @@ const offerChance=n=>Math.min(1,.25+.08*(n-1));
 RAR[5]={n:'Infernal',c:'#ff4a26',m:1.85,g:'255,50,12'};
 Object.assign(POWERS,{hellrift:'Every fifth melee hit splits the ground, and fire runs out along the wound.',firstfire:'Your magic sets enemies alight. Burning does three times the damage and spreads to anything near.',
  judgement:'Your arrows brand what they hit. Every sixth brings a pillar of fire down on everything branded.',skill2:'+2 to every castable skill you have learned.',
- hellskin:'Below half life you take 35% less damage and burn everything near you.',wrath:'Every kill makes all your damage 4% stronger for 8 seconds, up to 60%.',
+ hellskin:'Below half life you take 35% less damage and burn everything near you.',wrath:'Each kill gives +4% damage for 8 seconds, up to +60%.',
  redhand:'Your off hand strikes as hard as your main hand, and follows Red Harvest and Open Vein as well as Strike.',match:'Your off hand throws bursting fire as hard as your main hand, and throws it after every spell as well as Strike.',
  hungry:'Your arrows always leap on to another enemy, up to three times, 20% weaker each time.',verbatim:'One spell in three is cast a second time, for free.'});
 const INFERNAL=[
  {n:'The Door That Opened',b:'cleaver',ic:'i_door',af:{dmg:2.6,melee:2.4,critD:2.2,leech:1.6},pw:'hellrift',l:'It was never a sword. It was the crack he came through.'},
- {n:'First Fire',b:'staff',ic:'i_fire',af:{spell:2.8,magic:2.4,mp:2,cdr:1.8},pw:'firstfire',l:'Every fire since has been a copy of it.'},
+ {n:'First Fire',b:'staff',ic:'i_fire',af:{magic:4.6,mp:2,cdr:1.8},pw:'firstfire',l:'Every fire since has been a copy of it.'},
  {n:'What the Dark Drew Back',b:'greatbow',ic:'i_bow',af:{dmg:2.5,range:2.4,crit:2,as:1.6},pw:'judgement',l:'The string is not a string. Do not ask it to let go.'},
  {n:'Crown of the First Sinner',b:'helm',ic:'i_crown',af:{hp:2.4,armorP:2,cdr:1.6},pw:'skill2',l:'He was sorry. That was the sin.'},
  {n:'Skin of Ozrakh',b:'plate',ic:'i_skin',af:{hp:2.6,armorP:2.4,hpRegen:2.6,thorns:3.5},pw:'hellskin',l:'He has others. He grows them back.'},
- {n:'The Eye That Stayed Below',b:'ring',ic:'i_ring',af:{dmg:2,spell:2,crit:1.8,as:1.4},pw:'wrath',l:'It watches your hand. It likes what it sees.'},
+ {n:'The Eye That Stayed Below',b:'ring',ic:'i_ring',af:{dmg:3,crit:1.8,as:1.4},pw:'wrath',l:'It watches your hand. It likes what it sees.'},
  {n:'What the Left Hand Did',b:'dagger',ic:'i_left',af:{melee:1.7,dmg:1.4,crit:1.3,leech:1.2},pw:'redhand',l:'The right hand swears it never knew.'},
- {n:'The Match',b:'offwand',ic:'i_match',af:{magic:1.2,spell:.7,critD:1.1,crit:1},pw:'match',l:'He kept it. In case it all went out.'},
+ {n:'The Match',b:'offwand',ic:'i_match',af:{magic:1.8,critD:1.1,crit:1},pw:'match',l:'He kept it. In case it all went out.'},
  {n:'Arrows That Were Never Loosed',b:'quiver',ic:'i_loosed',af:{range:1.7,dmg:1.4,critD:1.4,as:1.2},pw:'hungry',l:'They have been waiting since before there were bows.'},
- {n:'His Own Account',b:'tome',ic:'i_account',af:{spell:1.5,magic:1.4,cdr:1.6,mp:2.2},pw:'verbatim',l:'It is all true. That is the worst of it.'}];
+ {n:'His Own Account',b:'tome',ic:'i_account',af:{magic:2.6,cdr:1.6,mp:2.2},pw:'verbatim',l:'It is all true. That is the worst of it.'}];
 for(const q of INFERNAL)q.foe='ozrakh';
 Object.assign(ENEMY,{
  fiend:{name:'Pit Fiend',hp:2.1,dmg:1.7,sp:2.7,r:.42,range:1.6,atk:1,cd:.7,xp:2.1,snd:'growl',h:138,bl:1,heavy:1},

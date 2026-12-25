@@ -60,6 +60,7 @@ const KEYWORDS=[
  ['Cursed',/\bcurse[sd]?\b/i,'takes more damage from everything'],
  ['Marked',/\bmark(s|ed)?\b/i,'takes more damage from you and your allies'],
  ['Cooldown recovery',/\bcooldown recovery\b/i,'100% halves a cooldown, 200% leaves a third of it. There is no limit'],
+ ['Spell damage',/\bspell damage\b/i,'helps spells and the basic attack of magic weapons'],
  ['Base damage',/\bbase \w+ damage\b/i,'before your bonuses. It grows with the level of the spell'],
  ['Ally',/\ball(y|ies)\b|\bsummon\b/i,'anything you summon that fights for you']];
 const Words={

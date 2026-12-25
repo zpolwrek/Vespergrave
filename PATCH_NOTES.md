@@ -2,6 +2,13 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.5 (2026-12-25)
+
+- Gear can now roll damage for one element, such as +60% cold damage. It counts for everything of that element, from skills to basic attacks.
+- "Magic damage" on gear is now spell damage. "Skill damage" is gone: items that had it now have melee, ranged or spell damage instead, whichever suits them.
+- Plain "damage", which helps everything, is much rarer on gear.
+- All bonuses to your damage are now added together before they count. This goes for gear, passives, buffs and bonuses against stunned, burning, slowed or distant enemies. Curses and marks on an enemy still multiply.
+
 ## 0.1.0-pre.4 (2026-12-25)
 
 - Spells no longer use weapon damage. Every spell has a level of its own, and its damage grows with it. The points you put in count, and so do magic weapons: staves, wands, sun rods and ice wands now add up to about 20 levels to your spells. Sun rods add more for fire spells and ice wands for cold ones.
