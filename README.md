@@ -42,6 +42,7 @@ Everything except left click, right click, Esc and F1 can be changed under **Con
 ## Where to change things
 | File | What is in it |
 |---|---|
+| `js/rules.js` | What skills, gear and enemies share: elements, skill categories and tags, ranges in metres, and the words tooltips explain |
 | `js/data.js` | Balance curves, how rare items are (`ODDS`, `LUCK`), how much tougher each act is (`TOUGH`), skills, item types, affixes, relics, enemies, difficulties, acts, zones, vendors, what items can do (`AFF`, `POWERS`), and what the bosses carry (`SOVEREIGN`) |
 | `js/items.js` | Item rolling, prices, player stat formulas |
 | `js/world.js` | Zone generation, the town layout, collision, pathfinding |

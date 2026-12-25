@@ -2,6 +2,14 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.2 (2026-12-25)
+
+- Every skill now says what it is: a melee ability, a ranged ability, a spell or a passive. Tags such as Movement, Summon and Area say what else it does.
+- All damage has one of seven elements: Physical, Fire, Lightning, Cold, Nature, Shadow and Light. Storm damage is now called lightning, and the magic of The Grave that is not cold is shadow.
+- Skills show their range and radius in metres.
+- All skill texts are rewritten so that the same words always mean the same thing. Words such as Slowed, Burning and Stunned are explained under the text.
+- The basic attack of a magic weapon has an element too: cold for ice wands, light for sun rods and shadow for the rest.
+
 ## 0.1.0-pre.1 (2026-12-25)
 
 - The first pre-release of 0.1.0, the overhaul of gear and skills. The game itself plays the same as 0.0.114.

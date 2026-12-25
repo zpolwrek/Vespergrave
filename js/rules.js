@@ -1,0 +1,57 @@
+'use strict';
+// ---------------------------------------------------------------- the words and rules that skills, gear and enemies share
+// Every hit has an element. The keys storm and grave are what saves and code have always used for lightning and shadow.
+// c = the colour of its numbers in a fight, t = its colour in text
+const ELEM={phys:{n:'Physical',c:'#f1e9dc',t:'#d9cbb2'},fire:{n:'Fire',c:'#ff9a4d',t:'#ff9a4d'},storm:{n:'Lightning',c:'#a9bcff',t:'#a9bcff'},cold:{n:'Cold',c:'#9adcff',t:'#9adcff'},nature:{n:'Nature',c:'#bdea6c',t:'#bdea6c'},grave:{n:'Shadow',c:'#a8e6b0',t:'#a8e6b0'},light:{n:'Light',c:'#ffe9a0',t:'#ffe9a0'}};
+// what code passes as the element of a hit can also say how it was dealt: arrow and basic are physical, unless the weapon says otherwise
+const elemOf=(el,st)=>ELEM[el]?el:el==='basic'&&st&&st.wel||'phys';
+// the bolt a magic weapon throws
+const ORB={grave:'190,120,255',cold:'150,215,255',light:'255,225,130'};
+// ways of fighting. A skill is one of these, or a passive
+const CAT={weapon:'Basic attack',melee:'Melee ability',ranged:'Ranged ability',spell:'Spell',passive:'Passive'};
+// c = category, el = element, tag = what else it is. R = how far from the player it reaches, A = the radius it covers, both in metres (one floor
+// tile is one metre) and with everything the player wears counted. x = a length that is neither: [what it is, metres]
+const rchOf=()=>1+Game.st.size/100;
+const SKILL_INFO={
+ slash:{c:'weapon',R:()=>Game.st.rg===2?10:Game.st.rg?10:1.5*rchOf()},
+ cleave:{c:'melee',el:'phys',tag:['Area'],R:()=>2.15*Game.wide()*rchOf()},rend:{c:'melee',el:'phys',tag:['Area'],R:()=>1.9*rchOf()},
+ charge:{c:'melee',el:'phys',tag:['Movement'],R:()=>7},leap:{c:'melee',el:'phys',tag:['Movement','Area'],R:()=>6.2,A:()=>2.4*Game.wide()*Game.aoe()},
+ warcry:{c:'melee',tag:['Area','Buff'],A:()=>4.5*Game.aoe()},axe:{c:'melee',el:'phys',tag:['Projectile'],R:()=>6},
+ bulwark:{c:'melee',el:'phys',tag:['Buff']},whirl:{c:'melee',el:'phys',tag:['Area'],A:()=>Game.spinR()},quake:{c:'melee',el:'phys',tag:['Area'],R:()=>7.7},
+ fire:{c:'spell',el:'fire',tag:['Projectile','Area'],R:()=>11.5,A:()=>1.35*Game.aoe()},flamewave:{c:'spell',el:'fire',tag:['Area'],R:()=>4.7*Game.aoe()},
+ wisps:{c:'spell',el:'fire',tag:['Lasting'],A:()=>2.4},wall:{c:'spell',el:'fire',tag:['Area','Lasting'],R:()=>8,x:()=>['Length',(2*Math.round(4*Game.aoe())+1)*.62]},
+ effigy:{c:'spell',el:'fire',tag:['Lasting','Area'],R:()=>7,x:()=>['Throws',8.5]},meteor:{c:'spell',el:'fire',tag:['Area'],R:()=>9,A:()=>2.5*Game.aoe()},
+ static:{c:'spell',el:'storm',tag:['Area'],A:()=>3.2*Game.fork()*Game.aoe()},bolt:{c:'spell',el:'storm',tag:['Area'],R:()=>9,A:()=>1.2*Game.aoe()},
+ ball:{c:'spell',el:'storm',tag:['Projectile','Area','Lasting'],R:()=>10.5,A:()=>3.1*Game.fork()*Game.aoe()},chain:{c:'spell',el:'storm',R:()=>8,x:()=>['Leaps',4*Game.fork()]},
+ cloud:{c:'spell',el:'storm',tag:['Lasting'],A:()=>6.5*Game.fork()},
+ spear:{c:'spell',el:'grave',tag:['Projectile'],R:()=>10.5},burst:{c:'spell',el:'grave',tag:['Area'],R:()=>9,A:()=>2.2*Game.aoe()},
+ ice:{c:'spell',el:'cold',tag:['Projectile'],R:()=>9.4},zombie:{c:'spell',el:'grave',tag:['Summon']},
+ dash:{c:'spell',tag:['Movement'],R:()=>5.6},nova:{c:'spell',el:'cold',tag:['Area'],A:()=>3.4*Game.aoe()},archers:{c:'spell',el:'grave',tag:['Summon']},
+ drain:{c:'spell',el:'grave',tag:['Area'],R:()=>7,A:()=>1.7*Game.aoe()},curse:{c:'spell',el:'grave',tag:['Area','Lasting'],R:()=>8,A:()=>2.7*Game.aoe()},
+ ward:{c:'spell',tag:['Buff']},blizzard:{c:'spell',el:'cold',tag:['Area','Lasting'],R:()=>9,A:()=>2.9*Game.aoe()},golem:{c:'spell',el:'grave',tag:['Summon']},
+ arrow:{c:'ranged',el:'phys',tag:['Arrow','Projectile'],R:()=>12.8},volley:{c:'ranged',el:'phys',tag:['Arrow','Projectile'],R:()=>9.9},
+ rain:{c:'ranged',el:'phys',tag:['Arrow','Area','Lasting'],R:()=>9,A:()=>2.6*Game.aoe()},trap:{c:'ranged',el:'phys',tag:['Area'],R:()=>6,A:()=>1.5*Game.aoe()},
+ mark:{c:'ranged',tag:['Lasting']},swarm:{c:'spell',el:'nature',tag:['Area','Lasting'],A:()=>Game.aoe()},
+ roots:{c:'spell',el:'nature',tag:['Area'],R:()=>8,A:()=>2.2*Game.aoe()},spores:{c:'spell',el:'nature',tag:['Area','Lasting'],R:()=>8,A:()=>2.3*Game.aoe()},
+ wolf:{c:'spell',el:'nature',tag:['Summon']},grove:{c:'spell',tag:['Area','Lasting'],R:()=>7,A:()=>2.7*Game.aoe()},hunt:{c:'spell',el:'nature',tag:['Area'],R:()=>11}};
+const metres=v=>`${+v.toFixed(1)}m`;
+const catOf=id=>SKILLS[id].type==='P'?'passive':SKILL_INFO[id].c;
+// words that always mean the same thing. A tooltip that uses one explains it below. The keys are the patterns looked for
+const KEYWORDS=[
+ ['Burning',/\bburn(s|ing|ed)?\b/i,'takes fire damage every second'],
+ ['Bleeding',/\bbleed(s|ing)?\b|\bwounds?\b/i,'takes physical damage every second. Up to 3 wounds add together'],
+ ['Slowed',/\bslow(s|ed)?\b/i,'moves 45% slower, or 18% for bosses'],
+ ['Frozen',/\bfr(eeze|eezes|ozen)\b/i,'stunned by cold'],
+ ['Stunned',/\bstun(s|ned)?\b|\bfr(eeze|eezes|ozen)\b|\broot(s|ed)\b(?= (enemies|them|it))/i,'cannot move or attack. Bosses shake it off five times as fast'],
+ ['Cursed',/\bcurse[sd]?\b/i,'takes more damage from everything'],
+ ['Marked',/\bmark(s|ed)?\b/i,'takes more damage from you and your allies'],
+ ['Ally',/\ball(y|ies)\b|\bsummon\b/i,'anything you summon that fights for you']];
+const Words={
+ // the words explained under a tooltip
+ list(html){const s=html.replace(/<[^>]*>/g,' ');const L=KEYWORDS.filter(k=>k[1].test(s));return L.length?`<div class="kw">${L.map(k=>`<div><b>${k[0]}:</b> ${k[2]}.</div>`).join('')}</div>`:'';},
+ // the lines under a skill's name: what it is, what it costs, how far it goes
+ skill(id){const k=SKILLS[id],q=SKILL_INFO[id];if(k.type==='P')return'<div class="t">Passive</div>';
+  const c=catOf(id),el=id==='slash'?elemOf('basic',Game.st):q.el,L=[];if(k.mp)L.push(`${Game.cost(id)} mana`);if(k.cd)L.push(id==='whirl'&&!Game.spinCd()?'No cooldown':`${+Game.cdOf(id).toFixed(1)}s cooldown`);
+  const M=[];if(q.R)M.push(`Range: ${metres(q.R())}`);if(q.A)M.push(`Radius: ${metres(q.A())}`);if(q.x){const x=q.x();M.push(`${x[0]}: ${metres(x[1])}`);}
+  return`<div class="t">${CAT[c]}${el?`, <span style="color:${ELEM[el].t}">${ELEM[el].n}</span>`:''}</div>${q.tag?`<div class="tags">${q.tag.map(t=>`<i>${t}</i>`).join('')}</div>`:''}${L.length?`<div class="t">${L.join(', ')}</div>`:''}${M.length?`<div class="t">${M.join(', ')}</div>`:''}`;}
+};
