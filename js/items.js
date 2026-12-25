@@ -54,9 +54,9 @@ function calcStats(p){
  for(const k of SLOTS){const it=p.eq[k];if(!it)continue;if(k==='shield'){if(!offFits(it,p.eq))continue;if(BASE[it.b]?.need!==undefined)s.off=1;}for(const a in it.af)s[a]+=it.af[a];if(it.ar)s.ar+=it.ar;if(it.off){s.dmin+=it.dmin;s.dmax+=it.dmax;}else if(it.dmin){s.dmin=it.dmin;s.dmax=it.dmax;s.sp=it.sp;s.rg=it.rg||0;if(it.sl)s[it.el?'sl'+it.el:'sl']+=it.sl;s.wel=BASE[it.b]&&BASE[it.b].el||it.el||'phys';}if(it.look!==undefined)s.look=it.look;if(it.pw)s.pw[it.pw]=(s.pw[it.pw]||0)+1;}
  const R=k=>{const r=p.sk[k]||0;return r?r+plusTo(k,s.pw):0;};s.rank=R;
  const ga=Game.art||{},two=isTwo(p.eq.weapon)&&!s.rg;
- s.dphys+=8*R('might')+(two?40*R('colossus'):0);s.size+=two?20*R('colossus'):0;s.dfire+=30*R('pyre');s.dstorm+=30*R('eye');s.dgrave+=11*R('gloom')+30*R('deep');s.dcold+=30*R('deep');s.dnature+=30*R('beast');s.ally+=30*R('lord');if(R('lord'))s.pw.packlord=(s.pw.packlord||0)+1;
+ s.dphys+=8*R('might')+(two?40*R('colossus'):0);s.size+=two?20*R('colossus'):0;s.dfire+=30*R('pyre');s.dstorm+=30*R('eye');s.dgrave+=11*R('gloom')+30*R('deep');s.dcold+=40*R('deep');s.dnature+=30*R('beast');s.ally+=30*R('lord');if(R('lord'))s.pw.packlord=(s.pw.packlord||0)+1;
  s.crit+=3*R('crit');s.critD+=12*R('crit');s.leech+=2*R('blood');s.as+=6*R('speed')+(ga.frz||0)*5*R('frenzy');s.ms+=4*R('speed')+(ga.frz||0)*2*R('frenzy')+3*R('runup');s.bleed+=14*R('barbs');s.armorP+=12*R('armor')+6*R('bark');
- s.dodge+=2*R('deer')+10*R('beast');if(s.block){s.dphys+=5*R('gate');s.block+=3*R('gate')+15*R('shut');}
+ s.dodge+=2*R('deer')+10*R('beast');if(s.block){s.dphys+=7*R('gate');s.block+=3*R('gate')+15*R('shut');}
  const l=Math.min(STAT_LEVEL,p.lvl);s.dmin+=l*.7;s.dmax+=l*.9;s.maxHp=Math.round((92+13*l+1.15*l*l*.35+s.hp)*(1+.07*R('life')));s.maxMp=Math.round((58+5*l+s.mp)*(1+.09*R('mind')));
  if(p.buff>0){s.dmg+=14+6*p.buffR;s.armorP+=20+8*p.buffR;}
  s.armor=Math.round((s.ar+l*2)*(1+s.armorP/100));s.crit=Math.min(75,s.crit);s.leech=Math.min(15,s.leech);s.size=Math.min(SIZE_CAP,s.size);s.area=Math.min(SIZE_CAP,s.area);

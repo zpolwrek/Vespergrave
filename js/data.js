@@ -28,17 +28,17 @@ const SKILLS={
  fire:{t:1,row:0,col:0,name:'Pyre Bolt',icon:'sk_fire',type:'A',mp:10,cd:0,el:'fire',sm:1.62,d:r=>`Hurl a ball of fire that bursts on the first enemy it hits. Deals <b>${SD('fire',r)}</b> base fire damage.`},
  mind:{t:1,row:.5,col:2,name:'Unblinking Eye',icon:'ps_mind',type:'P',d:r=>`<b>+${9*r}%</b> maximum mana. You recover <b>${(.3*r).toFixed(1)}%</b> of it every second.`},
  flamewave:{t:1,row:1,col:0,name:'Funeral Tide',icon:'sk_flamewave',type:'A',mp:16,cd:1.6,el:'fire',sm:1.5,d:r=>`A wave of fire rolls toward the cursor. Deals <b>${SD('flamewave',r)}</b> base fire damage and leaves enemies burning.`},
- bolt:{t:1,row:0,col:2,name:'Skybrand',icon:'sk_bolt',type:'A',mp:14,cd:.7,el:'storm',sm:2.1,d:r=>`Lightning strikes the cursor. Deals <b>${SD('bolt',r)}</b> base lightning damage.`},
+ bolt:{t:1,row:0,col:2,name:'Skybrand',icon:'sk_bolt',type:'A',mp:14,cd:.7,el:'storm',sm:2.5,d:r=>`Lightning strikes the cursor. Deals <b>${SD('bolt',r)}</b> base lightning damage.`},
  flame:{t:1,row:.5,col:0,name:'Kindled Marrow',icon:'ps_flame',type:'P',d:r=>`<b>+${12*r}%</b> fire damage. Your fire skills leave enemies burning for <b>${8*r}%</b> of the hit every second.`},
- chain:{t:1,row:1,col:2,name:'Forked Tongue',icon:'sk_chain',type:'A',mp:13,cd:0,el:'storm',sm:1.27,d:r=>`Lightning strikes the enemy nearest your aim for <b>${SD('chain',r)}</b> base lightning damage, then leaps to <b>${2+r}</b> more, 10% weaker each time.`},
+ chain:{t:1,row:1,col:2,name:'Forked Tongue',icon:'sk_chain',type:'A',mp:13,cd:0,el:'storm',sm:1.7,d:r=>`Lightning strikes the enemy nearest your aim for <b>${SD('chain',r)}</b> base lightning damage, then leaps to <b>${2+r}</b> more, 10% weaker each time.`},
  meteor:{t:1,row:3,col:0,name:'Fallen Star',icon:'sk_meteor',type:'A',mp:32,cd:7,el:'fire',sm:4.45,d:r=>`Call a burning star down on the cursor. Deals <b>${SD('meteor',r)}</b> base fire damage. The ground burns for 3 seconds.`},
  storm:{t:1,row:3,col:2,name:'Thunderhead',icon:'ps_storm',type:'P',d:r=>`<b>+${13*r}%</b> lightning damage. Lightning hits have a <b>${5*r}%</b> chance to stun for 1 second.`},
- spear:{t:2,row:0,col:0,name:'Ossuary Lance',icon:'sk_spear',type:'A',mp:11,cd:0,el:'grave',sm:1.65,d:r=>`Throw a lance of bone that pierces every enemy in its way. Deals <b>${SD('spear',r)}</b> base shadow damage.`},
- ice:{t:2,row:0,col:2,name:'Rime Shards',icon:'sk_ice',type:'A',mp:11,cd:0,el:'cold',sm:0.74,d:r=>`Throw <b>${3+Math.floor(r/2)}</b> shards of ice in a fan. Each deals <b>${SD('ice',r)}</b> base cold damage and leaves the enemy slowed.`},
+ spear:{t:2,row:0,col:0,name:'Ossuary Lance',icon:'sk_spear',type:'A',mp:11,cd:0,el:'grave',sm:2.05,d:r=>`Throw a lance of bone that pierces every enemy in its way. Deals <b>${SD('spear',r)}</b> base shadow damage.`},
+ ice:{t:2,row:0,col:2,name:'Rime Shards',icon:'sk_ice',type:'A',mp:11,cd:0,el:'cold',sm:0.95,d:r=>`Throw <b>${3+Math.floor(r/2)}</b> shards of ice in a fan that pass through enemies. Each deals <b>${SD('ice',r)}</b> base cold damage and leaves the enemy slowed.`},
  life:{t:2,row:1,col:0,name:'Stubborn Flesh',icon:'ps_life',type:'P',d:r=>`<b>+${7*r}%</b> maximum life. You recover <b>${(.2*r).toFixed(1)}%</b> of it every second.`},
  dash:{t:1,row:2,col:2,max:3,name:'Blink',icon:'sk_blink',type:'A',mp:12,cd:3.6,cdAt:r=>Math.max(1.6,4-.4*r),el:'storm',sm:.95,d:r=>`Turn into lightning and strike the cursor. Deals <b>${SD('dash',r)}</b> base lightning damage around the place you leave and the place you land. Its base cooldown is <b>${SKILLS.dash.cdAt(r).toFixed(1)}</b> seconds.`},
- nova:{t:2,row:1,col:2,name:'Winter\u2019s Breath',icon:'sk_nova',type:'A',mp:20,cd:6,el:'cold',sm:1.24,d:r=>`Enemies around you are frozen for <b>${(1.2+.2*r).toFixed(1)}</b> seconds. Deals <b>${SD('nova',r)}</b> base cold damage.`},
- drain:{t:2,row:2,col:0,name:'Leech Rite',icon:'sk_drain',type:'A',mp:12,cd:1.2,el:'grave',sm:1.46,d:r=>`Tears blood from up to 5 enemies at the cursor. Deals <b>${SD('drain',r)}</b> base shadow damage and heals you for a third of it.`},
+ nova:{t:2,row:1,col:2,name:'Winter\u2019s Breath',icon:'sk_nova',type:'A',mp:20,cd:6,el:'cold',sm:2.2,d:r=>`Enemies around you are frozen for <b>${(1.2+.2*r).toFixed(1)}</b> seconds. Deals <b>${SD('nova',r)}</b> base cold damage.`},
+ drain:{t:2,row:2,col:0,name:'Leech Rite',icon:'sk_drain',type:'A',mp:12,cd:1.2,el:'grave',sm:1.9,d:r=>`Tears blood from up to 5 enemies at the cursor. Deals <b>${SD('drain',r)}</b> base shadow damage and heals you for a third of it.`},
  speed:{t:2,row:.5,col:1,max:3,name:'Pallbearer\u2019s Pace',icon:'ps_speed',type:'P',d:r=>`<b>+${4*r}%</b> movement speed and <b>+${6*r}%</b> attack speed.`},
  curse:{t:2,row:2,col:2,name:'Black Benediction',icon:'sk_curse',type:'A',mp:16,cd:4,el:'grave',sm:0.32,d:r=>`Enemies at the cursor are cursed for 6 seconds. They are slowed, take <b>+${20+7*r}%</b> damage and take <b>${SD('curse',r)}</b> base shadow damage every second.`},
  death:{t:2,row:3,col:1,max:3,name:'Reaper\u2019s Due',icon:'ps_death',type:'P',d:r=>`Each kill restores <b>${2*r}%</b> of your maximum life and mana.`},
@@ -54,34 +54,34 @@ const SKILLS={
  wall:{t:1,row:1,col:1,name:'Pyre Wall',icon:'sk_wall',type:'A',mp:18,cd:5,el:'fire',sm:0.62,d:r=>`Raise a wall of fire at the cursor for 5 seconds. Deals <b>${SD('wall',r)}</b> base fire damage twice a second to anything in it.`},
  effigy:{t:1,row:2,col:1,name:'Burning Effigy',icon:'sk_effigy',type:'A',mp:22,cd:8,el:'fire',sm:0.87,d:r=>`Plant a straw man at the cursor for 9 seconds. It throws fire at the nearest enemy that bursts for <b>${SD('effigy',r)}</b> base fire damage.`},
  cinder:{t:1,row:3,col:1,name:'Cinderheart',icon:'ps_cinder',type:'P',sm:.6,d:r=>`Enemies that die while burning burst for <b>${SD('cinder',r)}</b> base fire damage.`},
- 'static':{t:1,row:0,col:3,name:'Static Halo',icon:'sk_static',type:'A',mp:12,cd:2.5,el:'storm',sm:1.5,d:r=>`Lightning leaps from you to every enemy in reach. Deals <b>${SD('static',r)}</b> base lightning damage.`},
- ball:{t:1,row:1,col:3,name:'Wandering Star',icon:'sk_ball',type:'A',mp:20,cd:4,el:'storm',sm:0.63,d:r=>`Send a slow orb toward the cursor. About three times a second it strikes up to 3 enemies near it for <b>${SD('ball',r)}</b> base lightning damage.`},
- cloud:{t:1,row:2,col:3,name:'Black Weather',icon:'sk_cloud',type:'A',mp:26,cd:14,el:'storm',sm:1.12,d:r=>`A storm follows you for 8 seconds. Twice a second it strikes an enemy near you for <b>${SD('cloud',r)}</b> base lightning damage.`},
+ 'static':{t:1,row:0,col:3,name:'Static Halo',icon:'sk_static',type:'A',mp:12,cd:2.5,el:'storm',sm:2,d:r=>`Lightning leaps from you to every enemy in reach. Deals <b>${SD('static',r)}</b> base lightning damage.`},
+ ball:{t:1,row:1,col:3,name:'Wandering Star',icon:'sk_ball',type:'A',mp:20,cd:4,el:'storm',sm:0.85,d:r=>`Send a slow orb toward the cursor. About three times a second it strikes up to 3 enemies near it for <b>${SD('ball',r)}</b> base lightning damage.`},
+ cloud:{t:1,row:2,col:3,name:'Black Weather',icon:'sk_cloud',type:'A',mp:26,cd:14,el:'storm',sm:1.5,d:r=>`A storm follows you for 8 seconds. Twice a second it strikes an enemy near you for <b>${SD('cloud',r)}</b> base lightning damage.`},
  conduit:{t:1,row:3,col:3,max:3,name:'Conduit',icon:'ps_conduit',type:'P',d:r=>`Lightning skills have <b>+${4*r}%</b> critical chance, and their critical hits restore <b>${1+r}</b> mana.`},
  zombie:{t:2,row:0,col:3,name:'Raise the Drowned',icon:'sk_zombie',type:'A',mp:26,cd:8,sm:2.45,n:r=>2+Math.floor(r*.7),d:(r,x=0)=>`Summon up to <b>${2+Math.floor(r*.7)+x}</b> drowned men who fight for you until they fall. Each has <b>${SL('zombie',r)}</b> life and hits for <b>${SD('zombie',r)}</b> base shadow damage.`},
- burst:{t:2,row:0,col:1,name:'Grave Bloom',icon:'sk_burst',type:'A',mp:12,cd:.4,el:'grave',sm:1.85,n:r=>1+Math.ceil(r/2),d:r=>`Bursts up to <b>${1+Math.ceil(r/2)}</b> corpses near the cursor. Each deals <b>${SD('burst',r)}</b> base shadow damage around it.`},
+ burst:{t:2,row:0,col:1,name:'Grave Bloom',icon:'sk_burst',type:'A',mp:12,cd:.4,el:'grave',sm:2.1,n:r=>1+Math.ceil(r/2),d:r=>`Bursts up to <b>${1+Math.ceil(r/2)}</b> corpses near the cursor. Each deals <b>${SD('burst',r)}</b> base shadow damage around it.`},
  archers:{t:2,row:1,col:3,name:'Bone Choir',icon:'sk_archers',type:'A',mp:24,cd:8,sm:2.38,n:r=>1+Math.ceil(r/2),d:(r,x=0)=>`Summon up to <b>${1+Math.ceil(r/2)+x}</b> bone archers who stay behind you. Each has <b>${SL('archers',r)}</b> life and shoots for <b>${SD('archers',r)}</b> base shadow damage.`},
  shepherd:{t:2,row:2,col:3,name:'Shepherd of the Dead',icon:'ps_shepherd',type:'P',d:r=>`Your risen dead deal <b>+${12*r}%</b> damage, have <b>+${15*r}%</b> life and heal <b>${r}%</b> of it every second.`},
  golem:{t:2,row:3,col:3,name:'The Unburied Templar',icon:'sk_golem',type:'A',mp:40,cd:20,sm:7.37,n:()=>1,d:(r,x=0)=>`Summon a fallen templar.${x?' You can keep <b>2</b>.':''} Enemies turn on him first. He has <b>${SL('golem',r)}</b> life and hits for <b>${SD('golem',r)}</b> base shadow damage.`},
- ward:{t:2,row:3,col:0,max:3,name:'Bone Ward',icon:'sk_ward',type:'A',mp:24,cd:16,d:r=>`Bones circle you for 12 seconds and absorb damage equal to <b>${30+10*r}%</b> of your maximum life.`},
- blizzard:{t:2,row:3,col:2,name:'Dead of Winter',icon:'sk_blizzard',type:'A',mp:30,cd:8,el:'cold',sm:0.52,d:r=>`Winter falls on the cursor for 5 seconds. Twice a second it deals <b>${SD('blizzard',r)}</b> base cold damage and leaves enemies slowed.`},
+ ward:{t:2,row:3,col:0,max:3,name:'Bone Ward',icon:'sk_ward',type:'A',mp:24,cd:16,d:r=>`Bones circle you for 12 seconds and absorb damage equal to <b>${25+8*r}%</b> of your maximum life.`},
+ blizzard:{t:2,row:3,col:2,name:'Dead of Winter',icon:'sk_blizzard',type:'A',mp:30,cd:8,el:'cold',sm:1.1,d:r=>`Winter falls on the cursor for 5 seconds. Twice a second it deals <b>${SD('blizzard',r)}</b> base cold damage and leaves enemies slowed.`},
  // ---- the hunter and the druid. The code for these is in wild.js
  arrow:{t:3,row:0,col:0,name:'Heartseeker',icon:'sk_arrow',type:'A',mp:9,cd:0,m:r=>1.75+.42*r,d:r=>`Loose a heavy arrow toward the cursor. Deals <b>${pct(1.75+.42*r)}</b> weapon damage.`},
  far:{t:3,row:1.5,col:1,name:'Hawk\u2019s Patience',icon:'ps_far',type:'P',d:r=>`<b>+${10*r}%</b> damage to enemies more than 4m away.`},
- swarm:{t:3,row:0,col:2,name:'Grave Hornets',icon:'sk_swarm',type:'A',mp:18,cd:6,el:'nature',sm:.6,d:r=>`Wake a swarm that hunts for 7 seconds. It deals <b>${SD('swarm',r)}</b> base nature damage to what it settles on, five times every 2 seconds.`},
- roots:{t:3,row:0,col:3,name:'Grasping Roots',icon:'sk_roots',type:'A',mp:14,cd:5,el:'nature',sm:1.45,d:r=>`Roots burst from the ground at the cursor. Deals <b>${SD('roots',r)}</b> base nature damage and leaves enemies stunned for <b>${(1.2+.25*r).toFixed(1)}</b> seconds.`},
- volley:{t:3,row:1,col:0,name:'Scattered Flight',icon:'sk_volley',type:'A',mp:13,cd:0,m:r=>.5+.1*r,n:r=>4+Math.floor(r/2),d:(r,x=0)=>`Loose <b>${4+Math.floor(r/2)+x}</b> arrows in a fan. Each deals <b>${pct(.5+.1*r)}</b> weapon damage.`},
+ swarm:{t:3,row:0,col:2,name:'Grave Hornets',icon:'sk_swarm',type:'A',mp:18,cd:6,el:'nature',sm:0.7,d:r=>`Wake a swarm that hunts for 7 seconds. It deals <b>${SD('swarm',r)}</b> base nature damage to what it settles on, five times every 2 seconds.`},
+ roots:{t:3,row:0,col:3,name:'Grasping Roots',icon:'sk_roots',type:'A',mp:14,cd:5,el:'nature',sm:1.65,d:r=>`Roots burst from the ground at the cursor. Deals <b>${SD('roots',r)}</b> base nature damage and leaves enemies stunned for <b>${(1.2+.25*r).toFixed(1)}</b> seconds.`},
+ volley:{t:3,row:1,col:0,name:'Scattered Flight',icon:'sk_volley',type:'A',mp:13,cd:0,m:r=>.45+.08*r,n:r=>4+Math.floor(r/2),d:(r,x=0)=>`Loose <b>${4+Math.floor(r/2)+x}</b> arrows in a fan. Each deals <b>${pct(.45+.08*r)}</b> weapon damage.`},
  trap:{t:3,row:0,col:1,name:'Iron Jaws',icon:'sk_trap',type:'A',mp:10,cd:2.5,m:r=>2+.5*r,n:r=>2+Math.floor(r/2),d:(r,x=0)=>`Set ${x?'<b>2</b> traps at the cursor. Each':'a trap at the cursor. It'} snaps shut on the first enemy to step in it. Deals <b>${pct(2+.5*r)}</b> weapon damage to everything close, and leaves it stunned for 1.6 seconds and bleeding. You can have <b>${(2+Math.floor(r/2))*(x?2:1)}</b> at once.`},
  bark:{t:3,row:1,col:2,max:3,name:'Barkskin',icon:'ps_bark',type:'P',d:r=>`<b>+${6*r}%</b> armor. You recover <b>${(.3*r).toFixed(1)}%</b> of your maximum life every second.`},
- spores:{t:3,row:1,col:3,name:'Rot Bloom',icon:'sk_spores',type:'A',mp:18,cd:5,el:'nature',sm:2.1,d:r=>`Mushrooms swell at the cursor and burst for <b>${SD('spores',r)}</b> base nature damage. The cloud they leave lasts 5 seconds. Twice a second it deals <b>${SD('spores',r,SPORE)}</b> base nature damage, and enemies in it are slowed.`},
+ spores:{t:3,row:1,col:3,name:'Rot Bloom',icon:'sk_spores',type:'A',mp:18,cd:5,el:'nature',sm:2.3,d:r=>`Mushrooms swell at the cursor and burst for <b>${SD('spores',r)}</b> base nature damage. The cloud they leave lasts 5 seconds. Twice a second it deals <b>${SD('spores',r,SPORE)}</b> base nature damage, and enemies in it are slowed.`},
  steady:{t:3,row:2,col:0,name:'Steady Hand',icon:'ps_steady',type:'P',d:r=>`Your arrows deal <b>+${12*r}%</b> damage and have <b>+${3*r}%</b> critical chance.`},
  mark:{t:3,row:1,col:1,max:3,name:'Mark of the Hunt',icon:'sk_mark',type:'A',mp:6,cd:2,d:r=>`The enemy nearest the cursor is marked for 10 seconds. It takes <b>+${20+10*r}%</b> damage from you and your allies, and your wolf goes for it first.`},
  wolf:{t:3,row:2,col:2,name:'Call the Old Wolf',icon:'sk_wolf',type:'A',mp:30,cd:14,el:'nature',sm:6.62,n:()=>1,d:(r,x=0)=>`Summon a great wolf who hunts beside you until it falls.${x?' You can keep <b>2</b>.':''} It has <b>${SL('wolf',r)}</b> life and bites for <b>${SD('wolf',r)}</b> base nature damage. Casting again heals it.`},
  grove:{t:3,row:2,col:3,max:3,name:'Green Mercy',icon:'sk_grove',type:'A',mp:24,cd:18,d:r=>`Grow a grove at the cursor for 7 seconds. You and your allies heal <b>${(3+1.3*r).toFixed(1)}%</b> of maximum life every second inside it, and enemies in it are slowed.`},
- rain:{t:3,row:3,col:0,name:'Black Rain',icon:'sk_rain',type:'A',mp:26,cd:9,m:r=>.5+.12*r,d:r=>`Arrows fall on the cursor for 4 seconds. They strike everything there ten times, each for <b>${pct(.5+.12*r)}</b> weapon damage.`},
+ rain:{t:3,row:3,col:0,name:'Black Rain',icon:'sk_rain',type:'A',mp:26,cd:9,m:r=>.45+.1*r,d:r=>`Arrows fall on the cursor for 4 seconds. They strike everything there ten times, each for <b>${pct(.45+.1*r)}</b> weapon damage.`},
  ricochet:{t:3,row:3,col:1,max:3,name:'Second Quarry',icon:'ps_ricochet',type:'P',d:r=>`Arrows that hit have a <b>${16*r}%</b> chance to leap to another enemy within 5.5m.`},
  pack:{t:3,row:3,col:2,req:'wolf',name:'Alpha',icon:'ps_pack',type:'P',d:r=>`Your wolf has <b>+${15*r}%</b> damage and life and heals faster. Each bite restores <b>${(.4*r).toFixed(1)}%</b> of your maximum life.`},
- hunt:{t:3,row:3,col:3,name:'The Wild Hunt',icon:'sk_hunt',type:'A',mp:30,cd:9,el:'nature',sm:5.6,d:r=>`Spirit wolves race past you toward the cursor. Deals <b>${SD('hunt',r)}</b> base nature damage and stuns for 0.8 seconds.`},
+ hunt:{t:3,row:3,col:3,name:'The Wild Hunt',icon:'sk_hunt',type:'A',mp:30,cd:9,el:'nature',sm:6.4,d:r=>`Spirit wolves race past you toward the cursor. Deals <b>${SD('hunt',r)}</b> base nature damage and stuns for 0.8 seconds.`},
  // ---- the small passives between skills: row .5 sits between rows 0 and 1, and so on. What opens a row is points in the tree (ROW_REQ).
  // Only a passive that does nothing without a certain skill asks for that skill, so no branch is longer than two
  swing:{t:0,row:.5,col:0,max:1,req:'cleave',name:'The Wide Swing',icon:'ps_swing',type:'P',d:r=>`Red Harvest, Gravefall and Widowmaker reach <b>${20*r}%</b> further.`},
@@ -91,15 +91,15 @@ const SKILLS={
  grudge:{t:0,row:2.5,col:3,max:3,req:'bulwark',name:'Long Grudge',icon:'ps_grudge',type:'P',d:r=>`For 4 seconds after you are hurt, <b>+${8*r}%</b> damage.`},
  tinder:{t:1,row:2,col:0,max:3,name:'Dry Tinder',icon:'ps_tinder',type:'P',d:r=>`<b>+${10*r}%</b> damage to burning enemies.`},
  embers:{t:1,row:.5,col:1,max:3,req:'wisps',name:'Banked Coals',icon:'ps_embers',type:'P',d:r=>`Ember Wisps, Pyre Wall and Burning Effigy last <b>${13*r}%</b> longer.`},
- lungs:{t:1,row:1.5,col:1,max:3,name:'Ash in the Lungs',icon:'ps_lungs',type:'P',d:r=>`<b>+${5*r}%</b> damage reduction against burning enemies.`},
- ions:{t:1,row:1.5,col:2,max:3,name:'Smell of Rain',icon:'ps_ions',type:'P',d:r=>`Lightning skills cost <b>${8*r}%</b> less mana.`},
+ lungs:{t:1,row:1.5,col:1,max:3,name:'Ash in the Lungs',icon:'ps_lungs',type:'P',d:r=>`<b>+${4*r}%</b> damage reduction, and <b>+${6*r}%</b> more against burning enemies.`},
+ ions:{t:1,row:1.5,col:2,max:3,name:'Smell of Rain',icon:'ps_ions',type:'P',d:r=>`Lightning skills cost <b>${8*r}%</b> less mana, and <b>+${6*r}%</b> damage reduction.`},
  farfork:{t:1,row:.5,col:3,max:3,req:'static',name:'The Far Fork',icon:'ps_arc',type:'P',d:r=>`Static Halo, Forked Tongue, Wandering Star and Black Weather reach <b>${12*r}%</b> further.`},
  tempest:{t:1,row:1.5,col:3,max:3,name:'Gathering Dark',icon:'ps_tempest',type:'P',d:r=>`Each lightning hit gives <b>+${2*r}%</b> lightning damage for 4 seconds. Stacks 5 times.`},
  trail:{t:2,row:1.5,col:1,max:3,name:'Cold Trail',icon:'ps_mourn',type:'P',d:r=>`For 4 seconds after you use a movement ability, <b>+${10*r}%</b> damage.`},
  marrow:{t:2,row:2.5,col:0,max:3,req:'drain',name:'Thick Marrow',icon:'ps_marrow',type:'P',d:r=>`Leech Rite heals <b>${13*r}%</b> more, and Bone Ward absorbs <b>${13*r}%</b> more.`},
  brittle:{t:2,row:.5,col:2,max:3,req:'ice',name:'Brittle',icon:'ps_brittle',type:'P',d:r=>`<b>+${10*r}%</b> damage to slowed and frozen enemies.`},
  numb:{t:2,row:2.5,col:2,max:3,name:'Numb Fingers',icon:'ps_numb',type:'P',d:r=>`<b>+${5*r}%</b> damage reduction against slowed enemies.`},
- longnight:{t:2,row:1.5,col:2,name:'The Long Night',icon:'ps_deepcold',type:'P',d:r=>`<b>+${9*r}%</b> cold damage.`},
+ longnight:{t:2,row:1.5,col:2,name:'The Long Night',icon:'ps_deepcold',type:'P',d:r=>`<b>+${14*r}%</b> cold damage.`},
  earth:{t:2,row:.5,col:3,max:3,req:'zombie',name:'Packed Earth',icon:'ps_gravedirt',type:'P',d:r=>`Your risen dead have <b>+${12*r}%</b> damage reduction.`},
  fletch:{t:3,row:.5,col:0,max:3,req:'arrow',name:'Grey Goose',icon:'ps_fletch',type:'P',d:r=>`Your arrows have a <b>${14*r}%</b> chance to pierce what they hit.`},
  barbs:{t:3,row:.5,col:1,max:3,req:'trap',name:'Barbed Iron',icon:'ps_barbs',type:'P',d:r=>`<b>+${14*r}%</b> bleeding damage. Iron Jaws stuns for <b>${(.3*r).toFixed(1)}</b> seconds longer.`},
@@ -109,7 +109,7 @@ const SKILLS={
  // ---- 0.1.0: more ways to move, passives for barrier, block, dodge and shadow, and the masteries
  burrow:{t:2,row:1,col:1,name:'Shallow Grave',icon:'sk_burrow',type:'A',mp:14,cd:5,el:'grave',sm:1.7,d:r=>`Sink into the ground and dig to the cursor. Nothing can hurt you on the way. Where you come up you deal <b>${SD('burrow',r)}</b> base shadow damage around you and leave enemies slowed.`},
  herd:{t:3,row:2,col:1,max:3,name:'Run of the Stag',icon:'sk_herd',type:'A',mp:12,cd:12,d:r=>`For 4 seconds you move <b>${50+10*r}%</b> faster and cannot be slowed.`},
- gate:{t:0,row:1.5,col:1,name:'Behind the Gate',icon:'ps_gate',type:'P',d:r=>`While you hold a shield, <b>+${3*r}%</b> chance to block and <b>+${5*r}%</b> physical damage.`},
+ gate:{t:0,row:1.5,col:1,name:'Behind the Gate',icon:'ps_gate',type:'P',d:r=>`While you hold a shield, <b>+${3*r}%</b> chance to block and <b>+${7*r}%</b> physical damage.`},
  glass:{t:1,row:1.5,col:0,name:'Under Glass',icon:'ps_glass',type:'P',sm:.5,d:r=>`You have a barrier of <b>${6*r}%</b> of your maximum life, on top of what your gear gives. Enemies that hit you burn for 4 seconds, taking <b>${SD('glass',r)}</b> base fire damage every second.`},
  gloom:{t:2,row:.5,col:0,name:'No Lamp Lit',icon:'ps_gloom',type:'P',d:r=>`<b>+${11*r}%</b> shadow damage.`},
  comfort:{t:2,row:1.5,col:0,name:'Cage of Ribs',icon:'ps_comfort',type:'P',max:3,d:r=>`You have a barrier of <b>${5*r}%</b> of your maximum life, on top of what your gear gives. Your barrier comes back <b>${(.7*r).toFixed(1)}</b> seconds sooner.`},
@@ -120,7 +120,7 @@ const SKILLS={
  pyre:{t:1,row:3.5,col:1,max:1,mast:1,name:'The Last Pyre',icon:'m_pyre',type:'P',d:()=>`<b>+30%</b> fire damage. Enemies burn for twice as much.`},
  eye:{t:1,row:3.5,col:2,max:1,mast:1,name:'Eye of the Storm',icon:'m_eye',type:'P',d:()=>`<b>+30%</b> lightning damage. Your lightning hits have a <b>25%</b> chance to leap to another enemy within 5m for <b>60%</b> of the damage.`},
  lord:{t:2,row:3.5,col:1,max:1,mast:1,name:'Lord of the Drowned',icon:'m_lord',type:'P',d:()=>`You can keep one more of every companion you summon. Your allies have <b>+30%</b> damage and life.`},
- deep:{t:2,row:3.5,col:2,max:1,mast:1,name:'The Deep Cold',icon:'m_cold',type:'P',d:()=>`<b>+30%</b> cold and shadow damage. Killing a slowed, frozen or cursed enemy restores <b>8%</b> of your barrier and mana.`},
+ deep:{t:2,row:3.5,col:2,max:1,mast:1,name:'The Deep Cold',icon:'m_cold',type:'P',d:()=>`<b>+40%</b> cold and <b>+30%</b> shadow damage. Killing a slowed, frozen or cursed enemy restores <b>8%</b> of your barrier and mana.`},
  hunter:{t:3,row:3.5,col:1,max:1,mast:1,name:'First Huntsman',icon:'m_hunter',type:'P',d:()=>`<b>+40%</b> ranged damage while no enemy is within 3m of you.`},
  beast:{t:3,row:3.5,col:2,max:1,mast:1,name:'Skin of the Beast',icon:'m_beast',type:'P',d:()=>`<b>+30%</b> nature damage and <b>+10%</b> chance to dodge. Dodging heals you for <b>3%</b> of your maximum life.`}
 };
@@ -401,7 +401,7 @@ const ENEMY={
  pharaoh:{name:'Khet-Amun, the Sunless Pharaoh',hp:62,dmg:2.3,sp:2,r:.8,range:2.7,atk:1.25,cd:.8,xp:32,snd:'roar',h:235,heavy:1,boss:1},
  jar:{name:'Canopic Jar',hp:2.6,dmg:1.3,sp:0,r:.4,range:0,atk:1,cd:1,xp:0,snd:'bone',h:62,still:1,prop:['props2','urns']},
  pillar:{name:'Heart-Spire',hp:1.5,dmg:1.1,sp:0,r:.42,range:0,atk:1,cd:1,xp:0,snd:'ice',h:120,still:1,prop:['props','spire']},
- titan:{name:'Ymrath, the Winter That Walks',hp:105,dmg:2.45,sp:2.15,r:.95,range:3.1,atk:1.35,cd:.85,xp:40,snd:'roar',h:250,heavy:1,boss:1},
+ titan:{name:'Ymrath, the Winter That Walks',hp:85,dmg:2.1,sp:2.15,r:.95,range:3.1,atk:1.35,cd:.85,xp:40,snd:'roar',h:250,heavy:1,boss:1},
  // Act I
  boss:{name:'Malachar, the Hollow King',hp:67,dmg:1.95,sp:2.1,r:.8,range:2.7,atk:1.25,cd:.8,xp:30,snd:'roar',h:225,heavy:1,boss:1}};
 const ELITE={
@@ -419,13 +419,13 @@ const DIFFS=[
  {name:'Merciless',hp:1.4,dmg:1.25,xp:2.6,boss:.88,mf:60,d:'They no longer sleep between visits.'},
  {name:'Nightmare',hp:1.4,dmg:1.45,xp:3.4,boss:.82,mf:100,d:'Hollowmere has already buried your coffin, empty.'},
  // the endgame: open = every act and zone is open from the start, lv = one monster level everywhere, loot = levels added to what drops, bhp = boss life
- {name:'Hell',hp:4,bhp:3,dmg:2.2,xp:4.5,boss:.8,mf:200,open:1,lv:55,loot:8,d:'There is no road left to walk, only the things at the end of it.'}];
+ {name:'Hell',hp:6,bhp:4.2,dmg:4.6,xp:4.5,boss:.8,mf:200,open:1,lv:55,loot:8,d:'There is no road left to walk, only the things at the end of it.'}];
 // How much tougher enemies are in each act, on top of the difficulty: [life, damage] for Acts I, II and III. The first act eases you in, and
 // after it the way on is meant to need better gear than one walk through leaves you with. Hell has Damnation instead
-const TOUGH=[[[1,1],[1.6,1.55],[2,1.85]],[[1.6,1.55],[1.65,1.6],[1.8,1.7]],[[1.6,1.55],[1.65,1.6],[1.75,1.65]],[[1.55,1.5],[1.6,1.55],[1.7,1.6]]];
+const TOUGH=[[[1.05,1.25],[1.45,1.5],[1.6,1.45]],[[1.4,1.35],[1.5,1.45],[1.55,1.38]],[[1,1.4],[1.05,1.45],[1.15,1.42]],[[1.6,1.95],[1.7,2],[1.7,1.8]]];
 // Damnation: a level the player picks for Hell. hp and dmg are [level 1, growth]: level 1 multiplies Hell's own numbers by the first,
 // and every level after it by the second again, so the last levels climb fastest. xp (a share of Hell's) and mf are added per level
-const DAMN={max:10,hp:[1.25,1.27],dmg:[1.1,1.22],xp:.25,mf:10};
+const DAMN={max:10,hp:[1.25, 1.23],dmg:[1.1, 1.13],xp:.25,mf:10};
 const DAMNED=DIFFS.map(D=>Array.from({length:DAMN.max+1},(_,i)=>{if(!D.open)return D;const n=Math.max(1,i),h=DAMN.hp[0]*DAMN.hp[1]**(n-1);return{...D,name:`${D.name}, Damnation ${n}`,hp:D.hp*h,bhp:D.bhp*h,dmg:D.dmg*DAMN.dmg[0]*DAMN.dmg[1]**(n-1),xp:D.xp*(1+DAMN.xp*n),mf:D.mf+DAMN.mf*n};}));
 // ---------------------------------------------------------------- zones
 const ZONES={

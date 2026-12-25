@@ -2,6 +2,20 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.17 (2026-12-25)
+
+Balance pass over the whole game, tested with ten builds that each played from level 1 through Hell, and again with the best gear.
+
+- Normal: Act I hits harder. Acts II and III are easier than they were, so Act III is no longer a wall.
+- Hard: enemies have less life and hit less hard, most of all in Act III.
+- Merciless: enemies have much less life, so it plays fast once your build has its mastery.
+- Nightmare: enemies have more life and hit harder.
+- Hell: enemies start with 50% more life, bosses with 40% more, and they do about twice the damage. Each level of Damnation adds a bit less than before, so the highest levels stay about as hard as they were.
+- Ymrath has 19% less life and does 14% less damage.
+- Lightning, cold, shadow and nature spells deal more damage. Rime Shards now pass through enemies.
+- Smell of Rain also gives damage reduction, and Ash in the Lungs gives some against every enemy and more against burning ones. The Long Night, The Deep Cold and Behind the Gate give more damage.
+- Scattered Flight and Black Rain deal less damage, and Bone Ward absorbs less.
+
 ## 0.1.0-pre.16 (2026-12-25)
 
 - New characters now start with three basic weapons instead of ten: the sword in hand, and a staff and a bow in the bag.

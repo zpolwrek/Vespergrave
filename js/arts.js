@@ -41,9 +41,9 @@ Object.assign(Game,{
   if(q>=1){p.dashing=null;p.an='idle';p.at=0;this.fx.push({t:'dust',x:p.x,y:p.y,l:.6});for(const e of this.near(p.x,p.y,1.3*this.rch()))if(!d.hits.has(e))this.strike(e,d.m,'phys',{stun:.7,kb:1.2});}},
  // ---- the small passives between skills. What they add to a blow, to a blow on this enemy, and take off one from src
  // both in percent
- smallHit(el){const R=this.st.rank,A=this.art;return(A.grT>0?8*R('grudge'):0)+(A.trT>0?10*R('trail'):0)+(R('moon')&&this.allies.some(a=>!a.dead)?8*R('moon'):0)+(el==='cold'?9*R('longnight'):0)+(el==='nature'?9*R('thorned'):0)+(el==='storm'&&A.tmp?2*A.tmp*R('tempest'):0);},
+ smallHit(el){const R=this.st.rank,A=this.art;return(A.grT>0?8*R('grudge'):0)+(A.trT>0?10*R('trail'):0)+(R('moon')&&this.allies.some(a=>!a.dead)?8*R('moon'):0)+(el==='cold'?14*R('longnight'):0)+(el==='nature'?9*R('thorned'):0)+(el==='storm'&&A.tmp?2*A.tmp*R('tempest'):0);},
  smallOn(e){const R=this.st.rank;return(e.stun>0?12*R('heft'):0)+(e.burn>0?10*R('tinder'):0)+(e.slow>0||e.stun>0&&e.frozen?10*R('brittle'):0);},
- smallGuard(src){const R=this.st.rank;return 3*R('scar')+(src&&src.burn>0?5*R('lungs'):0)+(src&&src.slow>0?5*R('numb'):0);},
+ smallGuard(src){const R=this.st.rank;return 3*R('scar')+6*R('ions')+4*R('lungs')+(src&&src.burn>0?6*R('lungs'):0)+(src&&src.slow>0?5*R('numb'):0);},
  // what Under Glass burns an enemy for, each second
  glassBurn(){const s=this.st;return(s.dmin+s.dmax)/2*this.hitMul(this.mOf('glass',s.rank('glass')),'fire').k;},
  // all damage reduction against one element, in percent. Armor comes on top of it
@@ -60,7 +60,7 @@ Object.assign(Game,{
  // ------------------------------------------------------------ the raised dead
  // what one cast calls: how many may stand at once, how much of the player's life each has, and how hard it hits
  callOf(kind){if(ALLY[kind].gear)return this.broodOf();const id=ALLY[kind].from,r=this.st.rank(id),k=SKILLS[id];return{r,n:r?k.n(r)+(this.st.pw.packlord||0):0,hp:SPELL.life[id]*spellLife(spellLvl(id,r,this.st)),m:this.mOf(id,r)};},
- wardCap(){return this.st.maxHp*(.3+.1*this.st.rank('ward'))*(1+.13*this.st.rank('marrow'));},
+ wardCap(){return this.st.maxHp*(.25+.08*this.st.rank('ward'))*(1+.13*this.st.rank('marrow'));},
  // called whenever gear, ranks or level change: nothing cast earlier may be better than what the player could cast now. Skills no longer
  // known end, companions beyond the limit leave, and what was cast at a higher rank drops to the present one. True if a buff changed
  settle(){const s=this.st,R=s.rank,p=this.p,A=this.art,was=this.ranksWere||{},now=this.ranksWere={};let ch=false;
