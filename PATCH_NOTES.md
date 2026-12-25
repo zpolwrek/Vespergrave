@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.93 (2026-12-24)
+
+- Comparing gear now lists every stat that changes. Missing until now: cooldowns, general damage, attack speed, critical damage, movement speed, life returned, life and mana per second, size, area, thorns, gold and rare gear found.
+
 ## 0.0.92 (2026-12-24)
 
 - The developer console has a "Drop the Bone Dancer" button. The `dance` command now always drops it, even if you already know the dance, and `dance forget` unlearns it.
