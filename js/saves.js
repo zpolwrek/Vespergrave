@@ -22,6 +22,7 @@ const Saves={
  mend(p){const all=Math.min(p.lvl,PT_LEVEL),sum=()=>Object.values(p.sk).reduce((a,c)=>a+c,0);let r='';if(!p.sk||typeof p.sk!=='object')p.sk={};
   for(const k in p.sk)if(p.sk[k]===0)delete p.sk[k];
   if(!this.validTree(p.sk)||sum()>all){p.sk={};p.buff=0;r='tree';}
+  p.builds=(Array.isArray(p.builds)?p.builds:[]).filter(q=>q&&typeof q.n==='string'&&q.sk&&typeof q.sk==='object'&&Array.isArray(q.bar));
   const left=all-sum();if(p.pts!==left){p.pts=left;r=r||'points';}
   p.bar=Array.from({length:6},(_,i)=>{const k=p.bar&&p.bar[i];return k&&p.sk[k]&&SKILLS[k].type==='A'?k:null;});return r;},
  about(p){return`Level ${p.lvl}, ${ACTS[p.chap].n}, ${DAMNED[p.diff][p.damn||1].name}`;}

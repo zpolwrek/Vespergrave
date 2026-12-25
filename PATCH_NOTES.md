@@ -2,6 +2,11 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.112 (2026-12-25)
+
+- Skill loadouts. In the Respec window you can save a skill tree under a name, up to 8 for each character. Pick one to load it, then confirm to change to it. That always costs the full respec price. Saving, renaming and deleting loadouts is free.
+- A loadout also remembers which skills were on your bar.
+
 ## 0.0.111 (2026-12-25)
 
 - "Unlearn every skill" at the priests is now Respec. It opens the skill window on a copy of your trees, where you can put in and take out points in any order. The price is the same as before, but you pay it only when you confirm. Closing the window or walking away from the priest loses the changes and costs nothing.
