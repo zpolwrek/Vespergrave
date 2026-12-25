@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.102 (2026-12-24)
+
+- The "Gather the spoils" pop-up after a boss now only appears on Normal, the first time you beat each act boss. From Hard on, a first kill shows a short message on screen instead, which says what has opened. Ozrakh in Perdition no longer has a pop-up either.
+
 ## 0.0.101 (2026-12-24)
 
 - Capes are redrawn as real cloth, with soft folds, a collar and a hem that sweeps out when moving. This covers your character in all three armors, the act bosses, Fallen Templars, Bell Wraiths, frost witches, assassins, mercenaries and the townsfolk who wear one.
