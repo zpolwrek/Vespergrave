@@ -16,6 +16,8 @@ const Game={
   if(!p.stash)p.stash=[Array(BAG).fill(null)];
   // before 0.0.71 weapons did all of the work, with nothing in the off hand to add to them
   if(p.v<3){p.v=3;delete p.shops;for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat()])if(it&&it.slot==='weapon'&&it.dmin){it.dmin=Math.max(1,Math.round(it.dmin*MAINHAND));it.dmax=Math.max(2,Math.round(it.dmax*MAINHAND));}}
+  // 0.0.98: four relics that raised every skill now raise the skills of one tree
+  if(p.v<4){p.v=4;const N=Object.fromEntries(RELICS.filter(r=>/^skillT/.test(r.pw)).map(r=>[r.n,r.pw]));for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat(),...Object.values(p.shops||{}).flat()])if(it&&N[it.name]){it.pw=N[it.name];it.pt=POWERS[it.pw];}}
   return p;},
  get diff(){return DAMNED[this.p.diff][this.p.damn||1];},
  get home(){return ACTS[this.p.chap].town;},

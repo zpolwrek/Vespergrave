@@ -2,6 +2,12 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.98 (2026-12-24)
+
+- Items that raise the level of your skills now only raise skills you cast. Passives stay at the rank you paid for.
+- Four of those items now give +2 to one tree instead of +1 to everything: The Hollow Crown (Steel), Wrappings of the First Priest (Ash & Storm), The Drowned Rosary (The Grave) and A Breath, Held (The Wild). Ones you already own change too.
+- Vigil's End, The Last Ember and Crown of the First Sinner still raise every skill you cast.
+
 ## 0.0.97 (2026-12-24)
 
 - Skill tooltips now count what your items add: the three extra arrows of The Goose That Would Not Land, extra companions, doubled Iron Jaws and Dervish's longer Widowmaker. The skills themselves already did this, but the tooltips left it out.

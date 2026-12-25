@@ -191,7 +191,10 @@ const MAINHAND=.82;
 const RARE_A=['Dread','Raven','Grim','Blood','Bone','Gloom','Ash','Hollow','Plague','Viper','Sorrow','Storm','Carrion','Doom','Night','Wraith'];
 const RARE_B={weapon:['Bite','Song','Reaver','Fang','Edge','Wrath'],shield:['Ward','Bulwark','Aegis'],helm:['Crown','Visage','Cowl','Brow'],chest:['Shell','Shroud','Carapace','Mantle'],gloves:['Grasp','Clutch','Fist'],boots:['Tread','Stride','Track'],belt:['Coil','Girdle','Lash'],ring:['Loop','Knot','Band','Eye'],amulet:['Charm','Locket','Noose','Heart']};
 // powers a relic can carry (pw), and what the tooltip says about them
-const POWERS={explode:'Slain enemies burst in black fire.',skill:'+1 to every skill you have learned.',zap:'Critical hits call down lightning.',chill:'Anything that strikes you is slowed.',sear:'Your hits set enemies alight.',rime:'Your hits chill enemies, slowing them.',
+const POWERS={explode:'Slain enemies burst in black fire.',skill:'+1 to every castable skill you have learned.',
+ // the same for one tree, twice as much: skillT0 to skillT3, by its place in TREES
+ ...Object.fromEntries(TREES.map((t,i)=>['skillT'+i,`+2 to every castable skill you have learned in ${t.name}.`])),
+ zap:'Critical hits call down lightning.',chill:'Anything that strikes you is slowed.',sear:'Your hits set enemies alight.',rime:'Your hits chill enemies, slowing them.',
  lances:'Every fourth strike throws out a ring of bone lances.',toll:'One skill in four tolls the bell, stunning and wounding everything near you.',undying:'A killing blow leaves you standing with 40% life, untouchable for 3 seconds. Once every 60 seconds.',
  sunfall:'One hit in eight drags a burning star down onto the enemy.',triad:'Every projectile you throw is joined by two lesser ones.',shroud:'Every 8 seconds, sand swallows one hit whole and stuns everything near you.',
  shatter:'Your hits chill. Chilled enemies shatter into ice shards when they die.',frostbite:'Your hits chill. Chilled enemies take 35% more damage from you.',winter:'A blizzard follows you, slowing and cutting everything it touches.',
@@ -218,7 +221,7 @@ const RELICS=[
  {act:0,n:'Gallowmaid',b:'axe',af:{dmg:2,crit:1.4,ms:1},l:'She counted every neck.'},
  {act:0,n:'Vigil\u2019s End',b:'staff',af:{spell:2,mp:1.5,mpRegen:1.5},pw:'skill',l:'Its last bearer is still standing, somewhere under the ash.'},
  {act:0,n:'Saint Orrin\u2019s Finger',b:'wand',af:{spell:1.6,as:1.4,cdr:1.3},pw:'zap',l:'It still points at the guilty.'},
- {act:0,n:'The Hollow Crown',b:'helm',af:{hp:1.4,spell:1.5,cdr:1.5},pw:'skill',l:'Heavier for what it does not hold.'},
+ {act:0,n:'The Hollow Crown',b:'helm',af:{hp:1.4,spell:1.5,cdr:1.5},pw:'skillT0',l:'Heavier for what it does not hold.'},
  {act:0,n:'Bellringer\u2019s Shroud',b:'cloth',af:{mp:2,spell:1.5,mpRegen:1.6},l:'The rope is sewn into the hem.'},
  {act:0,n:'Hide of the Moor Beast',b:'leather',af:{hp:1.7,hpRegen:2,leech:1.2},l:'It healed for a week after it was skinned.'},
  {act:0,n:'Penance',b:'plate',af:{hp:1.7,thorns:3,armorP:1.6},l:'The spikes are on the inside, too.'},
@@ -227,7 +230,7 @@ const RELICS=[
  {act:0,n:'Fen Striders',b:'boots',af:{ms:2.1,hp:1.3,mf:1.5},l:'Leaves no print, leaves no echo.'},
  {act:0,n:'Hangman\u2019s Tithe',b:'belt',af:{gf:2.5,hp:1.5,cdr:1.3},l:'One coin for every drop.'},
  {act:0,n:'Oath of Vesper',b:'ring',af:{dmg:1.6,spell:1.6,crit:1.2},l:'Worn on the hand that broke it.'},
- {act:0,n:'The Drowned Rosary',b:'amulet',af:{mp:1.6,hp:1.5,mpRegen:1.6},pw:'skill',l:'Forty beads. Forty names. Yours is wet.'},
+ {act:0,n:'The Drowned Rosary',b:'amulet',af:{mp:1.6,hp:1.5,mpRegen:1.6},pw:'skillT2',l:'Forty beads. Forty names. Yours is wet.'},
  {act:1,n:'Crescent of Khet',b:'khopesh',af:{dmg:1.8,as:1.4,leech:1},pw:'zap',l:'It was a sickle first. The harvest changed.'},
  {act:1,n:'Eye of the Sunless',b:'amulet',af:{crit:1.7,critD:1.6,mp:1.2},l:'It closed the day the sun was buried. It is opening.'},
  {act:2,n:'Grandfather\u2019s Tooth',b:'cleaver',af:{dmg:1.8,hp:1.6,critD:1.3},pw:'explode',l:'He had others. He did not need this one back.'},
@@ -236,7 +239,7 @@ const RELICS=[
  {act:0,n:'An Apology in Iron',b:'flail',af:{dmg:1.7,hp:1.5,cdr:1.3},pw:'explode',l:'The sexton rang it once for each of us. He meant well.'},
  {act:1,n:'The Noon That Stayed',b:'sunrod',af:{spell:1.9,dmg:1.3,mp:1.4},pw:'sear',l:'The shadows in that village have not moved since.'},
  {act:1,n:'Mouth of the Dry Well',b:'mask',af:{mp:1.7,cdr:1.6,spell:1.4},l:'Put your ear to it. No, closer.'},
- {act:1,n:'Wrappings of the First Priest',b:'cloth',af:{spell:1.7,hp:1.4,mp:1.6},pw:'skill',l:'He asked to be buried in the scripture. All of it.'},
+ {act:1,n:'Wrappings of the First Priest',b:'cloth',af:{spell:1.7,hp:1.4,mp:1.6},pw:'skillT1',l:'He asked to be buried in the scripture. All of it.'},
  {act:1,n:'Scarab King\u2019s Shell',b:'shield',af:{armorP:1.8,thorns:3,hp:1.4},l:'Something still lives under the enamel.'},
  {act:1,n:'The Jackal\u2019s Due',b:'gloves',af:{as:1.7,leech:1.5,critD:1.4},l:'He weighs the heart. He keeps a little.'},
  {act:1,n:'Nine-League Dust',b:'boots',af:{ms:2.2,as:1.3,mf:1.6},l:'Shake them out. There is always more.'},
@@ -247,7 +250,7 @@ const RELICS=[
  {act:2,n:'Skin of the Pale Mother',b:'furs',af:{hp:1.9,hpRegen:2.2,armorP:1.5},l:'Her children still follow the smell.'},
  {act:2,n:'Fists of the Ninth Son',b:'gloves',af:{dmg:1.7,crit:1.5,hp:1.2},l:'Eight brothers went up before him. He went up angry.'},
  {act:2,n:'Belt of Nine Winters',b:'belt',af:{hp:1.8,armorP:1.7,hpRegen:1.6},l:'One notch for each. There is no room for a tenth.'},
- {act:2,n:'A Breath, Held',b:'amulet',af:{cdr:1.8,mp:1.6,spell:1.5},pw:'skill',l:'It fogs from the inside.'},
+ {act:2,n:'A Breath, Held',b:'amulet',af:{cdr:1.8,mp:1.6,spell:1.5},pw:'skillT3',l:'It fogs from the inside.'},
  {act:0,n:'A Long Way from Home',b:'bow',af:{dmg:1.7,crit:1.4,ms:1},pw:'pierce',l:'Cut from the last tree on his father\u2019s land.'},
  {act:1,n:'The Caravan\u2019s Last Word',b:'hornbow',af:{as:1.7,dmg:1.5,leech:1},pw:'deadeye',l:'They heard the string before they saw the dune move.'},
  {act:2,n:'Widow\u2019s Watch',b:'greatbow',af:{dmg:1.8,critD:1.6,hp:1.2},pw:'rime',l:'She kept the pass alone for six winters. Nobody told her the war was over.'},
