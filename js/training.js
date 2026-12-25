@@ -19,7 +19,7 @@ const Train={
  log:[],m:null,due:0,
  fresh(){return{first:null,last:0,time:0,total:0,hits:0,direct:0,crits:0,top:null,peak:0,sec:[],sum:0,many:0,at:null,by:{}};},
  enter(){for(const[k,x,y,tag]of DUMMIES){const e=Game.spawn(k,x,y,Game.p.lvl);if(e)Object.assign(e,{x,y,tag,hp:1e12,max:1e12,dmg:0,sway:0,sv:0,home:{x,y}});}this.m=this.m||this.fresh();this.dirty=1;},
- label(el){return el==='burn'?'Burning':el==='bleed'?'Bleeding':el==='thorn'?'Thorns':SKILLS[Game.cause]?SKILLS[Game.cause].name:'Item effects';},
+ label(el){return el==='burn'?'Burning':el==='bleed'?'Bleeding':el==='thorn'?'Thorns':Game.cause==='brood'?'Spiders':SKILLS[Game.cause]?SKILLS[Game.cause].name:'Item effects';},
  // the clock only runs while damage is being done: a pause of more than 3 seconds counts as 3
  hit(e,d,c,el){const m=this.m,t=Game.t,n=this.label(el);if(m.first===null)m.first=t;else m.time+=Math.min(3,t-m.last);m.last=t;m.total+=d;m.hits++;if(el!=='burn'&&el!=='bleed')m.direct++;if(c)m.crits++;if(!m.top||d>m.top.d)m.top={d,n,c};
   const b=m.by[n]||(m.by[n]={d:0,n:0,top:0});b.d+=d;b.n++;b.top=Math.max(b.top,d);

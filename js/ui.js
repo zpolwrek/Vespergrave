@@ -134,7 +134,7 @@ const UI={open:{inv:0,skills:0,codex:0,left:null},dirty:true,held:{},calm:false,
  // free is a developer option: takes one confirmed point off a skill at once, and unlearns whatever could not have been learned without it
  free:false,
  unlearnOne(id){const p=Game.p,lost=[];p.pts++;if(!--p.sk[id])delete p.sk[id];const got=Saves.reachable(p.sk);for(const k of Object.keys(p.sk))if(!got.has(k)){lost.push(SKILLS[k].name);p.pts+=p.sk[k];delete p.sk[k];}
-  p.bar=p.bar.map(k=>k&&p.sk[k]?k:null);Game.allies=Game.allies.filter(a=>p.sk[a.d.from]);if(!p.sk.warcry)p.buff=0;if(!p.sk.whirl)p.whirl=null;this.settle(lost,id);Game.save();},
+  p.bar=p.bar.map(k=>k&&p.sk[k]?k:null);Game.allies=Game.allies.filter(a=>a.d.gear||p.sk[a.d.from]);if(!p.sk.warcry)p.buff=0;if(!p.sk.whirl)p.whirl=null;this.settle(lost,id);Game.save();},
  dropPlan(){this.plan={};Snd.play('click');this.render();},
  confirmPlan(){const p=Game.p;this.ranks();const n=this.planned();if(!n)return;for(const k in this.plan){p.sk[k]=(p.sk[k]||0)+this.plan[k];if(SKILLS[k].type==='A'&&!p.bar.includes(k)){const i=p.bar.indexOf(null);if(i>=0)p.bar[i]=k;}}p.pts-=n;this.plan={};this.open.skills=0;Snd.play('learn');this.render();Game.save();},
  assign(slot,id){const b=Game.p.bar,o=b.indexOf(id);if(o>=0)b[o]=b[slot];b[slot]=id;Snd.play('click');this.dirty=true;},

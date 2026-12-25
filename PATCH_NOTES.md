@@ -2,6 +2,12 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.103 (2026-12-24)
+
+- New: relics that only drop in Hell. They can come from any enemy or chest in any Hell zone or Perdition, and each one is rarer than any other relic. Vendors, the Lampless Man and quests never have them. The item list has a new Hell tab for them.
+- The first is The Spider's Fang, an off-hand dagger. When an enemy dies, a spider eats its way out of the corpse and fights for you for 35 seconds. You can have 12 at once. Each bites for 20% damage and has 30% of your life. Past that, a corpse feeds the spider with the least time left, and its 35 seconds start again. Bosses leave no spider.
+- Your spiders count as allies, so damage and life for your allies, faster allies and one more companion all work on them.
+
 ## 0.0.102 (2026-12-24)
 
 - The "Gather the spoils" pop-up after a boss now only appears on Normal, the first time you beat each act boss. From Hard on, a first kill shows a short message on screen instead, which says what has opened. Ozrakh in Perdition no longer has a pop-up either.

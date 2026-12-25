@@ -1,6 +1,6 @@
 'use strict';
 // shown in the top left corner: raise it with every commit so it matches the git tag
-const VERSION='0.0.102';document.getElementById('ver').textContent='v'+VERSION;
+const VERSION='0.0.103';document.getElementById('ver').textContent='v'+VERSION;
 // ---------------------------------------------------------------- helpers
 const TAU=Math.PI*2,TW=64,TH=32; // half-tile size on screen
 const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
@@ -51,6 +51,7 @@ const Snd={ctx:null,on:true,last:{},v:{master:70,music:70,sfx:70},KEY:'vespergra
   case'crit':this.noise(t,.2,2600*r,240,.8,.5);this.tone(t,.22,190*r,45,.55);break;
   case'hurt':this.tone(t,.2,170*r,75,.35,'sawtooth');this.noise(t,.14,700,200,1,.3);break;
   case'bone':for(let i=0;i<4;i++)this.noise(t+i*.04*r,.06,1900*r+i*300,900,6,.4);break;
+  case'hatch':for(let i=0;i<6;i++)this.noise(t+i*.028*r+rnd(.008),.03,3400*r+i*160,2100,7,.17);this.noise(t,.16,620*r,240,1.4,.16);break;
   case'fire':this.noise(t,.42,420*r,1500,.7,.32,'bandpass',1);break;
   case'boom':this.noise(t,.6,1100*r,70,.5,.75,'lowpass',1);this.tone(t,.5,115*r,32,.65);break;
   case'ice':for(let i=0;i<5;i++)this.tone(t+i*.022,.24,rnd(1700,3600),rnd(1200,1700),.055,'triangle',1);this.noise(t,.25,5200,2600,1,.12);break;

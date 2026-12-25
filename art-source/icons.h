@@ -21,7 +21,9 @@ static const char* ICON_NAMES="sword sword2 axe mace staff wand helm helm2 armor
  // Sovereign and Infernal things for the off hand
  "u_cup u_psalm u_lesser u_twelve u_splinter u_names i_left i_match i_loosed i_account "
  // a rare thing that teaches a dance
- "e_floss";
+ "e_floss "
+ // relics that only drop in Hell
+ "h_fang";
 static M3 up2z={{1,0,0},{0,0,-1},{0,1,0}}; // maps local z -> screen up
 static void blade(Scene&S,V a,V b,float w,int m,float t=.014f){V d=b-a;M3 F=frameZ(d,V{d.y,-d.x,0});float L=len(d);S.box((a+b)*.5f,V{w,t,L/2},m,.003,F,.18);S.cone(b-norm(d)*.01f,b+norm(d)*(w*1.9f),w*.8f,.002,m);}
 static void swd(Scene&S,V a,V b,float w,int bl,int gu,int gem){V d=norm(b-a);V n={d.y,-d.x,0};S.cap(a,a+d*.17f,.026,.024,DLEATHER);S.sph(a-d*.02f,.045,gu);if(gem>=0)S.sph(a-d*.02f+V{0,0,.03},.03,gem);V g=a+d*.19f;S.cap(g-n*.14f,g+n*.14f,.028,.028,gu);S.sph(g-n*.15f,.036,gu);S.sph(g+n*.15f,.036,gu);blade(S,a+d*.2f,b,w,bl);blade(S,a+d*.2f+V{0,0,.008},mix(a,b,.82)+V{0,0,.008},w*.25f,DSTEEL,.012);}
@@ -242,4 +244,10 @@ static vector<Scene> icons(){vector<Scene> v;auto add=[&](function<void(Scene&)>
   auto limb=[&](V a,V b,V c){S.cap(a,b,.018,.015,BONE);S.sph(b,.023,BONE);S.cap(b,c,.015,.012,BONE);S.sph(c,.026,BONE);};
   limb(V{-.11,.15,.03},V{-.22,.04,.10},V{-.33,-.08,.12});limb(V{.05,.13,.0},V{-.06,.03,-.06},V{-.18,-.10,-.08});limb(V{.11,-.10,.0},V{.15,-.22,.05},V{.12,-.34,.02});limb(V{.03,-.10,.0},V{-.02,-.22,.05},V{-.07,-.34,.02});
   for(int k=0;k<2;k++)arc(S,V{-.02,.06,-.02},.36f+.05f*k,3.5f,4.25f,.012,E_GREEN);});
+ // the spider's fang: a hooked fang for a blade, venom at the point, and the spider it came from still holding on to the hilt
+ add([&](Scene&S){V a0{.33,.36,0},g{.15,.15,0};V d=norm(g-a0),n{d.y,-d.x,0};S.cap(a0,g,.034,.032,LINEN,.01);S.ns(.008,24);for(int i=0;i<4;i++)S.tor(a0+d*(.03f+.055f*i),.036,.009,WFUR,frameZ(d+n*(i&1?.25f:-.25f)));S.sph(a0-d*.02f,.045,CHITIN);
+  auto P=[&](float t){return g+d*(.05f+.60f*t)+n*(.20f*sinf(t*2.35f)-.02f*t);};int N=14;for(int i=0;i<N;i++){float t=(float)i/N,u=(float)(i+1)/N;auto w=[](float q){return .098f*powf(1-q,.72f)+.004f;};S.cap(P(t),P(u),w(t),w(u),t<.30f?CHITIN:BONE,.02);}
+  for(int i=0;i<5;i++){float t=.52f+.10f*i;S.sph(P(t)+V{0,0,.085f*powf(1-t,.72f)},.020f-.002f*i,E_GREEN);}S.sph(P(1)+V{-.015f,-.035f,.02},.026,E_GREEN);S.sph(P(1)+V{.005f,-.10f,.02},.016,E_GREEN);
+  V b=g+V{0,0,.10};S.ell(b-d*.075f,V{.105,.085,.075},CHITIN,.02,rotZ(.80));S.ell(b+d*.055f,V{.060,.055,.050},CHITIN,.02);for(int k=-1;k<=1;k+=2){S.sph(b+d*.095f+n*(k*.024f)+V{0,0,.035},.015,E_RED);S.sph(b+d*.080f+n*(k*.048f)+V{0,0,.028},.010,E_RED);
+   for(int j=0;j<4;j++){float r=-.75f+.52f*j;V e=n*(float)k*cosf(r)+d*sinf(r);V kn=b+e*.155f+V{0,0,.05},ft=b+e*.27f+d*(.05f*r)+V{0,0,-.07};S.cap(b+e*.04f,kn,.017,.014,CHITIN);S.cone(kn,ft,.014,.003,CHITIN);}}S.ell(b-d*.09f+V{0,0,.066},V{.018,.034,.012},E_RED,0,rotZ(.80));});
  return v;}
