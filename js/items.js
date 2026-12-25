@@ -38,6 +38,8 @@ const offFits=(it,eq)=>{const n=it&&BASE[it.b]?.need;return n===undefined||n===(
 const plusTo=(k,w)=>SKILLS[k].type==='A'?(w.skill||0)+2*(w.skill2||0)+2*(w['skillT'+SKILLS[k].t]||0):0;
 // powers that let the off hand hit as hard as the main one
 const FULLOFF=w=>w.lefthand||w.redhand||w.match;
+// how long one Strike takes at an attack speed of 1. A weapon's sp and s.aspd are speeds next to that; divided by this they are attacks per second
+const SWING=.62;
 function calcStats(p){
  const s={hp:0,mp:0,armorP:0,dmg:0,spell:0,crit:5,critD:50,as:0,ms:0,leech:0,hpRegen:.8,mpRegen:2.2,cdr:0,thorns:0,gf:0,mf:0,melee:0,range:0,magic:0,bleed:0,ally:0,size:0,area:0,ar:0,off:0,dmin:2,dmax:4,sp:1.2,rg:0,pw:{},look:0};
  for(const k of SLOTS){const it=p.eq[k];if(!it)continue;if(k==='shield'){if(!offFits(it,p.eq))continue;if(BASE[it.b]?.need!==undefined)s.off=1;}for(const a in it.af)s[a]+=it.af[a];if(it.ar)s.ar+=it.ar;if(it.off){s.dmin+=it.dmin;s.dmax+=it.dmax;}else if(it.dmin){s.dmin=it.dmin;s.dmax=it.dmax;s.sp=it.sp;s.rg=it.rg||0;}if(it.look!==undefined)s.look=it.look;if(it.pw)s.pw[it.pw]=(s.pw[it.pw]||0)+1;}
@@ -48,7 +50,9 @@ function calcStats(p){
  s.armor=Math.round((s.ar+l*2)*(1+s.armorP/100));s.crit=Math.min(75,s.crit);s.cdr=Math.min(50,s.cdr);s.leech=Math.min(15,s.leech);s.size=Math.min(SIZE_CAP,s.size);s.area=Math.min(SIZE_CAP,s.area);
  s.speed=3.85*(1+Math.min(60,s.ms)/100);s.aspd=s.sp*(1+s.as/100);
  s.red=a=>clamp(a.armor/(a.armor+G.armorHalf(Math.min(l,PT_LEVEL))),0,.78);s.redNow=s.red(s);
- s.offK=s.off?FULLOFF(s.pw)?1:OFFHAND:0;s.dps=(s.dmin+s.dmax)/2*(1+(s.dmg+(s.rg===2?s.range:s.rg?s.magic:s.melee))/100)*s.aspd*(1+s.crit/100*s.critD/100)*(1+s.offK*(s.pw.trine?3:1));
+ s.offK=s.off?FULLOFF(s.pw)?1:OFFHAND:0;s.aps=s.aspd/SWING;
+ // what Strike does each second to one enemy, counted as Game.hitMul counts it: staves and wands do .9 of a hit, and arrows have Steady Hand
+ {const bow=s.rg===2,cr=Math.min(100,s.crit+(bow?3*R('steady'):0));s.dps=(s.dmin+s.dmax)/2*(1+(s.dmg+(bow?s.range:s.rg?s.magic:s.melee))/100)*(bow?1+.09*R('steady'):s.rg?.9:1)*s.aps*(1+cr/100*s.critD/100)*(1+s.offK*(s.pw.trine?3:1));}
  return s;}
 function newPlayer(name){const p={id:Saves.newId(),name:name||'Warden',lvl:1,xp:0,gold:60,pts:1,sk:{},bar:[null,null,null,null,null,null],eq:{},bag:Array(BAG).fill(null),stash:[Array(BAG).fill(null)],pot:{hp:5,mp:4},v:4,chap:0,zones:DIFFS.map(()=>[]),acts:DIFFS.map(d=>d.open?ACTS.length-1:0),bossDone:DIFFS.map(()=>0),diff:0,maxDiff:0,damn:1,kills:0,deaths:0,won:0,buff:0,buffR:0,seen:{},time:0};
  for(const s of SLOTS)p.eq[s]=null;const w=makeItem(1,0,null,'sword');w.name='Notched Sword';p.eq.weapon=w;p.eq.chest=makeItem(1,0,null,'cloth');return p;}

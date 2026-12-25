@@ -2,6 +2,11 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.100 (2026-12-24)
+
+- Attacks per second and damage per second now show the real numbers, on the character sheet, on weapons and when comparing gear. They used to read about 40% too low. How fast and how hard you hit has not changed.
+- Damage per second also counts Steady Hand for bows, and that staves and wands do a little less with each bolt.
+
 ## 0.0.99 (2026-12-24)
 
 - Widowmaker strikes more often the more attack speed you have: at +50% it strikes 13 times in a spin instead of 9, and at +100% 17 times. Its tooltip shows the number for your gear.
