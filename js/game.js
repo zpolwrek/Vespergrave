@@ -27,6 +27,8 @@ const Game={
   // skill damage became damage of one kind: melee, ranged or spell, whichever the item was for
   if(p.v<7){p.v=7;for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat(),...Object.values(p.shops||{}).flat()])if(it&&it.af&&it.af.spell){const k=it.slot==='weapon'?['melee','magic','range'][it.rg||0]:it.af.melee?'melee':it.af.range?'range':'magic';it.af[k]=Math.round(((it.af[k]||0)+it.af.spell*1.28)*10)/10;delete it.af.spell;}}
   if(v7<8){p.v=8;for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat(),...Object.values(p.shops||{}).flat()])if(it&&it.af){const r=it.r===3&&RELICS.find(r=>r.n===it.name);if(r)it.b=r.b;if((it.b==='shield'||it.b==='coffin')&&!it.af.block)it.af={block:rollAff('block',it.il),...it.af};}}
+  // some weapons now take both hands, and bows leave room only for a quiver: what no longer fits goes to the bag, or else to the stash
+  if(p.v<9){p.v=9;for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat(),...Object.values(p.shops||{}).flat()])if(it&&(it.b==='staff'||it.b==='sunrod')&&it.sl!==undefined)it.sl++;const o=p.eq.shield;if(o&&p.eq.weapon&&!offFits(o,p.eq))for(const B of[p.bag,...p.stash]){const j=B.indexOf(null);if(j>=0){B[j]=o;p.eq.shield=null;break;}}}
   return p;},
  get diff(){return DAMNED[this.p.diff][this.p.damn||1];},
  get home(){return ACTS[this.p.chap].town;},

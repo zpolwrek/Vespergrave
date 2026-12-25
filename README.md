@@ -13,7 +13,9 @@ Three acts, each with its own town, zones and boss. Killing an act's boss opens 
 
 Each townsperson has one quest: gather drops from a zone's enemies, find something lost in a zone, hunt a named champion, or kill the act's boss. They pay experience, gold and sometimes an item, and can be done again on every difficulty.
 
-The off hand can hold a shield, a quiver (with a bow or crossbow), a second weapon (with a melee weapon), a second wand (with a staff or wand), a tome or an idol. The first three only work beside the right main weapon, and make Strike hit twice.
+The off hand can hold a shield, a tome, an idol, a second weapon (with a melee weapon) or a second wand (with a wand). Bows and crossbows only leave room for a quiver, and two-handed weapons (staves, greatswords, greataxes, mauls and halberds) leave room for nothing. A quiver, second weapon or second wand makes Strike hit twice.
+
+Armor is cloth, leather or plate. Cloth can roll barrier, leather can roll dodge, and shields block.
 
 Every town has a training building with straw dummies that never break: one on its own, and three small ones together for area skills. A damage meter and a log of every hit show while you are inside.
 

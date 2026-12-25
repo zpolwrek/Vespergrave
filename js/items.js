@@ -19,7 +19,7 @@ function makeItem(il,rar,slot,baseKey,act=Game.w&&Game.w.z.pit?irnd(0,2):Game.p?
  if(b.imp)for(const k in b.imp)it.af[k]=(it.af[k]||0)+b.imp[k];
  if(b.own)for(const k in b.own)it.af[k]=(it.af[k]||0)+rollAff(k,il,b.own[k]);
  if(rel){if(rel.ic)it.ic=rel.ic;if(rel.look!==undefined)it.look=rel.look;it.from=rel.hell?'Only drops in Hell':uniq&&rar>3?`Taken from ${ENEMY[uniq.foe||ACTS[act].boss].name}`:`Found only in ${ACTS[act].n} and Perdition`;}else if(b.act!==undefined)it.from=`Found only in ${ACTS[act].n} and Perdition`;
- if(rel){it.name=rel.n;it.lore=rel.l;if(rel.pw){it.pw=rel.pw;it.pt=POWERS[rel.pw];}for(const k in rel.af)it.af[k]=Math.round(((it.af[k]||0)+rollAff(k,il,rel.af[k]))*10)/10;return it;}
+ if(rel){it.name=rel.n;it.lore=rel.l;if(rel.pw){it.pw=rel.pw;it.pt=POWERS[rel.pw];}for(const k in rel.af)it.af[k]=Math.round(((it.af[k]||0)+rollAff(k,il,rel.af[k]*(b.two?1.3:1)))*10)/10;return it;}
  let n=rar===0?0:rar===1?irnd(1,2):irnd(3,4);
  if(rar===0&&(b.slot==='ring'||b.slot==='amulet')){rar=it.r=1;n=1;}
  const pool=Object.keys(AFF).filter(k=>(b.roll?b.roll.includes(k):AFF[k].s.includes(b.slot)&&(!AFF[k].on||AFF[k].on(b))&&(!b.arm||!AFF[k].arm||AFF[k].arm.includes(b.arm)))),got=[];
@@ -33,7 +33,11 @@ function itemScore(it){if(!it)return 0;let s=(it.dmin?(it.dmin+it.dmax)/2*it.sp*
 // what to call an item, and whether what the off hand holds works with the main weapon in eq
 const nounOf=it=>BASE[it.b]?.noun||SLOT_NAME[it.slot];
 const NEEDS=['a melee weapon','a staff or wand','a bow or crossbow'];
-const offFits=(it,eq)=>{const n=it&&BASE[it.b]?.need;return n===undefined||n===(eq.weapon?.rg||0);};
+// two-handed weapons leave no room for anything, and bows only for a quiver
+const isTwo=it=>!!(it&&BASE[it.b]?.two);
+const offFits=(it,eq)=>{const n=it&&BASE[it.b]?.need,w=eq.weapon;if(isTwo(w))return false;if(w&&w.rg===2)return n===2;return n===undefined||n===(w?.rg||0);};
+// why it cannot be put in the off hand beside the weapon in eq, or nothing if it can
+const offWhy=(it,eq)=>{const w=eq.weapon;return!w||offFits(it,eq)?'':isTwo(w)?`${w.name} takes both hands`:w.rg===2?'Only a quiver goes with a bow or crossbow':`Only works with ${NEEDS[BASE[it.b].need]}`;};
 // ---------------------------------------------------------------- derived player stats
 // levels that gear adds to a skill once it is learned. Only skills that are cast get any: passives stay at the rank paid for
 const plusTo=(k,w)=>SKILLS[k].type==='A'?(w.skill||0)+2*(w.skill2||0)+2*(w['skillT'+SKILLS[k].t]||0):0;
@@ -60,5 +64,5 @@ function calcStats(p){
  // what Strike does each second to one enemy, counted as Game.hitMul counts it: staves and wands do .9 of a hit, and arrows have Steady Hand
  {const bow=s.rg===2,cr=Math.min(100,s.crit+(bow?3*R('steady'):0));s.dps=(s.dmin+s.dmax)/2*(1+(s.dmg+s['d'+s.wel]+(bow?s.range+9*R('steady'):s.rg?s.magic:s.melee))/100)*(s.rg===1?.9:1)*s.aps*(1+cr/100*s.critD/100)*(1+s.offK*(s.pw.trine?3:1));}
  return s;}
-function newPlayer(name){const p={id:Saves.newId(),name:name||'Warden',lvl:1,xp:0,gold:60,pts:1,sk:{},bar:Array(SKILL_SLOTS).fill(null),builds:[],eq:{},bag:Array(BAG).fill(null),stash:[Array(BAG).fill(null)],pot:{hp:5,mp:4},v:8,chap:0,zones:DIFFS.map(()=>[]),acts:DIFFS.map(d=>d.open?ACTS.length-1:0),bossDone:DIFFS.map(()=>0),diff:0,maxDiff:0,damn:1,kills:0,deaths:0,won:0,buff:0,buffR:0,seen:{},time:0};
+function newPlayer(name){const p={id:Saves.newId(),name:name||'Warden',lvl:1,xp:0,gold:60,pts:1,sk:{},bar:Array(SKILL_SLOTS).fill(null),builds:[],eq:{},bag:Array(BAG).fill(null),stash:[Array(BAG).fill(null)],pot:{hp:5,mp:4},v:9,chap:0,zones:DIFFS.map(()=>[]),acts:DIFFS.map(d=>d.open?ACTS.length-1:0),bossDone:DIFFS.map(()=>0),diff:0,maxDiff:0,damn:1,kills:0,deaths:0,won:0,buff:0,buffR:0,seen:{},time:0};
  for(const s of SLOTS)p.eq[s]=null;const w=makeItem(1,0,null,'sword');w.name='Notched Sword';p.eq.weapon=w;p.eq.chest=makeItem(1,0,null,'cloth');return p;}

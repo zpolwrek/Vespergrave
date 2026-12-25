@@ -8,13 +8,13 @@ const Drag={
  get(l){return this.box(l)?.[l.i]||null;},
  put(l,it){this.box(l)[l.i]=it;if(it)delete it.isNew;},
  // why an item cannot go somewhere, or '' when it can
- bar(it,l){if(l.t==='st')return Game.p.stash[UI.stTab]?'':'Buy this tab first';if(l.t!=='eq'||!it)return'';if(it.slot!==String(l.i).replace(/\d$/,''))return`That does not go there`;return it.req>Game.p.lvl?`Requires level ${it.req}`:'';},
+ bar(it,l){if(l.t==='st')return Game.p.stash[UI.stTab]?'':'Buy this tab first';if(l.t!=='eq'||!it)return'';if(it.slot!==String(l.i).replace(/\d$/,''))return`That does not go there`;return it.req>Game.p.lvl?`Requires level ${it.req}`:l.i==='shield'?offWhy(it,Game.p.eq):l.i==='weapon'?UI.noRoom(it):'';},
  no(s){UI.warn(s);Snd.play('deny');UI.dirty=true;},
  // put it down on a cell, trading places with whatever is there
  move(a,b){if(a.t===b.t&&a.i===b.i)return;const it=this.get(a),o=this.get(b),w=this.bar(it,b);if(w)return this.no(w);
   if(o&&this.bar(o,a)){ // what lies there cannot be worn in exchange: leave it and use a free cell beside it
    const B=this.box(b),j=B.indexOf(null);if(j<0)return this.no(b.t==='st'?'This tab is full':'Your bag is full');this.put({t:b.t,i:j},it);this.put(a,null);}
-  else{this.put(b,it);this.put(a,o);}
+  else{this.put(b,it);this.put(a,o);UI.freeHand();}
   Snd.play('equip');UI.dirty=true;},
  toTab(a,n){const T=Game.p.stash[n];if(!T)return this.no('Buy this tab first');const j=T.indexOf(null);if(j<0)return this.no('That tab is full');if(a.t==='st'&&n===UI.stTab)return;const it=this.get(a);delete it.isNew;T[j]=it;this.put(a,null);Snd.play('equip');UI.dirty=true;},
  // the ground: it lands where the cursor is, or as far that way as the arm can throw

@@ -2,6 +2,14 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.7 (2026-12-25)
+
+- New two-handed melee weapons: greatswords, greataxes, mauls and halberds. They hit much harder than one-handed weapons, and their other stats roll 50% higher.
+- Staves and sun rods are now two-handed as well. They give one more spell level than before, and new ones roll stronger stats.
+- Bows and crossbows only leave the off hand free for a quiver.
+- Putting on a weapon that leaves no room for your off-hand item moves that item to your bag. Item comparisons count both.
+- If a character already wears a pair that no longer goes together, the off-hand item is moved to the bag, or to the stash if the bag is full.
+
 ## 0.1.0-pre.6 (2026-12-25)
 
 - Armor now comes in cloth, leather and plate for the helm, chest, gloves, boots and belt. Cloth has the least armor and rolls spell damage. Leather rolls ranged and physical damage. Plate has the most armor and rolls melee and physical damage.
