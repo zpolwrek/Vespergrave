@@ -46,6 +46,7 @@ const FULLOFF=w=>w.lefthand||w.redhand||w.match;
 // how long one Strike takes at an attack speed of 1. A weapon's sp and s.aspd are speeds next to that; divided by this they are attacks per second
 const SWING=.62;
 // the most that gear and passives can add up to: the chance to dodge and to block in percent, each, and damage reduction for one element
+const MASTER_MORE=20; // more damage from a mastery, in percent
 const AVOID_CAP=50,DR_CAP=75;
 // how long the player has to go without being hurt before a barrier comes back, and how long it takes to fill, in seconds
 const BARRIER={wait:6,fill:3};
@@ -54,7 +55,9 @@ function calcStats(p){
  for(const k of SLOTS){const it=p.eq[k];if(!it)continue;if(k==='shield'){if(!offFits(it,p.eq))continue;if(BASE[it.b]?.need!==undefined)s.off=1;}for(const a in it.af)s[a]+=it.af[a];if(it.ar)s.ar+=it.ar;if(it.off){s.dmin+=it.dmin;s.dmax+=it.dmax;}else if(it.dmin){s.dmin=it.dmin;s.dmax=it.dmax;s.sp=it.sp;s.rg=it.rg||0;if(it.sl)s[it.el?'sl'+it.el:'sl']+=it.sl;s.wel=BASE[it.b]&&BASE[it.b].el||it.el||'phys';}if(it.look!==undefined)s.look=it.look;if(it.pw)s.pw[it.pw]=(s.pw[it.pw]||0)+1;}
  const R=k=>{const r=p.sk[k]||0;return r?r+plusTo(k,s.pw):0;};s.rank=R;
  const ga=Game.art||{},two=isTwo(p.eq.weapon)&&!s.rg;
- s.dphys+=8*R('might')+(two?40*R('colossus'):0);s.size+=two?20*R('colossus'):0;s.dfire+=30*R('pyre');s.dstorm+=30*R('eye');s.dgrave+=11*R('gloom')+30*R('deep');s.dcold+=40*R('deep');s.dnature+=30*R('beast');s.ally+=30*R('lord');if(R('lord'))s.pw.packlord=(s.pw.packlord||0)+1;
+ s.dphys+=8*R('might');s.size+=two?20*R('colossus'):0;s.dgrave+=11*R('gloom');
+ // more damage of an element, from the masteries
+ const M=MASTER_MORE;s.mo={phys:two?M*R('colossus'):0,fire:M*R('pyre'),storm:M*R('eye'),cold:M*R('deep'),grave:M*R('deep'),nature:M*R('beast'),light:0};if(R('lord'))s.pw.packlord=(s.pw.packlord||0)+1;
  s.crit+=3*R('crit');s.critD+=12*R('crit');s.leech+=2*R('blood');s.as+=6*R('speed')+(ga.frz||0)*5*R('frenzy');s.ms+=4*R('speed')+(ga.frz||0)*2*R('frenzy')+3*R('runup');s.bleed+=14*R('barbs');s.armorP+=12*R('armor')+6*R('bark');
  s.dodge+=2*R('deer')+10*R('beast');if(s.block){s.dphys+=7*R('gate');s.block+=3*R('gate')+15*R('shut');}
  const l=Math.min(STAT_LEVEL,p.lvl);s.dmin+=l*.7;s.dmax+=l*.9;s.maxHp=Math.round((92+13*l+1.15*l*l*.35+s.hp)*(1+.07*R('life')));s.maxMp=Math.round((58+5*l+s.mp)*(1+.09*R('mind')));
@@ -66,7 +69,7 @@ function calcStats(p){
  s.red=a=>clamp(a.armor/(a.armor+G.armorHalf(Math.min(l,PT_LEVEL))),0,.78);s.redNow=s.red(s);
  s.offK=s.off?FULLOFF(s.pw)?1:OFFHAND:0;s.offM=s.offK*50;s.aps=s.aspd/SWING;
  // what Strike does each second to one enemy, counted as Game.hitMul counts it: staves and wands do .9 of a hit, and arrows have Steady Hand
- {const bow=s.rg===2,cr=Math.min(100,s.crit+(bow?3*R('steady'):0));s.dps=(s.dmin+s.dmax)/2*(1+(s.dmg+s['d'+s.wel]+(bow?s.range+12*R('steady'):s.rg?s.magic:s.melee))/100)*(s.rg===1?.9:1)*s.aps*(1+cr/100*s.critD/100)*(1+s.offK*(s.pw.trine?3:1));}
+ {const bow=s.rg===2,cr=Math.min(100,s.crit+(bow?3*R('steady'):0));s.dps=(s.dmin+s.dmax)/2*(1+(s.dmg+s['d'+s.wel]+(bow?s.range+12*R('steady'):s.rg?s.magic:s.melee))/100)*(1+s.mo[s.wel]/100)*(s.rg===1?.9:1)*s.aps*(1+cr/100*s.critD/100)*(1+s.offK*(s.pw.trine?3:1));}
  return s;}
 function newPlayer(name){const p={id:Saves.newId(),name:name||'Warden',lvl:1,xp:0,gold:60,pts:1,sk:{},bar:Array(SKILL_SLOTS).fill(null),builds:[],eq:{},bag:Array(BAG).fill(null),stash:[Array(BAG).fill(null)],pot:{hp:5,mp:4},v:12,chap:0,zones:DIFFS.map(()=>[]),acts:DIFFS.map(d=>d.open?ACTS.length-1:0),bossDone:DIFFS.map(()=>0),diff:0,maxDiff:0,damn:1,kills:0,deaths:0,won:0,buff:0,buffR:0,seen:{},time:0};
  for(const s of SLOTS)p.eq[s]=null;const w=makeItem(1,0,null,'sword');w.start=1;p.eq.weapon=w;

@@ -115,14 +115,14 @@ const SKILLS={
  comfort:{t:2,row:1.5,col:0,name:'Cage of Ribs',icon:'ps_comfort',type:'P',max:3,d:r=>`You have a barrier of <b>${5*r}%</b> of your maximum life, on top of what your gear gives. Your barrier comes back <b>${(.7*r).toFixed(1)}</b> seconds sooner.`},
  deer:{t:3,row:.5,col:2,name:'Light on the Leaves',icon:'ps_deer',type:'P',d:r=>`<b>+${2*r}%</b> chance to dodge.`},
  // mast: only one of these can be learned, in all the trees together
- colossus:{t:0,row:3.5,col:1,max:1,mast:1,name:'Colossus',icon:'m_colossus',type:'P',d:()=>`With a two-handed melee weapon you have <b>40%</b> increased physical damage and <b>+20%</b> size of strikes and projectiles.`},
+ colossus:{t:0,row:3.5,col:1,max:1,mast:1,name:'Colossus',icon:'m_colossus',type:'P',d:()=>`With a two-handed melee weapon you have <b>20%</b> more physical damage and <b>+20%</b> size of strikes and projectiles.`},
  shut:{t:0,row:3.5,col:2,max:1,mast:1,name:'The Shut Gate',icon:'m_shut',type:'P',m:()=>3,d:()=>`With a shield you have <b>+15%</b> chance to block, and your limit is <b>65%</b>. Each block strikes everything within 3m for <b>300%</b> weapon damage, up to twice a second.`},
- pyre:{t:1,row:3.5,col:1,max:1,mast:1,name:'The Last Pyre',icon:'m_pyre',type:'P',d:()=>`<b>30%</b> increased fire damage. Burning enemies take <b>100%</b> more burning damage.`},
- eye:{t:1,row:3.5,col:2,max:1,mast:1,name:'Eye of the Storm',icon:'m_eye',type:'P',d:()=>`<b>30%</b> increased lightning damage. Your lightning hits have a <b>25%</b> chance to leap to another enemy within 5m for <b>60%</b> of the damage.`},
- lord:{t:2,row:3.5,col:1,max:1,mast:1,name:'Lord of the Drowned',icon:'m_lord',type:'P',d:()=>`You can keep one more of every companion you summon. Your allies have <b>30%</b> increased damage and life.`},
- deep:{t:2,row:3.5,col:2,max:1,mast:1,name:'The Deep Cold',icon:'m_cold',type:'P',d:()=>`<b>40%</b> increased cold and <b>30%</b> increased shadow damage. Killing a slowed, frozen or cursed enemy restores <b>8%</b> of your barrier and mana.`},
- hunter:{t:3,row:3.5,col:1,max:1,mast:1,name:'First Huntsman',icon:'m_hunter',type:'P',d:()=>`<b>40%</b> increased ranged damage while no enemy is within 3m of you.`},
- beast:{t:3,row:3.5,col:2,max:1,mast:1,name:'Skin of the Beast',icon:'m_beast',type:'P',d:()=>`<b>30%</b> increased nature damage and <b>+10%</b> chance to dodge. Dodging heals you for <b>3%</b> of your maximum life.`}
+ pyre:{t:1,row:3.5,col:1,max:1,mast:1,name:'The Last Pyre',icon:'m_pyre',type:'P',d:()=>`<b>20%</b> more fire damage. Burning enemies take <b>100%</b> more burning damage.`},
+ eye:{t:1,row:3.5,col:2,max:1,mast:1,name:'Eye of the Storm',icon:'m_eye',type:'P',d:()=>`<b>20%</b> more lightning damage. Your lightning hits have a <b>25%</b> chance to leap to another enemy within 5m for <b>60%</b> of the damage.`},
+ lord:{t:2,row:3.5,col:1,max:1,mast:1,name:'Lord of the Drowned',icon:'m_lord',type:'P',d:()=>`You can keep one more of every companion you summon. Your allies deal <b>20%</b> more damage and have <b>+30%</b> life.`},
+ deep:{t:2,row:3.5,col:2,max:1,mast:1,name:'The Deep Cold',icon:'m_cold',type:'P',d:()=>`<b>20%</b> more cold damage and <b>20%</b> more shadow damage. Killing a slowed, frozen or cursed enemy restores <b>8%</b> of your barrier and mana.`},
+ hunter:{t:3,row:3.5,col:1,max:1,mast:1,name:'First Huntsman',icon:'m_hunter',type:'P',d:()=>`<b>20%</b> more ranged damage while no enemy is within 3m of you.`},
+ beast:{t:3,row:3.5,col:2,max:1,mast:1,name:'Skin of the Beast',icon:'m_beast',type:'P',d:()=>`<b>20%</b> more nature damage and <b>+10%</b> chance to dodge. Dodging heals you for <b>3%</b> of your maximum life.`}
 };
 for(const k in SKILLS)SKILLS[k].id=k;
 // what an item adds to a skill's numbers, passed to its description as x. w = the powers in effect (calcStats().pw)

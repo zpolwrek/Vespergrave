@@ -2,6 +2,11 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.19 (2026-12-25)
+
+- Masteries now give 20% more damage instead of 30% or 40% increased damage. It multiplies everything you have, so taking one is a clear step up. This goes for Colossus, The Last Pyre, Eye of the Storm, The Deep Cold, First Huntsman, Skin of the Beast and Lord of the Drowned, which gives it to your allies.
+- The Shut Gate has no damage bonus and stays as it was.
+
 ## 0.1.0-pre.18 (2026-12-25)
 
 - Damage bonuses are now either "increased" or "more", and every item and skill says which. All increased damage that applies is added into one bonus. All more damage is added into a second one, which multiplies your damage after everything else.

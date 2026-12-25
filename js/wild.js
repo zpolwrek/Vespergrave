@@ -3,7 +3,7 @@
 Object.assign(ALLY,{wolf:{sheet:'frostwolf',sp:5.6,r:.42,range:1.35,atk:.72,h:96,sc:1.22,from:'wolf',tint:'#c99c6a',el:'nature'}});
 Object.assign(Game,{
  // what a passive does for a companion: the wolf follows Alpha, the dead follow Shepherd of the Dead
- kin(kind){const R=this.st.rank,w=kind==='wolf',r=ALLY[kind].gear?0:R(w?'pack':'shepherd');const b=1+this.st.ally/100;return{dmg:b+(w?.2:.16)*r,hp:(1+.15*r)*b,mend:w?.02+.008*r:.004+.01*r};},
+ kin(kind){const R=this.st.rank,w=kind==='wolf',r=ALLY[kind].gear?0:R(w?'pack':'shepherd');const b=1+this.st.ally/100;return{dmg:b+(w?.2:.16)*r,hp:(1+.15*r)*(b+.3*R('lord')),mend:w?.02+.008*r:.004+.01*r};},
  arrow(a,m,o={}){const p=this.p;this.shot({x:p.x+Math.cos(a)*.5,y:p.y+Math.sin(a)*.5,a,sp:16,l:.72,r:.32,m,el:'arrow',c:'235,220,170',k:'arrow',ric:1,...o});},
  // an arrow that struck home may go on to somebody else
  ricochet(q,e){const hun=this.st.pw.hungry;if(!q.ric||!hun&&Math.random()>=.16*this.st.rank('ricochet'))return;let b=5.5,t=null;for(const f of this.near(e.x,e.y,5.5))if(f!==e&&!f.ward&&!q.hits.has(f)){const d=dist(f,e);if(d<b&&this.w.los(e.x,e.y,f.x,f.y)){b=d;t=f;}}if(!t)return;

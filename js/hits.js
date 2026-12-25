@@ -43,7 +43,7 @@ Object.assign(Game,{
     if(h.bleed)row.bleed=[h.bleed[0]*this.bleedK(this.woundQ(h.bleed[2]),s)*(1+mo/100),h.bleed[1]];
     if(h.side&&s.pw.triad)out.push({...row,n:'Side shots',lo:row.lo*.45,hi:row.hi*.45,burn:0,x:'',quiet:1});row.min=min;}
    // what may still be added, depending on the enemy
-   const R=s.rank,own=out.some(q=>q.lo&&!q.min),w=[R('heft')&&'stunned',R('tinder')&&'burning',(R('brittle')||s.pw.frostbite)&&'slowed',own&&s.pw.hemo&&'bleeding',own&&(R('far')||R('hunter'))&&'distant',R('exec')&&'badly hurt'].filter(Boolean);
+   const R=s.rank,own=out.some(q=>q.lo&&!q.min),w=[R('heft')&&'stunned',R('tinder')&&'burning',(R('brittle')||s.pw.frostbite)&&'slowed',own&&s.pw.hemo&&'bleeding',own&&R('far')&&'distant',R('exec')&&'badly hurt'].filter(Boolean);
    if(out.some(q=>q.lo))out.more=w;return out;}finally{this.st=o;}},
  hitText(L){const N=v=>Math.round(v).toLocaleString(),B=(a,b)=>N(a)===N(b)?`<b>${N(a)}</b>`:`<b>${N(a)}</b> to <b>${N(b)}</b>`;if(!L.length)return'';let h='<div class="hits">';
   for(const q of L){if(q.dot){h+=`<div><span>${q.n}</span><i><b>${N(q.dot)}</b> a second</i></div>`;continue;}
