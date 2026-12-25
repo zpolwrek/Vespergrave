@@ -151,9 +151,11 @@ const Game={
  // a skill's damage as a share of weapon damage, which is what strikes, projectiles and hazards count in. A spell's own damage is turned into one
  mOf(id,r,s=this.st){const k=SKILLS[id];return k.sm?k.sm*spellDmg(spellLvl(id,r,s))/((s.dmin+s.dmax)/2):k.m?k.m(r):1;},
  // how long a skill takes to recover, with everything that shortens it
- cdOf(id){return(id==='whirl'?this.spinCd():SKILLS[id].cd)/(1+this.cdRec(id)/100);},
+ // before cooldown recovery. Some skills recover faster with every point in them (cdAt)
+ cdBase(id){const k=SKILLS[id];return k.cdAt?k.cdAt(Math.max(1,this.st.rank(id))):k.cd;},
+ cdOf(id){return(id==='whirl'?this.spinCd():this.cdBase(id))/(1+this.cdRec(id)/100);},
  // cooldown recovery in percent, all of it added up: 100 halves a cooldown, 200 leaves a third of it, and there is no limit
- cdRec(id){const s=this.st,R=s.rank;return s.cdr+(isTag(id,'Movement')?s.mcd+(s.pw.stride?100:0):0)+(id==='dash'?25*R('dash'):0)+(id==='charge'||id==='axe'?15*R('runup'):0);},
+ cdRec(id){const s=this.st,R=s.rank;return s.cdr+(isTag(id,'Movement')?s.mcd+(s.pw.stride?100:0):0)+(id==='charge'||id==='axe'?15*R('runup'):0);},
  use(id,opt={}){const p=this.p,s=this.st;if(p.act||!this.canCast(id))return false;const k=SKILLS[id];if(!k.base&&!s.rank(id))return false;const a=opt.a??this.aim();const mx=this.mouse.wx,my=this.mouse.wy;p.path=null;if(!(p.goal&&p.goal.k==='mob')||isTag(id,'Movement'))p.goal=null; // spells do not interrupt auto-attack
   p.dir=dirOf(a);const free=s.pw.refrain&&!k.base&&!this.pcd.again&&Math.random()<.2;if(!k.base)this.pcd.again=free;if(free)this.text(p.x,p.y,120,'Again','#e8c9ff',1);else p.mp-=this.cost(id);if(k.cd&&!free)p.cds[id]=this.cdOf(id);
   const melee=id==='slash'?!s.rg:['cleave','leap','whirl','rend','axe','quake'].includes(id);const dur=id==='slash'||id==='cleave'||id==='rend'?SWING/s.aspd:Math.max(.26,.46/Math.sqrt(s.aspd));

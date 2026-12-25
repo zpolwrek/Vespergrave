@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.12 (2026-12-25)
+
+- Points in Blink now shorten its base cooldown instead of giving it cooldown recovery: 3.6, 3.2 and 2.8 seconds at 1, 2 and 3 points. Cooldown recovery from gear works on top of that.
+
 ## 0.1.0-pre.11 (2026-12-25)
 
 - Blink and Run of the Stag moved to the middle of their trees. They now need 10 points in the tree.
