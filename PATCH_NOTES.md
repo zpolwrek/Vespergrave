@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.94 (2026-12-24)
+
+- The Psalm He Struck Out can no longer give a free cast twice in a row. Free casts could follow each other, which let you throw out several Grave Hornets or other skills with long cooldowns at once.
+
 ## 0.0.93 (2026-12-24)
 
 - Comparing gear now lists every stat that changes. Missing until now: cooldowns, general damage, attack speed, critical damage, movement speed, life returned, life and mana per second, size, area, thorns, gold and rare gear found.

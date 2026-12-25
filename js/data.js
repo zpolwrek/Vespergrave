@@ -206,7 +206,7 @@ const POWERS={explode:'Slain enemies burst in black fire.',skill:'+1 to every sk
  lefthand:'Your off hand strikes as hard as your main hand.',fletcher:'Scattered Flight looses three more arrows.',overflow:'Your skills cost 25% less mana.',
  wheelcut:'Every third Strike, your off hand cuts everything around you as hard as your main hand.',coldsteel:'One in four cuts of your off hand freezes the enemy. It hits stunned and frozen enemies three times as hard.',
  trine:'Your off hand throws three bolts instead of one.',sunfletch:'Your arrows burst on the first enemy they hit, burning everything near for 35% of the damage.',
- refrain:'One skill in five costs no mana and can be used again at once.',fullwell:'The fuller your mana, the harder your magic hits, up to 30%.',
+ refrain:'One skill in five costs no mana and can be used again at once, but never two in a row.',fullwell:'The fuller your mana, the harder your magic hits, up to 30%.',
  warband:'Your allies attack 35% faster.',
  swell:'Black Rain, Dead of Winter, Rot Bloom and Green Mercy spread 10% wider each second, up to 40%.'};
 // each relic drops in one act

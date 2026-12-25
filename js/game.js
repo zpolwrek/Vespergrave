@@ -119,7 +119,7 @@ const Game={
  // how long a skill takes to recover, with everything that shortens it
  cdOf(id){const s=this.st;return(id==='whirl'?this.spinCd():id==='dash'?4.5-.4*s.rank('dash'):SKILLS[id].cd)*(1-s.cdr/100)*(s.pw.stride&&['leap','charge','dash'].includes(id)?.5:1)*(id==='charge'||id==='axe'?1-.06*s.rank('runup'):1);},
  use(id,opt={}){const p=this.p,s=this.st;if(p.act||!this.canCast(id))return false;const k=SKILLS[id];if(!k.base&&!s.rank(id))return false;const a=opt.a??this.aim();const mx=this.mouse.wx,my=this.mouse.wy;p.path=null;if(!(p.goal&&p.goal.k==='mob')||id==='dash'||id==='leap'||id==='charge')p.goal=null; // spells do not interrupt auto-attack
-  p.dir=dirOf(a);const free=s.pw.refrain&&!k.base&&Math.random()<.2;if(free)this.text(p.x,p.y,120,'Again','#e8c9ff',1);else p.mp-=this.cost(id);if(k.cd&&!free)p.cds[id]=this.cdOf(id);
+  p.dir=dirOf(a);const free=s.pw.refrain&&!k.base&&!this.pcd.again&&Math.random()<.2;if(!k.base)this.pcd.again=free;if(free)this.text(p.x,p.y,120,'Again','#e8c9ff',1);else p.mp-=this.cost(id);if(k.cd&&!free)p.cds[id]=this.cdOf(id);
   const melee=id==='slash'?!s.rg:['cleave','leap','whirl','rend','axe','quake'].includes(id);const dur=id==='slash'||id==='cleave'||id==='rend'?.62/s.aspd:Math.max(.26,.46/Math.sqrt(s.aspd));
   if(id==='dash'||id==='charge'){this.doSkill(id,a,mx,my);return true;}
   p.act={id,a,mx,my,t:0,dur,hit:melee?.48:.55,done:false,tgt:opt.tgt};p.an=melee?'attack':'cast';p.at=0;if(melee)Snd.play('swing');return true;},
