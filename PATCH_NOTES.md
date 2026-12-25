@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.16 (2026-12-25)
+
+- New characters now start with three basic weapons instead of ten: the sword in hand, and a staff and a bow in the bag.
+
 ## 0.1.0-pre.15 (2026-12-25)
 
 - New characters start with a basic weapon of every main-hand type: the sword in hand, and an axe, mace, greatsword, greataxe, maul, halberd, staff, wand and bow in the bag. They sell for 1 gold each.

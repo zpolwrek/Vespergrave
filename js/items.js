@@ -70,5 +70,5 @@ function calcStats(p){
  return s;}
 function newPlayer(name){const p={id:Saves.newId(),name:name||'Warden',lvl:1,xp:0,gold:60,pts:1,sk:{},bar:Array(SKILL_SLOTS).fill(null),builds:[],eq:{},bag:Array(BAG).fill(null),stash:[Array(BAG).fill(null)],pot:{hp:5,mp:4},v:12,chap:0,zones:DIFFS.map(()=>[]),acts:DIFFS.map(d=>d.open?ACTS.length-1:0),bossDone:DIFFS.map(()=>0),diff:0,maxDiff:0,damn:1,kills:0,deaths:0,won:0,buff:0,buffR:0,seen:{},time:0};
  for(const s of SLOTS)p.eq[s]=null;const w=makeItem(1,0,null,'sword');w.start=1;p.eq.weapon=w;
- // one plain weapon of every kind that is found everywhere, so that any skill can be tried from the start
- BASES.filter(b=>b.slot==='weapon'&&b.act===undefined&&b.k!=='sword').forEach((b,i)=>{const it=makeItem(1,0,null,b.k);it.start=1;p.bag[i]=it;});p.eq.chest=makeItem(1,0,null,'cloth');return p;}
+ // a plain weapon for each way of fighting, so that any skill can be tried from the start
+ ['staff','bow'].forEach((k,i)=>{const it=makeItem(1,0,null,k);it.start=1;p.bag[i]=it;});p.eq.chest=makeItem(1,0,null,'cloth');return p;}
