@@ -18,7 +18,7 @@ Object.assign(Game,{
   case'mark':{let b=3,t=null;for(const e of this.near(mx,my,3))if(!e.d.still){const d=Math.hypot(e.x-mx,e.y-my)-(e.d.boss?1:0);if(d<b){b=d;t=e;}}if(!t){UI.warn('No enemy there');this.refund(id);return true;}
    for(const e of this.ents)e.mark=0;t.mark=10;t.markA=.2+.06*r;this.alert(t);this.fx.push({t:'ring',x:t.x,y:t.y,l:.4,R:1.2,c:'255,80,60'});Snd.play('click');return true;}
   case'swarm':{this.mine.push({k:'swarm',x:p.x+ca*.8,y:p.y+sa*.8,gx:mx,gy:my,t:0,l:7*this.season(),tick:.2,m});Snd.play('buzz');return true;}
-  case'wolf':this.raise('wolf',1,.9+.2*r,m);return true;
+  case'wolf':this.raise('wolf');return true;
   case'roots':{const q=this.clampTo(mx,my,8),hold=(1.2+.25*r)*this.season();this.mine.push({k:'roots',x:q.x,y:q.y,z:this.aoe(),t:0,l:hold+.5,S:Array.from({length:11},(_,i)=>{const b=i*2.4,d=1.95*this.aoe()*Math.sqrt((i+.4)/11);return{x:Math.cos(b)*d,y:Math.sin(b)*d,v:i%4,s:rnd(.78,1.12),dl:rnd(.15)};})});
    for(const e of this.areaHit(q.x,q.y,2.2,m,'nature',{kb:0}))this.stun(e,hold);this.fx.push({t:'dust',x:q.x,y:q.y,l:.8});Snd.play('root');return true;}
   case'grove':{const q=this.landing(mx,my,7);this.mine.push({k:'grove',x:q.x,y:q.y,r:2.7*this.aoe(),t:0,l:7*this.season(),tick:.1,heal:.03+.008*r,S:Array.from({length:22},(_,i)=>{const b=i*2.4,d=2.5*this.aoe()*Math.sqrt((i+.5)/22);return{x:Math.cos(b)*d,y:Math.sin(b)*d,v:[0,1,3,2,0,4,1,0,2][i%9],s:rnd(.68,.98),dl:d*.13+rnd(.12)};})});this.fx.push({t:'ring',x:q.x,y:q.y,l:.6,R:2.7*this.aoe(),c:'150,240,130'});Snd.play('root');Snd.play('heal');return true;}

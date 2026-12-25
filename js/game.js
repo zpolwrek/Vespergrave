@@ -25,8 +25,8 @@ const Game={
  travels(z){return this.anywhere||!!ZONES[z].town||[0,2].includes(ACTS[ZONES[z].act].zones.indexOf(z));},
  canGo(z){return this.anywhere||!!ZONES[z].town||this.travels(z)&&this.known(z);},
  known(z){const p=this.p,a=ZONES[z].act;return a<=p.acts[p.diff]&&(this.diff.open||ACTS[a].zones[0]===z||p.zones[p.diff].includes(z));},
- start(p){this.kept={};this.back=null;this.w=null;this.p=Object.assign(p,{x:0,y:0,r:.3,path:null,act:null,cds:{},hit:0,inv:0,dead:0,dir:1,an:'idle',at:0});this.st=null;this.pcd={};this.art={};this.allies=[];this.recalc();if(!Number.isFinite(p.hp))p.hp=this.st.maxHp;if(!Number.isFinite(p.mp))p.mp=this.st.maxMp;p.hp=Math.max(1,p.hp);this.running=true;this.enter(this.home);UI.refresh();},
- recalc(){const o=this.st;this.st=calcStats(this.p);if(o){this.p.hp=Math.min(this.p.hp,this.st.maxHp);this.p.mp=Math.min(this.p.mp,this.st.maxMp);}},
+ start(p){this.kept={};this.back=null;this.w=null;this.p=Object.assign(p,{x:0,y:0,r:.3,path:null,act:null,cds:{},hit:0,inv:0,dead:0,dir:1,an:'idle',at:0});this.st=null;this.ranksWere=null;this.pcd={};this.art={};this.allies=[];this.recalc();if(!Number.isFinite(p.hp))p.hp=this.st.maxHp;if(!Number.isFinite(p.mp))p.mp=this.st.maxMp;p.hp=Math.max(1,p.hp);this.running=true;this.enter(this.home);UI.refresh();},
+ recalc(){const o=this.st;this.st=calcStats(this.p);if(this.settle())this.st=calcStats(this.p);if(o){this.p.hp=Math.min(this.p.hp,this.st.maxHp);this.p.mp=Math.min(this.p.mp,this.st.maxMp);}},
  // a zone is generated the first time it is entered, and then kept as it was left until zones are reset. That happens when the difficulty
  // or Damnation level changes, from the Waystone, and when a character is loaded. Nothing of it is saved
  kept:{},

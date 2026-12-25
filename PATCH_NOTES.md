@@ -2,6 +2,11 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.90 (2026-12-24)
+
+- Taking gear off or unlearning skills now takes its effects with it. Companions beyond your limit leave, and companions, buffs, wards, curses and anything left standing end when you no longer know their skill.
+- What you cast with a higher rank from gear drops to your present rank when that gear comes off. The life and damage of your companions always follow your current gear, without calling them again.
+
 ## 0.0.89 (2026-12-24)
 
 - Returning to town now leaves a portal where you stood, and opens one in town that takes you back to that spot. Going back through it closes it, and returning to town again opens a new one.
