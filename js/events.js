@@ -10,7 +10,7 @@ const HIRED=['Captain Maren Vex','Corso the Quiet','Ilse Two-Coins','The Magpie'
 Object.assign(ENEMY,{
  assassin:{name:'Hired Knife',hp:3.4,dmg:2.3,sp:3.9,r:.34,range:1.3,atk:.62,cd:.6,xp:1.8,snd:'hit',h:112,bl:1},
  merc:{name:'Mercenary Crossbowman',hp:4,dmg:2.9,sp:2.5,r:.38,range:8.2,atk:1.15,cd:1.2,xp:1.8,snd:'hit',ranged:'arrow',keep:3.6,h:118,bl:1}});
-const TAINT='196,96,255',RIFT={item:.02,c:'255,60,24',t:10,every:1.2,hp:1.5,dmg:1.7};
+const TAINT='196,96,255',RIFT={item:.04,c:'255,60,24',t:10,every:1.2,hp:1.5,dmg:1.7};
 Object.assign(Game,{
  // each ev_ function sets its event up and returns a line for the developer console, or 0 if there was no room for it.
  // near: set by the console, to put it close to the player instead of well away
