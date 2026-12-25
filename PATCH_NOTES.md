@@ -2,6 +2,12 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.111 (2026-12-25)
+
+- "Unlearn every skill" at the priests is now Respec. It opens the skill window on a copy of your trees, where you can put in and take out points in any order. The price is the same as before, but you pay it only when you confirm. Closing the window or walking away from the priest loses the changes and costs nothing.
+- Skills you keep through a respec stay on your bar.
+- If you only spend points you already had free, a respec costs nothing.
+
 ## 0.0.110 (2026-12-25)
 
 - A skill slot can be left empty. Click it on the bar and pick None.

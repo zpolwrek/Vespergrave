@@ -55,6 +55,7 @@ Everything except left click, right click, Esc and F1 can be changed under **Con
 | `js/drag.js` | Dragging items between bag, body, stash, vendors and the ground |
 | `js/wild.js` | The Wild skill tree: arrows, traps, roots and the wolf |
 | `js/hell.js` | Relics that only drop in Hell, how rare they are (`HELL_ODDS`), and what they do |
+| `js/respec.js` | Respec at the priests: changing the trees freely, paid on confirming |
 | `js/emote.js` | The dance: the trinket that teaches it, how rare that is (`DANCE.odds`) and the key |
 | `js/hits.js` | The damage numbers in skill tooltips, from the same formula as real hits |
 | `js/pit.js` | Perdition: the offerings, the shack and its ritual circle, Ozrakh and the Infernal items |
