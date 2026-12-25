@@ -41,7 +41,7 @@ Object.assign(Game,{
   if(q>=1){p.dashing=null;p.an='idle';p.at=0;this.fx.push({t:'dust',x:p.x,y:p.y,l:.6});for(const e of this.near(p.x,p.y,1.3*this.rch()))if(!d.hits.has(e))this.strike(e,d.m,'phys',{stun:.7,kb:1.2});}},
  // ---- the small passives between skills. What they add to a blow, to a blow on this enemy, and take off one from src
  // both in percent
- smallHit(el){const R=this.st.rank,A=this.art;return(A.grT>0?8*R('grudge'):0)+(A.trT>0?10*R('trail'):0)+(R('moon')&&this.allies.some(a=>!a.dead)?8*R('moon'):0)+(el==='cold'?8*R('longnight'):0)+(el==='nature'?7*R('thorned'):0)+(el==='storm'&&A.tmp?2*A.tmp*R('tempest'):0);},
+ smallHit(el){const R=this.st.rank,A=this.art;return(A.grT>0?8*R('grudge'):0)+(A.trT>0?10*R('trail'):0)+(R('moon')&&this.allies.some(a=>!a.dead)?8*R('moon'):0)+(el==='cold'?9*R('longnight'):0)+(el==='nature'?9*R('thorned'):0)+(el==='storm'&&A.tmp?2*A.tmp*R('tempest'):0);},
  smallOn(e){const R=this.st.rank;return(e.stun>0?12*R('heft'):0)+(e.burn>0?10*R('tinder'):0)+(e.slow>0||e.stun>0&&e.frozen?10*R('brittle'):0);},
  smallGuard(src){const R=this.st.rank;return 3*R('scar')+(src&&src.burn>0?5*R('lungs'):0)+(src&&src.slow>0?5*R('numb'):0);},
  // all damage reduction against one element, in percent. Armor comes on top of it

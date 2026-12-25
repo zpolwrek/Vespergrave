@@ -2,6 +2,15 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.10 (2026-12-25)
+
+- First balance pass over the new gear and skills. Ten builds were run through the same simulated fights in this version and in 0.0.114, from level 4 to Hell, and most now take about as long to win as they used to.
+- Damage on gear grows faster with item level. Items you already have are raised to match.
+- Spells do more damage, nature spells most of all, and the passives for fire, lightning, shadow, cold, nature and arrows give more.
+- Second weapons add more damage. Behind the Gate also gives physical damage with a shield, and The Shut Gate strikes twice as hard.
+- Wands give one more spell level.
+- Enemies have 10% less life on Nightmare and 20% less in Hell, bosses in Hell 17% less.
+
 ## 0.1.0-pre.9 (2026-12-25)
 
 - Eight new relics for the new armor and two-handed weapons, seven of them with a new power.

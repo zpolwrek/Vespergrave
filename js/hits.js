@@ -25,7 +25,7 @@ const HITS={
  wolf:(r,m)=>[{n:'Each bite',m:m*Game.kin('wolf').dmg,el:'nature',o:{min:1}}],
  dash:(r,m)=>[{n:'Hit',m,el:'storm'}],
  burrow:(r,m)=>[{n:'Hit',m,el:'grave'}],
- shut:()=>[{n:'Each block',m:1.5,el:'phys'}],
+ shut:()=>[{n:'Each block',m:3,el:'phys'}],
  cinder:(r,m)=>[{n:'Burst',m,el:'fire'}]
 };
 Object.assign(Game,{

@@ -43,7 +43,7 @@ const SKILL_INFO={
 // ---------------------------------------------------------------- how spells grow
 // A spell does not use weapon damage. Its damage comes from its level: the points in it, plus what a magic weapon and some items add. Each level
 // is worth SPELL.g times the one before. sm on a spell is its share of that. A companion's life grows with the level of its spell in the same way
-const SPELL={base:7.2,g:1.275,life:{zombie:.42,archers:.28,golem:1.75,wolf:1.2}},SPORE=.17;
+const SPELL={base:8.2,g:1.285,life:{zombie:.42,archers:.28,golem:1.75,wolf:1.2}},SPORE=.17;
 const spellDmg=L=>SPELL.base*Math.pow(SPELL.g,L-1);
 const spellLife=L=>lifeAt(Math.max(1,3.05*(L-3)))*(1+.6*clamp((L-1)/20,0,1));
 // levels a magic weapon gives to every spell: none at item level 1 and about 20 at 60. lucky = 0 to 1, how well it rolled
