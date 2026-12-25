@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.15 (2026-12-25)
+
+- New characters start with a basic weapon of every main-hand type: the sword in hand, and an axe, mace, greatsword, greataxe, maul, halberd, staff, wand and bow in the bag. They sell for 1 gold each.
+
 ## 0.1.0-pre.14 (2026-12-25)
 
 - Every magic weapon now rolls an element: fire, lightning, cold, nature or shadow. Its levels only go to spells of that element, not to all spells, and its basic attack deals that element too.

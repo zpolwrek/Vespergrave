@@ -27,7 +27,7 @@ function makeItem(il,rar,slot,baseKey,act=Game.w&&Game.w.z.pit?irnd(0,2):Game.p?
  if(rar===1)it.name=(got[1]?AFF[got[1]].pre+' ':'')+it.name+' '+AFF[got[0]].suf;
  if(rar===2)it.name=pick(RARE_A)+' '+pick(b.rn||RARE_B[b.slot]);
  it.type=b.names[t];return it;}
-function itemValue(it){return Math.max(1,Math.round((6+it.il*4.2)*[1,2.2,5,12,20,45][it.r]*(it.slot==='weapon'||it.slot==='chest'?1.35:1)));}
+function itemValue(it){if(it.start)return 1;return Math.max(1,Math.round((6+it.il*4.2)*[1,2.2,5,12,20,45][it.r]*(it.slot==='weapon'||it.slot==='chest'?1.35:1)));}
 const buyPrice=it=>itemValue(it)*4;
 function itemScore(it){if(!it)return 0;let s=(it.dmin?(it.dmin+it.dmax)/2*it.sp*5:0)+(it.ar||0)*2;for(const k in it.af)s+=it.af[k]/(AFF[k].a+AFF[k].b*it.il)*8*Math.pow(1.1,it.il);return s;}
 // what to call an item, and whether what the off hand holds works with the main weapon in eq
@@ -69,4 +69,6 @@ function calcStats(p){
  {const bow=s.rg===2,cr=Math.min(100,s.crit+(bow?3*R('steady'):0));s.dps=(s.dmin+s.dmax)/2*(1+(s.dmg+s['d'+s.wel]+(bow?s.range+12*R('steady'):s.rg?s.magic:s.melee))/100)*(s.rg===1?.9:1)*s.aps*(1+cr/100*s.critD/100)*(1+s.offK*(s.pw.trine?3:1));}
  return s;}
 function newPlayer(name){const p={id:Saves.newId(),name:name||'Warden',lvl:1,xp:0,gold:60,pts:1,sk:{},bar:Array(SKILL_SLOTS).fill(null),builds:[],eq:{},bag:Array(BAG).fill(null),stash:[Array(BAG).fill(null)],pot:{hp:5,mp:4},v:12,chap:0,zones:DIFFS.map(()=>[]),acts:DIFFS.map(d=>d.open?ACTS.length-1:0),bossDone:DIFFS.map(()=>0),diff:0,maxDiff:0,damn:1,kills:0,deaths:0,won:0,buff:0,buffR:0,seen:{},time:0};
- for(const s of SLOTS)p.eq[s]=null;const w=makeItem(1,0,null,'sword');w.name='Notched Sword';p.eq.weapon=w;p.eq.chest=makeItem(1,0,null,'cloth');return p;}
+ for(const s of SLOTS)p.eq[s]=null;const w=makeItem(1,0,null,'sword');w.start=1;p.eq.weapon=w;
+ // one plain weapon of every kind that is found everywhere, so that any skill can be tried from the start
+ BASES.filter(b=>b.slot==='weapon'&&b.act===undefined&&b.k!=='sword').forEach((b,i)=>{const it=makeItem(1,0,null,b.k);it.start=1;p.bag[i]=it;});p.eq.chest=makeItem(1,0,null,'cloth');return p;}
