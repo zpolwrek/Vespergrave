@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.95 (2026-12-24)
+
+- Unlearning every skill at the confessor, oracle or hermit now asks first, and shows what it costs and how many points you get back.
+
 ## 0.0.94 (2026-12-24)
 
 - The Psalm He Struck Out can no longer give a free cast twice in a row. Free casts could follow each other, which let you throw out several Grave Hornets or other skills with long cooldowns at once.
