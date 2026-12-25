@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.87 (2026-12-24)
+
+- The streak of a melee swing now follows the weapon. It used to sweep the opposite way for Strike, Red Harvest, Open Vein and the Unburied Templar.
+
 ## 0.0.86 (2026-12-24)
 
 - New in Settings: "Screen shake on critical hits" can be turned off. Slams, explosions and bosses still shake the screen.
