@@ -10,7 +10,7 @@ const HIRED=['Captain Maren Vex','Corso the Quiet','Ilse Two-Coins','The Magpie'
 Object.assign(ENEMY,{
  assassin:{name:'Hired Knife',hp:3.4,dmg:2.3,sp:3.9,r:.34,range:1.3,atk:.62,cd:.6,xp:1.8,snd:'hit',h:112,bl:1},
  merc:{name:'Mercenary Crossbowman',hp:4,dmg:2.9,sp:2.5,r:.38,range:8.2,atk:1.15,cd:1.2,xp:1.8,snd:'hit',ranged:'arrow',keep:3.6,h:118,bl:1}});
-const TAINT='196,96,255',RIFT={c:'255,60,24',t:10,every:1.2,hp:1.5,dmg:1.7};
+const TAINT='196,96,255',RIFT={item:.02,c:'255,60,24',t:10,every:1.2,hp:1.5,dmg:1.7};
 Object.assign(Game,{
  // each ev_ function sets its event up and returns a line for the developer console, or 0 if there was no room for it.
  // near: set by the console, to put it close to the player instead of well away
@@ -63,8 +63,9 @@ Object.assign(Game,{
  updateEvents(dt){const w=this.w,o=w.caller;if(w.z.town)return;if(w.bands)for(const g of w.bands)this.roveBand(g,dt);if(w.rifts){for(const q of w.rifts)this.riftStep(q,dt);}if(o&&o.s===2&&o.L.every(e=>e.dead)&&!this.p.dead)this.payStone();
   for(const e of this.ents)if(e.born>0)e.born-=dt;
   for(const e of this.ents)if(e.taint&&!e.dead&&dist(e,this.p)<16&&Math.random()<dt*22)this.parts.push({x:e.x+rnd(-.5,.5),y:e.y+rnd(-.5,.5),z:rnd(5,e.d.h*e.sc*.7),vx:rnd(-.2,.2),vy:rnd(-.2,.2),vz:rnd(25,70),g:0,l:rnd(.5,1),c:TAINT,r:rnd(2,6),add:1});},
- // the chance that something from Perdition is carrying an Infernal item: higher for the few that climb out than for the many below
- infernalOdds(e){return e.out?(e.elite?.09:e.pour?.004:.012):this.w.z.pit?(e.champ?.04:e.elite?.012:.0006):0;},
+ // the chance that something from Perdition is carrying an Infernal item. Of those that come out through a portal only the leader of the pack
+ // can, so RIFT.item is the chance for the whole event
+ infernalOdds(e){return e.out?(e.elite?RIFT.item:0):this.w.z.pit?(e.champ?.04:e.elite?.012:.0006):0;},
  eventLoot(e){const s=this.st,mf=s.mf+this.diff.mf,lv=e.lvl+1+(this.diff.loot||0),give=(r,act,q)=>this.drop({item:makeItem(lv,r,null,null,act,q||null)},e.x,e.y),gold=n=>{for(let i=0;i<n;i++)this.drop({gold:Math.round(G.gold(e.lvl)*rnd(1.2,2.4)*(1+s.gf/100))},e.x,e.y);};
   if(e.rove){gold(e.elite?4:1);if(e.elite){give(Math.max(2,rollRarity(mf,3)));give(Math.max(1,rollRarity(mf,2)));}else if(Math.random()<.3)give(Math.max(1,rollRarity(mf,1)));}
   if(e.taint){const a=this.w.z.act;gold(3);if(Math.random()<(e.champ?.08:.03))give(4,a,pick(SOVEREIGN[ACTS[a].boss]));give(e.champ||Math.random()<.25?3:2);give(Math.max(2,rollRarity(mf,3)));give(Math.max(1,rollRarity(mf,3)));}},

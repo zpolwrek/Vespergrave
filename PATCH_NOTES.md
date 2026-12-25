@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.108 (2026-12-24)
+
+- Portals from Perdition now have a 2% chance in all to give an Infernal item, down from about 17 to 21%. Only the leader of the pack can carry one. Ozrakh and the enemies in Perdition itself are unchanged.
+
 ## 0.0.107 (2026-12-24)
 
 - Portals from Perdition turn up more often in Hell: a 30% chance in each fresh zone, up from 18%.
