@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.107 (2026-12-24)
+
+- Portals from Perdition turn up more often in Hell: a 30% chance in each fresh zone, up from 18%.
+
 ## 0.0.106 (2026-12-24)
 
 - Hired Knives, the assassins that walk the zones from Merciless on, deal about 28% less damage. Their life, speed and shadow step are unchanged.

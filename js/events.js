@@ -5,7 +5,7 @@ const EVENTS={
  stone:{diff:1,p:.32,cmd:'stone',is:'calling stones',t:'A calling stone is awake here',d:'Touch it, and something will answer.'},
  blades:{diff:2,p:.28,cmd:'blades',is:'hired blades',t:'Hired blades are on the road',d:'Someone has put a price on you.'},
  taint:{diff:3,p:.32,cmd:'corrupted',is:'corrupted enemies',t:'Something here has been corrupted',d:'It has grown. So has what it carries.'},
- breach:{diff:4,p:.18,cmd:'perdition',is:'portals from Perdition',t:'Perdition has leaked through',d:'What climbed out left the way open behind it.'}};
+ breach:{diff:4,p:.3,cmd:'perdition',is:'portals from Perdition',t:'Perdition has leaked through',d:'What climbed out left the way open behind it.'}};
 const HIRED=['Captain Maren Vex','Corso the Quiet','Ilse Two-Coins','The Magpie','Dorn Blackpurse','Sabine of the Long Knife'];
 Object.assign(ENEMY,{
  assassin:{name:'Hired Knife',hp:3.4,dmg:2.3,sp:3.9,r:.34,range:1.3,atk:.62,cd:.6,xp:1.8,snd:'hit',h:112,bl:1},
