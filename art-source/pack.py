@@ -70,6 +70,19 @@ def act(n):
     global LUT; LUT=LUTS[n]
 act(1)
 # ---- atlases
+def rift_fire(img,n):
+    """n looping frames of fire drawn into a hole, over the green that marks where it goes"""
+    img=img.astype(np.float32); G=img[...,1]-np.maximum(img[...,0],img[...,2]); top=np.percentile(G[G>40],90); k=np.clip(G/top,0,1); k[k<.06]=0; key=np.median(img[k>.95][:,:3],0)
+    ys,xs=np.where(k>.5); cx,cy=(xs.min()+xs.max())/2,(ys.min()+ys.max())/2; W,H=(xs.max()-xs.min())/2+1,(ys.max()-ys.min())/2+1
+    y,x=np.mgrid[:img.shape[0],:img.shape[1]].astype(np.float32); x=(x-cx)/W; y=(y-cy)/H; r=np.hypot(x,y); a=np.arctan2(y,x)
+    g=np.random.default_rng(11); T=sum(w*(lambda q:(q-q.mean())/q.std())(gaussian_filter(g.random((256,256)),s,mode='wrap')) for s,w in ((26,1.),(12,.75),(5,.42),(2.2,.22)))  # wraps both ways, so the loop has no seam
+    ramp=np.array([[0,7,2,4],[.30,34,5,5],[.50,104,14,6],[.66,190,44,8],[.80,240,112,22],[.92,255,190,72],[1,255,236,170]],np.float32); out=[]
+    for i in range(n):
+        f=i/n; u=(a+2.6*np.log(r+.16)+f*2*np.pi/3)*3/(2*np.pi); v=.62*np.log(r+.10)+f
+        t=cv2.remap(np.tile(T,(3,3)).astype(np.float32),((u%1)*256+256).astype(np.float32),((v%1)*256+256).astype(np.float32),cv2.INTER_LINEAR)
+        h=np.clip(.47+.17*t+.50*np.exp(-(r/.26)**2)-.10*np.exp(-((r-.62)/.22)**2)+.16*np.clip((r-.86)/.14,0,1),0,1)
+        c=np.stack([np.interp(h,ramp[:,0],ramp[:,j]) for j in (1,2,3)],-1); o=img.copy(); o[...,:3]=np.clip(img[...,:3]-k[...,None]*key+k[...,None]*c,0,255); out.append(o)
+    return out
 def pack(name, frames, W, anims=None, dirs=1):
     """frames: list of (img RGBA array, ax, ay)"""
     rec=[]
@@ -118,6 +131,7 @@ for n in ('w_root','w_bloom','w_sprout','w_bed','w_mark'):
             h,w=o.shape[:2]; dt=cv2.distanceTransform(np.pad((o[...,3]>0).astype(np.uint8),1),cv2.DIST_L2,3)[1:-1,1:-1]; m=gaussian_filter(rg_.random((h,w)),1.1); m=(m-m.min())/(m.max()-m.min()); o[(dt/26<m*.75+rg_.random((h,w))*.35-.1)]=0
         fr.append((o,x,y))
 pack('flora',fr,1024,an_)
+act(4); f,ax,ay=load('w_rift'); pack('rift',[dig(k,ax,ay) for k in rift_fire(f[0],16)],1024,{'open':[0,16]})  # the portal that packs from Perdition come out of
 act(1); fr=[]  # the dance, one run of frames for each hero sheet
 for i in range(3): f,ax,ay=load(f'floss{i}'); fr+=[dig(k,ax,ay) for k in f]
 pack('floss',fr,1024,{f'hero{i}':[24*i,24] for i in range(3)})

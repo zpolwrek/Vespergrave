@@ -2,6 +2,11 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.104 (2026-12-24)
+
+- The packs from Perdition that turn up in Hell now have a portal in the middle of them, with new art. When the fight starts, more hounds, imps and fiends come through it for 10 seconds, about eight in all, and then it collapses. From Damnation 5 on they come a little faster.
+- What comes through later is weaker than the pack that was waiting, and less likely to carry an Infernal item.
+
 ## 0.0.103 (2026-12-24)
 
 - New: relics that only drop in Hell. They can come from any enemy or chest in any Hell zone or Perdition, and each one is rarer than any other relic. Vendors, the Lampless Man and quests never have them. The item list has a new Hell tab for them.

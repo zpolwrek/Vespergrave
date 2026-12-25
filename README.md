@@ -59,7 +59,7 @@ Everything except left click, right click, Esc and F1 can be changed under **Con
 | `js/hits.js` | The damage numbers in skill tooltips, from the same formula as real hits |
 | `js/pit.js` | Perdition: the offerings, the shack and its ritual circle, Ozrakh and the Infernal items |
 | `js/training.js` | The training building: the dummies, the damage meter and log, and keeping track of which skill did the damage (`Game.cause`) |
-| `js/events.js` | Random events: calling stones (Hard and up), hired blades (Merciless), corrupted enemies (Nightmare) and packs from Perdition (Hell). Their chances are in `EVENTS` |
+| `js/events.js` | Random events: calling stones (Hard and up), hired blades (Merciless), corrupted enemies (Nightmare) and portals from Perdition (Hell). Their chances are in `EVENTS`. `RIFT` sets how long a portal pours and how strong its arrivals are |
 | `js/quests.js` | The quests and how they work |
 | `js/console.js` | The developer console and its commands |
 | `js/keys.js` | Key bindings and their defaults |
