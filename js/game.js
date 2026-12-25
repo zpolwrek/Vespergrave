@@ -18,6 +18,8 @@ const Game={
   if(p.v<3){p.v=3;delete p.shops;for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat()])if(it&&it.slot==='weapon'&&it.dmin){it.dmin=Math.max(1,Math.round(it.dmin*MAINHAND));it.dmax=Math.max(2,Math.round(it.dmax*MAINHAND));}}
   // 0.0.98: four relics that raised every skill now raise the skills of one tree
   if(p.v<4){p.v=4;const N=Object.fromEntries(RELICS.filter(r=>/^skillT/.test(r.pw)).map(r=>[r.n,r.pw]));for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat(),...Object.values(p.shops||{}).flat()])if(it&&N[it.name]){it.pw=N[it.name];it.pt=POWERS[it.pw];}}
+  // 0.1.0: faster cooldowns became cooldown recovery
+  if(p.v<5){p.v=5;for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat(),...Object.values(p.shops||{}).flat()])if(it&&it.af&&it.af.cdr)it.af.cdr=Math.round(it.af.cdr*15)/10;}
   return p;},
  get diff(){return DAMNED[this.p.diff][this.p.damn||1];},
  get home(){return ACTS[this.p.chap].town;},
@@ -124,7 +126,9 @@ const Game={
  whirlEvery(){return .2/(1+Math.max(0,this.st.as)/100);},
  whirlN(){return Math.floor(this.whirlT()/this.whirlEvery()+1e-6)+1;},
  // how long a skill takes to recover, with everything that shortens it
- cdOf(id){const s=this.st;return(id==='whirl'?this.spinCd():id==='dash'?4.5-.4*s.rank('dash'):SKILLS[id].cd)*(1-s.cdr/100)*(s.pw.stride&&['leap','charge','dash'].includes(id)?.5:1)*(id==='charge'||id==='axe'?1-.06*s.rank('runup'):1);},
+ cdOf(id){return(id==='whirl'?this.spinCd():SKILLS[id].cd)/(1+this.cdRec(id)/100);},
+ // cooldown recovery in percent, all of it added up: 100 halves a cooldown, 200 leaves a third of it, and there is no limit
+ cdRec(id){const s=this.st,R=s.rank;return s.cdr+(s.pw.stride&&isTag(id,'Movement')?100:0)+(id==='dash'?16*R('dash'):0)+(id==='charge'||id==='axe'?8*R('runup'):0);},
  use(id,opt={}){const p=this.p,s=this.st;if(p.act||!this.canCast(id))return false;const k=SKILLS[id];if(!k.base&&!s.rank(id))return false;const a=opt.a??this.aim();const mx=this.mouse.wx,my=this.mouse.wy;p.path=null;if(!(p.goal&&p.goal.k==='mob')||id==='dash'||id==='leap'||id==='charge')p.goal=null; // spells do not interrupt auto-attack
   p.dir=dirOf(a);const free=s.pw.refrain&&!k.base&&!this.pcd.again&&Math.random()<.2;if(!k.base)this.pcd.again=free;if(free)this.text(p.x,p.y,120,'Again','#e8c9ff',1);else p.mp-=this.cost(id);if(k.cd&&!free)p.cds[id]=this.cdOf(id);
   const melee=id==='slash'?!s.rg:['cleave','leap','whirl','rend','axe','quake'].includes(id);const dur=id==='slash'||id==='cleave'||id==='rend'?SWING/s.aspd:Math.max(.26,.46/Math.sqrt(s.aspd));

@@ -4,8 +4,9 @@
 // written as a share of the life a normally equipped player has at that level.
 const lifeAt=l=>92+13*l+.4*l*l+3*(8+3.4*l);
 const G={weapon:l=>8*Math.pow(1.09,l-1),armor:l=>6*Math.pow(1.08,l-1),armorHalf:l=>62*Math.pow(1.078,l)+20,eHp:l=>28*Math.pow(1.15,l-1),eDmg:l=>lifeAt(l)*Math.min(.155,.047+.0036*(l-1)),xpNeed:l=>Math.round(70*Math.pow(l,1.62)),xp:l=>8+3.4*l,gold:l=>4+2.6*l};
-// levels never really stop (MAX_LEVEL is only there so that numbers stay sane), but talent points and the level of gear do, at PT_LEVEL
-const PT_LEVEL=60,MAX_LEVEL=999,BAG=40;
+// levels never really stop (MAX_LEVEL is only there so that numbers stay sane), but talent points and the level of gear do, at PT_LEVEL,
+// and what each level adds to life, mana, armor and damage does at STAT_LEVEL
+const PT_LEVEL=60,STAT_LEVEL=100,MAX_LEVEL=999,BAG=40;
 // ---------------------------------------------------------------- skills
 // type A = active (cast at the cursor), P = passive. f = tooltip, r = rank
 const pct=x=>Math.round(x*100)+'%';
@@ -35,7 +36,7 @@ const SKILLS={
  spear:{t:2,row:0,col:0,name:'Ossuary Lance',icon:'sk_spear',type:'A',mp:11,cd:0,el:'grave',m:r=>1.35+.3*r,d:r=>`Throw a lance of bone that pierces every enemy in its way. Deals <b>${pct(1.35+.3*r)}</b> weapon damage as shadow.`},
  ice:{t:2,row:0,col:2,name:'Rime Shards',icon:'sk_ice',type:'A',mp:11,cd:0,el:'cold',m:r=>.62+.12*r,d:r=>`Throw <b>${3+Math.floor(r/2)}</b> shards of ice in a fan. Each deals <b>${pct(.62+.12*r)}</b> weapon damage as cold and leaves the enemy slowed.`},
  life:{t:2,row:1,col:0,name:'Stubborn Flesh',icon:'ps_life',type:'P',d:r=>`<b>+${7*r}%</b> maximum life and <b>+${(.8*r).toFixed(1)}</b> life per second.`},
- dash:{t:2,row:1,col:1,name:'Shade Step',icon:'sk_dash',type:'A',mp:9,cd:4.5,d:r=>`Vanish and reappear at the cursor. Its cooldown is <b>${(.4*r).toFixed(1)}</b> seconds shorter.`},
+ dash:{t:2,row:1,col:1,name:'Shade Step',icon:'sk_dash',type:'A',mp:9,cd:4.5,d:r=>`Vanish and reappear at the cursor. It has <b>+${16*r}%</b> cooldown recovery.`},
  nova:{t:2,row:1,col:2,req:'brittle',name:'Winter\u2019s Breath',icon:'sk_nova',type:'A',mp:20,cd:6,el:'cold',m:r=>1+.24*r,d:r=>`Enemies around you are frozen for <b>${(1.2+.2*r).toFixed(1)}</b> seconds. Deals <b>${pct(1+.24*r)}</b> weapon damage as cold.`},
  drain:{t:2,row:2,col:0,req:'spear',name:'Leech Rite',icon:'sk_drain',type:'A',mp:12,cd:1.2,el:'grave',m:r=>1.2+.26*r,d:r=>`Tears blood from up to 5 enemies at the cursor. Deals <b>${pct(1.2+.26*r)}</b> weapon damage as shadow and heals you for a third of it.`},
  speed:{t:2,row:.5,col:1,req:'burst',name:'Pallbearer\u2019s Pace',icon:'ps_speed',type:'P',d:r=>`<b>+${3*r}%</b> movement speed and <b>+${4*r}%</b> attack speed.`},
@@ -86,7 +87,7 @@ const SKILLS={
  swing:{t:0,row:.5,col:0,req:'cleave',name:'The Wide Swing',icon:'ps_swing',type:'P',d:r=>`Red Harvest, Gravefall and Widowmaker reach <b>${5*r}%</b> further.`},
  heft:{t:0,row:2,col:0,req:'leap',name:'Dead Weight',icon:'ps_heft',type:'P',d:r=>`<b>+${8*r}%</b> damage to stunned enemies.`},
  scar:{t:0,row:1.5,col:3,req:'axe',name:'Scar Tissue',icon:'ps_scar',type:'P',d:r=>`You take <b>${2*r}%</b> less damage.`},
- runup:{t:0,row:.5,col:3,req:'charge',name:'No Standing Still',icon:'ps_runup',type:'P',d:r=>`<b>+${2*r}%</b> movement speed. Headlong and The Long Arm have <b>${6*r}%</b> shorter cooldowns.`},
+ runup:{t:0,row:.5,col:3,req:'charge',name:'No Standing Still',icon:'ps_runup',type:'P',d:r=>`<b>+${2*r}%</b> movement speed. Headlong and The Long Arm have <b>+${8*r}%</b> cooldown recovery.`},
  grudge:{t:0,row:2.5,col:3,req:'bulwark',name:'Long Grudge',icon:'ps_grudge',type:'P',d:r=>`For 4 seconds after you are hurt, <b>+${5*r}%</b> damage.`},
  tinder:{t:1,row:2,col:0,req:'flamewave',name:'Dry Tinder',icon:'ps_tinder',type:'P',d:r=>`<b>+${6*r}%</b> damage to burning enemies.`},
  embers:{t:1,row:.5,col:1,req:'wisps',name:'Banked Coals',icon:'ps_embers',type:'P',d:r=>`Ember Wisps, Pyre Wall and Burning Effigy last <b>${8*r}%</b> longer.`},
@@ -179,7 +180,7 @@ const AFF={
  // how big things are, not how hard they hit. Game.rch and Game.aoe apply these; SIZE_CAP is the most that gear can add up to
  size:{pre:'Sweeping',suf:'of the Giant',a:5,b:.2,t:v=>`+${v}% size of strikes and projectiles`,s:['weapon','gloves','ring','boots']},
  area:{pre:'Spreading',suf:'of the Flood',a:4,b:.17,t:v=>`+${v}% area of effect`,s:['weapon','helm','amulet','belt']},
- cdr:{pre:'Tireless',suf:'of the Hourglass',a:3,b:.25,t:v=>`${v}% faster cooldowns`,s:['helm','amulet','belt','shield']},
+ cdr:{pre:'Tireless',suf:'of the Hourglass',a:4.5,b:.375,t:v=>`+${v}% cooldown recovery`,s:['helm','amulet','belt','shield']},
  thorns:{pre:'Barbed',suf:'of Thorns',a:3,b:1.6,t:v=>`Attackers take ${v} damage`,s:['chest','shield','helm']},
  gf:{pre:'Miser\u2019s',suf:'of Greed',a:10,b:1.2,t:v=>`+${v}% gold found`,s:['ring','amulet','belt','boots','gloves']},
  mf:{pre:'Lucky',suf:'of Omens',a:6,b:.7,t:v=>`+${v}% better chance of rare gear`,s:['ring','amulet','boots','helm']}};
@@ -206,7 +207,7 @@ const POWERS={explode:'Slain enemies burst in black fire.',skill:'+1 to every ca
  bloodlet:'Bleeding enemies feed you: you heal for 10% of the bleeding damage you deal.',contagion:'When a bleeding enemy dies, its wounds open on everything nearby.',
  echo:'One spell in five is cast a second time, for free.',conflux:'A spell of a different element from your last one deals 35% more damage.',stars:'Fallen Star brings two lesser stars down beside it.',
  packlord:'You can keep one more of every companion you raise or call.',kinship:'While you have an ally, it takes 30% of every blow meant for you.',
- split:'Heartseeker splits in two on the first enemy it hits.',jaws:'Iron Jaws sets two traps at once, and you can keep twice as many.',spin:'Widowmaker has no cooldown, reaches 30% further and spins for one second longer.',stride:'Gravefall, Headlong and Shade Step recover twice as fast.',
+ split:'Heartseeker splits in two on the first enemy it hits.',jaws:'Iron Jaws sets two traps at once, and you can keep twice as many.',spin:'Widowmaker has no cooldown, reaches 30% further and spins for one second longer.',stride:'Movement skills have +100% cooldown recovery.',
  giant:'Every third swing of Strike, Red Harvest or Open Vein reaches 60% further.',ripple:'One in four bursts from your area skills ripples outward, striking again 50% wider for 40% of the damage.',
  lefthand:'Your off hand strikes as hard as your main hand.',fletcher:'Scattered Flight looses three more arrows.',overflow:'Your skills cost 25% less mana.',
  wheelcut:'Every third Strike, your off hand cuts everything around you as hard as your main hand.',coldsteel:'One in four cuts of your off hand freezes the enemy. It hits stunned and frozen enemies three times as hard.',

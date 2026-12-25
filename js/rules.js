@@ -34,6 +34,7 @@ const SKILL_INFO={
  mark:{c:'ranged',tag:['Lasting']},swarm:{c:'spell',el:'nature',tag:['Area','Lasting'],A:()=>Game.aoe()},
  roots:{c:'spell',el:'nature',tag:['Area'],R:()=>8,A:()=>2.2*Game.aoe()},spores:{c:'spell',el:'nature',tag:['Area','Lasting'],R:()=>8,A:()=>2.3*Game.aoe()},
  wolf:{c:'spell',el:'nature',tag:['Summon']},grove:{c:'spell',tag:['Area','Lasting'],R:()=>7,A:()=>2.7*Game.aoe()},hunt:{c:'spell',el:'nature',tag:['Area'],R:()=>11}};
+const isTag=(id,t)=>!!(SKILL_INFO[id]&&SKILL_INFO[id].tag||[]).includes(t);
 const metres=v=>`${+v.toFixed(1)}m`;
 const catOf=id=>SKILLS[id].type==='P'?'passive':SKILL_INFO[id].c;
 // words that always mean the same thing. A tooltip that uses one explains it below. The keys are the patterns looked for
@@ -45,6 +46,7 @@ const KEYWORDS=[
  ['Stunned',/\bstun(s|ned)?\b|\bfr(eeze|eezes|ozen)\b|\broot(s|ed)\b(?= (enemies|them|it))/i,'cannot move or attack. Bosses shake it off five times as fast'],
  ['Cursed',/\bcurse[sd]?\b/i,'takes more damage from everything'],
  ['Marked',/\bmark(s|ed)?\b/i,'takes more damage from you and your allies'],
+ ['Cooldown recovery',/\bcooldown recovery\b/i,'100% halves a cooldown, 200% leaves a third of it. There is no limit'],
  ['Ally',/\ball(y|ies)\b|\bsummon\b/i,'anything you summon that fights for you']];
 const Words={
  // the words explained under a tooltip

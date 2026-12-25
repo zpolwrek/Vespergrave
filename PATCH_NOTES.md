@@ -2,6 +2,12 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.3 (2026-12-25)
+
+- "Faster cooldowns" is now Cooldown Recovery, and it has no limit. 100% halves a cooldown and 200% leaves a third of it. Items you already own are converted, and the numbers on them are half again as high to make up for how it works.
+- Shade Step, No Standing Still and the item that speeds up movement skills now give cooldown recovery too.
+- Life, mana, armor and damage from levels stop growing at level 100.
+
 ## 0.1.0-pre.2 (2026-12-25)
 
 - Every skill now says what it is: a melee ability, a ranged ability, a spell or a passive. Tags such as Movement, Summon and Area say what else it does.
