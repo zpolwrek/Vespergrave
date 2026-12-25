@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.0.92 (2026-12-24)
+
+- The developer console has a "Drop the Bone Dancer" button. The `dance` command now always drops it, even if you already know the dance, and `dance forget` unlearns it.
+
 ## 0.0.91 (2026-12-24)
 
 - Every enemy now has a 1 in 100,000 chance to drop the Bone Dancer. Picking it up teaches you to dance the Floss. Press G to start and stop.
