@@ -18,6 +18,9 @@ h1,h2,h3{font-family:Cardo,Georgia,serif;font-weight:700;margin:0;text-wrap:bala
 #bar::before{content:"";position:absolute;left:58px;right:58px;bottom:0;height:88px;background:linear-gradient(#2a221d,#15110f 40%,#0b0909);border-top:2px solid #5a4732;box-shadow:0 -1px 0 #0a0706,0 -10px 34px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,220,170,.13)}
 .orb{position:relative;width:132px;height:132px;border-radius:50%;margin:0 -4px 6px;background:radial-gradient(circle at 50% 60%,#1a1012,#050304);border:7px solid #33291f;box-shadow:0 0 0 2px #0a0706,0 0 0 4px #6b5439,0 6px 30px #000,inset 0 0 22px #000;overflow:hidden;z-index:1}
 .orb .fill{position:absolute;left:0;right:0;bottom:0;height:100%;background:radial-gradient(circle at 50% 100%,#5b0407 0,#a5110f 55%,#d8342a 100%);transition:height .12s linear;border-top:2px solid rgba(255,150,130,.65)}
+/* the barrier: a pale ring round the life orb that empties as it breaks */
+#barn{position:absolute;left:0;right:0;bottom:24px;z-index:1;text-align:center;font-weight:600;font-size:14px;color:#cfeaff;text-shadow:0 1px 3px #000,0 0 6px #000;font-variant-numeric:tabular-nums}
+#barr{--b:360deg;position:absolute;inset:0;border-radius:50%;z-index:1;background:conic-gradient(#cfeaff 0,#7fb8ea var(--b),transparent var(--b));-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(circle closest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
 .orb.mana .fill{background:radial-gradient(circle at 50% 100%,#060e4b 0,#1436a5 55%,#3f7ae0 100%);border-top-color:rgba(160,200,255,.65)}
 .orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 46% 28% at 38% 20%,rgba(255,255,255,.42),transparent 70%),radial-gradient(circle at 50% 50%,transparent 58%,rgba(0,0,0,.72) 100%)}
 .orb span{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-weight:600;font-size:17px;color:#fff3e0;text-shadow:0 1px 3px #000,0 0 6px #000;font-variant-numeric:tabular-nums}
@@ -84,7 +87,7 @@ h1,h2,h3{font-family:Cardo,Georgia,serif;font-weight:700;margin:0;text-wrap:bala
 .bag{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
 .bag .cell{aspect-ratio:1}
 .stats{grid-column:4;grid-row:1/5;padding-left:12px;font-size:16px;line-height:1.42}
-.stats.many{font-size:15px;line-height:1.16}.stats div{display:flex;justify-content:space-between;gap:8px}.stats div span{color:var(--dim)}.stats b{font-weight:600;color:var(--bone);font-variant-numeric:tabular-nums}
+.stats.many{font-size:15px;line-height:1.16;max-height:300px;overflow-y:auto;padding-right:6px}.stats div{display:flex;justify-content:space-between;gap:8px}.stats div span{color:var(--dim)}.stats b{font-weight:600;color:var(--bone);font-variant-numeric:tabular-nums}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px;font-size:16px;color:var(--dim)}
 .btn{border:1px solid #6b5439;background:linear-gradient(#37291f,#1c1512);padding:6px 14px;color:#e8dabd;font-size:17px}
 .btn:hover:not(:disabled){border-color:var(--gold);color:#fff}.btn:disabled{opacity:.45;cursor:default}

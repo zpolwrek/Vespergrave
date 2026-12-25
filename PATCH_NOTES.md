@@ -2,6 +2,16 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.6 (2026-12-25)
+
+- Armor now comes in cloth, leather and plate for the helm, chest, gloves, boots and belt. Cloth has the least armor and rolls spell damage. Leather rolls ranged and physical damage. Plate has the most armor and rolls melee and physical damage.
+- Cloth can roll barrier. It takes damage before your life does and comes back after 6 seconds without being hurt. It shows as a pale ring in the life orb.
+- Leather can roll a chance to dodge, and every shield has a chance to block. Both avoid a hit completely, and each stops at 50%.
+- Gear can roll damage reduction for one element, and more rarely for all of them. Enemies now hit with an element: hexes are shadow, frost is cold, the priests of Ashkar throw light, and so on. Armor still helps against everything.
+- Passives that reduce the damage you take now add to that same damage reduction.
+- Your relics keep their stats and take the weight that suits them, and your shields learn to block.
+- Six new icons for cloth, leather and plate pieces.
+
 ## 0.1.0-pre.5 (2026-12-25)
 
 - Gear can now roll damage for one element, such as +60% cold damage. It counts for everything of that element, from skills to basic attacks.

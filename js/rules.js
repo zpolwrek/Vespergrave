@@ -7,7 +7,13 @@ const ELEM={phys:{n:'Physical',c:'#f1e9dc',t:'#d9cbb2'},fire:{n:'Fire',c:'#ff9a4
 const elemOf=(el,st)=>ELEM[el]?el:el==='basic'&&st&&st.wel||'phys';
 // the bolt a magic weapon throws
 const ORB={grave:'190,120,255',cold:'150,215,255',light:'255,225,130'};
+// what enemies hit with: their missiles by kind, then the enemies whose own blows are not physical. Corrupted ones hit with what corrupted them
+const SHOT_EL={arrow:'phys',hex:'grave',spark:'storm',spear:'fire',sun:'light',frost:'cold',shard:'cold'};
+const FOE_EL={wraith:'grave',spider:'nature',titan:'cold',ozrakh:'fire',hellhound:'fire',imp:'fire'},ELITE_EL={molten:'fire',storm:'storm',rime:'cold'};
+const foeEl=e=>e&&(ELITE_EL[e.elite]||FOE_EL[e.k])||'phys';
 // ways of fighting. A skill is one of these, or a passive
+// the three weights of armor
+const ARM={cloth:'Cloth armor',leather:'Leather armor',plate:'Plate armor'};
 const CAT={weapon:'Basic attack',melee:'Melee ability',ranged:'Ranged ability',spell:'Spell',passive:'Passive'};
 // c = category, need = the weapon it takes (0 melee, 2 a bow or crossbow), el = element, tag = what else it is. R = how far from the player it reaches, A = the radius it covers, both in metres (one floor
 // tile is one metre) and with everything the player wears counted. x = a length that is neither: [what it is, metres]
@@ -62,6 +68,10 @@ const KEYWORDS=[
  ['Cooldown recovery',/\bcooldown recovery\b/i,'100% halves a cooldown, 200% leaves a third of it. There is no limit'],
  ['Spell damage',/\bspell damage\b/i,'helps spells and the basic attack of magic weapons'],
  ['Base damage',/\bbase \w+ damage\b/i,'before your bonuses. It grows with the level of the spell'],
+ ['Barrier',/\bbarrier\b/i,'takes damage before your life does. It comes back after 6 seconds without being hurt'],
+ ['Dodge',/\bdodge\b/i,'a chance to take no damage from a hit, up to 50%'],
+ ['Block',/\bblock\b/i,'a chance to take no damage from a hit, up to 50%. Rolled after dodge'],
+ ['Damage reduction',/\bdamage reduction\b/i,'adds up for each element, to 75% at most. Armor counts on top of it'],
  ['Ally',/\ball(y|ies)\b|\bsummon\b/i,'anything you summon that fights for you']];
 const Words={
  // the words explained under a tooltip
