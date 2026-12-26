@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.29 (2026-12-25)
+
+- Bone Ward lasts until it is broken instead of 12 seconds. Casting it again makes it whole. Its icon shows how much is left.
+
 ## 0.1.0-pre.28 (2026-12-25)
 
 - Bone Ward has new art in the style of the rest of the game: ribs, long bones and a skull that rise out of the ground and turn about you. Bones still fall away as the ward wears down.

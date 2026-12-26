@@ -1,6 +1,6 @@
 # Combat and gear
 
-How fighting and gear work in Vespergrave, as of version 0.1.0-pre.27: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
+How fighting and gear work in Vespergrave, as of version 0.1.0-pre.29: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
 
 This describes what the code does. When the two disagree, the code is right and this file needs fixing. `CLAUDE.md` says when to update it.
 
@@ -453,7 +453,7 @@ If the skill itself needs more than that, its own number counts. With every poin
 | Bone Choir | Spell, Shadow | Summon | 4 | 10 | 24 | 8s | Summon up to 2 to 4 bone archers who stay behind you. Each has 28% companion base life and shoots for 238% base shadow damage. |
 | Leech Rite | Spell, Shadow | Area | 10 | 10 | 12 | 1.2s | Tears blood from up to 5 enemies at the cursor. Deals 190% base shadow damage and heals you for a third of it. |
 | Black Benediction | Spell, Shadow | Area, Lasting | 10 | 10 | 16 | 4s | Enemies at the cursor are cursed for 6 seconds. They are slowed, take 28% to 55% more damage and suffer 32% base shadow damage every second. |
-| Bone Ward | Spell | Buff | 18 | 10 | 24 | 16s | Bones circle you for 12 seconds and absorb damage equal to 30% to 48% of your maximum life. |
+| Bone Ward | Spell | Buff | 18 | 10 | 24 | 16s | Bones circle you and absorb damage equal to 30% to 48% of your maximum life. They last until they are broken. |
 | Dead of Winter | Spell, Cold | Area, Lasting | 18 | 10 | 30 | 8s | Winter falls on the cursor for 5 seconds. Twice a second it deals 110% base cold damage and leaves enemies slowed. |
 | The Unburied Templar | Spell, Shadow | Summon | 18 | 10 | 40 | 20s | Summon a fallen templar. Enemies turn on him first. He has 175% companion base life and hits for 737% base shadow damage. |
 

@@ -63,7 +63,7 @@ const SKILLS={
  archers:{t:2,row:1,col:3,name:'Bone Choir',icon:'sk_archers',type:'A',mp:24,cd:8,sm:2.38,n:r=>2+Math.floor(r/4),d:(r,x=0)=>`Summon up to <b>${2+Math.floor(r/4)+x}</b> bone archers who stay behind you. Each has <b>${SL('archers',r)}</b> life and shoots for <b>${SD('archers',r)}</b> base shadow damage.`},
  shepherd:{t:2,row:2,col:3,name:'Shepherd of the Dead',icon:'ps_shepherd',type:'P',d:r=>`Your risen dead deal <b>${16*r}%</b> increased damage, have <b>+${15*r}%</b> life and heal <b>${r}%</b> of it every second.`},
  golem:{t:2,row:3,col:3,name:'The Unburied Templar',icon:'sk_golem',type:'A',mp:40,cd:20,sm:7.37,n:()=>1,d:(r,x=0)=>`Summon a fallen templar.${x?` You can keep <b>${1+x}</b>.`:''} Enemies turn on him first. He has <b>${SL('golem',r)}</b> life and hits for <b>${SD('golem',r)}</b> base shadow damage.`},
- ward:{t:2,row:3,col:0,name:'Bone Ward',icon:'sk_ward',type:'A',mp:24,cd:16,d:r=>`Bones circle you for 12 seconds and absorb damage equal to <b>${28+2*r}%</b> of your maximum life.`},
+ ward:{t:2,row:3,col:0,name:'Bone Ward',icon:'sk_ward',type:'A',mp:24,cd:16,d:r=>`Bones circle you and absorb damage equal to <b>${28+2*r}%</b> of your maximum life. They last until they are broken.`},
  blizzard:{t:2,row:3,col:2,name:'Dead of Winter',icon:'sk_blizzard',type:'A',mp:30,cd:8,el:'cold',sm:1.1,d:r=>`Winter falls on the cursor for 5 seconds. Twice a second it deals <b>${SD('blizzard',r)}</b> base cold damage and leaves enemies slowed.`},
  // ---- the hunter and the druid. The code for these is in wild.js
  arrow:{t:3,row:0,col:0,name:'Heartseeker',icon:'sk_arrow',type:'A',mp:9,cd:0,m:r=>2.01+.38*r,d:r=>`Loose a heavy arrow toward the cursor. Deals <b>${pct(2.01+.38*r)}</b> weapon damage.`},
