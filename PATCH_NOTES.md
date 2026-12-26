@@ -2,6 +2,15 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.26 (2026-12-25)
+
+- Three new passives in Ash & Storm that help any build. Short Candle (needs 2 points in the tree) gives cooldown recovery, Room to Burn (10) gives area of effect, and All Weathers (14) gives increased fire, lightning and cold damage.
+- Smell of Rain lowers the mana cost of all your skills instead of only lightning skills.
+- Gathering Dark raises all of your spell damage with each lightning hit, not only lightning damage. Bolts from a wand or staff made for lightning set it off too.
+- Banked Coals also makes Wandering Star and Black Weather last longer, and no longer asks for Ember Wisps. Wandering Star travels further for it.
+- Static Halo deals 60% more damage.
+- Dry Tinder and Banked Coals moved down to the row that needs 14 points, to make room. A character whose points no longer fit gets all of them back.
+
 ## 0.1.0-pre.25 (2026-12-25)
 
 - The light element is gone for now, along with the three items made for it: A Lamp for the Blind, The Noon He Swallowed and The Light He Stole. Light damage and light damage reduction no longer roll on gear.

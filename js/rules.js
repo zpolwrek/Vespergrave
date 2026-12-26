@@ -28,7 +28,7 @@ const SKILL_INFO={
  wisps:{c:'spell',el:'fire',tag:['Lasting'],A:()=>2.4},wall:{c:'spell',el:'fire',tag:['Area','Lasting'],R:()=>8,x:()=>['Length',(2*Math.round(4*Game.aoe())+1)*.62]},
  effigy:{c:'spell',el:'fire',tag:['Lasting','Area'],R:()=>7,x:()=>['Throws',8.5]},meteor:{c:'spell',el:'fire',tag:['Area'],R:()=>9,A:()=>2.5*Game.aoe()},
  static:{c:'spell',el:'storm',tag:['Area'],A:()=>3.2*Game.fork()*Game.aoe()},bolt:{c:'spell',el:'storm',tag:['Area'],R:()=>9,A:()=>1.2*Game.aoe()},
- ball:{c:'spell',el:'storm',tag:['Projectile','Area','Lasting'],R:()=>10.5,A:()=>3.1*Game.fork()*Game.aoe()},chain:{c:'spell',el:'storm',R:()=>8,x:()=>['Leaps',4*Game.fork()]},
+ ball:{c:'spell',el:'storm',tag:['Projectile','Area','Lasting'],R:()=>10.5*Game.coals(),A:()=>3.1*Game.fork()*Game.aoe()},chain:{c:'spell',el:'storm',R:()=>8,x:()=>['Leaps',4*Game.fork()]},
  cloud:{c:'spell',el:'storm',tag:['Lasting'],A:()=>6.5*Game.fork()},
  spear:{c:'spell',el:'grave',tag:['Projectile'],R:()=>10.5},burst:{c:'spell',el:'grave',tag:['Area'],R:()=>9,A:()=>2.2*Game.aoe()},
  ice:{c:'spell',el:'cold',tag:['Projectile'],R:()=>9.4},zombie:{c:'spell',el:'grave',tag:['Summon']},

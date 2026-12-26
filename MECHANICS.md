@@ -1,6 +1,6 @@
 # Combat and gear
 
-How fighting and gear work in Vespergrave, as of version 0.1.0-pre.25: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
+How fighting and gear work in Vespergrave, as of version 0.1.0-pre.26: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
 
 This describes what the code does. When the two disagree, the code is right and this file needs fixing. `CLAUDE.md` says when to update it.
 
@@ -134,7 +134,7 @@ All of these are added together, if they apply to the hit:
 1. "Increased damage" from gear and Dread Bellow.
 2. The bonus for the way of fighting: melee, ranged or spell damage. A hit has one of these at most.
 3. The bonus for the hit's element.
-4. Passives: Brutality, No Lamp Lit, Behind the Gate (with a shield), Kindled Marrow (fire), Thunderhead and Gathering Dark (lightning), The Long Night (cold), Thorned Earth (nature), Steady Hand (arrows), Long Grudge, Cold Trail and Blood Moon.
+4. Passives: Brutality, No Lamp Lit, Behind the Gate (with a shield), Kindled Marrow (fire), Thunderhead (lightning), The Long Night (cold), All Weathers (fire, lightning and cold), Gathering Dark (spell damage), Thorned Earth (nature), Steady Hand (arrows), Long Grudge, Cold Trail and Blood Moon.
 5. What depends on the enemy: Dead Weight (stunned), Dry Tinder (burning), Brittle (slowed or frozen), Hawk's Patience (more than 4m away) and Headsman's Due (below 40% life).
 6. Item powers that say "increased".
 
@@ -328,13 +328,14 @@ cooldown           = base cooldown / (1 + cooldown recovery / 100)
 
 - Attack speed sets the pace of Strike, Red Harvest and Open Vein. Other skills are cast in `0.46 / √(weapon speed × (1 + attack speed / 100))` seconds, but never faster than 0.26. Movement abilities other than Gravefall happen at once.
 - Attack speed adds strikes to Widowmaker instead: one every `0.2 / (1 + attack speed / 100)` seconds. The weapon's own speed does not matter there.
-- Cooldown recovery has no limit. 100% halves a cooldown. Skills tagged Movement also use "cooldown recovery for movement abilities".
-- **Size of strikes and projectiles** sets the reach of melee hits and the width of your missiles. **Area of effect** sets the radius of everything that covers an area. Each stops at 75%.
+- Mana costs are lowered by Smell of Rain (8% a point, for every skill), and then by The Abbot's Marginalia (25% less).
+- Cooldown recovery has no limit. 100% halves a cooldown. Short Candle gives 4% a point. Skills tagged Movement also use "cooldown recovery for movement abilities".
+- **Size of strikes and projectiles** sets the reach of melee hits and the width of your missiles. **Area of effect** sets the radius of everything that covers an area; Room to Burn gives 5% a point. Each stops at 75%.
 - Movement speed is 3.85 metres a second. Bonuses stop at 60%. Run of the Stag multiplies the result.
 
 ## Skills
 
-There are 101 skills in four trees, counting Strike, the basic attack.
+There are 104 skills in four trees, counting Strike, the basic attack.
 
 - "Needs in tree" is how many points you need in that tree before you can learn the skill, and the skill it asks for, if any.
 - Effects are given for 1 point and for the maximum number of points. Items can raise active skills beyond that.
@@ -400,7 +401,7 @@ If the skill itself needs more than that, its own number counts. With every poin
 | Pyre Bolt | Spell, Fire | Projectile, Area | 0 | 10 | 10 | None | Hurl a ball of fire that bursts on the first enemy it hits. Deals 162% base fire damage. |
 | Ember Wisps | Spell, Fire | Lasting | 0 | 10 | 18 | 10s | 3 to 6 embers circle you for 10 seconds. Each deals 46% base fire damage to what it touches, up to twice a second. |
 | Skybrand | Spell, Lightning | Area | 0 | 10 | 14 | 0.7s | Lightning strikes the cursor. Deals 250% base lightning damage. |
-| Static Halo | Spell, Lightning | Area | 0 | 10 | 12 | 2.5s | Lightning leaps from you to every enemy in reach. Deals 200% base lightning damage. |
+| Static Halo | Spell, Lightning | Area | 0 | 10 | 12 | 2.5s | Lightning leaps from you to every enemy in reach. Deals 320% base lightning damage. |
 | Funeral Tide | Spell, Fire | Area | 4 | 10 | 16 | 1.6s | A wave of fire rolls toward the cursor. Deals 150% base fire damage and leaves enemies burning. |
 | Pyre Wall | Spell, Fire | Area, Lasting | 4 | 10 | 18 | 5s | Raise a wall of fire at the cursor for 5 seconds. Deals 62% base fire damage twice a second to anything in it. |
 | Forked Tongue | Spell, Lightning | None | 4 | 10 | 13 | None | Lightning strikes the enemy nearest your aim for 170% base lightning damage, then leaps to 3 to 7 more, 10% weaker each time. |
@@ -415,14 +416,17 @@ If the skill itself needs more than that, its own number counts. With every poin
 | Passive | Needs in tree | Max points | Effect, from 1 point to the maximum |
 |---|---|---|---|
 | Kindled Marrow | 2 | 5 | 12% to 60% increased fire damage. Your fire skills leave enemies burning for 8% to 40% of the hit every second. |
-| Banked Coals | 2, and Ember Wisps | 3 | Ember Wisps, Pyre Wall and Burning Effigy last 13% to 39% longer. |
+| Short Candle | 2 | 5 | +4% to 20% cooldown recovery. |
 | Unblinking Eye | 2 | 5 | +9% to 45% maximum mana. You recover 0.3% to 1.5% of it every second. |
 | The Far Fork | 2, and Static Halo | 3 | Static Halo, Forked Tongue, Wandering Star and Black Weather reach 12% to 36% further. |
 | Under Glass | 7 | 5 | You have a barrier of 6% to 30% of your maximum life, on top of what your gear gives. Enemies that hit you burn for 4 seconds, taking 50% base fire damage every second. |
 | Ash in the Lungs | 7 | 3 | +4% to 12% damage reduction, and another +6% to 18% against burning enemies. |
-| Smell of Rain | 7 | 3 | Lightning skills cost 8% to 24% less mana, and +6% to 18% damage reduction. |
-| Gathering Dark | 7 | 3 | Each lightning hit gives 2% to 6% increased lightning damage for 4 seconds. Stacks 5 times. |
-| Dry Tinder | 10 | 3 | 10% to 30% increased damage to burning enemies. |
+| Smell of Rain | 7 | 3 | Your skills cost 8% to 24% less mana, and +6% to 18% damage reduction. |
+| Gathering Dark | 7 | 3 | Each lightning hit gives 2% to 6% increased spell damage for 4 seconds. Stacks 5 times. |
+| Room to Burn | 10 | 5 | +5% to 25% area of effect. |
+| Dry Tinder | 14 | 3 | 10% to 30% increased damage to burning enemies. |
+| Banked Coals | 14 | 3 | Ember Wisps, Pyre Wall, Burning Effigy, Wandering Star and Black Weather last 13% to 39% longer. |
+| All Weathers | 14 | 5 | 7% to 35% increased fire, lightning and cold damage. |
 | Cinderheart | 18 | 5 | Enemies that die while burning burst for 60% base fire damage. |
 | Thunderhead | 18 | 5 | 13% to 65% increased lightning damage. Lightning hits have a 5% to 25% chance to stun for 1 second. |
 | Conduit | 18 | 3 | Lightning skills have +4% to 12% critical chance, and their critical hits restore 2 to 4 mana. |

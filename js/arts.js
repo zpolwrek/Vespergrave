@@ -24,8 +24,8 @@ Object.assign(Game,{
   case'burrow':{const q=this.landing(mx,my,6.5);p.dashing={burrow:1,x0:p.x,y0:p.y,x1:q.x,y1:q.y,t:0,d:Math.max(.28,Math.hypot(q.x-p.x,q.y-p.y)/13),m};p.dir=dirOf(a);p.path=null;this.fx.push({t:'dust',x:p.x,y:p.y,l:.7});Snd.play('boom');return true;}
   case'herd':this.art.herd=4;this.recalc();p.slow=0;this.fx.push({t:'ring',x:p.x,y:p.y,l:.5,R:2,c:'150,220,110'});Snd.play('growl');return true;
   case'static':this.fx.push({t:'ring',x:p.x,y:p.y,l:.45,R:3.4*this.fork()*this.aoe(),c:'130,175,255'});Snd.play('zap');for(const e of this.near(p.x,p.y,3.2*this.fork()*this.aoe())){this.fx.push({t:'zap',x:p.x,y:p.y,x1:e.x,y1:e.y,l:.28});this.strike(e,m,'storm',{kb:.8});}return true;
-  case'ball':this.mine.push({k:'ball',x:p.x+ca*.6,y:p.y+sa*.6,vx:ca*3.1,vy:sa*3.1,t:0,l:3.4,tick:.1,m});Snd.play('zap');return true;
-  case'cloud':this.stack('cloud',{t:8,m,k:.3});Snd.play('thunder');return true;
+  case'ball':this.mine.push({k:'ball',x:p.x+ca*.6,y:p.y+sa*.6,vx:ca*3.1,vy:sa*3.1,t:0,l:3.4*this.coals(),tick:.1,m});Snd.play('zap');return true;
+  case'cloud':this.stack('cloud',{t:8*this.coals(),m,k:.3});Snd.play('thunder');return true;
   case'zombie':this.raise('zombie');return true;
   case'archers':this.raise('archer');return true;
   case'golem':this.raise('golem');return true;
@@ -41,14 +41,14 @@ Object.assign(Game,{
   if(q>=1){p.dashing=null;p.an='idle';p.at=0;this.fx.push({t:'dust',x:p.x,y:p.y,l:.6});for(const e of this.near(p.x,p.y,1.3*this.rch()))if(!d.hits.has(e))this.strike(e,d.m,'phys',{stun:.7,kb:1.2});}},
  // ---- the small passives between skills. What they add to a blow, to a blow on this enemy, and take off one from src
  // both in percent
- smallHit(el){const R=this.st.rank,A=this.art;return(A.grT>0?8*R('grudge'):0)+(A.trT>0?10*R('trail'):0)+(R('moon')&&this.friends()?8*R('moon'):0)+(el==='cold'?14*R('longnight'):0)+(el==='nature'?9*R('thorned'):0)+(el==='storm'&&A.tmp?2*A.tmp*R('tempest'):0);},
+ smallHit(el){const R=this.st.rank,A=this.art;return(A.grT>0?8*R('grudge'):0)+(A.trT>0?10*R('trail'):0)+(R('moon')&&this.friends()?8*R('moon'):0)+(el==='cold'?14*R('longnight'):0)+(el==='nature'?9*R('thorned'):0);},
  smallOn(e){const R=this.st.rank;return(e.stun>0?12*R('heft'):0)+(e.burn>0?10*R('tinder'):0)+(e.slow>0||e.stun>0&&e.frozen?10*R('brittle'):0);},
  smallGuard(src){const R=this.st.rank;return 3*R('scar')+6*R('ions')+4*R('lungs')+(src&&src.burn>0?6*R('lungs'):0)+(src&&src.slow>0?5*R('numb'):0);},
  // what Under Glass burns an enemy for, each second
  glassBurn(){const s=this.st,h=this.hitMul(this.mOf('glass',s.rank('glass')),'fire');return{d:(s.dmin+s.dmax)/2*h.base,mo:h.mo};},
  // all damage reduction against one element, in percent. Armor comes on top of it
  guard(src,el){const s=this.st;return Math.min(DR_CAP,s.dr+s['r'+el]+this.smallGuard(src));},
- cost(id){const k=SKILLS[id];return Math.round(k.mp*(k.el==='storm'?Math.max(.4,1-.08*this.st.rank('ions')):1)*(this.st.pw.overflow?.75:1));},
+ cost(id){const k=SKILLS[id];return Math.round(k.mp*(1-.08*this.st.rank('ions'))*(this.st.pw.overflow?.75:1));},
  wide(){return 1+.2*this.st.rank('swing');},
  fork(){return 1+.12*this.st.rank('farfork');},
  coals(){return 1+.13*this.st.rank('embers');},

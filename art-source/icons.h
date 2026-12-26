@@ -29,7 +29,9 @@ static const char* ICON_NAMES="sword sword2 axe mace staff wand helm helm2 armor
  // the skill trees of 0.1.0: two movement skills more, passives for barrier, block, dodge and shadow, and the masteries
  "sk_blink sk_burrow sk_herd ps_gate ps_glass ps_gloom ps_comfort ps_deer m_colossus m_shut m_pyre m_eye m_lord m_cold m_hunter m_beast "
  // Sovereign and Infernal items for the elements and ways of fighting that had none
- "u_coffin u_headsman u_choir u_below u_noon u_prints u_grew u_quiet u_hole i_thunder i_before i_root i_shadow i_light i_stone i_side i_followed i_slept i_step i_bite";
+ "u_coffin u_headsman u_choir u_below u_noon u_prints u_grew u_quiet u_hole i_thunder i_before i_root i_shadow i_light i_stone i_side i_followed i_slept i_step i_bite "
+ // passives of Ash & Storm that suit any build
+ "ps_candle ps_breadth ps_weathers";
 static M3 up2z={{1,0,0},{0,0,-1},{0,1,0}}; // maps local z -> screen up
 static void blade(Scene&S,V a,V b,float w,int m,float t=.014f){V d=b-a;M3 F=frameZ(d,V{d.y,-d.x,0});float L=len(d);S.box((a+b)*.5f,V{w,t,L/2},m,.003,F,.18);S.cone(b-norm(d)*.01f,b+norm(d)*(w*1.9f),w*.8f,.002,m);}
 static void swd(Scene&S,V a,V b,float w,int bl,int gu,int gem){V d=norm(b-a);V n={d.y,-d.x,0};S.cap(a,a+d*.17f,.026,.024,DLEATHER);S.sph(a-d*.02f,.045,gu);if(gem>=0)S.sph(a-d*.02f+V{0,0,.03},.03,gem);V g=a+d*.19f;S.cap(g-n*.14f,g+n*.14f,.028,.028,gu);S.sph(g-n*.15f,.036,gu);S.sph(g+n*.15f,.036,gu);blade(S,a+d*.2f,b,w,bl);blade(S,a+d*.2f+V{0,0,.008},mix(a,b,.82)+V{0,0,.008},w*.25f,DSTEEL,.012);}
@@ -336,4 +338,10 @@ static vector<Scene> icons(){vector<Scene> v;auto add=[&](function<void(Scene&)>
  add([&](Scene&S){boot(S,BASALT,OGOLD);for(int k=0;k<2;k++){V o={-.10f+k*.22f,.06f-k*.10f,k*.12f};for(int i=0;i<4;i++)S.cone(o+V{-.15,.10f-.055f*i,-.01},o+V{-.36f+.035f*i,.27f-.10f*i,-.03},.036,.003,i&1?E_FIRE:HHORN,.006);S.sph(o+V{-.08,.05,.115},.032,E_FIRE);S.box(o+V{.02,-.345,.02},V{.17,.010,.07},E_FIRE,.004);}});
  // a crossbow whose arms are a trap
  add([&](Scene&S){V d=norm(V{1,1,0}),n{-d.y,d.x,0};S.cap(d*-.44f,d*.26f,.048,.040,BASALT);S.cap(d*-.05f+V{0,0,.05},d*.40f+V{0,0,.05},.015,.015,HHORN);S.cone(d*.38f+V{0,0,.05},d*.55f+V{0,0,.05},.045,.002,E_FIRE);V p=d*.24f;for(int k=-1;k<=1;k+=2){V a=p;for(int i=0;i<8;i++){float t=(i+1)/8.f;V q=p+n*(k*.38f*sinf(t*1.75f))+d*(.02f-.30f*t*t);S.cap(a,q,.036f-.0015f*i,.034f-.0015f*i,DSTEEL);if(i>1)S.cone(q,q-n*(k*.10f)-d*.01f,.026,.002,STEEL);a=q;}S.sph(a,.036,HHORN);S.cap(a,d*-.02f+V{0,0,.045},.007,.007,E_FIRE);}iskull(S,d*.10f+V{0,0,.07},.34,E_FIRE);S.cap(d*-.16f+n*-.04f,d*-.22f+n*-.14f,.015,.010,HHORN);});
+ // a candle burnt nearly to the dish, and still burning
+ add([&](Scene&S){S.ell(V{0,-.27,0},V{.30,.050,.20},DSTEEL,.02);S.tor(V{0,-.25,0},.27,.020,GOLD,rotX(1.35));S.tor(V{.33,-.24,0},.065,.018,GOLD);S.cone(V{0,-.27,.02},V{0,-.06,.02},.135,.115,WAX,.03);S.ell(V{0,-.06,.02},V{.125,.032,.115},WAX,.02);for(int i=0;i<4;i++)S.cap(V{-.105f+.07f*i,-.07,.115},V{-.112f+.074f*i,-.17f-.035f*((i*3)%4),.135},.026,.019,WAX,.02);S.cap(V{0,-.06,.02},V{.008,.03,.02},.011,.009,BLACK);S.cone(V{.005,.05,.03},V{.03,.36,.03},.088,.004,E_FIRE,.03);S.sph(V{.005,.06,.03},.085,E_FIRE,.03);S.sph(V{.005,.045,.09},.045,E_SUN);});
+ // a fire pushing its ring outward
+ add([&](Scene&S){flame(S,V{0,-.10,.03},.62f,E_FIRE);S.tor(V{0,-.04,0},.235,.017,E_SUN);S.tor(V{0,-.04,0},.33,.013,E_FIRE);for(int i=0;i<8;i++){float t=.3927f+i*.7854f;V d{cosf(t),sinf(t),0};V c{0,-.04,.02};S.cap(c+d*.265f,c+d*.36f,.014,.014,GOLD);S.cone(c+d*.35f,c+d*.445f,.042,.003,GOLD);}});
+ // a flame, a bolt and a flake of snow about one eye
+ add([&](Scene&S){S.tor(V{0,0,0},.115,.024,GOLD);S.sph(V{0,0,0},.075,E_HOLY);flame(S,V{0,.17,.02},.66f,E_FIRE);bolt(S,{V{-.36,.02,0},V{-.22,-.05,.02},V{-.29,-.13,.02},V{-.13,-.20,.02},V{-.21,-.27,.02},V{-.12,-.38,.02}},.036,E_BLUE);V c{.23,-.19,.02};for(int i=0;i<6;i++){float t=PI/6+i*PI/3;V d{cosf(t),sinf(t),0},n{-d.y,d.x,0};S.cap(c,c+d*.165f,.019,.012,E_ICE);for(int k=-1;k<=1;k+=2)S.cap(c+d*.09f,c+d*.135f+n*(k*.045f),.011,.007,E_ICE);}});
  return v;}
