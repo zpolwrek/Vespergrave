@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.38 (2026-12-25)
+
+- The corrupting altar no longer lists items that are already corrupted, worn or in your bag.
+
 ## 0.1.0-pre.37 (2026-12-25)
 
 - The corrupting altar no longer lists Infernal items you are wearing. Those in your bag were already left out.
