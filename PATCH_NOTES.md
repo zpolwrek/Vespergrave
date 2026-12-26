@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.27 (2026-12-25)
+
+- Lord of the Drowned and The Deep Cold swapped places in The Grave, so Lord of the Drowned now sits on the side with the summoning skills.
+
 ## 0.1.0-pre.26 (2026-12-25)
 
 - Three new passives in Ash & Storm that help any build. Short Candle (needs 2 points in the tree) gives cooldown recovery, Room to Burn (10) gives area of effect, and All Weathers (14) gives increased fire, lightning and cold damage.

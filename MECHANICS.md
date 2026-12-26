@@ -1,6 +1,6 @@
 # Combat and gear
 
-How fighting and gear work in Vespergrave, as of version 0.1.0-pre.26: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
+How fighting and gear work in Vespergrave, as of version 0.1.0-pre.27: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
 
 This describes what the code does. When the two disagree, the code is right and this file needs fixing. `CLAUDE.md` says when to update it.
 
@@ -478,8 +478,8 @@ If the skill itself needs more than that, its own number counts. With every poin
 
 | Mastery | Needs in tree | Effect |
 |---|---|---|
-| Lord of the Drowned | 30 | You can keep one more of every companion you summon. Your allies deal 20% more damage and have +30% life. |
 | The Deep Cold | 30 | 20% more cold damage and 20% more shadow damage. Killing a slowed, frozen or cursed enemy restores 8% of your barrier and mana. |
+| Lord of the Drowned | 30 | You can keep one more of every companion you summon. Your allies deal 20% more damage and have +30% life. |
 
 ### The Wild
 
