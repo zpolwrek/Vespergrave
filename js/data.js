@@ -153,6 +153,8 @@ const BASES=[
  // two = takes both hands. What they give up in the off hand they get back in damage, and in stronger affixes (mul)
  {k:'greatsword',slot:'weapon',two:1,names:['Rusted Greatsword','Claymore','Zweihander','Knight\u2019s Greatsword','Executioner\u2019s Sword','Sword of the Long Vigil'],ic:['t_sword','t_sword'],dm:1.75,sp:1.08,w:1.1,mul:1.5},
  {k:'greataxe',slot:'weapon',two:1,names:['Timber Axe','Great Axe','Battle Axe','Gibbet Axe','Ruin Axe','Axe of the Last Widow'],ic:['t_axe','t_axe'],dm:2.1,sp:0.88,w:1.1,mul:1.5},
+ // held in the main hand by one relic only (w: 0). A blade whose Strike deals nature damage, and which raises nature spells as a wand would
+ {k:'fang',slot:'weapon',noun:'Dagger',names:['Fang','Fang','Fang','Fang','Fang','Fang'],ic:['h_fang','h_fang'],dm:.92,sp:1.4,w:0,el:'nature',sel:'nature',sl:1},
  {k:'maul',slot:'weapon',two:1,names:['Post Maul','Great Hammer','War Maul','Bell Hammer','Cathedral Maul','Maul of the Saints'],ic:['t_maul','t_maul'],dm:1.95,sp:0.94,w:1.1,mul:1.5,imp:{armorP:8}},
  {k:'halberd',slot:'weapon',two:1,names:['Bill Hook','Halberd','Glaive','Guard\u2019s Halberd','Black Halberd','Halberd of the Gate'],ic:['t_spear','t_spear'],dm:1.65,sp:1.14,w:1.1,mul:1.5,own:{size:.8}},
  {k:'staff',slot:'weapon',two:1,mul:1.5,names:['Gnarled Staff','Ash Staff','Hexwood Staff','Violet Staff','Elder Staff','Staff of the Choir'],ic:['staff','staff'],dm:1.05,sp:1.05,w:2,ranged:1,sl:2,imp:{magic:12}},

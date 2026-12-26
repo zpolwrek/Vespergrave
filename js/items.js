@@ -10,7 +10,7 @@ function makeItem(il,rar,slot,baseKey,act=Game.w&&Game.w.z.pit?irnd(0,2):Game.p?
  il=Math.max(1,Math.round(il));let rel=uniq;
  if(rar===3&&!rel&&!slot&&!baseKey)rel=Game.hellborn(il);
  if(rar===3&&!rel){const c=RELICS.filter(r=>r.act===act&&(!slot||BASE[r.b].slot===slot)&&(!baseKey||r.b===baseKey)&&(BASE[r.b].min||0)<=il);if(c.length){rel=pick(c);}else rar=2;}
- const b=rel?BASE[rel.b]:baseKey?BASE[baseKey]:weighted(BASES.filter(b=>(b.act===undefined||b.act===act)&&(!slot||b.slot===slot)&&(b.min||0)<=il),x=>x.w),t=tierOf(il),q=RAR[rar].m;
+ const b=rel?BASE[rel.b]:baseKey?BASE[baseKey]:weighted(BASES.filter(b=>b.w&&(b.act===undefined||b.act===act)&&(!slot||b.slot===slot)&&(b.min||0)<=il),x=>x.w),t=tierOf(il),q=RAR[rar].m;
  const it={id:++UID,b:b.k,slot:b.slot,r:rar,il,req:clamp(il-2,1,PT_LEVEL),name:b.names[t],ic:b.ic[t>=3?1:0],af:{}};
  if(b.slot==='weapon'){const a=G.weapon(il)*MAINHAND*b.dm*q*rnd(.93,1.08);it.dmin=Math.max(1,Math.round(a*.75));it.dmax=Math.max(2,Math.round(a*1.25));it.sp=b.sp;if(b.ranged)it.rg=b.ranged;if(b.sl!==undefined){it.sl=slAt(b,il,rar,Math.random());it.el=rel&&rel.sel||b.sel||pick(SPELL_EL);}}
  if(b.slot==='shield'&&b.dm){const a=G.weapon(il)*b.dm*q*rnd(.93,1.08);it.dmin=Math.max(1,Math.round(a*.75));it.dmax=Math.max(2,Math.round(a*1.25));it.sp=1.2;it.off=1;}
@@ -71,7 +71,7 @@ function calcStats(p){
  // what Strike does each second to one enemy, counted as Game.hitMul counts it: staves and wands do .9 of a hit, and arrows have Steady Hand
  {const bow=s.rg===2,cr=Math.min(100,s.crit+(bow?3*R('steady'):0));s.dps=(s.dmin+s.dmax)/2*(1+(s.dmg+s['d'+s.wel]+(bow?s.range+12*R('steady'):s.rg?s.magic:s.melee))/100)*(1+s.mo[s.wel]/100)*(s.rg===1?.9:1)*s.aps*(1+cr/100*s.critD/100)*(1+s.offK*(s.pw.trine?3:1));}
  return s;}
-function newPlayer(name){const p={id:Saves.newId(),name:name||'Warden',lvl:1,xp:0,gold:60,pts:1,sk:{},bar:Array(SKILL_SLOTS).fill(null),builds:[],eq:{},bag:Array(BAG).fill(null),stash:[Array(BAG).fill(null)],pot:{hp:5,mp:4},v:14,chap:0,zones:DIFFS.map(()=>[]),acts:DIFFS.map(d=>d.open?ACTS.length-1:0),bossDone:DIFFS.map(()=>0),diff:0,maxDiff:0,damn:1,kills:0,deaths:0,won:0,buff:0,buffR:0,seen:{},time:0};
+function newPlayer(name){const p={id:Saves.newId(),name:name||'Warden',lvl:1,xp:0,gold:60,pts:1,sk:{},bar:Array(SKILL_SLOTS).fill(null),builds:[],eq:{},bag:Array(BAG).fill(null),stash:[Array(BAG).fill(null)],pot:{hp:5,mp:4},v:15,chap:0,zones:DIFFS.map(()=>[]),acts:DIFFS.map(d=>d.open?ACTS.length-1:0),bossDone:DIFFS.map(()=>0),diff:0,maxDiff:0,damn:1,kills:0,deaths:0,won:0,buff:0,buffR:0,seen:{},time:0};
  for(const s of SLOTS)p.eq[s]=null;const w=makeItem(1,0,null,'sword');w.start=1;p.eq.weapon=w;
  // a plain weapon for each way of fighting, so that any skill can be tried from the start
  ['staff','bow'].forEach((k,i)=>{const it=makeItem(1,0,null,k);it.start=1;p.bag[i]=it;});p.eq.chest=makeItem(1,0,null,'cloth');return p;}

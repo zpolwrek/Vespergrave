@@ -2,6 +2,13 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.30 (2026-12-25)
+
+- The Spider's Fang is now a one-handed main hand weapon. Its Strike deals nature damage, and it raises the level of your nature spells as a wand made for nature does. It has increased nature damage in place of melee damage.
+- Its spiders are a nature summon with stats of their own, like the wolf. They stand at spell level 10, the same as a skill with all of its points, and gain from levels of nature spells, nature damage, ally damage and Skin of the Beast. Before, they used a share of your weapon damage.
+- The item now says what the spiders deal: their level, life, base nature damage and what each bite does with your bonuses.
+- One you already have becomes the new weapon. If it was worn in the off hand, it moves to your bag.
+
 ## 0.1.0-pre.29 (2026-12-25)
 
 - Bone Ward lasts until it is broken instead of 12 seconds. Casting it again makes it whole. Its icon shows how much is left.

@@ -43,6 +43,9 @@ const Game={
    const fix=it=>{if(!it||!it.af)return it;const q=N[it.name];if(q)return{...makeItem(it.il,it.r,null,null,q[0],all.find(r=>r.n===q[1])),id:it.id};const f=it.af;if(f.dlight){f.dfire=(f.dfire||0)+f.dlight;delete f.dlight;}if(f.rlight){if(it.name==='Seven Small Mercies')f.dr=(f.dr||0)+Math.max(1,Math.round(f.rlight*.28));else f.rfire=(f.rfire||0)+f.rlight;delete f.rlight;}
     if(it.r===1)it.name=it.name.replace(/^Gleaming /,'Smouldering ').replace(/ of Dawn$/,' of Embers').replace(/^Shaded /,'Sooted ').replace(/ of the Blindfold$/,' of the Hearth');return it;};
    for(const k in p.eq)p.eq[k]=fix(p.eq[k]);p.bag=p.bag.map(fix);p.stash=p.stash.map(B=>B.map(fix));for(const k in p.shops||{})p.shops[k]=p.shops[k].map(fix);for(const n in N)if(p.uniq)delete p.uniq[n];}
+  // The Spider's Fang went from the off hand to the main hand. One that is worn there goes to the bag or the stash, or else takes the weapon's place
+  if(p.v<15){p.v=15;const q=HELLBORN.find(q=>q.pw==='brood'),fix=it=>it&&it.name===q.n?{...makeItem(it.il,it.r,null,null,0,q),id:it.id}:it;p.bag=p.bag.map(fix);p.stash=p.stash.map(B=>B.map(fix));const o=p.eq.shield;
+   if(o&&o.name===q.n){p.eq.shield=null;const n=fix(o),B=[p.bag,...p.stash].find(B=>B.includes(null));if(!p.eq.weapon)p.eq.weapon=n;else if(B)B[B.indexOf(null)]=n;else{p.gold+=itemValue(p.eq.weapon);p.eq.weapon=n;}}}
   return p;},
  get diff(){return DAMNED[this.p.diff][this.p.damn||1];},
  get home(){return ACTS[this.p.chap].town;},
@@ -100,8 +103,8 @@ const Game={
  hitMul(mult,el,o={},x=0,y=0){const s=this.st,R=s.rank,E=elemOf(el,s);
   // x = the increases that depend on the enemy, y = the more that comes from it
   // allies (min) get every bonus of the player's that is not for melee, ranged or spell damage. inc = the increases only they have (kin). Their
-  // critical chance is their own, except for the spiders that come from an item
-  const sty=this.styleOf(el,o),own=o.min&&!(o.from&&o.from.d&&o.from.d.gear);let q=s.dmg+(sty?s[sty]:0)+s['d'+E]+x+this.smallHit(E)+(o.inc||0);if(E==='fire')q+=12*R('flame');if(E==='storm')q+=13*R('storm');if(el==='arrow')q+=12*R('steady');if(sty==='magic'&&this.art.tmp)q+=2*this.art.tmp*R('tempest');if(s.pw.fullwell&&sty==='magic')q+=30*clamp(this.p.mp/s.maxMp,0,1);if(this.art.wr>0)q+=4*this.art.wr;if(this.art.fnT>0)q+=40;if(s.pw.stillness&&this.p.barr>0)q+=25;
+  // critical chance is their own
+  const sty=this.styleOf(el,o),own=o.min;let q=s.dmg+(sty?s[sty]:0)+s['d'+E]+x+this.smallHit(E)+(o.inc||0);if(E==='fire')q+=12*R('flame');if(E==='storm')q+=13*R('storm');if(el==='arrow')q+=12*R('steady');if(sty==='magic'&&this.art.tmp)q+=2*this.art.tmp*R('tempest');if(s.pw.fullwell&&sty==='magic')q+=30*clamp(this.p.mp/s.maxMp,0,1);if(this.art.wr>0)q+=4*this.art.wr;if(this.art.fnT>0)q+=40;if(s.pw.stillness&&this.p.barr>0)q+=25;
   const mo=this.moreOf(el,o,sty),base=mult*(1+q/100);
   return{k:base*(1+(mo+y)/100),base,q,mo,...own?{crit:5,critD:50}:{crit:s.crit+(E==='storm'?4*R('conduit'):el==='arrow'?3*R('steady'):0),critD:s.critD}};},
  // d = the hit, d0 = the hit before any more, which burns and wounds are measured by

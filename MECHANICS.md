@@ -1,6 +1,6 @@
 # Combat and gear
 
-How fighting and gear work in Vespergrave, as of version 0.1.0-pre.29: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
+How fighting and gear work in Vespergrave, as of version 0.1.0-pre.30: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
 
 This describes what the code does. When the two disagree, the code is right and this file needs fixing. `CLAUDE.md` says when to update it.
 
@@ -42,7 +42,7 @@ Every hit has one element. It decides which bonuses help it and which damage red
 | Nature | Nature spells, the wolf, magic weapons made for nature | X% increased nature damage | +X% nature damage reduction |
 | Shadow | Shadow spells, the risen dead, magic weapons made for shadow | X% increased shadow damage | +X% shadow damage reduction |
 
-The basic attack has the element of the weapon: physical for melee weapons, bows and crossbows, and the element a wand or staff was made for. Sun rods always throw fire and icicle wands always throw cold.
+The basic attack has the element of the weapon: physical for melee weapons, bows and crossbows, and the element a wand or staff was made for. Sun rods always throw fire and icicle wands always throw cold. The Spider's Fang is the one melee weapon with an element: its Strike deals nature damage, but still counts as melee.
 
 In the code lightning is called `storm` and shadow is called `grave`.
 
@@ -245,7 +245,7 @@ ally life = share of the spell × C(spell level) × (1 + 0.15 × points) × (1 +
 - **Grave Hornets** are an ally that enemies cannot see or hurt. Ally damage, nature damage, Lord of the Drowned and faster ally attacks help them, and they count wherever something counts your allies. Shepherd of the Dead and Alpha do not. Anything that lets you keep one more companion adds a swarm to each cast. They cannot take a blow for you.
 - What an item does when you hit, dodge or block is set off by you, not by your allies.
 - An ally takes 55% of the damage of an enemy's hit. Packed Earth lowers that for the risen dead. Your armor and damage reduction do not protect them.
-- The spiders of The Spider's Fang are the exception. They use your weapon damage and your critical chance.
+- **The spiders of The Spider's Fang** are a nature summon without a skill. They count as spell level 10, plus whatever raises the level of your nature spells, the Fang itself included. Each has 18% companion base life and bites for 70% base nature damage. Everything in the table above helps them; Shepherd of the Dead and Alpha do not.
 
 ## Damage you take
 
@@ -567,6 +567,7 @@ levels = floor(4.2 × (item level − 1) / 59 + base bonus × min(1, item level 
 - Luck is rolled between 0 and 1.
 - That makes about 2 levels at item level 20, 5 at item level 60, and 7 on the best Infernal weapons.
 - The element is fire, lightning, cold, nature or shadow, each as likely. Sun rods are always made for fire and icicle wands for cold. Some relics have a fixed element.
+- The Spider's Fang raises nature spells in the same way as a wand.
 - A magic weapon can only roll "to the level of your spells" for its own element.
 
 ### How rare drops are
@@ -603,6 +604,7 @@ The bonus chance is your gear plus the difficulty. Luck is 0 for normal enemies,
 | mace | Cudgel to Martyr's Star | Melee | One | 1.15 | 1.08 | 1.74 | +4% armor | Any act |
 | greatsword | Rusted Greatsword to Sword of the Long Vigil | Melee | Two | 1.75 | 1.08 | 1.74 | None | Any act |
 | greataxe | Timber Axe to Axe of the Last Widow | Melee | Two | 2.1 | 0.88 | 1.42 | None | Any act |
+| fang | Fang | Melee | One | 0.92 | 1.4 | 2.26 | None. Its Strike is nature. Always made for nature spells | The Spider's Fang only |
 | maul | Post Maul to Maul of the Saints | Melee | Two | 1.95 | 0.94 | 1.52 | +8% armor | Any act |
 | halberd | Bill Hook to Halberd of the Gate | Melee | Two | 1.65 | 1.14 | 1.84 | size of strikes and projectiles at 80% strength | Any act |
 | staff | Gnarled Staff to Staff of the Choir | Magic | Two | 1.05 | 1.05 | 1.69 | 12% increased spell damage | Any act |
@@ -822,7 +824,7 @@ A relic drops in one act, and in Perdition. The one marked "Hell only" is rarer 
 | What the Mountain Said | Weapon (maul) | Act III | melee damage ×1.6, armor ×1.6, life ×1.4 | Your stuns last 50% longer, and you have 30% increased damage to stunned enemies. |
 | Slippers of the Sleepwalker | Boots (shoes) | Act III | cooldown recovery for movement abilities ×1.8, barrier ×1.5, movement speed ×1.3 | Movement abilities restore 20% of your barrier. |
 | A Seed, Still Warm | Weapon (staff), nature spells | Act III | nature damage ×1.9, spell damage ×1.5, mana per second ×1.4 | Killing an enemy with a nature hit heals you and your allies for 3% of maximum life. |
-| The Spider's Fang | Off-hand weapon (dagger) | Hell only | melee damage ×1.3, damage and life for your allies ×2.2, attack speed ×1 | When an enemy dies, a spider eats its way out of the corpse and fights for you for 35 seconds. You can have 12. Each bites for 20% damage and has 30% of your life. Past that, a corpse feeds the spider with the least time left, and it starts again. |
+| The Spider's Fang | Dagger (fang) | Hell only | damage and life for your allies ×2.2, nature damage ×1.6, attack speed ×1.1 | When an enemy dies, a spider eats its way out of the corpse and fights for you for 35 seconds. You can have 12. After that, a corpse feeds the spider with the least time left, and it starts again. Your spiders are a nature summon at spell level 10, raised by whatever raises the level of your nature spells. |
 
 ### Sovereign items
 
