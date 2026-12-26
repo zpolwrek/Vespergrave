@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.37 (2026-12-25)
+
+- The corrupting altar no longer lists Infernal items you are wearing. Those in your bag were already left out.
+
 ## 0.1.0-pre.36 (2026-12-25)
 
 - Developer console: "Unlock everything" now also finishes every quest on every difficulty and gives all of their rewards: experience, gold, talent points, items and the Ember of the First Fire. Quests you had already finished are not paid again. Items go to your bag, then your stash, then the ground.
