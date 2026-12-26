@@ -9,8 +9,9 @@ const OFFER=[
 OFFER.ember={n:'Ember of the First Fire',ic:'k_ember',l:'It was lit once, and nobody has managed to put it out.'};
 // how often Ozrakh leaves one, by Damnation level
 const emberChance=n=>Math.min(1,.2+.08*(n-1));
-// how often an act boss leaves its offering, by Damnation level
-const offerChance=n=>Math.min(1,.25+.08*(n-1));
+// how many offerings an act boss leaves on average, by Damnation level: 40% of the time at 1, always one from 5 on, and past that a chance of a second
+const offerRate=n=>.4+.15*(n-1),offerCount=n=>{const r=offerRate(n)+1e-9,k=Math.floor(r);return k+(Math.random()<r-k?1:0);},
+ offerText=n=>{const c=Math.round(offerRate(n)*100);return c<100?`an offering ${c}% of the time`:c===100?'one offering every time':`one offering every time, and a second one ${c-100}% of the time`;};
 RAR[5]={n:'Infernal',c:'#ff4a26',m:1.85,g:'255,50,12'};
 Object.assign(POWERS,{hellrift:'Every fifth melee hit splits the ground, and fire runs out along the wound.',firstfire:'Your magic sets enemies alight. Burning deals 200% more damage and spreads to anything near.',
  judgement:'Your arrows brand what they hit. Every sixth brings a pillar of fire down on everything branded.',skill2:'+2 to every castable skill you have learned.',
@@ -87,7 +88,7 @@ Object.assign(World.prototype,{
 Object.assign(Game,{
  // ------------------------------------------------------------ offerings and the circle
  offers(){const p=this.p;return p.offer||(p.offer=[0,0,0]);},
- dropOffer(e){const z=this.w.z;if(!this.diff.open||z.pit||Math.random()>=offerChance(this.p.damn))return;this.drop({offer:z.act},e.x,e.y);setTimeout(()=>Snd.play('offering'),1500);},
+ dropOffer(e){const z=this.w.z;if(!this.diff.open||z.pit)return;const n=offerCount(this.p.damn);if(!n)return;for(let i=0;i<n;i++)this.drop({offer:z.act},e.x,e.y);setTimeout(()=>Snd.play('offering'),1500);},
  takeOffer(d){if(d.offer==='ember')return this.takeEmber();const L=this.offers();L[d.offer]++;Snd.play('offering');const miss=OFFER.filter((_,i)=>!L[i]).length;UI.toast(OFFER[d.offer].n,miss?`${3-miss} of 3 kinds. Something in Hollowmere wants these.`:'You have one of each. Take them to the shack outside the north wall of Hollowmere.');this.save();},
  ritual(){const L=this.offers(),p=this.p,w=this.w;if(!w.rite||p.gate||!this.diff.open||L.some(n=>!n))return;for(let i=0;i<3;i++)L[i]--;p.gate=1;UI.open.left=null;UI.dirty=true;w.rite.t0=this.t;Snd.play('bell');Snd.play('dark');this.save();
   setTimeout(()=>{if(this.w!==w||!this.running)return;w.openGate();this.shake=18;this.boom(w.rite.x,w.rite.y,1.6);this.fx.push({t:'ring',x:w.rite.x,y:w.rite.y,l:.9,R:4,c:'255,70,30'});Snd.play('boom');Snd.play('portal');UI.toast('The floor remembers how to open','Click the circle to go through. If you die down there, it closes.');},2600);},
@@ -132,7 +133,7 @@ Object.assign(UI,{
  openRite(){this.open.left='rite';this.open.inv=0;this.open.skills=0;this.open.codex=0;Snd.play('dark');this.dirty=true;},
  riteHtml(){const p=Game.p,L=Game.offers(),D=Game.diff,all=L.every(n=>n>0);const how=!D.open?'The circle is cold. It only answers in Hell.':p.gate?'It is open. Click the circle to go through.':all?'The three marks are waiting for what you carry.':'Three marks are burned into the boards, one for each of the powers that rule the three lands. They want something from each.';
   return`<h2>The Ritual Circle</h2><p class="say">${how}</p>`+OFFER.map((o,i)=>`<div class="row"><div class="cell r5${L[i]?'':' miss'}">${icS(o.ic)}</div><div class="g">${o.n}<small>${L[i]?o.l:`Dropped by ${ENEMY[ACTS[i].boss].name} in Hell`}</small></div><b class="gold">${L[i]}</b></div>`).join('')+
-   `<p class="dn2">${D.open?`At Damnation ${p.damn}, each act boss leaves its offering ${Math.round(offerChance(p.damn)*100)}% of the time. Higher levels raise it.`:'Choose Hell at the Waystone first.'}</p><button class="btn" data-rite ${all&&D.open&&!p.gate?'':'disabled'}>Give all three</button><p class="dn2" style="margin-top:12px">The way stays open until you die down there, or until what is down there does.</p>`;},
+   `<p class="dn2">${D.open?`At Damnation ${p.damn}, each act boss leaves ${offerText(p.damn)}.${p.damn<DAMN.max?' Higher levels raise it.':''}`:'Choose Hell at the Waystone first.'}</p><button class="btn" data-rite ${all&&D.open&&!p.gate?'':'disabled'}>Give all three</button><p class="dn2" style="margin-top:12px">The way stays open until you die down there, or until what is down there does.</p>`;},
 });
 // ---------------------------------------------------------------- how it looks
 Object.assign(R,{

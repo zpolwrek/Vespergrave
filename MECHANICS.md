@@ -1,6 +1,6 @@
 # Combat and gear
 
-How fighting and gear work in Vespergrave, as of version 0.1.0-pre.35: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
+How fighting and gear work in Vespergrave, as of version 0.1.0-pre.40: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
 
 This describes what the code does. When the two disagree, the code is right and this file needs fixing. `CLAUDE.md` says when to update it.
 
@@ -885,6 +885,15 @@ These come from Ozrakh in Perdition. Other enemies there, and the elites that co
 | The Dark He Slept In | Helm (hood) | Ozrakh, Who Lit the First Fire | barrier ×2.4, spell damage ×2.2, mana ×2 | Your barrier comes back after 3 seconds without being hurt, instead of 6. You deal 20% more damage while it holds. |
 | The Step He Never Took | Boots (hideboots) | Ozrakh, Who Lit the First Fire | chance to dodge ×2, movement speed ×2.1, damage ×2.2 | For 3 seconds after you dodge, you deal 30% more damage. Once every 4 seconds, a dodge also lets nothing hurt you for 1 second. |
 | Where the Ground Bites | Weapon (crossbow) | Ozrakh, Who Lit the First Fire | ranged damage ×2.3, critical chance ×1.8, bleeding damage ×2.2 | Iron Jaws catches everything within 4m and deals 50% more damage. |
+
+### Offerings
+
+The way to Ozrakh opens for one offering from each act boss, and those only drop in Hell. Each act boss leaves one 40% of the time at Damnation 1, and 15% more often for each level after that. From Damnation 5 on one always drops, and the rest is the chance of a second:
+
+| Damnation | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| First offering | 40% | 55% | 70% | 85% | 100% | 100% | 100% | 100% | 100% | 100% |
+| Second offering | 0% | 0% | 0% | 0% | 0% | 15% | 30% | 45% | 60% | 75% |
 
 ### Corrupted items
 

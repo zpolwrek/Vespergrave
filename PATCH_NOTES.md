@@ -2,6 +2,12 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.40 (2026-12-25)
+
+- Act bosses in Hell leave their offerings for the ritual circle more often: 40% of the time at Damnation 1 (was 25%), and 15% more with each level (was 8%).
+- From Damnation 5 on, an offering always drops. Past 5 there is also a chance of a second one: 15% at Damnation 6, up to 75% at Damnation 10.
+- The Waystone and the ritual circle show the new chances.
+
 ## 0.1.0-pre.39 (2026-12-25)
 
 - The corrupting altar now stands at the west end of the shack, with its front to the ritual circle.
