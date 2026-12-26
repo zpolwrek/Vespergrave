@@ -2,13 +2,13 @@
 // ---------------------------------------------------------------- the words and rules that skills, gear and enemies share
 // Every hit has an element. The keys storm and grave are what saves and code have always used for lightning and shadow.
 // c = the colour of its numbers in a fight, t = its colour in text
-const ELEM={phys:{n:'Physical',c:'#f1e9dc',t:'#d9cbb2'},fire:{n:'Fire',c:'#ff9a4d',t:'#ff9a4d'},storm:{n:'Lightning',c:'#a9bcff',t:'#a9bcff'},cold:{n:'Cold',c:'#9adcff',t:'#9adcff'},nature:{n:'Nature',c:'#bdea6c',t:'#bdea6c'},grave:{n:'Shadow',c:'#a8e6b0',t:'#a8e6b0'},light:{n:'Light',c:'#ffe9a0',t:'#ffe9a0'}};
+const ELEM={phys:{n:'Physical',c:'#f1e9dc',t:'#d9cbb2'},fire:{n:'Fire',c:'#ff9a4d',t:'#ff9a4d'},storm:{n:'Lightning',c:'#a9bcff',t:'#a9bcff'},cold:{n:'Cold',c:'#9adcff',t:'#9adcff'},nature:{n:'Nature',c:'#bdea6c',t:'#bdea6c'},grave:{n:'Shadow',c:'#a8e6b0',t:'#a8e6b0'}};
 // what code passes as the element of a hit can also say how it was dealt: arrow and basic are physical, unless the weapon says otherwise
 const elemOf=(el,st)=>ELEM[el]?el:el==='basic'&&st&&st.wel||'phys';
 // the bolt a magic weapon throws
-const ORB={fire:'255,140,55',storm:'130,165,255',nature:'150,225,95',grave:'190,120,255',cold:'150,215,255',light:'255,225,130'};
+const ORB={fire:'255,140,55',storm:'130,165,255',nature:'150,225,95',grave:'190,120,255',cold:'150,215,255'};
 // what enemies hit with: their missiles by kind, then the enemies whose own blows are not physical. Corrupted ones hit with what corrupted them
-const SHOT_EL={arrow:'phys',hex:'grave',spark:'storm',spear:'fire',sun:'light',frost:'cold',shard:'cold'};
+const SHOT_EL={arrow:'phys',hex:'grave',spark:'storm',spear:'fire',sun:'fire',frost:'cold',shard:'cold'};
 const FOE_EL={wraith:'grave',spider:'nature',titan:'cold',ozrakh:'fire',hellhound:'fire',imp:'fire'},ELITE_EL={molten:'fire',storm:'storm',rime:'cold'};
 const foeEl=e=>e&&(ELITE_EL[e.elite]||FOE_EL[e.k])||'phys';
 // ways of fighting. A skill is one of these, or a passive

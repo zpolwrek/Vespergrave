@@ -1,6 +1,6 @@
 # Combat and gear
 
-How fighting and gear work in Vespergrave, as of version 0.1.0-pre.24: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
+How fighting and gear work in Vespergrave, as of version 0.1.0-pre.25: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
 
 This describes what the code does. When the two disagree, the code is right and this file needs fixing. `CLAUDE.md` says when to update it.
 
@@ -41,9 +41,8 @@ Every hit has one element. It decides which bonuses help it and which damage red
 | Cold | Cold spells, magic weapons made for cold. Cold hits slow | X% increased cold damage | +X% cold damage reduction |
 | Nature | Nature spells, the wolf, magic weapons made for nature | X% increased nature damage | +X% nature damage reduction |
 | Shadow | Shadow spells, the risen dead, magic weapons made for shadow | X% increased shadow damage | +X% shadow damage reduction |
-| Light | The basic attack of sun rods. No spell deals it | X% increased light damage | +X% light damage reduction |
 
-The basic attack has the element of the weapon: physical for melee weapons, bows and crossbows, and the element a wand or staff was made for. Two bases throw a fixed bolt: the sun rod throws light and the icicle wand throws cold. The Noon He Swallowed turns the bolts of any staff or wand into light.
+The basic attack has the element of the weapon: physical for melee weapons, bows and crossbows, and the element a wand or staff was made for. Sun rods always throw fire and icicle wands always throw cold.
 
 In the code lightning is called `storm` and shadow is called `grave`.
 
@@ -608,7 +607,7 @@ The bonus chance is your gear plus the difficulty. Luck is 0 for normal enemies,
 | flail | Sexton's Flail to Hollowmere Knell | Melee | One | 1.22 | 1.04 | 1.68 | cooldown recovery at 70% strength | Act I |
 | crossbow | Poacher's Crossbow to The Last Argument | Bow or crossbow | One, leaves room for a quiver only | 1.32 | 0.92 | 1.48 | critical chance at 80% strength | Act I |
 | khopesh | Bronze Khopesh to Khopesh of Kings | Melee | One | 1.06 | 1.2 | 1.94 | critical damage at 80% strength | Act II |
-| sunrod | Reed Rod to Rod of the Dead Sun | Magic | Two | 1.08 | 1.06 | 1.71 | spell damage at 80% strength. Its bolts are light. Always made for fire spells | Act II |
+| sunrod | Reed Rod to Rod of the Dead Sun | Magic | Two | 1.08 | 1.06 | 1.71 | spell damage at 80% strength. Always made for fire spells | Act II |
 | hornbow | Goat-Horn Bow to Bow of the Nine Suns | Bow or crossbow | One, leaves room for a quiver only | 0.86 | 1.42 | 2.29 | attack speed at 80% strength | Act II |
 | cleaver | Ice Axe to Cleaver of the North | Melee | One | 1.42 | 0.92 | 1.48 | life at 80% strength | Act III |
 | icicle | Frozen Twig to Wand of First Snow | Magic | One | 0.84 | 1.42 | 2.29 | critical chance at 80% strength. Its bolts are cold. Always made for cold spells | Act III |
@@ -681,7 +680,6 @@ value = (base + per item level × item level) × random(0.75 to 1.1) × strength
 | X% increased cold damage | Frozen | of Winter | 10 + 1.9 | 93 to 136 | 0.4 | weapon (magic), ring, amulet, helm, chest, gloves | cloth |
 | X% increased nature damage | Wild | of Thorn and Root | 10 + 1.9 | 93 to 136 | 0.4 | weapon (magic), ring, amulet, helm, chest, gloves | cloth |
 | X% increased shadow damage | Dim | of Dusk | 10 + 1.9 | 93 to 136 | 0.4 | weapon (magic), ring, amulet, helm, chest, gloves | cloth |
-| X% increased light damage | Gleaming | of Dawn | 10 + 1.9 | 93 to 136 | 0.08 | weapon (sunrod), ring, amulet, helm, chest, gloves | cloth |
 | X% increased bleeding damage | Jagged | of Open Wounds | 12 + 1.4 | 72 to 106 | 1 | weapon (melee, bows), amulet, gloves, belt | leather, plate |
 | X% increased damage and life for your allies | Shepherding | of the Pack | 6 + 0.7 | 36 to 53 | 1 | helm, amulet, belt, chest | cloth, leather |
 | +X life | Hale | of the Ox | 8 + 3.4 | 159 to 233 | 1 | helm, chest, belt, shield, ring, amulet, boots, gloves | any |
@@ -705,7 +703,6 @@ value = (base + per item level × item level) × random(0.75 to 1.1) × strength
 | +X% cold damage reduction | Lined | of the Long Fire | 7 + 0.25 | 17 to 24 | 0.28 | helm, chest, gloves, boots, belt, shield, ring, amulet | any |
 | +X% nature damage reduction | Tanned | of the Antidote | 7 + 0.25 | 17 to 24 | 0.28 | helm, chest, gloves, boots, belt, shield, ring, amulet | any |
 | +X% shadow damage reduction | Blessed | of the Lamp | 7 + 0.25 | 17 to 24 | 0.28 | helm, chest, gloves, boots, belt, shield, ring, amulet | any |
-| +X% light damage reduction | Shaded | of the Blindfold | 7 + 0.25 | 17 to 24 | 0.12 | helm, chest, gloves, boots, belt, shield, ring, amulet | any |
 | +X% size of strikes and projectiles | Sweeping | of the Giant | 5 + 0.2 | 13 to 19 | 1 | weapon, gloves, ring, boots | leather, plate |
 | +X% area of effect | Spreading | of the Flood | 4 + 0.17 | 11 to 16 | 1 | weapon, helm, amulet, belt | cloth |
 | +X to the level of your fire spells | Pyric | of the Pyre | 0.7 + 0 | 1 to 1 | 0.2 | weapon (magic) | not on armor |
@@ -795,9 +792,8 @@ A relic drops in one act, and in Perdition. The one marked "Hell only" is rarer 
 | Second Opinion | Off-hand wand (offwand) | Act II | spell damage ×1.7, critical chance ×0.8 | Your off hand strikes as hard as your main hand. |
 | The Gatekeeper's Reach | Weapon (halberd) | Act II | melee damage ×1.6, size of strikes and projectiles ×1.4, attack speed ×1.2 | Your melee abilities strike a second time for 30% of the damage. |
 | Hands of Still Water | Gloves (wraps) | Act II | barrier ×1.8, spell damage ×1.5, mana ×1.2 | You have 25% increased damage while your barrier holds. |
-| Seven Small Mercies | Ring (ring) | Act II | physical damage reduction ×0.9, fire damage reduction ×0.9, lightning damage reduction ×0.9, cold damage reduction ×0.9, nature damage reduction ×0.9, shadow damage reduction ×0.9, light damage reduction ×0.9 | None |
+| Seven Small Mercies | Ring (ring) | Act II | physical damage reduction ×0.9, fire damage reduction ×0.9, lightning damage reduction ×0.9, cold damage reduction ×0.9, nature damage reduction ×0.9, shadow damage reduction ×0.9, damage reduction ×0.9 | None |
 | The Scribe's Thumb | Weapon (wand), shadow spells | Act II | shadow damage ×1.8, spell damage ×1.4, critical chance ×1.3 | You have 40% increased shadow damage to enemies below half life. |
-| A Lamp for the Blind | Weapon (sunrod) | Act II | light damage ×2.2, spell damage ×1.5, attack speed ×1.4 | Your light hits have a 15% chance to stun for 1 second. |
 | Winterwake | Shield (shield) | Act III | armor ×1.7, life ×1.6, thorns ×2 | Anything that strikes you is slowed. |
 | Grandfather's Tooth | Weapon (cleaver) | Act III | melee damage ×1.5, life ×1.6, critical damage ×1.3 | Slain enemies burst in black fire. |
 | Rimewalkers | Boots (boots) | Act III | movement speed ×1.9, armor ×1.7, cold damage reduction ×1.8 | Anything that strikes you is slowed. |
@@ -846,7 +842,6 @@ Each act boss carries his own. He leaves one the first time you kill him on a di
 | The Lesser Light | Off-hand wand (offwand) | Khet-Amun, the Sunless Pharaoh | spell damage ×1.7, critical chance ×1 | Your off hand throws three bolts instead of one, and does so after every third spell as well. |
 | Twelve Hours of Dark | Quiver (quiver) | Khet-Amun, the Sunless Pharaoh | ranged damage ×1.4, physical damage ×0.9, attack speed ×1.1 | Your arrows burst on the first enemy they hit, burning everything near for 35% of the damage. |
 | The Storm He Kept Below | Weapon (staff), lightning spells | Khet-Amun, the Sunless Pharaoh | spell damage ×2, lightning damage ×2.2, cooldown recovery ×1.6 | Every fifth lightning hit on an enemy bursts, striking everything within 2.5m for 150% of the damage. |
-| The Noon He Swallowed | Amulet (amulet) | Khet-Amun, the Sunless Pharaoh | light damage ×2.4, spell damage ×1.8, critical chance ×1.5 | Staves and wands throw bolts of light that pass through everything they hit. You deal 100% more light damage. |
 | Footprints Leading In | Boots (hideboots) | Khet-Amun, the Sunless Pharaoh | chance to dodge ×1.9, movement speed ×1.8, damage ×1.8 | After you dodge, your next hit is a critical hit and deals 100% more damage. |
 | Avalanche | Weapon (cleaver) | Ymrath, the Winter That Walks | melee damage ×2, life ×1.9, critical chance ×1.6 | Your hits leave enemies slowed. Slowed enemies shatter into ice shards when they die. |
 | The Eaves of Heaven | Weapon (icicle) | Ymrath, the Winter That Walks | spell damage ×1.6, cold damage ×1.8, attack speed ×1.6, critical damage ×1.7 | Your hits leave enemies slowed. You have 35% increased damage to slowed enemies. |
@@ -878,7 +873,6 @@ These come from Ozrakh in Perdition. Other enemies there, and the elites that co
 | The Cold Before Fire | Weapon (staff), cold spells | Ozrakh, Who Lit the First Fire | spell damage ×2.5, cold damage ×2.6, mana ×2 | One cold hit in four freezes the enemy for 1 second. You deal 40% more damage to frozen enemies. |
 | The Root He Could Not Burn | Weapon (staff), nature spells | Ozrakh, Who Lit the First Fire | spell damage ×2.5, nature damage ×2.6, life per second ×2.4 | Each nature hit gives 2% more nature damage for 5 seconds, up to 50%. |
 | What Casts No Shadow | Weapon (wand), shadow spells | Ozrakh, Who Lit the First Fire | spell damage ×2.2, shadow damage ×2.5, cooldown recovery ×1.7 | Your shadow hits leave enemies cursed for 4 seconds, taking 30% more damage. |
-| The Light He Stole | Weapon (sunrod) | Ozrakh, Who Lit the First Fire | light damage ×2.8, spell damage ×2.2, attack speed ×1.7 | Every third light hit brings a pillar of light down on the enemy, striking everything within 2m for 900% of the damage. |
 | The Weight of the First Stone | Weapon (maul) | Ozrakh, Who Lit the First Fire | melee damage ×2.2, bleeding damage ×2.4, physical damage ×2 | Your melee hits open wounds that bleed for 100% of the hit over 4 seconds. Three can add together. You deal 30% more damage to bleeding enemies. |
 | The Far Side of the Door | Shield (shield) | Ozrakh, Who Lit the First Fire | life ×2.3, armor ×2.1, thorns ×3.2 | Each block strikes everything within 4m for 400% weapon damage as fire and leaves it burning, up to twice a second. |
 | Those Who Followed Him Down | Idol (idol) | Ozrakh, Who Lit the First Fire | damage and life for your allies ×2.8, life ×2.2, cooldown recovery ×1.7 | You can keep two more of every companion you summon. |
@@ -940,7 +934,7 @@ Damnation multiplies Hell again: life by `1.25 × 1.23 ^ (n − 1)` and damage b
 | Shrouded One | 1.45 | 1.25 | Physical | 1.25m | 1.05s |
 | Tomb Scarab | 0.55 | 0.75 | Physical | 1.2m | 0.65s |
 | Jackal Guard | 1.3 | 1.35 | Physical | 1.5m | 0.95s |
-| Priest of the Dead Sun | 0.85 | 1.25 | Light | 7m | 1.15s |
+| Priest of the Dead Sun | 0.85 | 1.25 | Fire | 7m | 1.15s |
 | Rime Wolf | 0.75 | 0.9 | Physical | 1.25m | 0.7s |
 | Frozen Revenant | 1.3 | 1.25 | Physical | 1.4m | 0.95s |
 | Hoarfrost Witch | 0.9 | 1.2 | Cold | 7m | 1.15s |

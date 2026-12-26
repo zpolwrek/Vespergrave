@@ -5,12 +5,10 @@
 Object.assign(Game,{
  // more damage for the player and every ally, for each ally there is
  chorus(){return this.st.pw.chorus?Math.min(32,4*this.friends()):0;},
- powerMore(E){const w=this.st.pw,A=this.art;return this.chorus()+(A.bas>0?8*A.bas:0)+(A.ghT>0?30:0)+(w.mantle&&this.p.barr>0?20:0)+(E==='nature'&&A.wil>0?2*A.wil:0)+(E==='light'&&w.dawn?100:0);},
+ powerMore(E){const w=this.st.pw,A=this.art;return this.chorus()+(A.bas>0?8*A.bas:0)+(A.ghT>0?30:0)+(w.mantle&&this.p.barr>0?20:0)+(E==='nature'&&A.wil>0?2*A.wil:0);},
  // Footprints Leading In: the first hit after a dodge
  opener(o){if(!this.art.open||o.min||o.noproc)return o;this.art.open=0;return{...o,sure:1,more:(o.more||0)+100};},
  hitPowers(e,mult,el,o,H){const w=this.st.pw,A=this.art,E=elemOf(el,this.st),live=!e.dead,melee=this.styleOf(el,o)==='melee';
-  if(E==='light'){if(w.glare&&live&&Math.random()<.15)this.stun(e,1);
-   if(w.pillar&&!o.arcs&&(this.pcd.pil=(this.pcd.pil||0)+1)%3===0){this.fx.push({t:'pillar',x:e.x,y:e.y,l:.6});this.fx.push({t:'ring',x:e.x,y:e.y,l:.45,R:2*this.aoe(),c:'255,235,170'});this.areaHit(e.x,e.y,2,mult*9,'light',{noproc:1,arcs:1,kb:.3});Snd.play('boom');}}
   if(E==='storm'){if(w.charge&&!o.arcs&&(e.chg=(e.chg||0)+1)>=5){e.chg=0;this.fx.push({t:'ring',x:e.x,y:e.y,l:.4,R:2.5*this.aoe(),c:'150,185,255'});this.boltFx(e.x,e.y);this.areaHit(e.x,e.y,2.5,mult*1.5,'storm',{noproc:1,arcs:1,kb:.4});Snd.play('zap');}
    if(w.skysplit&&H.c&&live&&(o.again||!o.arcs)&&(o.again||0)<2){const m0=o.m0||mult;this.later(.1,()=>{if(e.dead)return;this.boltFx(e.x,e.y);this.strike(e,m0*.4,'storm',{noproc:1,arcs:1,again:(o.again||0)+1,m0,kb:.2});});}}
   if(E==='cold'&&w.zero&&live&&Math.random()<.25){this.stun(e,1);e.frozen=1;}

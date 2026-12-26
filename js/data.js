@@ -187,7 +187,7 @@ const BASES=[
  {k:'veil',act:0,slot:'helm',arm:'cloth',names:['Mourning Veil','Widow\u2019s Veil','Black Cowl','Cantor\u2019s Cowl','Penitent\u2019s Cowl','Veil of the Quiet'],ic:['g_veil','g_veil'],ar:.5,w:3,own:{mp:.8}},
  {k:'coffin',act:0,slot:'shield',noun:'Shield',names:['Coffin Lid','Grave Board','Pall Shield','Ossuary Door','Crypt Door','Lid of the Last Rite'],ic:['g_coffin','g_coffin'],ar:1.15,w:6,own:{block:1,hp:.7}},
  {k:'khopesh',act:1,slot:'weapon',names:['Bronze Khopesh','Reaper\u2019s Khopesh','Tomb Khopesh','Guard\u2019s Khopesh','Royal Khopesh','Khopesh of Kings'],ic:['g_khopesh','g_khopesh'],dm:1.06,sp:1.2,w:6,own:{critD:.8}},
- {k:'sunrod',act:1,slot:'weapon',two:1,mul:1.5,names:['Reed Rod','Sun Rod','Temple Rod','Gilded Rod','Noon Rod','Rod of the Dead Sun'],ic:['g_sunrod','g_sunrod'],dm:1.08,sp:1.06,w:3.5,ranged:1,el:'light',sel:'fire',sl:2,own:{magic:.8}},
+ {k:'sunrod',act:1,slot:'weapon',two:1,mul:1.5,names:['Reed Rod','Sun Rod','Temple Rod','Gilded Rod','Noon Rod','Rod of the Dead Sun'],ic:['g_sunrod','g_sunrod'],dm:1.08,sp:1.06,w:3.5,ranged:1,sel:'fire',sl:2,own:{magic:.8}},
  {k:'hornbow',act:1,slot:'weapon',names:['Goat-Horn Bow','Caravan Bow','Gilded Bow','Charioteer\u2019s Bow','Royal Horn Bow','Bow of the Nine Suns'],ic:['g_hornbow','g_hornbow'],dm:.86,sp:1.42,w:3.5,ranged:2,own:{as:.8}},
  {k:'mask',act:1,slot:'helm',arm:'leather',names:['Clay Mask','Funeral Mask','Painted Mask','Gilt Mask','Royal Mask','Death Mask'],ic:['g_mask','g_mask'],ar:.66,w:3,own:{crit:.8}},
  {k:'scale',act:1,slot:'chest',arm:'leather',names:['Beaded Vest','Scale Vest','Temple Scale','Jackal Scale','Royal Scale','Scale of the Nine Kings'],ic:['g_scale','g_scale'],ar:1.25,look:1,w:2.4,own:{as:.7}},
@@ -210,7 +210,6 @@ const AFF={
  dcold:{pre:'Frozen',suf:'of Winter',a:10,b:1.9,w:.4,t:v=>`${v}% increased cold damage`,s:['weapon','ring','amulet','helm','chest','gloves'],arm:['cloth'],on:b=>b.slot!=='weapon'||b.ranged===1},
  dnature:{pre:'Wild',suf:'of Thorn and Root',a:10,b:1.9,w:.4,t:v=>`${v}% increased nature damage`,s:['weapon','ring','amulet','helm','chest','gloves'],arm:['cloth'],on:b=>b.slot!=='weapon'||b.ranged===1},
  dgrave:{pre:'Dim',suf:'of Dusk',a:10,b:1.9,w:.4,t:v=>`${v}% increased shadow damage`,s:['weapon','ring','amulet','helm','chest','gloves'],arm:['cloth'],on:b=>b.slot!=='weapon'||b.ranged===1},
- dlight:{pre:'Gleaming',suf:'of Dawn',a:10,b:1.9,w:.08,t:v=>`${v}% increased light damage`,s:['weapon','ring','amulet','helm','chest','gloves'],arm:['cloth'],on:b=>b.slot!=='weapon'||b.el==='light'},
  bleed:{pre:'Jagged',suf:'of Open Wounds',a:12,b:1.4,t:v=>`${v}% increased bleeding damage`,s:['weapon','amulet','gloves','belt'],arm:['leather','plate'],on:b=>b.ranged!==1},
  ally:{pre:'Shepherding',suf:'of the Pack',a:6,b:.7,t:v=>`${v}% increased damage and life for your allies`,s:['helm','amulet','belt','chest'],arm:['cloth','leather']},
  hp:{pre:'Hale',suf:'of the Ox',a:8,b:3.4,t:v=>`+${v} life`,s:['helm','chest','belt','shield','ring','amulet','boots','gloves']},
@@ -235,7 +234,6 @@ const AFF={
  rcold:{pre:'Lined',suf:'of the Long Fire',a:7,b:.25,w:0.28,t:v=>`+${v}% cold damage reduction`,s:['helm','chest','gloves','boots','belt','shield','ring','amulet']},
  rnature:{pre:'Tanned',suf:'of the Antidote',a:7,b:.25,w:0.28,t:v=>`+${v}% nature damage reduction`,s:['helm','chest','gloves','boots','belt','shield','ring','amulet']},
  rgrave:{pre:'Blessed',suf:'of the Lamp',a:7,b:.25,w:0.28,t:v=>`+${v}% shadow damage reduction`,s:['helm','chest','gloves','boots','belt','shield','ring','amulet']},
- rlight:{pre:'Shaded',suf:'of the Blindfold',a:7,b:.25,w:0.12,t:v=>`+${v}% light damage reduction`,s:['helm','chest','gloves','boots','belt','shield','ring','amulet']},
  // how big things are, not how hard they hit. Game.rch and Game.aoe apply these; SIZE_CAP is the most that gear can add up to
  size:{pre:'Sweeping',suf:'of the Giant',a:5,b:.2,t:v=>`+${v}% size of strikes and projectiles`,s:['weapon','gloves','ring','boots'],arm:['leather','plate']},
  area:{pre:'Spreading',suf:'of the Flood',a:4,b:.17,t:v=>`+${v}% area of effect`,s:['weapon','helm','amulet','belt'],arm:['cloth']},
@@ -280,9 +278,9 @@ const POWERS={explode:'Slain enemies burst in black fire.',skill:'+1 to every ca
  warband:'Your allies attack 35% faster.',
  reap:'Your melee hits kill enemies below 15% life outright, unless they are champions or bosses.',rebuke:'Each block restores 4% of your maximum life.',feint:'For 3 seconds after you dodge, you have 40% increased damage.',tide:'Your melee abilities strike a second time for 30% of the damage.',
  stillness:'You have 25% increased damage while your barrier holds.',ruin:'Your stuns last 50% longer, and you have 30% increased damage to stunned enemies.',wake:'Movement abilities restore 20% of your barrier.',
- pointblank:'Your arrows deal 25% more damage to enemies within 4m.',epitaph:'You have 40% increased shadow damage to enemies below half life.',glare:'Your light hits have a 15% chance to stun for 1 second.',graft:'Killing an enemy with a nature hit heals you and your allies for 3% of maximum life.',
+ pointblank:'Your arrows deal 25% more damage to enemies within 4m.',epitaph:'You have 40% increased shadow damage to enemies below half life.',graft:'Killing an enemy with a nature hit heals you and your allies for 3% of maximum life.',
  bastion:'Each block gives 8% more damage for 5 seconds. Stacks 5 times.',rupture:'Critical melee hits on a bleeding enemy deal a second of its bleeding at once.',chorus:'You and your allies deal 4% more damage for each ally you have, up to 32%.',
- charge:'Every fifth lightning hit on an enemy bursts, striking everything within 2.5m for 150% of the damage.',dawn:'Staves and wands throw bolts of light that pass through everything they hit. You deal 100% more light damage.',opening:'After you dodge, your next hit is a critical hit and deals 100% more damage.',
+ charge:'Every fifth lightning hit on an enemy bursts, striking everything within 2.5m for 150% of the damage.',opening:'After you dodge, your next hit is a critical hit and deals 100% more damage.',
  bramble:'One nature hit in five leaps to 3 other enemies within 5m for 60% of the damage.',thaw:'When your barrier breaks, everything within 4m is frozen for 2 seconds and half of your barrier comes back. Once every 15 seconds.',reset:'Iron Jaws opens again after it snaps, twice.',
  swell:'Black Rain, Dead of Winter, Rot Bloom and Green Mercy spread 10% wider each second, up to 40%.'};
 // each relic drops in one act
@@ -361,13 +359,12 @@ const RELICS=[
  {act:0,n:'Who Goes There',b:'cap',af:{dodge:1.6,range:1.5,crit:1.2},pw:'feint',l:'Nobody answered. Nobody ever does, now.'},
  {act:1,n:'The Gatekeeper\u2019s Reach',b:'halberd',af:{melee:1.6,size:1.4,as:1.2},pw:'tide',l:'He held the gate of Nekhara alone. The gate is gone. He is still holding it.'},
  {act:1,n:'Hands of Still Water',b:'wraps',af:{barrier:1.8,magic:1.5,mp:1.2},pw:'stillness',l:'Nothing moves in the well. That is how you know it is looking back.'},
- {act:1,n:'Seven Small Mercies',b:'ring',af:{rphys:.9,rfire:.9,rstorm:.9,rcold:.9,rnature:.9,rgrave:.9,rlight:.9},l:'One for each way to die that he knew of. There was an eighth.'},
+ {act:1,n:'Seven Small Mercies',b:'ring',af:{rphys:.9,rfire:.9,rstorm:.9,rcold:.9,rnature:.9,rgrave:.9,dr:.9},l:'One for each way to die that he knew of. There was an eighth.'},
  {act:2,n:'What the Mountain Said',b:'maul',af:{melee:1.6,armorP:1.6,hp:1.4},pw:'ruin',l:'It said it once. The valley has been quiet since.'},
  {act:2,n:'Slippers of the Sleepwalker',b:'shoes',af:{mcd:1.8,barrier:1.5,ms:1.3},pw:'wake',l:'They found her on the summit, barefoot, still asleep.'},
  // for the elements and weapons that had none of their own
  {act:0,n:'The Poacher\u2019s Alibi',b:'crossbow',af:{range:1.6,crit:1.3,hp:1.2},pw:'pointblank',l:'He was home all night. So was the deer.'},
  {act:1,n:'The Scribe\u2019s Thumb',b:'wand',sel:'grave',af:{dgrave:1.8,magic:1.4,crit:1.3},pw:'epitaph',l:'It still smudges the names it does not like.'},
- {act:1,n:'A Lamp for the Blind',b:'sunrod',af:{dlight:2.2,magic:1.5,as:1.4},pw:'glare',l:'They asked him why he carried it. So that you can see me, he said.'},
  {act:2,n:'A Seed, Still Warm',b:'staff',sel:'nature',af:{dnature:1.9,magic:1.5,mpRegen:1.4},pw:'graft',l:'Nothing grows on Mount Vharn. It has not been told.'}];
 // carried by the boss of each act and found nowhere else
 const SOVEREIGN={
@@ -389,7 +386,6 @@ const SOVEREIGN={
   {n:'The Lesser Light',b:'offwand',ic:'u_lesser',af:{magic:1.7,crit:1},pw:'trine',l:'It was only ever meant to rule the night.'},
   {n:'Twelve Hours of Dark',b:'quiver',ic:'u_twelve',af:{range:1.4,dphys:0.9,as:1.1},pw:'sunfletch',l:'One arrow for each hour the sun spends below. He meant to spend them all.'},
   {n:'The Storm He Kept Below',b:'staff',sel:'storm',ic:'u_below',af:{magic:2,dstorm:2.2,cdr:1.6},pw:'charge',l:'It has not rained in Ashkar since he took it down there.'},
-  {n:'The Noon He Swallowed',b:'amulet',ic:'u_noon',af:{dlight:2.4,magic:1.8,crit:1.5},pw:'dawn',l:'His teeth glowed for a week. Nobody mentioned it.'},
   {n:'Footprints Leading In',b:'hideboots',ic:'u_prints',af:{dodge:1.9,ms:1.8,dmg:1.8},pw:'opening',l:'None of them lead out. These are not his.'}],
  titan:[
   {n:'Avalanche',b:'cleaver',ic:'u_avalanche',af:{melee:2,hp:1.9,crit:1.6},pw:'shatter',l:'The mountain let go of one thing.'},

@@ -13,7 +13,7 @@ Object.assign(POWERS,{hellrift:'Every fifth melee hit splits the ground, and fir
  hellskin:'Below half life you take 35% less damage and burn everything near you.',wrath:'Each kill gives 4% increased damage for 8 seconds, up to 60%.',
  redhand:'Your off hand strikes as hard as your main hand, and follows Red Harvest and Open Vein as well as Strike.',match:'Your off hand throws bursting fire as hard as your main hand, and throws it after every spell as well as Strike.',
  skysplit:'Critical hits with lightning strike the enemy again for 40% of the damage, up to twice.',zero:'One cold hit in four freezes the enemy for 1 second. You deal 40% more damage to frozen enemies.',wildheart:'Each nature hit gives 2% more nature damage for 5 seconds, up to 50%.',
- umbra:'Your shadow hits leave enemies cursed for 4 seconds, taking 30% more damage.',pillar:'Every third light hit brings a pillar of light down on the enemy, striking everything within 2m for 900% of the damage.',openall:'Your melee hits open wounds that bleed for 100% of the hit over 4 seconds. Three can add together. You deal 30% more damage to bleeding enemies.',
+ umbra:'Your shadow hits leave enemies cursed for 4 seconds, taking 30% more damage.',openall:'Your melee hits open wounds that bleed for 100% of the hit over 4 seconds. Three can add together. You deal 30% more damage to bleeding enemies.',
  backdraft:'Each block strikes everything within 4m for 400% weapon damage as fire and leaves it burning, up to twice a second.',legion:'You can keep two more of every companion you summon.',mantle:'Your barrier comes back after 3 seconds without being hurt, instead of 6. You deal 20% more damage while it holds.',
  ghost:'For 3 seconds after you dodge, you deal 30% more damage. Once every 4 seconds, a dodge also lets nothing hurt you for 1 second.',pitjaws:'Iron Jaws catches everything within 4m and deals 50% more damage.',
  hungry:'Your arrows always leap on to another enemy, up to three times, 20% weaker each time.',verbatim:'One spell in three is cast a second time, for free.'});
@@ -32,7 +32,6 @@ const INFERNAL=[
  {n:'The Cold Before Fire',b:'staff',sel:'cold',ic:'i_before',af:{magic:2.5,dcold:2.6,mp:2},pw:'zero',l:'There was something here first. He burned it, and it remembers.'},
  {n:'The Root He Could Not Burn',b:'staff',sel:'nature',ic:'i_root',af:{magic:2.5,dnature:2.6,hpRegen:2.4},pw:'wildheart',l:'He has tried every winter since there were winters.'},
  {n:'What Casts No Shadow',b:'wand',sel:'grave',ic:'i_shadow',af:{magic:2.2,dgrave:2.5,cdr:1.7},pw:'umbra',l:'Look behind you. No. It is not there, either.'},
- {n:'The Light He Stole',b:'sunrod',ic:'i_light',af:{dlight:2.8,magic:2.2,as:1.7},pw:'pillar',l:'The first fire needed something to be lit from.'},
  {n:'The Weight of the First Stone',b:'maul',ic:'i_stone',af:{melee:2.2,bleed:2.4,dphys:2},pw:'openall',l:'Nobody had ever thrown one before. He showed them how.'},
  {n:'The Far Side of the Door',b:'shield',ic:'i_side',af:{hp:2.3,armorP:2.1,thorns:3.2},pw:'backdraft',l:'The scratches are on this side.'},
  {n:'Those Who Followed Him Down',b:'idol',ic:'i_followed',af:{ally:2.8,hp:2.2,cdr:1.7},pw:'legion',l:'He never asked them to. It is the only thing he is proud of.'},

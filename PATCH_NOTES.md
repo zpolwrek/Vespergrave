@@ -2,6 +2,13 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.25 (2026-12-25)
+
+- The light element is gone for now, along with the three items made for it: A Lamp for the Blind, The Noon He Swallowed and The Light He Stole. Light damage and light damage reduction no longer roll on gear.
+- What used to deal light damage deals fire damage: the bolts of sun rods, the Priests of the Dead Sun, and Khet-Amun when he puts out the sun.
+- Seven Small Mercies gives damage reduction against everything in place of light damage reduction.
+- Gear your characters already have is changed over. Light bonuses become fire bonuses, and the three items become The Noon That Stayed, The Fifth Canopic Jar and First Fire.
+
 ## 0.1.0-pre.24 (2026-12-25)
 
 - Grave Hornets are now a summon. They still leave after 7 seconds and nothing can hurt them, but everything that helps your allies now helps them: ally damage, Lord of the Drowned, faster ally attacks, and bonuses for having allies. Items and skills that let you keep one more companion add another swarm. Spell damage and your critical chance no longer count for them, so their base damage is higher.

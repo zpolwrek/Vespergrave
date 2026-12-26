@@ -51,13 +51,13 @@ const AVOID_CAP=50,DR_CAP=75;
 // how long the player has to go without being hurt before a barrier comes back, and how long it takes to fill, in seconds
 const BARRIER={wait:6,fill:3};
 function calcStats(p){
- const s={hp:0,mp:0,armorP:0,dmg:0,dphys:0,dfire:0,dstorm:0,dcold:0,dnature:0,dgrave:0,dlight:0,barrier:0,dodge:0,block:0,dr:0,rphys:0,rfire:0,rstorm:0,rcold:0,rnature:0,rgrave:0,rlight:0,crit:5,critD:50,as:0,ms:0,leech:0,hpRegen:.8,mpRegen:2.2,cdr:0,thorns:0,mcd:0,gf:0,mf:0,melee:0,range:0,magic:0,bleed:0,ally:0,size:0,area:0,ar:0,off:0,dmin:2,dmax:4,sp:1.2,rg:0,wel:'phys',sl:0,slfire:0,slstorm:0,slcold:0,slnature:0,slgrave:0,pw:{},look:0};
+ const s={hp:0,mp:0,armorP:0,dmg:0,dphys:0,dfire:0,dstorm:0,dcold:0,dnature:0,dgrave:0,barrier:0,dodge:0,block:0,dr:0,rphys:0,rfire:0,rstorm:0,rcold:0,rnature:0,rgrave:0,crit:5,critD:50,as:0,ms:0,leech:0,hpRegen:.8,mpRegen:2.2,cdr:0,thorns:0,mcd:0,gf:0,mf:0,melee:0,range:0,magic:0,bleed:0,ally:0,size:0,area:0,ar:0,off:0,dmin:2,dmax:4,sp:1.2,rg:0,wel:'phys',sl:0,slfire:0,slstorm:0,slcold:0,slnature:0,slgrave:0,pw:{},look:0};
  for(const k of SLOTS){const it=p.eq[k];if(!it)continue;if(k==='shield'){if(!offFits(it,p.eq))continue;if(BASE[it.b]?.need!==undefined)s.off=1;}for(const a in it.af)s[a]+=it.af[a];if(it.ar)s.ar+=it.ar;if(it.off){s.dmin+=it.dmin;s.dmax+=it.dmax;}else if(it.dmin){s.dmin=it.dmin;s.dmax=it.dmax;s.sp=it.sp;s.rg=it.rg||0;if(it.sl)s[it.el?'sl'+it.el:'sl']+=it.sl;s.wel=BASE[it.b]&&BASE[it.b].el||it.el||'phys';}if(it.look!==undefined)s.look=it.look;if(it.pw)s.pw[it.pw]=(s.pw[it.pw]||0)+1;}
  const R=k=>{const r=p.sk[k]||0;return r?r+plusTo(k,s.pw):0;};s.rank=R;
  const ga=Game.art||{},two=isTwo(p.eq.weapon)&&!s.rg;
  s.dphys+=8*R('might');s.size+=two?20*R('colossus'):0;s.dgrave+=11*R('gloom');
  // more damage of an element, from the masteries
- const M=MASTER_MORE;s.mo={phys:two?M*R('colossus'):0,fire:M*R('pyre'),storm:M*R('eye'),cold:M*R('deep'),grave:M*R('deep'),nature:M*R('beast'),light:0};if(s.pw.legion)s.pw.packlord=(s.pw.packlord||0)+2;if(s.pw.dawn&&s.rg===1)s.wel='light';if(R('lord'))s.pw.packlord=(s.pw.packlord||0)+1;
+ const M=MASTER_MORE;s.mo={phys:two?M*R('colossus'):0,fire:M*R('pyre'),storm:M*R('eye'),cold:M*R('deep'),grave:M*R('deep'),nature:M*R('beast')};if(s.pw.legion)s.pw.packlord=(s.pw.packlord||0)+2;if(R('lord'))s.pw.packlord=(s.pw.packlord||0)+1;
  s.crit+=3*R('crit');s.critD+=12*R('crit');s.leech+=2*R('blood');s.as+=6*R('speed')+(ga.frz||0)*5*R('frenzy');s.ms+=4*R('speed')+(ga.frz||0)*2*R('frenzy')+3*R('runup');s.bleed+=14*R('barbs');s.armorP+=12*R('armor')+6*R('bark');
  s.dodge+=2*R('deer')+10*R('beast');if(s.block){s.dphys+=7*R('gate');s.block+=3*R('gate')+15*R('shut');}
  const l=s.lvl=Math.min(STAT_LEVEL,p.lvl);s.dmin+=l*.7;s.dmax+=l*.9;s.maxHp=Math.round((92+13*l+1.15*l*l*.35+s.hp)*(1+.07*R('life')));s.maxMp=Math.round((58+5*l+s.mp)*(1+.09*R('mind')));
@@ -71,7 +71,7 @@ function calcStats(p){
  // what Strike does each second to one enemy, counted as Game.hitMul counts it: staves and wands do .9 of a hit, and arrows have Steady Hand
  {const bow=s.rg===2,cr=Math.min(100,s.crit+(bow?3*R('steady'):0));s.dps=(s.dmin+s.dmax)/2*(1+(s.dmg+s['d'+s.wel]+(bow?s.range+12*R('steady'):s.rg?s.magic:s.melee))/100)*(1+s.mo[s.wel]/100)*(s.rg===1?.9:1)*s.aps*(1+cr/100*s.critD/100)*(1+s.offK*(s.pw.trine?3:1));}
  return s;}
-function newPlayer(name){const p={id:Saves.newId(),name:name||'Warden',lvl:1,xp:0,gold:60,pts:1,sk:{},bar:Array(SKILL_SLOTS).fill(null),builds:[],eq:{},bag:Array(BAG).fill(null),stash:[Array(BAG).fill(null)],pot:{hp:5,mp:4},v:13,chap:0,zones:DIFFS.map(()=>[]),acts:DIFFS.map(d=>d.open?ACTS.length-1:0),bossDone:DIFFS.map(()=>0),diff:0,maxDiff:0,damn:1,kills:0,deaths:0,won:0,buff:0,buffR:0,seen:{},time:0};
+function newPlayer(name){const p={id:Saves.newId(),name:name||'Warden',lvl:1,xp:0,gold:60,pts:1,sk:{},bar:Array(SKILL_SLOTS).fill(null),builds:[],eq:{},bag:Array(BAG).fill(null),stash:[Array(BAG).fill(null)],pot:{hp:5,mp:4},v:14,chap:0,zones:DIFFS.map(()=>[]),acts:DIFFS.map(d=>d.open?ACTS.length-1:0),bossDone:DIFFS.map(()=>0),diff:0,maxDiff:0,damn:1,kills:0,deaths:0,won:0,buff:0,buffR:0,seen:{},time:0};
  for(const s of SLOTS)p.eq[s]=null;const w=makeItem(1,0,null,'sword');w.start=1;p.eq.weapon=w;
  // a plain weapon for each way of fighting, so that any skill can be tried from the start
  ['staff','bow'].forEach((k,i)=>{const it=makeItem(1,0,null,k);it.start=1;p.bag[i]=it;});p.eq.chest=makeItem(1,0,null,'cloth');return p;}
