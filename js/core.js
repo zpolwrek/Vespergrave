@@ -1,6 +1,6 @@
 'use strict';
 // shown in the top left corner: raise it with every commit so it matches the git tag
-const VERSION='0.1.0-pre.34';document.getElementById('ver').textContent='v'+VERSION;
+const VERSION='0.1.0-pre.35';document.getElementById('ver').textContent='v'+VERSION;
 // how many skills fit on the bar. Each needs a key in BIND_LIST
 const SKILL_SLOTS=8;
 // ---------------------------------------------------------------- helpers
@@ -73,6 +73,11 @@ const Snd={ctx:null,on:true,last:{},v:{master:70,music:70,sfx:70},KEY:'vespergra
    [392,493.9,587.3,740,987.8].forEach((f,i)=>{this.pad(t+.82,2.6,f,.042,3600,.16);this.tone(t+.86+i*.03,2,f*2,f*2,.03,'sine',1);});for(let i=0;i<12;i++){const f=pick([1568,1760,1975.5,2349.3,2637,3136]);this.tone(t+1+i*.12+rnd(.05),.5,f,f,.028,'sine',1);}break;
   // an infernal item: the sovereign's fall, then a low brass growl that never resolves
   case'infernal':this.tone(t,2.4,61.7,30.9,.6,'sine',1);this.noise(t,1.6,900,50,.5,.55,'lowpass',1);[[.35,65.4],[.35,92.5],[.8,130.8],[1.15,185],[1.5,261.6],[1.5,277.2]].forEach(([d,f])=>{this.tone(t+d,2.6-d*.5,f,f*.995,.085,'sawtooth',1);this.tone(t+d,2.6-d*.5,f*1.006,f,.07,'sawtooth',1);});this.noise(t+1.5,1.8,3000,400,.7,.12,'bandpass',1);break;
+  // a smoke bomb: a crack, and a long hiss
+  case'smoke':this.noise(t,.09,3600*r,700,.7,.5);this.tone(t,.16,170,60,.4);this.noise(t+.03,1.5,1500,260,.5,.42,'lowpass',1);this.noise(t+.05,.9,5200,2400,.8,.07,'highpass');break;
+  // the altar: something breathes in and voices rise under it, bent out of tune, then it shuts like a jaw and laughs, very low
+  case'corrupt':this.noise(t,1.45,120,2600,1.1,.34,'bandpass',1);this.tone(t,1.5,41,82,.34,'sawtooth',1);[98,103.8,138.6,146.8,207.7].forEach((f,i)=>{this.tone(t+i*.1,1.45-i*.1,f,f*1.88,.05,'sawtooth',1);this.tone(t+i*.1,1.45-i*.1,f*1.013,f*1.96,.04,'square',1);});for(let i=0;i<9;i++)this.noise(t+.12+i*.14,.13,rnd(1400,3200),rnd(500,900),5,.10,'bandpass',1);
+   this.noise(t+1.5,1.6,2400,40,.5,1,'lowpass',1);this.tone(t+1.5,2.6,73,24,.8,'sine',1);this.tone(t+1.5,.5,220,40,.4,'sawtooth',1);[55,58.3,77.8,82.4].forEach(f=>this.tone(t+1.52,3.1,f*1.02,f*.94,.13,'sawtooth',1));for(let i=0;i<6;i++){this.tone(t+2.35+i*.21,.19,(74-i*4)*r,(46-i*2)*r,.30-.03*i,'sawtooth',1);this.noise(t+2.35+i*.21,.16,300-i*18,130,2.5,.24,'bandpass',1);}break;
   case'offering':[1,1.06,1.5,2.12].forEach((k,i)=>this.tone(t+i*.12,1.9-i*.25,98*k,97*k,.15,'sine',1));this.noise(t,.9,500,90,1,.2,'lowpass',1);break;
   case'sovereign':this.tone(t,1.6,73.4,36.7,.5,'sine',1);this.noise(t,1.1,700,60,.5,.4,'lowpass',1);
    [146.8,220,293.7,349.2].forEach(f=>this.pad(t+.05,1.75,f,.05,1300,.45));[146.8,220,293.7,370,440,587.3].forEach(f=>this.pad(t+1.35,3,f,.05,2600,.35));this.tone(t+1.35,2.4,73.4,73.4,.3,'sine',1);

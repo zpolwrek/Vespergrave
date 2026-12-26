@@ -5,6 +5,10 @@ const OFFER=[
  {n:'The King\u2019s Black Seal',ic:'k_seal',l:'The wax is still warm. So is the skull.'},
  {n:'The Blinded Sun',ic:'k_sun',l:'It turns its face toward you anyway.'},
  {n:'A Breath of Ymrath',ic:'k_breath',l:'It has not stopped trying to get out.'}];
+// what Ozrakh sometimes leaves, and what the bounty hunter pays with in Hell. It lies on the ground like an offering, with offer:'ember' in place of a number
+OFFER.ember={n:'Ember of the First Fire',ic:'k_ember',l:'It was lit once, and nobody has managed to put it out.'};
+// how often Ozrakh leaves one, by Damnation level
+const emberChance=n=>Math.min(1,.2+.08*(n-1));
 // how often an act boss leaves its offering, by Damnation level
 const offerChance=n=>Math.min(1,.25+.08*(n-1));
 RAR[5]={n:'Infernal',c:'#ff4a26',m:1.85,g:'255,50,12'};
@@ -53,10 +57,10 @@ Object.assign(ZONES,{
  pit:{act:0,theme:3,name:'Perdition',lv:DIFFS.map(()=>PITLV),amb:[132,92,84],mood:'pit',fog:.16,kind:'pit',size:86,mobs:['fiend','imp','hellhound','imp','hellhound','cultist','knight'],packs:26,champ:['ozrakh'],prev:'shack',wx:'ember',pit:1,lava:1,abyss:'60,14,4'}});
 // ---------------------------------------------------------------- the two places
 Object.assign(World.prototype,{
- // one room: a circle on the floor, a door, and the last few things its owner left
- genShack(){this.ground='plank';this.tile.fill(0);this.carve(4,4,10,10);this.walls('plank');this.carve(11,7,11,7);this.props=this.props.filter(p=>!(p.x===11.5&&p.y===7.5));this.spawn={x:9.9,y:7.5};this.rite={x:7.1,y:7.4};
+ // one room: a circle on the floor, an altar against the back wall, a door, and the last few things its owner left
+ genShack(){this.ground='plank';this.tile.fill(0);this.carve(4,1,10,10);this.walls('plank');this.carve(11,7,11,7);this.props=this.props.filter(p=>!(p.x===11.5&&p.y===7.5));this.spawn={x:9.9,y:7.5};this.rite={x:7.1,y:7.4};this.altar={x:7.2,y:2.5};this.prop('caltar',0,7.2,2.5,{hx:.9,hy:.7,b:.85,by:.65});this.light(7.3,2.6,4.6,'255,80,30',60,.8);
   for(let i=0;i<7;i++){const a=i/7*TAU+.2;this.prop('candles',0,7.1+Math.cos(a)*2.05,7.4+Math.sin(a)*2.05);if(i%2)this.light(7.1+Math.cos(a)*2.05,7.4+Math.sin(a)*2.05,2.6,'255,150,70',6);}
-  this.prop('skulls',0,4.9,4.9,{b:.4});this.prop('skulls',1,4.9,10.1,{b:.5});this.prop('barrel',1,9.9,4.9,{b:.35});this.prop('stump',0,10.2,10,{b:.25});this.prop('bones',1,8.9,9.9);this.prop('bones',2,8.3,4.8);this.light(7.1,7.4,5,'255,60,40',12,.6);
+  this.prop('skulls',0,4.9,1.9,{b:.4});this.prop('skulls',1,4.9,10.1,{b:.5});this.prop('barrel',1,9.9,1.9,{b:.35});this.prop('stump',0,10.2,10,{b:.25});this.prop('bones',1,8.9,9.9);this.prop('bones',2,9.2,3.9);this.light(7.1,7.4,5,'255,60,40',12,.6);
   this.exits.push({x:11.35,y:7.5,r:.55,to:'town',label:'Hollowmere'});this.light(11.4,7.5,3.4,'150,170,220',30,.2);if(Game.p&&Game.p.gate&&Game.diff.open)this.openGate();},
  openGate(){this.exits.push({x:this.rite.x,y:this.rite.y,r:.8,to:'pit',label:'Perdition',portal:1,c:'255,60,24'});this.light(this.rite.x,this.rite.y,6,'255,70,30',40,.6);},
  // islands of black rock over lava, strung together by bridges, with smaller ones off to the sides
@@ -84,14 +88,14 @@ Object.assign(Game,{
  // ------------------------------------------------------------ offerings and the circle
  offers(){const p=this.p;return p.offer||(p.offer=[0,0,0]);},
  dropOffer(e){const z=this.w.z;if(!this.diff.open||z.pit||Math.random()>=offerChance(this.p.damn))return;this.drop({offer:z.act},e.x,e.y);setTimeout(()=>Snd.play('offering'),1500);},
- takeOffer(d){const L=this.offers();L[d.offer]++;Snd.play('offering');const miss=OFFER.filter((_,i)=>!L[i]).length;UI.toast(OFFER[d.offer].n,miss?`${3-miss} of 3 kinds. Something in Hollowmere wants these.`:'You have one of each. Take them to the shack outside the north wall of Hollowmere.');this.save();},
+ takeOffer(d){if(d.offer==='ember')return this.takeEmber();const L=this.offers();L[d.offer]++;Snd.play('offering');const miss=OFFER.filter((_,i)=>!L[i]).length;UI.toast(OFFER[d.offer].n,miss?`${3-miss} of 3 kinds. Something in Hollowmere wants these.`:'You have one of each. Take them to the shack outside the north wall of Hollowmere.');this.save();},
  ritual(){const L=this.offers(),p=this.p,w=this.w;if(!w.rite||p.gate||!this.diff.open||L.some(n=>!n))return;for(let i=0;i<3;i++)L[i]--;p.gate=1;UI.open.left=null;UI.dirty=true;w.rite.t0=this.t;Snd.play('bell');Snd.play('dark');this.save();
   setTimeout(()=>{if(this.w!==w||!this.running)return;w.openGate();this.shake=18;this.boom(w.rite.x,w.rite.y,1.6);this.fx.push({t:'ring',x:w.rite.x,y:w.rite.y,l:.9,R:4,c:'255,70,30'});Snd.play('boom');Snd.play('portal');UI.toast('The floor remembers how to open','Click the circle to go through. If you die down there, it closes.');},2600);},
  // ------------------------------------------------------------ rewards
  pitLoot(e){const s=this.st,lv=e.lvl+1+(this.diff.loot||0),U=this.p.uniq=this.p.uniq||{},give=it=>this.drop({item:it},e.x,e.y),one=()=>{const lo=Math.min(...INFERNAL.map(q=>U[q.n]||0)),q=pick(INFERNAL.filter(q=>(U[q.n]||0)===lo));U[q.n]=(U[q.n]||0)+1;give(makeItem(lv,5,null,null,0,q));};
-  one();if(Math.random()<.35)one();const a=irnd(0,2);give(makeItem(lv,4,null,null,a,pick(SOVEREIGN[ACTS[a].boss])));for(let i=0;i<3;i++)give(makeItem(lv,i<2?3:2));for(let i=0;i<14;i++)this.drop({gold:Math.round(G.gold(e.lvl)*rnd(3,6)*(1+s.gf/100))},e.x,e.y);},
+  one();if(Math.random()<.35)one();if(Math.random()<emberChance(this.p.damn))this.drop({offer:'ember'},e.x,e.y);const a=irnd(0,2);give(makeItem(lv,4,null,null,a,pick(SOVEREIGN[ACTS[a].boss])));for(let i=0;i<3;i++)give(makeItem(lv,i<2?3:2));for(let i=0;i<14;i++)this.drop({gold:Math.round(G.gold(e.lvl)*rnd(3,6)*(1+s.gf/100))},e.x,e.y);},
  pitWon(e){const p=this.p,first=!p.pitDone;p.won++;p.pitDone=(p.pitDone||0)+1;p.gate=0;this.shake=26;this.brand=null;this.areas=this.areas.filter(h=>h.own);this.projs=this.projs.filter(q=>!q.en);for(const o of this.ents)if(!o.dead&&o!==e){o.hp=0;this.kill(o);}
-  for(let i=0;i<14;i++)setTimeout(()=>{if(this.running){this.boom(e.x+rnd(-3,3),e.y+rnd(-3,3),1.9);Snd.play('boom');}},i*230);Snd.play('bell');UI.toast(first?'The first fire is out':'Ozrakh is out','The way back up has closed behind you.');UI.dirty=true;this.save();},
+  for(let i=0;i<14;i++)setTimeout(()=>{if(this.running){this.boom(e.x+rnd(-3,3),e.y+rnd(-3,3),1.9);Snd.play('boom');}},i*230);Snd.play('bell');UI.toast(first?'The first fire is out':'Ozrakh is out','The way back up has closed behind you.');Quests.pit();UI.dirty=true;this.save();},
  // fire running out along a line from a melee hit
  rift(x,y,a){const c=Math.cos(a),s=Math.sin(a);let end=0;const hit=new Set();for(let i=0;i<7;i++)this.later(i*.05,()=>{const X=x+c*i*.8,Y=y+s*i*.8;if(end||this.w.solid(X,Y)){end=1;return;}this.mine.push({k:'crack',x:X,y:Y,a:a+(i%2?.4:-.4),t:0,l:1.4});this.fx.push({t:'flame',x:X,y:Y,l:.9,s:1.1});for(const e of this.near(X,Y,1.1*this.aoe()))if(!hit.has(e)){hit.add(e);this.strike(e,2,'fire',{noproc:1,style:'melee',burn:.15,kb:.3,from:{x,y}});}});Snd.play('fire');},
  judge(){const L=this.ents.filter(e=>!e.dead&&e.judged>this.t&&dist(e,this.p)<14);for(const e of L){e.judged=0;this.boom(e.x,e.y,1);this.fx.push({t:'pillar',x:e.x,y:e.y,l:.6});this.strike(e,2.6,'fire',{noproc:1,style:'range',burn:.15,kb:0});}if(L.length)Snd.play('boom');},

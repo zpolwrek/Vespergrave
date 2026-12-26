@@ -11,7 +11,7 @@ Three acts, each with its own town, zones and boss. Killing an act's boss opens 
 | II, The Buried Sun | Ashkar | Scorched Reach, Nekhara, Valley of Silent Kings, Sunless Pyramid | The Dry Cistern | Khet-Amun |
 | III, The Winter That Walks | Kaldra Refuge | Howling Pass, Glass Mere, Glacier's Throat, Mount Vharn | The Unburied Field | Ymrath |
 
-Each townsperson has one quest: gather drops from a zone's enemies, find something lost in a zone, hunt a named champion, or kill the act's boss. They pay experience, gold and sometimes an item, and can be done again on every difficulty. Below Hell, the bounty hunter's quest leads to the mini-boss of the act's side zone and gives a talent point.
+Each townsperson has one quest: gather drops from a zone's enemies, find something lost in a zone, hunt a named champion, or kill the act's boss. They pay experience, gold and sometimes an item, and can be done again on every difficulty. Below Hell, the bounty hunter's quest leads to the mini-boss of the act's side zone and gives a talent point. In Hell he has one quest, in Hollowmere, which leads to Perdition.
 
 The off hand can hold a shield, a tome, an idol, a second weapon (with a melee weapon) or a second wand (with a wand). Bows and crossbows only leave room for a quiver, and two-handed weapons (staves, greatswords, greataxes, mauls and halberds) leave room for nothing. A quiver, second weapon or second wand makes Strike hit twice, and makes abilities of its kind stronger.
 
@@ -72,7 +72,7 @@ Everything except left click, right click, Esc and F1 can be changed under **Con
 | `js/training.js` | The training building: the dummies, the damage meter and log, and keeping track of which skill did the damage (`Game.cause`) |
 | `js/events.js` | Random events: calling stones (Hard and up), hired blades (Merciless), corrupted enemies (Nightmare) and portals from Perdition (Hell). Their chances are in `EVENTS`. `RIFT` sets how long a portal pours and how strong its arrivals are |
 | `js/quests.js` | The quests and how they work |
-| `js/bounty.js` | The bounty hunter's marks: the mini-bosses of the side zones and what they do |
+| `js/bounty.js` | The bounty hunter's marks: the mini-bosses of the side zones and what they do, his errand in Hell, and the corrupting altar |
 | `js/console.js` | The developer console and its commands |
 | `js/keys.js` | Key bindings and their defaults |
 

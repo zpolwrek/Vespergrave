@@ -2,6 +2,15 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.35 (2026-12-25)
+
+- In Hell, Edric Vane has a single quest, in Hollowmere. It sends you to look inside the shack outside the north wall. He turns up there in a cloud of smoke, explains Perdition and how to open the way to it, and the quest moves on to killing Ozrakh.
+- New item: Ember of the First Fire. The quest gives one, and Ozrakh can leave more: 20% of the time at Damnation 1, rising by 8% with each level to 92% at Damnation 10.
+- New corrupting altar in the shack. It takes an ember and an item, worn or in your bag, and gives that item the damage, armor and spell levels of an Infernal one. Everything else about the item stays. It cannot be undone, works once for each item, and does nothing for Infernal items or for those without damage, armor or spell levels, such as rings.
+- Corrupted items have a red edge and a red corner, and say so in their description.
+- The shack is a little larger inside, to make room for the altar.
+- Developer console: "embers 3" gives that many embers.
+
 ## 0.1.0-pre.34 (2026-12-25)
 
 - New townsperson: Edric Vane, a bounty hunter. He is in every town and has one name on his list in each act, on every difficulty below Hell. Killing it earns a talent point, along with experience and gold, so there are up to 12 more points to earn.

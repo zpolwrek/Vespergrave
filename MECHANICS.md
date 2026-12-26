@@ -1,6 +1,6 @@
 # Combat and gear
 
-How fighting and gear work in Vespergrave, as of version 0.1.0-pre.34: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
+How fighting and gear work in Vespergrave, as of version 0.1.0-pre.35: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
 
 This describes what the code does. When the two disagree, the code is right and this file needs fixing. `CLAUDE.md` says when to update it.
 
@@ -886,6 +886,17 @@ These come from Ozrakh in Perdition. Other enemies there, and the elites that co
 | The Step He Never Took | Boots (hideboots) | Ozrakh, Who Lit the First Fire | chance to dodge ×2, movement speed ×2.1, damage ×2.2 | For 3 seconds after you dodge, you deal 30% more damage. Once every 4 seconds, a dodge also lets nothing hurt you for 1 second. |
 | Where the Ground Bites | Weapon (crossbow) | Ozrakh, Who Lit the First Fire | ranged damage ×2.3, critical chance ×1.8, bleeding damage ×2.2 | Iron Jaws catches everything within 4m and deals 50% more damage. |
 
+### Corrupted items
+
+The altar in the shack outside Hollowmere, which only opens in Hell, takes one Ember of the First Fire to corrupt an item. The item gets the base stats of an Infernal item of its own level:
+
+- Damage and armor are multiplied by the Infernal rarity factor (1.85) divided by the item's own. That is ×1.85 for common, ×1.65 magic, ×1.48 rare, ×1.30 relic and ×1.16 Sovereign. How well the item rolled stays the same.
+- The spell levels on a magic weapon become what an Infernal weapon of that level usually has, if that is more.
+- Item level, modifiers, unique power and rarity do not change.
+- An item can only be corrupted once, and Infernal items cannot be. Neither can items without damage, armor or spell levels, such as rings and amulets.
+
+The bounty hunter's quest in Hell gives one ember. Ozrakh leaves one 20% of the time at Damnation 1, and 8% more often for each level after that, up to 92% at Damnation 10.
+
 ## Enemies
 
 ```
@@ -975,5 +986,5 @@ Each act has a side zone whose champion is a mini-boss: Jory Nine-Knots in Gallo
 | Hits, burning, bleeding, being hurt, cooldowns | `js/game.js`: `hitMul`, `moreOf`, `onFoe`, `strike`, `ignite`, `bleed`, `hurt`, `cdOf` |
 | Damage reduction from passives, Bone Ward, companions | `js/arts.js`: `smallHit`, `smallOn`, `guard`, `artsGuard`, `callOf`; `js/wild.js`: `kin` |
 | Hell relic, Infernal items | `js/hell.js`, `js/pit.js` |
-| Mini-bosses of the side zones | `js/bounty.js`: `MARKS` |
+| Mini-bosses of the side zones, corrupted items | `js/bounty.js`: `MARKS`, `CORRUPT`; `js/pit.js`: `emberChance` |
 | What the items added in 0.1.0-pre.21 do when you hit, dodge, block or lose your barrier | `js/powers.js`: `hitPowers`, `powerMore`, `opener`, `avoided`, `barrierBroke` |

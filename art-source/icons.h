@@ -31,7 +31,8 @@ static const char* ICON_NAMES="sword sword2 axe mace staff wand helm helm2 armor
  // Sovereign and Infernal items for the elements and ways of fighting that had none
  "u_coffin u_headsman u_choir u_below u_noon u_prints u_grew u_quiet u_hole i_thunder i_before i_root i_shadow i_light i_stone i_side i_followed i_slept i_step i_bite "
  // passives of Ash & Storm that suit any build
- "ps_candle ps_breadth ps_weathers";
+ "ps_candle ps_breadth ps_weathers "
+ "k_ember";
 static M3 up2z={{1,0,0},{0,0,-1},{0,1,0}}; // maps local z -> screen up
 static void blade(Scene&S,V a,V b,float w,int m,float t=.014f){V d=b-a;M3 F=frameZ(d,V{d.y,-d.x,0});float L=len(d);S.box((a+b)*.5f,V{w,t,L/2},m,.003,F,.18);S.cone(b-norm(d)*.01f,b+norm(d)*(w*1.9f),w*.8f,.002,m);}
 static void swd(Scene&S,V a,V b,float w,int bl,int gu,int gem){V d=norm(b-a);V n={d.y,-d.x,0};S.cap(a,a+d*.17f,.026,.024,DLEATHER);S.sph(a-d*.02f,.045,gu);if(gem>=0)S.sph(a-d*.02f+V{0,0,.03},.03,gem);V g=a+d*.19f;S.cap(g-n*.14f,g+n*.14f,.028,.028,gu);S.sph(g-n*.15f,.036,gu);S.sph(g+n*.15f,.036,gu);blade(S,a+d*.2f,b,w,bl);blade(S,a+d*.2f+V{0,0,.008},mix(a,b,.82)+V{0,0,.008},w*.25f,DSTEEL,.012);}
@@ -344,4 +345,8 @@ static vector<Scene> icons(){vector<Scene> v;auto add=[&](function<void(Scene&)>
  add([&](Scene&S){flame(S,V{0,-.10,.03},.62f,E_FIRE);S.tor(V{0,-.04,0},.235,.017,E_SUN);S.tor(V{0,-.04,0},.33,.013,E_FIRE);for(int i=0;i<8;i++){float t=.3927f+i*.7854f;V d{cosf(t),sinf(t),0};V c{0,-.04,.02};S.cap(c+d*.265f,c+d*.36f,.014,.014,GOLD);S.cone(c+d*.35f,c+d*.445f,.042,.003,GOLD);}});
  // a flame, a bolt and a flake of snow about one eye
  add([&](Scene&S){S.tor(V{0,0,0},.115,.024,GOLD);S.sph(V{0,0,0},.075,E_HOLY);flame(S,V{0,.17,.02},.66f,E_FIRE);bolt(S,{V{-.36,.02,0},V{-.22,-.05,.02},V{-.29,-.13,.02},V{-.13,-.20,.02},V{-.21,-.27,.02},V{-.12,-.38,.02}},.036,E_BLUE);V c{.23,-.19,.02};for(int i=0;i<6;i++){float t=PI/6+i*PI/3;V d{cosf(t),sinf(t),0},n{-d.y,d.x,0};S.cap(c,c+d*.165f,.019,.012,E_ICE);for(int k=-1;k<=1;k+=2)S.cap(c+d*.09f,c+d*.135f+n*(k*.045f),.011,.007,E_ICE);}});
+ // a coal in a black claw, cracked and lit from inside
+ add([&](Scene&S){V c{0,.05,0};S.sph(c,.215,E_RED);S.sph(c+V{.02,.02,.09},.135,E_FIRE);const float P[11][3]={{0,0,.20},{.12,.07,.16},{-.12,.08,.16},{.09,-.10,.17},{-.10,-.09,.17},{.02,.16,.12},{.19,-.02,.09},{-.19,.0,.09},{0,-.18,.10},{.15,.15,.05},{-.15,.16,.05}};for(int i=0;i<11;i++){V q{P[i][0],P[i][1],P[i][2]};S.ell(c+q,V{.066f+.010f*(i%3),.060f+.008f*((i+1)%3),.050},BASALT,.006f,rotZ(i*1.1f));}
+  for(int i=0;i<5;i++){float a=-2.75f+i*.585f;V d{cosf(a),sinf(a),0};V p=c+d*.33f;V q=c+d*.315f+V{0,.05,.13};V e=c+d*.19f+V{0,.06,.25};S.cap(V{0,-.40,-.02},p,.048,.040,HHORN,.03);S.cap(p,q,.040,.030,HHORN,.02);S.cone(q,e,.031,.003,HHORN,.01);}S.cap(V{0,-.38,-.02},V{0,-.48,-.02},.075,.055,HHORN,.03);
+  for(int i=0;i<4;i++){V p=c+V{-.12f+.08f*i,.17,-.04};float h=.10f+.05f*((i*2)%3);V m=p+V{.030f*(i%2?1:-1),h*.6f,0};S.cap(p,m,.045,.026,E_RED,.02);S.cone(m,m+V{-.035f*(i%2?1:-1),h*.8f,0},.026,.002,E_FIRE,.01);}S.sph(V{.20,.38,.05},.013,E_FIRE);S.sph(V{-.17,.42,.05},.011,E_FIRE);});
  return v;}

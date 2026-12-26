@@ -33,7 +33,7 @@ class World{
  free(x,y,r=.2){return!(this.solid(x-r,y-r)||this.solid(x+r,y-r)||this.solid(x-r,y+r)||this.solid(x+r,y+r));}
  los(x0,y0,x1,y1){const d=Math.hypot(x1-x0,y1-y0),n=Math.ceil(d*5);for(let i=1;i<=n;i++)if(this.solid(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n))return false;return true;}
  walkLos(x0,y0,x1,y1){const d=Math.hypot(x1-x0,y1-y0),n=Math.ceil(d*5);for(let i=1;i<=n;i++)if(!this.free(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,.21))return false;return true;}
- prop(n0,v,x,y,o={}){const T=this.th,n=T.alias[n0]||n0,sh=[T.sheet,'props4','props5','props'].find(s=>ATLAS[s].a[n]),p={n,sh,i:propIdx(n,v,sh),x,y,k:o.k??(x+y),...o};this.props.push(p);if(o.b)this.blk(x,y,o.b,o.by||o.b);if(o.hx)this.boxes.push(p);return p;}
+ prop(n0,v,x,y,o={}){const T=this.th,n=T.alias[n0]||n0,sh=[T.sheet,'props4','props5','props','border'].find(s=>ATLAS[s].a[n]),p={n,sh,i:propIdx(n,v,sh),x,y,k:o.k??(x+y),...o};this.props.push(p);if(o.b)this.blk(x,y,o.b,o.by||o.b);if(o.hx)this.boxes.push(p);return p;}
  // sort depth of a point, corrected for the long footprints of buildings
  depth(e){let k=e.x+e.y;for(const b of this.boxes){if(b===e)continue;const dx=e.x-b.x,dy=e.y-b.y;if(Math.abs(dx)>b.hx+4||Math.abs(dy)>b.hy+4)continue;const front=dx>=b.hx*.9||dy>=b.hy*.9,bk=b.k;if(front&&dx>-b.hx-.3&&dy>-b.hy-.3){if(k<=bk)k=bk+.01;}else if(!front&&k>=bk)k=bk-.01;}return k;}
  light(x,y,r,col,z=0,fl=1){this.lights.push({x,y,r,c:col,z,fl,s:Math.random()*9});}

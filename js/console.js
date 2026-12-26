@@ -1,12 +1,13 @@
 'use strict';
 // Developer console, opened with F1. The game is paused while it is open.
 // To add a command, add an entry to Dev.cmds: [how it is written, what it does, function(words) returning the line to print].
-const Dev={open:false,edits:['level','reset','unlock','offerings','event','travel','spawn','refund','dance'],past:[],at:0,
+const Dev={open:false,edits:['level','reset','unlock','offerings','embers','event','travel','spawn','refund','dance'],past:[],at:0,
  cmds:{
   level:['level 30',`Set your character level, up to ${MAX_LEVEL}`,a=>Dev.level(a[0])],
   reset:['reset skills','Unlearn every skill and get the points back, free',a=>{if(a[0]&&a[0]!=='skills')throw`Only skills can be reset. Type: reset skills`;return Dev.reset();}],
   unlock:['unlock','Open every difficulty, act and fast travel point',()=>Dev.unlock()],
   offerings:['offerings 1','Get this many of each ritual circle offering',a=>Dev.offerings(a[0])],
+  embers:['embers 1',`Get this many of the ${OFFER.ember.n}`,a=>Dev.embers(a[0])],
   event:['event all','Start random events near you: stone, blades, corrupted, perdition or all',a=>Dev.event(a[0]||'all')],
   travel:['travel','Let the Waystone take you to any zone, or stop it again',()=>Dev.travel()],
   spawn:['spawn','Add buttons to the item list that make any item, or remove them again',()=>Dev.spawn()],
@@ -24,6 +25,7 @@ const Dev={open:false,edits:['level','reset','unlock','offerings','event','trave
  unlock(){const p=Game.p,Z=Object.keys(ZONES).filter(z=>!ZONES[z].town&&!ZONES[z].train);p.maxDiff=DIFFS.length-1;DIFFS.forEach((d,i)=>{p.acts[i]=ACTS.length-1;p.zones[i]=[...new Set([...p.zones[i],...Z])];});return`Every difficulty up to ${DIFFS[p.maxDiff].name}, every act and every fast travel point is open. Travel from the Waystone in any town.`;},
  offerings(v){const n=v===undefined?1:Number(v);if(!Number.isInteger(n)||n<1||n>99)throw'Give a whole number from 1 to 99, for example: offerings 3';const L=Game.offers();OFFER.forEach((_,i)=>L[i]+=n);
   return`Added ${n} of each. You now have:\n${OFFER.map((o,i)=>`  ${o.n}: ${L[i]}`).join('\n')}\n`+(!Game.diff.open?'The circle only answers in Hell. Type unlock if you have not reached it, then change difficulty at the Waystone.':Game.p.gate?'The way into Perdition is already open, in the shack outside the north wall of Hollowmere.':'Take them to the ritual circle in the shack outside the north wall of Hollowmere.');},
+ embers(v){const n=v===undefined?1:Number(v),p=Game.p;if(!Number.isInteger(n)||n<1||n>99)throw'Give a whole number from 1 to 99, for example: embers 3';p.embers=(p.embers||0)+n;return`You now have ${p.embers}. Use them at the altar in the shack outside the north wall of Hollowmere, in Hell.`;},
  // the options that stay on once chosen: travel, refund and spawn. All of them go off when the player leaves for the main menu
  off(){const L=[[Game.anywhere,'travel'],[UI.free,'refund'],[Codex.spawn,'spawn']].filter(q=>q[0]).map(q=>q[1]);Game.anywhere=UI.free=Codex.spawn=false;Codex.lv=0;if(L.length)this.print(`Back to the main menu, so these are off again: ${L.join(', ')}`);},
  travel(){Game.anywhere=!Game.anywhere;return Game.anywhere?'On. The Waystone can now take you to any zone in any act, and to Perdition.':'Off. The Waystone only goes to the first and third zone of each act.';},
