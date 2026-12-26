@@ -2,6 +2,11 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.36 (2026-12-25)
+
+- Developer console: "Unlock everything" now also finishes every quest on every difficulty and gives all of their rewards: experience, gold, talent points, items and the Ember of the First Fire. Quests you had already finished are not paid again. Items go to your bag, then your stash, then the ground.
+- Developer console: new button that gives an Ember of the First Fire. "embers 5" still gives several at once.
+
 ## 0.1.0-pre.35 (2026-12-25)
 
 - In Hell, Edric Vane has a single quest, in Hollowmere. It sends you to look inside the shack outside the north wall. He turns up there in a cloud of smoke, explains Perdition and how to open the way to it, and the quest moves on to killing Ozrakh.

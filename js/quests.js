@@ -28,16 +28,16 @@ const Quests={
  // progress on the current difficulty: undefined = not taken, s 1 = under way, 2 = ready to hand in, 3 = done; n = gathered so far
  book(d=Game.p.diff){const p=Game.p;if(!p.quests)p.quests=[];return p.quests[d]||(p.quests[d]={});},
  at(q){return this.book()[q.id]?.s||0;},
- // the quests that this difficulty has
- here(){return this.all.filter(q=>q.hell?Game.diff.open:!(q.pt&&Game.diff.open));},
+ // the quests that a difficulty has, this one unless told otherwise
+ here(D=Game.diff){return this.all.filter(q=>q.hell?D.open:!(q.pt&&D.open));},
  // talent points earned from bounties, on every difficulty
  points(p){let n=0;for(const b of p.quests||[])for(const k in b||{})if(QUESTS[k]?.pt&&b[k].s===3)n++;return n;},
  active(type,zone){return this.here().filter(q=>q.type===type&&q.zone===zone&&this.at(q)===1);},
  giver(q){return NPCS[ACTS[q.act].town][q.by];},
  of(npc){const t=Game.w.id==='shack'?'town':Game.w.id;return this.here().find(q=>ACTS[q.act].town===t&&q.by===npc.k);},
  foe(q){const c=ZONES[q.zone].champ;return(c[1]||ENEMY[c[0]].name).split(',')[0];},
- level(q){return ZONES[q.zone].lv[Game.p.diff][1];},
- pay(q){const l=this.level(q);return{xp:Math.round(G.xpNeed(Math.min(l,PT_LEVEL-1))*q.xp),gold:Math.round(G.gold(l)*q.gold/10)*10};},
+ level(q,d=Game.p.diff){return ZONES[q.zone].lv[d][1];},
+ pay(q,d){const l=this.level(q,d);return{xp:Math.round(G.xpNeed(Math.min(l,PT_LEVEL-1))*q.xp),gold:Math.round(G.gold(l)*q.gold/10)*10};},
  goal(q){const Z=ZONES[q.zone].name,n=this.book()[q.id]?.n||0;if(q.type==='pit')return n?`Kill ${this.foe(q)} in ${Z}${Game.p.gate?'. The way is open, in the shack':'. Lay one offering from each act boss on the ritual circle to open the way'}`:'Look inside the shack outside the north wall of Hollowmere';return q.type==='collect'?`${q.item}: ${n} of ${q.need}, from enemies in ${Z}`:q.type==='find'?`Find the ${q.item} in ${Z}`:`Kill ${this.foe(q)} in ${Z}${q.way?', '+q.way:''}${this.at(q)<2&&Game.fallen(q)?'. Already dead there: reset zones at a Waystone first':''}`;},
  brief(q){const s=this.at(q),n=this.book()[q.id]?.n||0;return q.type==='pit'&&s===1?n?Game.p.gate?`Kill ${this.foe(q)}, ${ZONES[q.zone].name}`:`Open the way to ${ZONES[q.zone].name} and kill ${this.foe(q)}`:'Look inside the shack outside the north wall of Hollowmere':s===2?`Return to ${this.giver(q).name}`:q.type==='collect'?`${q.item} ${n}/${q.need}, ${ZONES[q.zone].name}`:q.type==='find'?`Find the ${q.item}, ${ZONES[q.zone].name}`:`Kill ${this.foe(q)}, ${ZONES[q.zone].name}`;},
  spoils(q){const r=this.pay(q),L=[`${r.gold.toLocaleString()} gold`];if(Game.p.lvl<MAX_LEVEL)L.unshift(`${r.xp.toLocaleString()} experience`);if(q.pt)L.unshift('a talent point');if(q.ember)L.unshift(`an ${OFFER.ember.n}`);if(q.gift)L.push(q.gift===3?'a relic':'a rare item');return L.join(', ');},
@@ -45,8 +45,14 @@ const Quests={
  // ------------------------------------------------------------ steps
  accept(q){if(this.at(q))return;this.book()[q.id]={s:1,n:0};Snd.play('learn');UI.toast('Quest taken',q.name);UI.dirty=true;Game.save();},
  ready(q){const b=this.book()[q.id];b.s=2;Snd.play('quest');UI.toast(q.name,`Return to ${this.giver(q).name} in ${ZONES[ACTS[q.act].town].name}.`);UI.dirty=true;Game.save();},
+ gift(q,d=Game.p.diff){return makeItem(Math.min(this.level(q,d)+(DIFFS[d].loot||0),PT_LEVEL+4),q.gift,null,null,q.act);},
+ // for the developer console: every quest there is, done and paid for, on every difficulty. Those already done are not paid twice. What does not
+ // fit in the bag goes to the stash, and then to the ground
+ finish(){const p=Game.p,R={n:0,xp:0,gold:0,pt:0,ember:0,items:0,down:0};DIFFS.forEach((D,d)=>{const b=this.book(d);for(const q of this.here(D)){if(b[q.id]?.s===3)continue;b[q.id]={s:3};const r=this.pay(q,d);R.n++;R.xp+=r.xp;R.gold+=r.gold;if(q.pt)R.pt++;if(q.ember)R.ember++;
+   if(q.gift){const it=this.gift(q,d),B=[p.bag,...p.stash].find(B=>B.includes(null));it.isNew=1;R.items++;if(B)B[B.indexOf(null)]=it;else{Game.drop({item:it,tossed:1},p.x,p.y);R.down++;}}}});
+  p.gold+=R.gold;p.pts+=R.pt;p.embers=(p.embers||0)+R.ember;Game.gainXp(R.xp);UI.dirty=true;return R;},
  claim(q){const p=Game.p;if(this.at(q)!==2)return;const i=p.bag.indexOf(null);if(q.gift&&i<0){UI.warn('Make room in your bag first');return Snd.play('deny');}
-  this.book()[q.id]={s:3};const r=this.pay(q);p.gold+=r.gold;if(q.pt)p.pts++;if(q.ember)p.embers=(p.embers||0)+1;let got='';if(q.gift){const it=makeItem(Math.min(this.level(q)+(Game.diff.loot||0),PT_LEVEL+4),q.gift,null,null,q.act);it.isNew=1;p.bag[i]=it;got=', '+it.name;}
+  this.book()[q.id]={s:3};const r=this.pay(q);p.gold+=r.gold;if(q.pt)p.pts++;if(q.ember)p.embers=(p.embers||0)+1;let got='';if(q.gift){const it=this.gift(q);it.isNew=1;p.bag[i]=it;got=', '+it.name;}
   UI.line=q.done;Snd.play(q.gift===3?'relic':q.pt?'level':q.ember?'offering':'quest');UI.toast('Quest complete',this.spoils({...q,gift:0})+got);Game.gainXp(r.xp);UI.dirty=true;Game.save();},
  // ------------------------------------------------------------ out in the zones
  // the shack: the bounty hunter has explained himself, and the quest goes on to Perdition
