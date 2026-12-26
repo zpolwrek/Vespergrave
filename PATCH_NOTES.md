@@ -2,6 +2,16 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.22 (2026-12-25)
+
+- Every skill you use now takes up to 10 points, in all four trees. Passives keep their limits.
+- The first three points in a skill can be spent as soon as it opens. After that, each point needs more points in the same tree: 12 for the 4th, 20 for the 5th, and up to 36 for the 10th. That puts the 5th in Hard and the 10th in Merciless.
+- Each level of a spell is now worth 45% more damage instead of 28%, and spells also grow a little with every level you gain.
+- Magic weapons give far fewer spell levels: about 5 at item level 60 instead of 21. The "to the level of your spells" modifier is now always +1, and relics for one tree give +1 instead of +2.
+- What a skill does besides damage now grows evenly over all 10 points and keeps growing with levels from gear. This covers how many leaps, shards, embers, arrows, corpses, traps and companions you get, and how strong curses, marks, shields, stuns and healing are.
+- Melee and ranged abilities were spread over 10 points too. At 10 points they hit about half again as hard as they did at 5.
+- Characters you already have get all of their talent points back, and their gear is changed to the new numbers. Saved loadouts stay.
+
 ## 0.1.0-pre.21 (2026-12-25)
 
 - 24 new items, so that every element and every way of fighting has a relic, a Sovereign item and an Infernal item. Each has a power of its own, and the Sovereign and Infernal ones have their own icons.

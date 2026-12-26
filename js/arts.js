@@ -12,7 +12,7 @@ Object.assign(Game,{
  // ------------------------------------------------------------ casting. Returns true when the skill is one of these
  artsCast(id,a,mx,my,m,r){const p=this.p,s=this.st,A=this.art,w=this.w,ca=Math.cos(a),sa=Math.sin(a),k=SKILLS[id];
   switch(id){
-  case'rend':this.fx.push({t:'arc',cut:1,x:p.x,y:p.y,a,l:.24,a0:.9,R:1.9*this.rch(),c:'190,20,30',big:1});for(const e of this.near(p.x,p.y,1.9*this.rch()))if(dist(e,p)<.75||angDiff(Math.atan2(e.y-p.y,e.x-p.x),a)<.95){this.strike(e,m,'phys',{kb:.4});if(!e.dead){this.bleed(e,this.wound('melee')*(1.6+.4*r)/5,5,this.woundQ('melee'),this.moreOf('phys',{},'melee'));}}return true;
+  case'rend':this.fx.push({t:'arc',cut:1,x:p.x,y:p.y,a,l:.24,a0:.9,R:1.9*this.rch(),c:'190,20,30',big:1});for(const e of this.near(p.x,p.y,1.9*this.rch()))if(dist(e,p)<.75||angDiff(Math.atan2(e.y-p.y,e.x-p.x),a)<.95){this.strike(e,m,'phys',{kb:.4});if(!e.dead){this.bleed(e,this.wound('melee')*(1.79+.41*r)/5,5,this.woundQ('melee'),this.moreOf('phys',{},'melee'));}}return true;
   case'charge':{let L=0;const max=Math.min(7,Math.max(1.5,Math.hypot(mx-p.x,my-p.y)));while(L<max&&w.free(p.x+ca*(L+.15),p.y+sa*(L+.15),.24))L+=.15;while(L>.2&&!w.roomy(p.x+ca*L,p.y+sa*L))L-=.15;p.dashing={charge:1,x0:p.x,y0:p.y,x1:p.x+ca*Math.max(0,L),y1:p.y+sa*Math.max(0,L),t:0,d:Math.max(.12,L/15),m,hits:new Set()};p.dir=dirOf(a);p.path=null;Snd.play('swing');Snd.play('growl');return true;}
   case'axe':this.mine.push({k:'axe',x:p.x+ca*.4,y:p.y+sa*.4,vx:ca*11.5,vy:sa*11.5,t:0,l:4,out:.52,z:this.rch(),m,hits:new Set()});Snd.play('swing');return true;
   case'bulwark':A.bulw=6;A.bulwR=r;this.fx.push({t:'ring',x:p.x,y:p.y,l:.5,R:1.8,c:'255,90,70'});Snd.play('growl');return true;
@@ -54,13 +54,13 @@ Object.assign(Game,{
  coals(){return 1+.13*this.st.rank('embers');},
  season(){return 1+.13*this.st.rank('season');},
  // what stands between the player and a blow
- artsGuard(d,src){const A=this.art,p=this.p;if(this.st.pw.kinship){const L=this.allies.filter(a=>!a.dead&&!(a.rise>0));if(L.length){this.hit(pick(L),d*.3,src);d*=.7;}}if(A.bulw>0){d*=1-(.3+.06*A.bulwR);if(src&&src.d&&!src.dead&&this.t>=(src.spiteT||0)){src.spiteT=this.t+.25;this.strike(src,.6+.2*A.bulwR,'phys',{noproc:1,kb:.6});}}
+ artsGuard(d,src){const A=this.art,p=this.p;if(this.st.pw.kinship){const L=this.allies.filter(a=>!a.dead&&!(a.rise>0));if(L.length){this.hit(pick(L),d*.3,src);d*=.7;}}if(A.bulw>0){d*=1-(.33+.03*A.bulwR);if(src&&src.d&&!src.dead&&this.t>=(src.spiteT||0)){src.spiteT=this.t+.25;this.strike(src,SKILLS.bulwark.m(A.bulwR),'phys',{noproc:1,kb:.6});}}
   if(A.ward>0){const b=Math.min(A.ward,d);A.ward-=b;d-=b;this.text(p.x,p.y,122,'Bone',"#bff0cc",.85);Snd.play('bone');if(A.ward<=0){A.ward=0;this.sparks(p.x,p.y,.8,'200,240,210',14,3);}}return d;},
  artsKill(e){const R=this.st.rank,A=this.art;this.hatch(e);if(R('deep')&&(e.slow>0||e.curse>0||e.stun>0&&e.frozen)){const p=this.p,s=this.st;p.barr=Math.min(s.barrier,(p.barr||0)+s.barrier*.08);p.mp=Math.min(s.maxMp,p.mp+s.maxMp*.08);}if(this.st.pw.wrath){A.wr=Math.min(15,(A.wr||0)+1);A.wrT=8;}if(this.st.pw.contagion&&e.bleed>0&&e.bleedD){const L=this.near(e.x,e.y,3).filter(f=>f!==e&&!f.ward);for(const f of L){f.bleed=Math.max(f.bleed||0,5);f.bleedD=Math.max(f.bleedD||0,e.bleedD);f.bleedMo=e.bleedMo;this.blood(f,6);this.alert(f);}if(L.length)this.fx.push({t:'ring',x:e.x,y:e.y,l:.4,R:3,c:'200,25,35'});}if(R('frenzy')){A.frz=Math.min(5,(A.frz||0)+1);A.frzT=5;this.recalc();}if(R('cinder')&&e.burn>0){const x=e.x,y=e.y;this.later(.09,()=>{this.fx.push({t:'boom',x,y,l:.5,a:0,s:.85});Snd.play('boom');this.areaHit(x,y,1.8,this.mOf('cinder',R('cinder')),'fire',{noproc:1});});}},
  // ------------------------------------------------------------ the raised dead
  // what one cast calls: how many may stand at once, how much of the player's life each has, and how hard it hits
- callOf(kind){if(ALLY[kind].gear)return this.broodOf();const id=ALLY[kind].from,r=this.st.rank(id),k=SKILLS[id];return{r,n:r?k.n(r)+(this.st.pw.packlord||0):0,hp:SPELL.life[id]*spellLife(spellLvl(id,r,this.st)),m:this.mOf(id,r)};},
- wardCap(){return this.st.maxHp*(.25+.08*this.st.rank('ward'))*(1+.13*this.st.rank('marrow'));},
+ callOf(kind){if(ALLY[kind].gear)return this.broodOf();const id=ALLY[kind].from,r=this.st.rank(id),k=SKILLS[id];return{r,n:r?k.n(r)+(this.st.pw.packlord||0):0,hp:SPELL.life[id]*spellLife(spellLvl(id,r,this.st),this.st),m:this.mOf(id,r)};},
+ wardCap(){return this.st.maxHp*(.28+.02*this.st.rank('ward'))*(1+.13*this.st.rank('marrow'));},
  // called whenever gear, ranks or level change: nothing cast earlier may be better than what the player could cast now. Skills no longer
  // known end, companions beyond the limit leave, and what was cast at a higher rank drops to the present one. True if a buff changed
  settle(){const s=this.st,R=s.rank,p=this.p,A=this.art,was=this.ranksWere||{},now=this.ranksWere={};let ch=false;
@@ -75,9 +75,9 @@ Object.assign(Game,{
   if(A.wisps>0){if(!now.wisps)A.wisps=0;else for(const q of A.wispL){q.m*=cut('wisps');q.n=Math.min(q.n,SKILLS.wisps.n(now.wisps));}}
   if(A.cloud>0){if(!now.cloud)A.cloud=0;else for(const q of A.cloudL)q.m*=cut('cloud');}
   if(p.whirl&&!now.whirl){p.whirl=null;p.an='idle';p.at=0;}if(p.act&&!SKILLS[p.act.id].base&&!now[p.act.id])p.act=null;
-  if(this.mine){this.mine=this.mine.filter(o=>!(o.k in now)||now[o.k]);for(const o of this.mine)if(o.k in now){if(o.m)o.m*=cut(o.k);if(o.k==='grove')o.heal=Math.min(o.heal,.03+.008*now.grove);}
+  if(this.mine){this.mine=this.mine.filter(o=>!(o.k in now)||now[o.k]);for(const o of this.mine)if(o.k in now){if(o.m)o.m*=cut(o.k);if(o.k==='grove')o.heal=Math.min(o.heal,.032+.004*now.grove);}
    const T=this.mine.filter(o=>o.k==='trap'&&!o.shut),n=now.trap?SKILLS.trap.n(now.trap)*(s.pw.jaws?2:1):0;for(let i=0;i<T.length-n;i++)T[i].t=T[i].l;}
-  for(const e of this.ents||[]){if(e.mark>0){if(now.mark)e.markA=Math.min(e.markA,.2+.1*now.mark);else e.mark=0;}if(e.curse>0){if(now.curse)e.curseA=Math.min(e.curseA,Math.max(.2+.07*now.curse,s.pw.umbra?.3:0));else if(s.pw.umbra)e.curseA=Math.min(e.curseA,.3);else e.curse=0;}}
+  for(const e of this.ents||[]){if(e.mark>0){if(now.mark)e.markA=Math.min(e.markA,.22+.03*now.mark);else e.mark=0;}if(e.curse>0){if(now.curse)e.curseA=Math.min(e.curseA,Math.max(.25+.03*now.curse,s.pw.umbra?.3:0));else if(s.pw.umbra)e.curseA=Math.min(e.curseA,.3);else e.curse=0;}}
   const left={};this.allies=(this.allies||[]).filter(a=>{if(a.dead)return true;const c=this.callOf(a.kind);if((left[a.kind]=(left[a.kind]||0)+1)>c.n){if(this.fx)this.fx.push({t:'dust',x:a.x,y:a.y,l:.8});return false;}const mx=c.hp*this.kin(a.kind).hp;if(Math.abs(mx-a.max)>.01){a.hp*=mx/a.max;a.max=mx;}a.m=c.m;return true;});
   return ch;},
  raise(kind){const{n:max,hp:life,m}=this.callOf(kind),p=this.p,w=this.w,d=ALLY[kind],K=this.kin(kind),beast=kind==='wolf',mine=this.allies.filter(a=>a.kind===kind&&!a.dead);for(const a of mine){a.m=m;a.max=life*K.hp;a.hp=a.max;}

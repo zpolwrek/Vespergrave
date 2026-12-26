@@ -17,7 +17,7 @@ The off hand can hold a shield, a tome, an idol, a second weapon (with a melee w
 
 Damage bonuses come in two kinds. All "increased" damage is added into one bonus. All "more" damage is added into a second one, which multiplies your damage after everything else.
 
-There are four skill trees. What opens each row is the number of points in that tree, and a few passives also ask for the skill they improve. Each tree ends in two masteries that need 30 points in it, and a character can have one mastery in total.
+There are four skill trees. What opens each row is the number of points in that tree, and a few passives also ask for the skill they improve. Skills you use take up to 10 points, and the later ones need more points in the same tree. Each tree ends in two masteries that need 30 points in it, and a character can have one mastery in total.
 
 Armor is cloth, leather or plate. Cloth can roll barrier, leather can roll dodge, and shields block.
 

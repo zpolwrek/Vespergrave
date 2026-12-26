@@ -42,19 +42,19 @@ const SKILL_INFO={
  wolf:{c:'spell',el:'nature',tag:['Summon']},grove:{c:'spell',tag:['Area','Lasting'],R:()=>7,A:()=>2.7*Game.aoe()},hunt:{c:'spell',el:'nature',tag:['Area'],R:()=>11}};
 // ---------------------------------------------------------------- how spells grow
 // A spell does not use weapon damage. Its damage comes from its level: the points in it, plus what a magic weapon and some items add. Each level
-// is worth SPELL.g times the one before. sm on a spell is its share of that. A companion's life grows with the level of its spell in the same way
-const SPELL={base:8.2,g:1.285,life:{zombie:.42,archers:.28,golem:1.75,wolf:1.2}},SPORE=.17;
+// is worth SPELL.g times the one before, and what they multiply grows by SPELL.lv with every level of the player. sm on a spell is its share of that. A companion's life grows with the level of its spell in the same way
+const SPELL={base:8.2,lv:.3,g:1.455,life:{zombie:.42,archers:.28,golem:1.75,wolf:1.2}},SPORE=.17;
 // the elements a magic weapon can be made for. It raises only the spells of that one (it.el), and its bolts are of it unless its base says otherwise
 const SPELL_EL=['fire','storm','cold','nature','grave'];
-const spellDmg=L=>SPELL.base*Math.pow(SPELL.g,L-1);
-const spellLife=L=>lifeAt(Math.max(1,3.05*(L-3)))*(1+.6*clamp((L-1)/20,0,1));
-// levels a magic weapon gives to the spells of its element: none at item level 1 and about 20 at 60. lucky = 0 to 1, how well it rolled
-const slAt=(b,il,rar,lucky)=>Math.max(0,Math.floor(19*(il-1)/59+(b.sl||0)*Math.min(1,il/20)+[0,.3,.6,1,1.5,2][rar]+lucky-.5));
-// the level of a spell with r points for somebody with the stats s
-const spellLvl=(id,r,s)=>r+(s?s.sl+(s['sl'+SKILL_INFO[id]?.el]||0):0);
+const spellDmg=(L,s)=>(SPELL.base+SPELL.lv*(s?s.lvl:1))*Math.pow(SPELL.g,L-1);
+const spellLife=(L,s)=>{const x=Math.max(1,4.5*(L-1)+.25*(s?s.lvl:1)-5);return lifeAt(x)*(1+.6*Math.min(1,x/55));};
+// levels a magic weapon gives to the spells of its element: none at item level 1 and about 5 at 60. lucky = 0 to 1, how well it rolled
+const slAt=(b,il,rar,lucky)=>Math.max(0,Math.floor(4.2*(il-1)/59+(b.sl||0)*.5*Math.min(1,il/20)+[0,.2,.4,.7,1,1.5][rar]+lucky-.5));
+// the level of a spell with r points for somebody with the stats s. A point in a passive counts as two, since they only take 5
+const spellLvl=(id,r,s)=>r*(SKILLS[id].type==='P'?2:1)+(s?s.sl+(s['sl'+SKILL_INFO[id]?.el]||0):0);
 const big=v=>Math.round(v).toLocaleString();
 // for the texts of spells: base damage and life at r points with what is worn now
-const SD=(id,r,share=1)=>big(SKILLS[id].sm*spellDmg(spellLvl(id,r,Game.st))*share),SL=(id,r)=>big(SPELL.life[id]*spellLife(spellLvl(id,r,Game.st)));
+const SD=(id,r,share=1)=>big(SKILLS[id].sm*spellDmg(spellLvl(id,r,Game.st),Game.st)*share),SL=(id,r)=>big(SPELL.life[id]*spellLife(spellLvl(id,r,Game.st),Game.st));
 const isTag=(id,t)=>!!(SKILL_INFO[id]&&SKILL_INFO[id].tag||[]).includes(t);
 const metres=v=>`${+v.toFixed(1)}m`;
 const catOf=id=>SKILLS[id].type==='P'?'passive':SKILL_INFO[id].c;

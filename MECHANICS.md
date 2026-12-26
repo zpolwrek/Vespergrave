@@ -1,6 +1,6 @@
 # Combat and gear
 
-How fighting and gear work in Vespergrave, as of version 0.1.0-pre.21: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
+How fighting and gear work in Vespergrave, as of version 0.1.0-pre.22: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
 
 This describes what the code does. When the two disagree, the code is right and this file needs fixing. `CLAUDE.md` says when to update it.
 
@@ -24,7 +24,7 @@ This describes what the code does. When the two disagree, the code is right and 
 ## Terms and symbols
 
 - **Weapon damage** is a random roll between the lowest and highest damage of your weapon, plus what your off hand and level add.
-- **Points** are talent points in a skill. Items can add levels to active skills you have learned. Passives stay at the points you paid for.
+- **Points** are talent points in a skill. Skills you use take up to 10, passives fewer. Items can add levels to skills you use and have learned. Passives stay at the points you paid for.
 - **Item level** is how strong an item was made. It is not the level you need to wear it.
 - `clamp(v, a, b)` means v, but no lower than a and no higher than b. `^` is a power. `floor` rounds down.
 - Distances are in metres. One floor tile is one metre.
@@ -111,16 +111,22 @@ Spells do not use your weapon's damage. Their base damage comes from the spell's
 
 ```
 spell level = points + levels from items that add to skills + levels your weapon gives to spells of that element
-S(L)        = 8.2 × 1.285 ^ (L − 1)
+S(L)        = (8.2 + 0.3 × your level) × 1.455 ^ (L − 1)
 base damage = share of the spell × S(spell level)
 ```
 
-Each level is worth 28.5% more than the one before. A spell still rolls between lowest and highest in the same proportion as your weapon, so "base damage" is the average.
+Each spell level is worth 45.5% more than the one before. Your own level counts up to 100. For the two passives that deal damage, Cinderheart and Under Glass, each point counts as two levels. A spell still rolls between lowest and highest in the same proportion as your weapon, so "base damage" is the average.
 
-| Spell level | 1 | 3 | 5 | 8 | 10 | 15 | 20 | 25 |
+| Spell level | 1 | 3 | 5 | 7 | 10 | 12 | 15 | 18 |
 |---|---|---|---|---|---|---|---|---|
-| Base damage S(L) | 8 | 14 | 22 | 47 | 78 | 274 | 962 | 3,369 |
-| Companion base life C(L) | 140 | 148 | 305 | 681 | 1,008 | 2,131 | 3,759 | 5,558 |
+| Base damage S at level 1 | 9 | 18 | 38 | 81 | 248 | 526 | 1,620 | 4,990 |
+| Base damage S at level 20 | 14 | 30 | 64 | 135 | 415 | 879 | 2,706 | 8,336 |
+| Base damage S at level 40 | 20 | 43 | 91 | 192 | 590 | 1,250 | 3,850 | 11,858 |
+| Base damage S at level 60 | 26 | 55 | 117 | 249 | 766 | 1,621 | 4,993 | 15,381 |
+| Companion base life C at level 1 | 141 | 232 | 565 | 1,032 | 2,025 | 2,910 | 4,519 | 6,144 |
+| Companion base life C at level 20 | 141 | 392 | 793 | 1,339 | 2,468 | 3,457 | 5,064 | 6,771 |
+| Companion base life C at level 40 | 255 | 598 | 1,077 | 1,711 | 2,992 | 4,096 | 5,669 | 7,462 |
+| Companion base life C at level 60 | 430 | 847 | 1,409 | 2,136 | 3,579 | 4,660 | 6,306 | 8,185 |
 
 ### What counts as increased
 
@@ -147,8 +153,8 @@ All of these are added together, if they apply:
 |---|---|
 | A mastery for the hit's element, or First Huntsman | 20% |
 | Off hand of the matching kind (second weapon, quiver or second wand), on abilities and spells but not on basic attacks | 15%, or 50% if an item makes the off hand strike as hard as the main hand |
-| Cursed enemy (Black Benediction) | 20% + 7% for each level of the skill. The curse of What Casts No Shadow gives 30%; the stronger of the two counts |
-| Marked enemy (Mark of the Hunt) | 20% + 10% for each level of the skill |
+| Cursed enemy (Black Benediction) | 25% + 3% for each level of the skill. The curse of What Casts No Shadow gives 30%; the stronger of the two counts |
+| Marked enemy (Mark of the Hunt) | 22% + 3% for each level of the skill |
 | Item powers that say "more" | As written on the item |
 
 The off hand bonus needs an off hand that works with your weapon, and the ability has to be of that weapon's kind.
@@ -169,13 +175,13 @@ A second weapon, second wand or quiver follows each Strike with a second hit for
 
 ### Example
 
-You use Red Harvest with 5 points (285%) and roll 1,000 weapon damage. You have 60% increased melee damage, 40% increased physical damage and 20% increased damage. You hold a second weapon (15% more), and the enemy is marked by 3 points of Mark of the Hunt (50% more).
+You use Red Harvest with 5 points (294%) and roll 1,000 weapon damage. You have 60% increased melee damage, 40% increased physical damage and 20% increased damage. You hold a second weapon (15% more), and the enemy is marked by 6 points of Mark of the Hunt (40% more).
 
 ```
 increased = 60 + 40 + 20 = 120%
-more      = 15 + 50 = 65%
-hit       = 1,000 × 2.85 × (1 + 1.2) × (1 + 0.65) = 10,346
-critical  = 10,346 × (1 + 0.5) = 15,518, with a critical bonus of 50%
+more      = 15 + 40 = 55%
+hit       = 1,000 × 2.94 × (1 + 1.2) × (1 + 0.55) = 10,025
+critical  = 10,025 × (1 + 0.5) = 15,038, with a critical bonus of 50%
 ```
 
 ### When you hit
@@ -206,7 +212,7 @@ bleeding per second = base × (1 + (more of the hit + curse + mark) / 100)
 | Black Benediction | 32% of S(L), raised by shadow and spell bonuses | 6s |
 | Hits that set enemies alight (The Noon That Stayed) | 14% of the hit | 3s |
 | First Fire, on spell hits | 12% of the hit | 3s |
-| Open Vein | 40% to 72% weapon damage (the total shown, over 5 seconds) | 5s |
+| Open Vein | 44% to 118% weapon damage (the total shown, over 5 seconds) | 5s |
 | Iron Jaws | 12% of the snap | 4s |
 | Wounds from melee hits (The Butcher's Daughter, Somebody Else's Knife) | 15% of the hit | 4s |
 | Barbed arrows (Quiver of the Sand Sea) | 12.5% of the hit | 4s |
@@ -226,7 +232,7 @@ ally life = share of the spell × C(spell level) × (1 + 0.15 × points) × (1 +
 
 - The passive is Shepherd of the Dead (16% a point) for the risen dead and Alpha (20% a point) for the wolf. "Points" in the second line are points in the same passive.
 - "More" is Lord of the Drowned (20%), curse and mark.
-- C(L) is in the table under [Skill share](#skill-share).
+- `C(L) = P(x) × (1 + 0.6 × min(1, x / 55))` with `x = 4.5 × (L − 1) + 0.25 × your level − 5`, but at least 1. P is the formula under [Enemies](#enemies). C(L) is in the table under [Skill share](#skill-share).
 - Your items' bonuses against frozen or bleeding enemies do not help them. The Choir That Stayed does, as "more".
 - Allies have a 5% critical chance and a 50% critical bonus, whatever yours are.
 - An ally takes 55% of the damage of an enemy's hit. Packed Earth lowers that for the risen dead. Your armor and damage reduction do not protect them.
@@ -248,7 +254,7 @@ taken = hit × (1 − armor share) × (1 − reduction / 100) × random(0.88 to 
 
 6. **Skin of Ozrakh**: 35% less while you are below half life.
 7. **Mother of the Pack**: 30% of what is left goes to an ally instead.
-8. **Wall of Spite**: 30% less, and another 6% less for each level of the skill.
+8. **Wall of Spite**: 33% less, and another 3% less for each level of the skill.
 9. **Bone Ward** absorbs what it can.
 10. **Barrier** absorbs what it can.
 11. **Life** takes the rest.
@@ -326,6 +332,14 @@ There are 101 skills in four trees, counting Strike, the basic attack.
 - For spells, a percentage before "base damage" is a share of S(L), and one before "companion base life" is a share of C(L). Both are in the table under [Skill share](#skill-share). The game shows the finished number.
 - You can have one mastery in total. It needs 30 points in its tree.
 
+Skills that you use take up to 10 points. The first three can be spent as soon as the skill opens. After that, each point needs more points in the same tree, the skill's own included:
+
+| Point | 1st to 3rd | 4th | 5th | 6th | 7th | 8th | 9th | 10th |
+|---|---|---|---|---|---|---|---|---|
+| Points needed in the tree | What the skill needs | 12 | 20 | 23 | 27 | 30 | 33 | 36 |
+
+If the skill itself needs more than that, its own number counts. With every point in one tree, the 5th point comes at level 21 and the 10th at level 37. Passives have no such requirement.
+
 **Strike** is the basic attack. Everybody has it, and it costs nothing. It deals 100% weapon damage, or 90% with a staff or wand. Each hit restores 3 mana.
 
 ### Steel
@@ -334,15 +348,15 @@ There are 101 skills in four trees, counting Strike, the basic attack.
 
 | Skill | Kind | Tags | Needs in tree | Max points | Mana | Cooldown | Effect, from 1 point to the maximum |
 |---|---|---|---|---|---|---|---|
-| Red Harvest | Melee ability, Physical. Requires a melee weapon | Area | 0 | 5 | 8 | None | Sweep a wide arc toward the cursor. Deals 173% to 285% weapon damage. |
-| Open Vein | Melee ability, Physical. Requires a melee weapon | Area | 0 | 5 | 7 | None | Slash the enemies in front of you. Deals 110% to 190% weapon damage and leaves them bleeding for 200% to 360% more over 5 seconds. |
-| Headlong | Melee ability, Physical | Movement | 0 | 5 | 10 | 4s | Charge toward the cursor. Nothing can hurt you on the way. Deals 198% to 350% weapon damage to everything you run down and stuns it for 0.7 seconds. |
-| Gravefall | Melee ability, Physical | Movement, Area | 4 | 5 | 14 | 5s | Leap to the cursor and slam down. Deals 205% to 345% weapon damage and stuns for 0.8 seconds. |
-| Dread Bellow | Melee ability | Area, Buff | 4 | 5 | 12 | 16s | Knocks enemies back and stuns them for 0.7 seconds. For 10 seconds you have 20% to 44% increased damage and +28% to 60% armor. |
-| The Long Arm | Melee ability, Physical. Requires a melee weapon | Projectile | 4 | 5 | 11 | 0.6s | Throw a spinning axe that comes back to you. Deals 117% to 205% weapon damage to everything it passes, once each way. |
-| Wall of Spite | Melee ability, Physical | Buff | 10 | 5 | 16 | 14s | For 6 seconds you take 36% to 60% less damage, and whatever hurts you takes 80% to 160% weapon damage in return. |
-| Widowmaker | Melee ability, Physical. Requires a melee weapon | Area | 18 | 5 | 22 | 1.5s | Spin toward the cursor for 1.6 seconds, striking everything around you 9 times. Each strike deals 75% to 127% weapon damage. Attack speed adds strikes. Hold the key to keep spinning for as long as your mana lasts. |
-| Gravebreaker | Melee ability, Physical. Requires a melee weapon | Area | 18 | 5 | 24 | 5s | Split the ground toward the cursor. Deals 310% to 550% weapon damage along the crack and stuns for 1 second. |
+| Red Harvest | Melee ability, Physical. Requires a melee weapon | Area | 0 | 10 | 8 | None | Sweep a wide arc toward the cursor. Deals 190% to 424% weapon damage. |
+| Open Vein | Melee ability, Physical. Requires a melee weapon | Area | 0 | 10 | 7 | None | Slash the enemies in front of you. Deals 121% to 283% weapon damage and leaves them bleeding for 220% to 589% more over 5 seconds. |
+| Headlong | Melee ability, Physical | Movement | 0 | 10 | 10 | 4s | Charge toward the cursor. Nothing can hurt you on the way. Deals 218% to 524% weapon damage to everything you run down and stuns it for 0.7 seconds. |
+| Gravefall | Melee ability, Physical | Movement, Area | 4 | 10 | 14 | 5s | Leap to the cursor and slam down. Deals 225% to 513% weapon damage and stuns for 0.8 seconds. |
+| Dread Bellow | Melee ability | Area, Buff | 4 | 10 | 12 | 16s | Knocks enemies back and stuns them for 0.7 seconds. For 10 seconds you have 20% to 47% increased damage and +28% to 64% armor. |
+| The Long Arm | Melee ability, Physical. Requires a melee weapon | Projectile | 4 | 10 | 11 | 0.6s | Throw a spinning axe that comes back to you. Deals 129% to 309% weapon damage to everything it passes, once each way. |
+| Wall of Spite | Melee ability, Physical | Buff | 10 | 10 | 16 | 14s | For 6 seconds you take 36% to 63% less damage, and whatever hurts you takes 88% to 241% weapon damage in return. |
+| Widowmaker | Melee ability, Physical. Requires a melee weapon | Area | 18 | 10 | 22 | 1.5s | Spin toward the cursor for 1.6 seconds, striking everything around you 9 times. Each strike deals 83% to 191% weapon damage. Attack speed adds strikes. Hold the key to keep spinning for as long as your mana lasts. |
+| Gravebreaker | Melee ability, Physical. Requires a melee weapon | Area | 18 | 10 | 24 | 5s | Split the ground toward the cursor. Deals 341% to 827% weapon damage along the crack and stuns for 1 second. |
 
 **Passives**
 
@@ -374,18 +388,18 @@ There are 101 skills in four trees, counting Strike, the basic attack.
 
 | Skill | Kind | Tags | Needs in tree | Max points | Mana | Cooldown | Effect, from 1 point to the maximum |
 |---|---|---|---|---|---|---|---|
-| Pyre Bolt | Spell, Fire | Projectile, Area | 0 | 5 | 10 | None | Hurl a ball of fire that bursts on the first enemy it hits. Deals 162% base fire damage. |
-| Ember Wisps | Spell, Fire | Lasting | 0 | 5 | 18 | 10s | 3 to 5 embers circle you for 10 seconds. Each deals 46% base fire damage to what it touches, up to twice a second. |
-| Skybrand | Spell, Lightning | Area | 0 | 5 | 14 | 0.7s | Lightning strikes the cursor. Deals 250% base lightning damage. |
-| Static Halo | Spell, Lightning | Area | 0 | 5 | 12 | 2.5s | Lightning leaps from you to every enemy in reach. Deals 200% base lightning damage. |
-| Funeral Tide | Spell, Fire | Area | 4 | 5 | 16 | 1.6s | A wave of fire rolls toward the cursor. Deals 150% base fire damage and leaves enemies burning. |
-| Pyre Wall | Spell, Fire | Area, Lasting | 4 | 5 | 18 | 5s | Raise a wall of fire at the cursor for 5 seconds. Deals 62% base fire damage twice a second to anything in it. |
-| Forked Tongue | Spell, Lightning | None | 4 | 5 | 13 | None | Lightning strikes the enemy nearest your aim for 170% base lightning damage, then leaps to 3 to 7 more, 10% weaker each time. |
-| Wandering Star | Spell, Lightning | Projectile, Area, Lasting | 4 | 5 | 20 | 4s | Send a slow orb toward the cursor. About three times a second it strikes up to 3 enemies near it for 85% base lightning damage. |
-| Burning Effigy | Spell, Fire | Lasting, Area | 10 | 5 | 22 | 8s | Plant a straw man at the cursor for 9 seconds. It throws fire at the nearest enemy that bursts for 87% base fire damage. |
-| Blink | Spell, Lightning | Movement, Area | 10 | 3 | 12 | 3.6s to 2.8s | Turn into lightning and strike the cursor. Deals 95% base lightning damage around the place you leave and the place you land. Its base cooldown is 3.6 to 2.8 seconds. |
-| Black Weather | Spell, Lightning | Lasting | 10 | 5 | 26 | 14s | A storm follows you for 8 seconds. Twice a second it strikes an enemy near you for 150% base lightning damage. |
-| Fallen Star | Spell, Fire | Area | 18 | 5 | 32 | 7s | Call a burning star down on the cursor. Deals 445% base fire damage. The ground burns for 3 seconds. |
+| Pyre Bolt | Spell, Fire | Projectile, Area | 0 | 10 | 10 | None | Hurl a ball of fire that bursts on the first enemy it hits. Deals 162% base fire damage. |
+| Ember Wisps | Spell, Fire | Lasting | 0 | 10 | 18 | 10s | 3 to 6 embers circle you for 10 seconds. Each deals 46% base fire damage to what it touches, up to twice a second. |
+| Skybrand | Spell, Lightning | Area | 0 | 10 | 14 | 0.7s | Lightning strikes the cursor. Deals 250% base lightning damage. |
+| Static Halo | Spell, Lightning | Area | 0 | 10 | 12 | 2.5s | Lightning leaps from you to every enemy in reach. Deals 200% base lightning damage. |
+| Funeral Tide | Spell, Fire | Area | 4 | 10 | 16 | 1.6s | A wave of fire rolls toward the cursor. Deals 150% base fire damage and leaves enemies burning. |
+| Pyre Wall | Spell, Fire | Area, Lasting | 4 | 10 | 18 | 5s | Raise a wall of fire at the cursor for 5 seconds. Deals 62% base fire damage twice a second to anything in it. |
+| Forked Tongue | Spell, Lightning | None | 4 | 10 | 13 | None | Lightning strikes the enemy nearest your aim for 170% base lightning damage, then leaps to 3 to 7 more, 10% weaker each time. |
+| Wandering Star | Spell, Lightning | Projectile, Area, Lasting | 4 | 10 | 20 | 4s | Send a slow orb toward the cursor. About three times a second it strikes up to 3 enemies near it for 85% base lightning damage. |
+| Burning Effigy | Spell, Fire | Lasting, Area | 10 | 10 | 22 | 8s | Plant a straw man at the cursor for 9 seconds. It throws fire at the nearest enemy that bursts for 87% base fire damage. |
+| Blink | Spell, Lightning | Movement, Area | 10 | 10 | 12 | 3.8s to 1.6s | Turn into lightning and strike the cursor. Deals 95% base lightning damage around the place you leave and the place you land. Its base cooldown is 3.8 to 1.6 seconds. |
+| Black Weather | Spell, Lightning | Lasting | 10 | 10 | 26 | 14s | A storm follows you for 8 seconds. Twice a second it strikes an enemy near you for 150% base lightning damage. |
+| Fallen Star | Spell, Fire | Area | 18 | 10 | 32 | 7s | Call a burning star down on the cursor. Deals 445% base fire damage. The ground burns for 3 seconds. |
 
 **Passives**
 
@@ -417,18 +431,18 @@ There are 101 skills in four trees, counting Strike, the basic attack.
 
 | Skill | Kind | Tags | Needs in tree | Max points | Mana | Cooldown | Effect, from 1 point to the maximum |
 |---|---|---|---|---|---|---|---|
-| Ossuary Lance | Spell, Shadow | Projectile | 0 | 5 | 11 | None | Throw a lance of bone that pierces every enemy in its way. Deals 205% base shadow damage. |
-| Grave Bloom | Spell, Shadow | Area | 0 | 5 | 12 | 0.4s | Bursts up to 2 to 4 corpses near the cursor. Each deals 210% base shadow damage around it. |
-| Rime Shards | Spell, Cold | Projectile | 0 | 5 | 11 | None | Throw 3 to 5 shards of ice in a fan that pass through enemies. Each deals 95% base cold damage and leaves the enemy slowed. |
-| Raise the Drowned | Spell, Shadow | Summon | 0 | 5 | 26 | 8s | Summon up to 2 to 5 drowned men who fight for you until they fall. Each has 42% companion base life and hits for 245% base shadow damage. |
-| Shallow Grave | Spell, Shadow | Movement, Area | 4 | 5 | 14 | 5s | Sink into the ground and dig to the cursor. Nothing can hurt you on the way. Where you come up you deal 170% base shadow damage around you and leave enemies slowed. |
-| Winter's Breath | Spell, Cold | Area | 4 | 5 | 20 | 6s | Enemies around you are frozen for 1.4 to 2.2 seconds. Deals 220% base cold damage. |
-| Bone Choir | Spell, Shadow | Summon | 4 | 5 | 24 | 8s | Summon up to 2 to 4 bone archers who stay behind you. Each has 28% companion base life and shoots for 238% base shadow damage. |
-| Leech Rite | Spell, Shadow | Area | 10 | 5 | 12 | 1.2s | Tears blood from up to 5 enemies at the cursor. Deals 190% base shadow damage and heals you for a third of it. |
-| Black Benediction | Spell, Shadow | Area, Lasting | 10 | 5 | 16 | 4s | Enemies at the cursor are cursed for 6 seconds. They are slowed, take 27% to 55% more damage and suffer 32% base shadow damage every second. |
-| Bone Ward | Spell | Buff | 18 | 3 | 24 | 16s | Bones circle you for 12 seconds and absorb damage equal to 33% to 49% of your maximum life. |
-| Dead of Winter | Spell, Cold | Area, Lasting | 18 | 5 | 30 | 8s | Winter falls on the cursor for 5 seconds. Twice a second it deals 110% base cold damage and leaves enemies slowed. |
-| The Unburied Templar | Spell, Shadow | Summon | 18 | 5 | 40 | 20s | Summon a fallen templar. Enemies turn on him first. He has 175% companion base life and hits for 737% base shadow damage. |
+| Ossuary Lance | Spell, Shadow | Projectile | 0 | 10 | 11 | None | Throw a lance of bone that pierces every enemy in its way. Deals 205% base shadow damage. |
+| Grave Bloom | Spell, Shadow | Area | 0 | 10 | 12 | 0.4s | Bursts up to 2 to 5 corpses near the cursor. Each deals 210% base shadow damage around it. |
+| Rime Shards | Spell, Cold | Projectile | 0 | 10 | 11 | None | Throw 3 to 6 shards of ice in a fan that pass through enemies. Each deals 95% base cold damage and leaves the enemy slowed. |
+| Raise the Drowned | Spell, Shadow | Summon | 0 | 10 | 26 | 8s | Summon up to 2 to 5 drowned men who fight for you until they fall. Each has 42% companion base life and hits for 245% base shadow damage. |
+| Shallow Grave | Spell, Shadow | Movement, Area | 4 | 10 | 14 | 5s | Sink into the ground and dig to the cursor. Nothing can hurt you on the way. Where you come up you deal 170% base shadow damage around you and leave enemies slowed. |
+| Winter's Breath | Spell, Cold | Area | 4 | 10 | 20 | 6s | Enemies around you are frozen for 1.4 to 2.3 seconds. Deals 220% base cold damage. |
+| Bone Choir | Spell, Shadow | Summon | 4 | 10 | 24 | 8s | Summon up to 2 to 4 bone archers who stay behind you. Each has 28% companion base life and shoots for 238% base shadow damage. |
+| Leech Rite | Spell, Shadow | Area | 10 | 10 | 12 | 1.2s | Tears blood from up to 5 enemies at the cursor. Deals 190% base shadow damage and heals you for a third of it. |
+| Black Benediction | Spell, Shadow | Area, Lasting | 10 | 10 | 16 | 4s | Enemies at the cursor are cursed for 6 seconds. They are slowed, take 28% to 55% more damage and suffer 32% base shadow damage every second. |
+| Bone Ward | Spell | Buff | 18 | 10 | 24 | 16s | Bones circle you for 12 seconds and absorb damage equal to 30% to 48% of your maximum life. |
+| Dead of Winter | Spell, Cold | Area, Lasting | 18 | 10 | 30 | 8s | Winter falls on the cursor for 5 seconds. Twice a second it deals 110% base cold damage and leaves enemies slowed. |
+| The Unburied Templar | Spell, Shadow | Summon | 18 | 10 | 40 | 20s | Summon a fallen templar. Enemies turn on him first. He has 175% companion base life and hits for 737% base shadow damage. |
 
 **Passives**
 
@@ -460,18 +474,18 @@ There are 101 skills in four trees, counting Strike, the basic attack.
 
 | Skill | Kind | Tags | Needs in tree | Max points | Mana | Cooldown | Effect, from 1 point to the maximum |
 |---|---|---|---|---|---|---|---|
-| Heartseeker | Ranged ability, Physical. Requires a bow or crossbow | Arrow, Projectile | 0 | 5 | 9 | None | Loose a heavy arrow toward the cursor. Deals 217% to 385% weapon damage. |
-| Iron Jaws | Ranged ability, Physical | Area | 0 | 5 | 10 | 2.5s | Set a trap at the cursor. It snaps shut on the first enemy to step in it. Deals 250% to 450% weapon damage to everything close, and leaves it stunned for 1.6 seconds and bleeding. You can have 2 to 4 at once. |
-| Grave Hornets | Spell, Nature | Area, Lasting | 0 | 5 | 18 | 6s | Wake a swarm that hunts for 7 seconds. It deals 70% base nature damage to what it settles on, five times every 2 seconds. |
-| Grasping Roots | Spell, Nature | Area | 0 | 5 | 14 | 5s | Roots burst from the ground at the cursor. Deals 165% base nature damage and leaves enemies stunned for 1.4 to 2.5 seconds. |
-| Scattered Flight | Ranged ability, Physical. Requires a bow or crossbow | Arrow, Projectile | 4 | 5 | 13 | None | Loose 4 to 6 arrows in a fan. Each deals 53% to 85% weapon damage. |
-| Mark of the Hunt | Ranged ability | Lasting | 4 | 3 | 6 | 2s | The enemy nearest the cursor is marked for 10 seconds. It takes 30% to 50% more damage from you and your allies, and your wolf goes for it first. |
-| Rot Bloom | Spell, Nature | Area, Lasting | 4 | 5 | 18 | 5s | Mushrooms swell at the cursor and burst for 230% base nature damage. The cloud they leave lasts 5 seconds. Twice a second it deals 39.1% base nature damage, and enemies in it are slowed. |
-| Run of the Stag | Spell | Movement, Buff | 10 | 3 | 12 | 12s | For 4 seconds you move 60% to 80% faster and cannot be slowed. |
-| Call the Old Wolf | Spell, Nature | Summon | 10 | 5 | 30 | 14s | Summon a great wolf who hunts beside you until it falls. It has 120% companion base life and bites for 662% base nature damage. Casting again heals it. |
-| Green Mercy | Spell | Area, Lasting | 10 | 3 | 24 | 18s | Grow a grove at the cursor for 7 seconds. You and your allies heal 4.3% to 6.9% of maximum life every second inside it, and enemies in it are slowed. |
-| Black Rain | Ranged ability, Physical. Requires a bow or crossbow | Arrow, Area, Lasting | 18 | 5 | 26 | 9s | Arrows fall on the cursor for 4 seconds. They strike everything there ten times, each for 55% to 95% weapon damage. |
-| The Wild Hunt | Spell, Nature | Area | 18 | 5 | 30 | 9s | Spirit wolves race past you toward the cursor. Deals 640% base nature damage and stuns for 0.8 seconds. |
+| Heartseeker | Ranged ability, Physical. Requires a bow or crossbow | Arrow, Projectile | 0 | 10 | 9 | None | Loose a heavy arrow toward the cursor. Deals 239% to 581% weapon damage. |
+| Iron Jaws | Ranged ability, Physical | Area | 0 | 10 | 10 | 2.5s | Set a trap at the cursor. It snaps shut on the first enemy to step in it. Deals 275% to 671% weapon damage to everything close, and leaves it stunned for 1.6 seconds and bleeding. You can have 2 to 5 at once. |
+| Grave Hornets | Spell, Nature | Area, Lasting | 0 | 10 | 18 | 6s | Wake a swarm that hunts for 7 seconds. It deals 70% base nature damage to what it settles on, five times every 2 seconds. |
+| Grasping Roots | Spell, Nature | Area | 0 | 10 | 14 | 5s | Roots burst from the ground at the cursor. Deals 165% base nature damage and leaves enemies stunned for 1.4 to 2.5 seconds. |
+| Scattered Flight | Ranged ability, Physical. Requires a bow or crossbow | Arrow, Projectile | 4 | 10 | 13 | None | Loose 4 to 9 arrows in a fan. Each deals 57% to 84% weapon damage. |
+| Mark of the Hunt | Ranged ability | Lasting | 4 | 10 | 6 | 2s | The enemy nearest the cursor is marked for 10 seconds. It takes 25% to 52% more damage from you and your allies, and your wolf goes for it first. |
+| Rot Bloom | Spell, Nature | Area, Lasting | 4 | 10 | 18 | 5s | Mushrooms swell at the cursor and burst for 230% base nature damage. The cloud they leave lasts 5 seconds. Twice a second it deals 39.1% base nature damage, and enemies in it are slowed. |
+| Run of the Stag | Spell | Movement, Buff | 10 | 10 | 12 | 12s | For 4 seconds you move 58% to 85% faster and cannot be slowed. |
+| Call the Old Wolf | Spell, Nature | Summon | 10 | 10 | 30 | 14s | Summon a great wolf who hunts beside you until it falls. It has 120% companion base life and bites for 662% base nature damage. Casting again heals it. |
+| Green Mercy | Spell | Area, Lasting | 10 | 10 | 24 | 18s | Grow a grove at the cursor for 7 seconds. You and your allies heal 3.6% to 7.2% of maximum life every second inside it, and enemies in it are slowed. |
+| Black Rain | Ranged ability, Physical. Requires a bow or crossbow | Arrow, Area, Lasting | 18 | 10 | 26 | 9s | Arrows fall on the cursor for 4 seconds. They strike everything there ten times, each for 61% to 142% weapon damage. |
+| The Wild Hunt | Spell, Nature | Area | 18 | 10 | 30 | 9s | Spirit wolves race past you toward the cursor. Deals 640% base nature damage and stuns for 0.8 seconds. |
 
 **Passives**
 
@@ -532,12 +546,13 @@ armor          = 6 × 1.08 ^ (item level − 1) × armor factor × rarity × ran
 Every staff, wand and rod is made for one element and raises the level of your spells of that element only:
 
 ```
-levels = floor(19 × (item level − 1) / 59 + base bonus × min(1, item level / 20) + rarity bonus + luck − 0.5), at least 0
+levels = floor(4.2 × (item level − 1) / 59 + base bonus × min(1, item level / 20) + rarity bonus + luck − 0.5), at least 0
 ```
 
-- The base bonus is 2 for staves and sun rods, and 1 for wands and icicle wands.
-- The rarity bonus is 0 for common, 0.3 magic, 0.6 rare, 1 relic, 1.5 Sovereign and 2 Infernal.
+- The base bonus is 1 for staves and sun rods, and 0.5 for wands and icicle wands.
+- The rarity bonus is 0 for common, 0.2 magic, 0.4 rare, 0.7 relic, 1 Sovereign and 1.5 Infernal.
 - Luck is rolled between 0 and 1.
+- That makes about 2 levels at item level 20, 5 at item level 60, and 7 on the best Infernal weapons.
 - The element is fire, lightning, cold, nature or shadow, each as likely. Sun rods are always made for fire and icicle wands for cold. Some relics have a fixed element.
 - A magic weapon can only roll "to the level of your spells" for its own element.
 
@@ -683,11 +698,11 @@ value = (base + per item level × item level) × random(0.75 to 1.1) × strength
 | +X% light damage reduction | Shaded | of the Blindfold | 7 + 0.25 | 17 to 24 | 0.12 | helm, chest, gloves, boots, belt, shield, ring, amulet | any |
 | +X% size of strikes and projectiles | Sweeping | of the Giant | 5 + 0.2 | 13 to 19 | 1 | weapon, gloves, ring, boots | leather, plate |
 | +X% area of effect | Spreading | of the Flood | 4 + 0.17 | 11 to 16 | 1 | weapon, helm, amulet, belt | cloth |
-| +X to the level of your fire spells | Pyric | of the Pyre | 0.6 + 0.015 | 1 to 2 | 0.2 | weapon (magic) | not on armor |
-| +X to the level of your lightning spells | Thundering | of Thunder | 0.6 + 0.015 | 1 to 2 | 0.2 | weapon (magic) | not on armor |
-| +X to the level of your cold spells | Rimed | of Rime | 0.6 + 0.015 | 1 to 2 | 0.2 | weapon (magic) | not on armor |
-| +X to the level of your nature spells | Verdant | of the Green | 0.6 + 0.015 | 1 to 2 | 0.2 | weapon (magic) | not on armor |
-| +X to the level of your shadow spells | Sepulchral | of the Grave | 0.6 + 0.015 | 1 to 2 | 0.2 | weapon (magic) | not on armor |
+| +X to the level of your fire spells | Pyric | of the Pyre | 0.7 + 0 | 1 to 1 | 0.2 | weapon (magic) | not on armor |
+| +X to the level of your lightning spells | Thundering | of Thunder | 0.7 + 0 | 1 to 1 | 0.2 | weapon (magic) | not on armor |
+| +X to the level of your cold spells | Rimed | of Rime | 0.7 + 0 | 1 to 1 | 0.2 | weapon (magic) | not on armor |
+| +X to the level of your nature spells | Verdant | of the Green | 0.7 + 0 | 1 to 1 | 0.2 | weapon (magic) | not on armor |
+| +X to the level of your shadow spells | Sepulchral | of the Grave | 0.7 + 0 | 1 to 1 | 0.2 | weapon (magic) | not on armor |
 | +X% cooldown recovery for movement abilities | Restless | of the Road | 10 + 0.6 | 35 to 51 | 1 | boots | any |
 | +X% cooldown recovery | Tireless | of the Hourglass | 4.5 + 0.375 | 20 to 30 | 1 | helm, amulet, belt, shield | any |
 | Attackers take X damage | Barbed | of Thorns | 3 + 1.6 | 74 to 109 | 1 | chest, shield, helm | plate |
@@ -725,7 +740,7 @@ A relic drops in one act, and in Perdition. The one marked "Hell only" is rarer 
 | Gallowmaid | Weapon (axe) | Act I | melee damage ×1.7, critical chance ×1.4, movement speed ×1 | None |
 | Vigil's End | Weapon (staff) | Act I | spell damage ×2, mana ×1.5, mana per second ×1.5 | +1 to every castable skill you have learned. |
 | Saint Orrin's Finger | Weapon (wand), lightning spells | Act I | spell damage ×1.6, attack speed ×1.4, cooldown recovery ×1.3 | Critical hits call down lightning. |
-| The Hollow Crown | Helm (helm) | Act I | life ×1.4, melee damage ×1.5, cooldown recovery ×1.5 | +2 to every castable skill you have learned in Steel. |
+| The Hollow Crown | Helm (helm) | Act I | life ×1.4, melee damage ×1.5, cooldown recovery ×1.5 | +1 to every castable skill you have learned in Steel. |
 | Bellringer's Shroud | Armor (cloth) | Act I | spell damage ×1.5, mana ×1.8, barrier ×1.6 | None |
 | Hide of the Moor Beast | Armor (leather) | Act I | life ×1.7, life per second ×2, chance to dodge ×1.3 | None |
 | Penance | Armor (plate) | Act I | life ×1.7, thorns ×3, armor ×1.6 | None |
@@ -733,7 +748,7 @@ A relic drops in one act, and in Perdition. The one marked "Hell only" is rarer 
 | Fen Striders | Boots (hideboots) | Act I | movement speed ×2.1, chance to dodge ×1.4, better chance of rare gear ×1.5 | None |
 | Hangman's Tithe | Belt (sash) | Act I | gold found ×2.5, life ×1.5, cooldown recovery ×1.3 | None |
 | Oath of Vesper | Ring (ring) | Act I | damage ×2.2, critical chance ×1.2 | None |
-| The Drowned Rosary | Amulet (amulet) | Act I | shadow damage ×1.5, life ×1.5, mana per second ×1.6 | +2 to every castable skill you have learned in The Grave. |
+| The Drowned Rosary | Amulet (amulet) | Act I | shadow damage ×1.5, life ×1.5, mana per second ×1.6 | +1 to every castable skill you have learned in The Grave. |
 | An Apology in Iron | Weapon (flail) | Act I | melee damage ×1.4, life ×1.5, cooldown recovery ×1.3 | Slain enemies burst in black fire. |
 | A Long Way from Home | Weapon (bow) | Act I | ranged damage ×1.4, critical chance ×1.4, movement speed ×1 | Your arrows pass through everything they hit. |
 | The Butcher's Daughter | Weapon (axe) | Act I | melee damage ×1.6, bleeding damage ×1.8, physical damage ×1.2 | Your melee hits open wounds that bleed for 60% of the hit over 4 seconds. Three can add together. |
@@ -754,7 +769,7 @@ A relic drops in one act, and in Perdition. The one marked "Hell only" is rarer 
 | Eye of the Sunless | Amulet (amulet) | Act II | critical chance ×1.7, critical damage ×1.6, mana ×1.2 | None |
 | The Noon That Stayed | Weapon (sunrod) | Act II | spell damage ×1.6, fire damage ×1.8, mana ×1.4 | Your hits set enemies alight. |
 | Mouth of the Dry Well | Helm (mask) | Act II | spell damage ×1.4, mana ×1.7, cooldown recovery ×1.6 | None |
-| Wrappings of the First Priest | Armor (cloth) | Act II | spell damage ×1.7, barrier ×1.6, mana ×1.6 | +2 to every castable skill you have learned in Ash & Storm. |
+| Wrappings of the First Priest | Armor (cloth) | Act II | spell damage ×1.7, barrier ×1.6, mana ×1.6 | +1 to every castable skill you have learned in Ash & Storm. |
 | Scarab King's Shell | Shield (shield) | Act II | armor ×1.8, thorns ×3, life ×1.4 | None |
 | The Jackal's Due | Gloves (hidegloves) | Act II | attack speed ×1.7, damage returned as life ×1.5, critical damage ×1.4 | None |
 | Nine-League Dust | Boots (hideboots) | Act II | movement speed ×2.2, attack speed ×1.3, better chance of rare gear ×1.6 | None |
@@ -783,7 +798,7 @@ A relic drops in one act, and in Perdition. The one marked "Hell only" is rarer 
 | Skin of the Pale Mother | Armor (furs) | Act III | life ×1.9, life per second ×2.2, chance to dodge ×1.2 | None |
 | Fists of the Ninth Son | Gloves (gloves) | Act III | melee damage ×1.4, critical chance ×1.5, life ×1.2 | None |
 | Belt of Nine Winters | Belt (belt) | Act III | life ×1.8, cold damage reduction ×2, life per second ×1.6 | None |
-| A Breath, Held | Amulet (amulet) | Act III | cooldown recovery ×1.8, mana ×1.6, nature damage ×1.5 | +2 to every castable skill you have learned in The Wild. |
+| A Breath, Held | Amulet (amulet) | Act III | cooldown recovery ×1.8, mana ×1.6, nature damage ×1.5 | +1 to every castable skill you have learned in The Wild. |
 | Widow's Watch | Weapon (greatbow) | Act III | ranged damage ×1.5, critical damage ×1.6, life ×1.2 | Your hits leave enemies slowed. |
 | The Red Thaw | Weapon (cleaver) | Act III | melee damage ×1.7, bleeding damage ×1.7, life ×1.3 | When a bleeding enemy dies, its wounds open on everything nearby. |
 | Trapper's Locket | Amulet (amulet) | Act III | ranged damage ×1.7, critical chance ×1.4, life ×1.3 | Iron Jaws sets two traps at once, and you can keep twice as many. |
