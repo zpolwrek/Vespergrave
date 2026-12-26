@@ -20,8 +20,8 @@ const Saves={
  // the skills among these that could have every point they have
  reachable(sk){const c=this.reach(sk);return new Set(Object.keys(sk).filter(k=>c[k]===sk[k]));},
  // an update can change the trees or how many points a level gives. Skills that no longer fit are all unlearned, and the points always come out
- // at one for each level up to PT_LEVEL. Returns what was put right: 'tree', 'points' or nothing
- mend(p){const all=Math.min(p.lvl,PT_LEVEL),sum=()=>Object.values(p.sk).reduce((a,c)=>a+c,0);let r='';if(!p.sk||typeof p.sk!=='object')p.sk={};
+ // at one for each level up to PT_LEVEL and one for each bounty that has been paid. Returns what was put right: 'tree', 'points' or nothing
+ mend(p){const all=Math.min(p.lvl,PT_LEVEL)+Quests.points(p),sum=()=>Object.values(p.sk).reduce((a,c)=>a+c,0);let r='';if(!p.sk||typeof p.sk!=='object')p.sk={};
   for(const k in p.sk)if(p.sk[k]===0)delete p.sk[k];
   if(!this.validTree(p.sk)||sum()>all){p.sk={};p.buff=0;r='tree';}
   p.builds=(Array.isArray(p.builds)?p.builds:[]).filter(q=>q&&typeof q.n==='string'&&q.sk&&typeof q.sk==='object'&&Array.isArray(q.bar));

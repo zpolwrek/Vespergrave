@@ -96,7 +96,7 @@ for a,L in ((1,CHARS),(2,CHARS2),(3,CHARS3),(4,CHARS4),(1,CHARS5)):
     act(a)
     for n in L: f,ax,ay=load(n); pack(n,[dig(k,ax,ay) for k in f],BIG.get(n,2048),an(PA if n[:4]=='hero' else EA,8),8)
 fr=[];an_={}
-for n,a in [('smith',1),('apoth',1),('curio',1),('priest',1),('smith2',2),('apoth2',2),('priest2',2),('smith3',3),('apoth3',3),('priest3',3)]:
+for n,a in [('smith',1),('apoth',1),('curio',1),('priest',1),('smith2',2),('apoth2',2),('priest2',2),('smith3',3),('apoth3',3),('priest3',3),('hunter',1)]:
     act(a); f,ax,ay=load('npc_'+n); an_[n]=[len(fr),len(f)]; fr+=[dig(k,ax,ay) for k in f]
 pack('npcs',fr,1024,an_)
 for a,sheet,L in ((1,'props',PROPS),(2,'props2',PROPS2),(3,'props3',PROPS3),(4,'props5',PROPS5)):
@@ -119,7 +119,10 @@ for n in ('w_root','w_bloom','w_sprout','w_bed','w_mark','w_ward'):
         fr.append((o,x,y))
 pack('flora',fr,1024,an_)
 fr=[];an_={}  # broken walls beside the gates between zones (r_), each in its act's palette
-for a in (1,2,3): act(a); f,ax,ay=load(f'r_wall{a}'); an_[f'bwall{a}']=[len(fr),len(f)]; fr+=[dig(k,ax,ay) for k in f]
+for a in (1,2,3): 
+    act(a); an_[f'bwall{a}']=[len(fr),12]
+    for n in ('wall','ywall'): f,ax,ay=load(f'r_{n}{a}'); fr+=[dig(k,ax,ay) for k in f]
+act(4); f,ax,ay=load('r_altar'); an_['caltar']=[len(fr),1]; fr+=[dig(k,ax,ay) for k in f]
 pack('border',fr,1024,an_)
 act(1); fr=[]  # the dance, one run of frames for each hero sheet
 for i in range(3): f,ax,ay=load(f'floss{i}'); fr+=[dig(k,ax,ay) for k in f]

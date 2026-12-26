@@ -2,6 +2,15 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.34 (2026-12-25)
+
+- New townsperson: Edric Vane, a bounty hunter. He is in every town and has one name on his list in each act, on every difficulty below Hell. Killing it earns a talent point, along with experience and gold, so there are up to 12 more points to earn.
+- Three new side zones, each with a mini-boss at the far end. They are off the main road, and the Waystone does not go there.
+  - Act I: Gallowfen, through the west gate of Blackthorn Wood. Jory Nine-Knots waits there.
+  - Act II: The Dry Cistern, down the steps at the west end of Nekhara. Ankhu waits there.
+  - Act III: The Unburied Field, through the west gate of the Howling Pass. Torvald Red-Snow waits there.
+- The mini-bosses have about half the life of an act boss, one attack of their own that shows on the ground or comes at you with gaps to slip through, and they call for help at half life.
+
 ## 0.1.0-pre.33 (2026-12-25)
 
 - Gates between zones no longer stand alone. Each one is now set in a wall that crosses the zone from side to side, with a road leading out through it.

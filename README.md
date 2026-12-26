@@ -5,13 +5,13 @@ A dark gothic action RPG that runs in the browser. Open `index.html` (double-cli
 ## The game
 Three acts, each with its own town, zones and boss. Killing an act's boss opens the next act; killing the last one opens the next difficulty (Normal, Hard, Merciless, Nightmare, Hell). Hell is the endgame: every act and zone is open from the start, and all monsters are level 55. Damnation, a level from 1 to 10 picked at the Waystone, raises enemy life and damage in Hell by a growing amount each step, for more experience and slightly rarer gear (`DAMN` in `js/data.js`). In Hell the act bosses can drop offerings. One of each opens Perdition from the shack outside the north wall of Hollowmere, which can only be entered in Hell. Talent points stop at level 60, but levels do not: each one past it still adds life, mana, damage and armor. A zone stays as you left it until you change difficulty or Damnation level, reset zones at a Waystone, or restart the game. Waystones only go to the first and third zone of each act.
 
-| Act | Town | Zones | Boss |
-|---|---|---|---|
-| I, The Quiet Bells | Hollowmere | Weeping Moor, Blackthorn Wood, Drowned Catacombs, Ashen Cathedral | Malachar |
-| II, The Buried Sun | Ashkar | Scorched Reach, Valley of Silent Kings, Sunless Pyramid | Khet-Amun |
-| III, The Winter That Walks | Kaldra Refuge | Howling Pass, Glacier's Throat, Mount Vharn | Ymrath |
+| Act | Town | Zones | Side zone | Boss |
+|---|---|---|---|---|
+| I, The Quiet Bells | Hollowmere | Weeping Moor, Blackthorn Wood, Drowned Catacombs, Ashen Cathedral | Gallowfen | Malachar |
+| II, The Buried Sun | Ashkar | Scorched Reach, Nekhara, Valley of Silent Kings, Sunless Pyramid | The Dry Cistern | Khet-Amun |
+| III, The Winter That Walks | Kaldra Refuge | Howling Pass, Glass Mere, Glacier's Throat, Mount Vharn | The Unburied Field | Ymrath |
 
-Each townsperson has one quest: gather drops from a zone's enemies, find something lost in a zone, hunt a named champion, or kill the act's boss. They pay experience, gold and sometimes an item, and can be done again on every difficulty.
+Each townsperson has one quest: gather drops from a zone's enemies, find something lost in a zone, hunt a named champion, or kill the act's boss. They pay experience, gold and sometimes an item, and can be done again on every difficulty. Below Hell, the bounty hunter's quest leads to the mini-boss of the act's side zone and gives a talent point.
 
 The off hand can hold a shield, a tome, an idol, a second weapon (with a melee weapon) or a second wand (with a wand). Bows and crossbows only leave room for a quiver, and two-handed weapons (staves, greatswords, greataxes, mauls and halberds) leave room for nothing. A quiver, second weapon or second wand makes Strike hit twice, and makes abilities of its kind stronger.
 
@@ -72,6 +72,7 @@ Everything except left click, right click, Esc and F1 can be changed under **Con
 | `js/training.js` | The training building: the dummies, the damage meter and log, and keeping track of which skill did the damage (`Game.cause`) |
 | `js/events.js` | Random events: calling stones (Hard and up), hired blades (Merciless), corrupted enemies (Nightmare) and portals from Perdition (Hell). Their chances are in `EVENTS`. `RIFT` sets how long a portal pours and how strong its arrivals are |
 | `js/quests.js` | The quests and how they work |
+| `js/bounty.js` | The bounty hunter's marks: the mini-bosses of the side zones and what they do |
 | `js/console.js` | The developer console and its commands |
 | `js/keys.js` | Key bindings and their defaults |
 

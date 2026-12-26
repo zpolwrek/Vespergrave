@@ -457,46 +457,55 @@ const ZONES={
  // ---- Act I
  town:{act:0,name:'Hollowmere',sub:'The last lit town',amb:[104,98,112],mood:'town',fog:.10,town:true},
  moor:{act:0,name:'The Weeping Moor',lv:[[1,4],[19,23],[33,37],[46,50]],amb:[88,95,124],mood:'moor',fog:.22,kind:'open',mobs:['ghoul','ghoul','hound','skeleton'],packs:17,champ:['ghoul','Grubmaw, the Moor\u2019s Hunger'],next:'wood',prev:'town',wx:'rain'},
- wood:{act:0,name:'Blackthorn Wood',lv:[[3,7],[20,24],[34,38],[47,51]],amb:[74,86,98],mood:'wood',fog:.30,kind:'open',mobs:['hound','spider','ghoul','archer','cultist'],packs:19,champ:['spider','Mother Silk'],next:'crypt',prev:'moor'},
+ wood:{act:0,name:'Blackthorn Wood',lv:[[3,7],[20,24],[34,38],[47,51]],amb:[74,86,98],mood:'wood',fog:.30,kind:'open',mobs:['hound','spider','ghoul','archer','cultist'],packs:19,champ:['spider','Mother Silk'],next:'crypt',prev:'moor',branch:'fen'},
  crypt:{act:0,name:'The Drowned Catacombs',lv:[[5,9],[21,25],[35,39],[48,52]],amb:[64,64,82],mood:'crypt',fog:.10,kind:'dungeon',mobs:['skeleton','skeleton','archer','spider','wraith'],packs:20,champ:['knight','Sir Aldous, Who Kneels No More'],next:'cathedral',prev:'wood'},
  cathedral:{act:0,name:'The Ashen Cathedral',lv:[[7,11],[22,27],[36,41],[49,53]],amb:[82,66,72],mood:'cathedral',fog:.12,kind:'cathedral',mobs:['cultist','knight','wraith','skeleton','archer'],packs:19,champ:['boss'],prev:'crypt',wx:'ash'},
+ // a side zone: off the road, and nothing beyond it. side: 1. The zone it is reached from names it as its branch
+ fen:{act:0,name:'Gallowfen',lv:[[5,9],[21,25],[35,39],[48,52]],amb:[76,92,90],mood:'wood',fog:.42,kind:'open',size:50,mobs:['ghoul','spider','ghoul','skeleton','wraith'],packs:14,champ:['knight','Jory Nine-Knots, the Last Hangman'],prev:'wood',side:1,wx:'rain'},
  // ---- Act II
  ashkar:{act:1,name:'Ashkar',sub:'The last well in the desert',amb:[136,112,96],mood:'desert',fog:.09,town:true},
  dunes:{act:1,name:'The Scorched Reach',lv:[[9,13],[24,29],[38,43],[51,55]],amb:[146,118,94],mood:'desert',fog:.20,kind:'open',mobs:['scarab','scarab','jackal','mummy','sunpriest'],packs:19,champ:['scarab','Khepra, Eater of Caravans'],next:'city',prev:'ashkar',wx:'sand'},
- city:{act:1,name:'Nekhara, the Buried City',lv:[[10,14],[25,29],[39,43],[52,55]],amb:[128,98,92],mood:'desert',fog:.18,kind:'city',size:62,mobs:['mummy','mummy','sunpriest','scarab','jackal','wraith'],packs:21,champ:['mummy','Tamsut, Who Kept the Gate'],next:'valley',prev:'dunes',wx:'sand'},
+ city:{act:1,name:'Nekhara, the Buried City',lv:[[10,14],[25,29],[39,43],[52,55]],amb:[128,98,92],mood:'desert',fog:.18,kind:'city',size:62,mobs:['mummy','mummy','sunpriest','scarab','jackal','wraith'],packs:21,champ:['mummy','Tamsut, Who Kept the Gate'],next:'valley',prev:'dunes',branch:'cistern',wx:'sand'},
  valley:{act:1,name:'Valley of Silent Kings',lv:[[10,15],[25,30],[39,44],[52,56]],amb:[132,100,90],mood:'desert',fog:.16,kind:'open',size:68,mobs:['mummy','jackal','sunpriest','scarab'],packs:22,champ:['jackal','Inpu, Warden of the Valley'],next:'pyramid',prev:'city',wx:'sand'},
  pyramid:{act:1,name:'The Sunless Pyramid',lv:[[12,17],[26,31],[40,45],[53,57]],amb:[84,68,56],mood:'pyramid',fog:.08,kind:'dungeon',mobs:['mummy','mummy','sunpriest','jackal','scarab','wraith'],packs:20,champ:['pharaoh'],prev:'valley'},
+ cistern:{act:1,name:'The Dry Cistern',lv:[[11,16],[26,30],[40,44],[53,57]],amb:[70,72,74],mood:'pyramid',fog:.10,kind:'dungeon',size:52,mobs:['scarab','scarab','mummy','sunpriest','mummy'],packs:14,champ:['sunpriest','Ankhu, Who Drank the Last Well'],prev:'city',side:1},
  // ---- Act III
  kaldra:{act:2,name:'Kaldra Refuge',sub:'Where the road gives up',amb:[92,100,126],mood:'cold',fog:.14,town:true,wx:'snow'},
- pass:{act:2,name:'The Howling Pass',lv:[[14,19],[28,33],[42,47],[55,58]],amb:[94,104,134],mood:'cold',fog:.24,kind:'open',mobs:['frostwolf','frostwolf','revenant','yeti','witch'],packs:19,champ:['yeti','Grandfather Hunger'],next:'mere',prev:'kaldra',wx:'snow'},
+ pass:{act:2,name:'The Howling Pass',lv:[[14,19],[28,33],[42,47],[55,58]],amb:[94,104,134],mood:'cold',fog:.24,kind:'open',mobs:['frostwolf','frostwolf','revenant','yeti','witch'],packs:19,champ:['yeti','Grandfather Hunger'],next:'mere',prev:'kaldra',branch:'field',wx:'snow'},
  mere:{act:2,name:'The Glass Mere',lv:[[15,19],[29,33],[43,47],[55,58]],amb:[84,100,132],mood:'cold',fog:.28,kind:'open',size:64,mobs:['revenant','revenant','frostwolf','witch','wraith','yeti'],packs:21,champ:['revenant','Halvard, Still at the Oar'],next:'caverns',prev:'pass',wx:'snow'},
  caverns:{act:2,name:'The Glacier\u2019s Throat',lv:[[15,20],[29,34],[43,48],[56,59]],amb:[62,76,104],mood:'glacier',fog:.12,kind:'dungeon',mobs:['revenant','revenant','witch','frostwolf','yeti','wraith'],packs:20,champ:['witch','Sigrun of the Black Ice'],next:'summit',prev:'mere'},
- summit:{act:2,name:'Mount Vharn',lv:[[17,22],[31,35],[45,49],[58,60]],amb:[98,110,142],mood:'cold',fog:.34,kind:'summit',mobs:['revenant','frostwolf','witch','yeti'],packs:13,champ:['titan'],prev:'caverns',wx:'blizzard',abyss:'19,26,42'}};
+ summit:{act:2,name:'Mount Vharn',lv:[[17,22],[31,35],[45,49],[58,60]],amb:[98,110,142],mood:'cold',fog:.34,kind:'summit',mobs:['revenant','frostwolf','witch','yeti'],packs:13,champ:['titan'],prev:'caverns',wx:'blizzard',abyss:'19,26,42'},
+ field:{act:2,name:'The Unburied Field',lv:[[15,20],[29,34],[43,48],[56,59]],amb:[90,98,126],mood:'cold',fog:.30,kind:'open',size:52,mobs:['revenant','revenant','witch','frostwolf','revenant'],packs:15,champ:['revenant','Torvald Red-Snow, Who Will Not Lie Down'],prev:'pass',side:1,wx:'snow'}};
 // xp: what a kill in this act is worth, so that all its zones together carry you to the next act's level (not used in Hell)
 // An act opens when the boss of the act before it dies, separately on each difficulty.
 const ACTS=[
- {n:'Act I',name:'The Quiet Bells',town:'town',zones:['moor','wood','crypt','cathedral'],boss:'boss',won:'Up in Hollowmere, a bell rings that nobody pulled. South, past the end of the map, something under the sand answers it.'},
- {n:'Act II',xp:.76,name:'The Buried Sun',town:'ashkar',zones:['dunes','city','valley','pyramid'],boss:'pharaoh',won:'The desert is warm again by morning. Far north, on Mount Vharn, the snow has started falling upward.'},
- {n:'Act III',xp:.76,name:'The Winter That Walks',town:'kaldra',zones:['pass','mere','caverns','summit'],boss:'titan',won:'The storm stops all at once. From the summit you can see every road you walked, and lamps being lit along them.'}];
+ {n:'Act I',name:'The Quiet Bells',town:'town',zones:['moor','wood','crypt','cathedral'],side:'fen',boss:'boss',won:'Up in Hollowmere, a bell rings that nobody pulled. South, past the end of the map, something under the sand answers it.'},
+ {n:'Act II',xp:.76,name:'The Buried Sun',town:'ashkar',zones:['dunes','city','valley','pyramid'],side:'cistern',boss:'pharaoh',won:'The desert is warm again by morning. Far north, on Mount Vharn, the snow has started falling upward.'},
+ {n:'Act III',xp:.76,name:'The Winter That Walks',town:'kaldra',zones:['pass','mere','caverns','summit'],side:'field',boss:'titan',won:'The storm stops all at once. From the summit you can see every road you walked, and lamps being lit along them.'}];
 DIFFS.forEach((d,i)=>{if(d.lv)for(const z in ZONES)if(ZONES[z].lv)ZONES[z].lv[i]=[d.lv,d.lv];});
 const ZONE_ORDER=ACTS.flatMap(a=>a.zones);
+// the bounty hunter is one man, and he is in whichever town the player is
+const HUNTER={s:'hunter',name:'Edric Vane',role:'Bounty Hunter',shop:'hunter',lines:['I do not ask what they did. I ask what they are worth.','Everyone has a price on them. Most are just not worth the bolt.','I get to every town a day before you do. Do not ask how.','Dead is fine. Dead was always fine.']};
 const LAMPLESS=['Pay first. Look after. That is the whole of the trade.','Something in this sack knows your name.','No refunds. The dead are strict about it.','You again. Or me again. One of us is following the other.'];
 const NPCS={
  town:{
  smith:{name:'Garrick Voss',role:'Blacksmith',shop:'smith',x:17.2,y:26.2,lines:['Steel does not pray. That is why I trust it.','If it is dented, I will buy it. If it is haunted, I will buy it for less.','You smell of the moor. Good. Means you came back.']},
  apoth:{name:'Ysolde Fenn',role:'Apothecary',shop:'apoth',x:30.6,y:18,lines:['Red for the wounds. Blue for the whispers. Do not mix them.','I brewed this batch over a widow\u2019s candle. It should hold.','The rings? Their owners stopped needing fingers.']},
  curio:{name:'The Lampless Man',role:'Curiosities',shop:'curio',x:21.8,y:33,lines:LAMPLESS},
- priest:{name:'Father Corvin',role:'Confessor',shop:'priest',x:27.4,y:17,lines:['Kneel, and I will take back what you have learned.','Malachar was crowned in my cathedral. I held the oil.','Every bell that rings up there is a man I buried.']}},
+ priest:{name:'Father Corvin',role:'Confessor',shop:'priest',x:27.4,y:17,lines:['Kneel, and I will take back what you have learned.','Malachar was crowned in my cathedral. I held the oil.','Every bell that rings up there is a man I buried.']},
+ hunter:{...HUNTER,x:25.2,y:39.4}},
  ashkar:{
  smith:{s:'smith2',name:'Tarek of the Nine Anvils',role:'Blacksmith',shop:'smith',x:18.2,y:25.2,lines:['Bronze bends, iron breaks, sand wins. Buy accordingly.','I shoe camels too. The camels complain less.','That blade is thirsty. Everything here is.']},
  apoth:{s:'apoth2',name:'Nadira Saffar',role:'Apothecary',shop:'apoth',x:28,y:18.4,lines:['Water costs more than blood here. I sell both in red.','The jars from the valley are not for sale. They keep asking me to open them.','Drink it before noon. After noon it drinks you.']},
  curio:{s:'curio',name:'The Lampless Man',role:'Curiosities',shop:'curio',x:20.9,y:31,lines:LAMPLESS},
- priest:{s:'priest2',name:'Sister Anath',role:'Oracle',shop:'priest',x:30.6,y:20.9,lines:['Unlearn it all, if you like. The desert has forgotten better.','Khet-Amun had the sun buried with him. We have been living on what leaked out.','Do not read the walls aloud. They are waiting for a voice.']}},
+ priest:{s:'priest2',name:'Sister Anath',role:'Oracle',shop:'priest',x:30.6,y:20.9,lines:['Unlearn it all, if you like. The desert has forgotten better.','Khet-Amun had the sun buried with him. We have been living on what leaked out.','Do not read the walls aloud. They are waiting for a voice.']},
+ hunter:{...HUNTER,x:27.6,y:32.6}},
  kaldra:{
  smith:{s:'smith3',name:'Hroald Ironlung',role:'Blacksmith',shop:'smith',x:16.4,y:25.6,lines:['The forge stays lit or we all die. So talk while I work.','Steel goes brittle up there. So do people.','Bring it back bloody or do not bring it back.']},
  apoth:{s:'apoth3',name:'Old Yrsa',role:'Apothecary',shop:'apoth',x:31,y:18.4,lines:['Keep the red ones under your arm. They freeze.','My husband went up in spring. He waves, some nights.','Fingers go first. That is why the rings are cheap.']},
  curio:{s:'curio',name:'The Lampless Man',role:'Curiosities',shop:'curio',x:21.3,y:30.4,lines:LAMPLESS},
- priest:{s:'priest3',name:'Brother Eskil',role:'Hermit',shop:'priest',x:27,y:19.6,lines:['Set it down. All of it. The climb is easier empty.','Ymrath was here before the mountain. The mountain is what grew over him.','When the wind stops, run.']}}};
+ priest:{s:'priest3',name:'Brother Eskil',role:'Hermit',shop:'priest',x:27,y:19.6,lines:['Set it down. All of it. The climb is easier empty.','Ymrath was here before the mountain. The mountain is what grew over him.','When the wind stops, run.']},
+ hunter:{...HUNTER,x:26.9,y:31.8}}};
 // ---------------------------------------------------------------- drops
 // How many items each source leaves behind, on average: 0.09 is about one in eleven, 1.3 is one and sometimes two.
 // A boss's first item is one of its own relics when it is due, and its second is always a relic

@@ -187,6 +187,14 @@ static Scene wardS(int k,float q){Scene S;
  if(k==1){iskull(S,V{0,0,0},.50f,E_GREEN);S.xf(M3{{0,1,0},{0,0,1},{1,0,0}},V{0,0,0});}
  if(k==2){S.cap(V{0,0,-.17f},V{0,0,.08f},.036f,.028f,BONE,.02f);for(int j=-1;j<=1;j+=2)S.sph(V{0,j*.032f,-.19f},.042f,BONE,.025f);S.cone(V{.004f,.010f,.06f},V{.016f,.016f,.18f},.026f,.002f,BONE,.004f);S.cone(V{0,-.012f,.06f},V{-.008f,-.020f,.125f},.019f,.002f,BONE,.004f);}
  S.xf(mmul(rotZ(q),mmul(rotY(k==1?.0f:-.10f),rotX(k==0?.20f:k==2?-.30f:.04f))),V{0,0,0});return S;}
+// the corrupting altar in the shack: a slab of black rock on a stepped foot, a bowl of fire sunk in it, and horns that lean in over whatever is laid there
+static Scene caltar(){Scene S;S.box(V{0,0,.07},V{.86,.66,.08},BASALT,.03);S.box(V{-.03,0,.20},V{.66,.48,.08},BASALT,.03);S.box(V{-.03,0,.46},V{.40,.30,.22},BASALT,.05,I3,-.12f);S.box(V{-.03,0,.76},V{.66,.46,.09},BASALT,.04);S.ns(.012,9);
+ S.cone(V{.02,0,.82},V{.02,0,.93},.17,.24,DSTEEL,.01);S.ell(V{.02,0,.925},V{.20,.20,.05},E_FIRE);for(int i=0;i<7;i++){float a=i*.9f;S.cone(V{.02f+.10f*cosf(a),.10f*sinf(a),.92},V{.02f+.07f*cosf(a+.5f),.07f*sinf(a+.5f),1.08f+.05f*(i%3)},.045,.004,E_FIRE,.02);}
+ // blood that has run down the front and dried, with something still glowing under it
+ for(int i=0;i<5;i++){float x=-.36f+.17f*i;S.cap(V{x,.465f,.80},V{x+.02f*(i%2),.468f,.80f-.10f-.05f*((i*3)%4)},.020,.012,i%2?BLOOD:E_RED,.01);}for(int i=0;i<4;i++){float y=-.24f+.16f*i;S.cap(V{.635f,y,.80},V{.638f,y+.01f,.70f-.05f*((i*2)%3)},.020,.012,i%2?E_RED:BLOOD,.01);}
+ for(int k=-1;k<=1;k+=2){V a{-.40,k*.44f,.80},d{-.20f,k*.62f,1.f};for(int i=0;i<9;i++){V b=a+norm(d)*.155f;S.cap(a,b,.088f-.0085f*i,.080f-.0085f*i,HHORN,.02);a=b;d=d+V{.07f,-k*.19f,-.015f};}S.ell(V{-.40,k*.44f,.84},V{.13,.13,.08},BASALT,.03);
+  V q{.52,k*.38f,.84};d=V{.45f,k*.40f,.9f};for(int i=0;i<4;i++){V b=q+norm(d)*.075f;S.cap(q,b,.048f-.010f*i,.040f-.010f*i,HHORN,.01);q=b;d=d+V{-.22f,-k*.24f,.1f};}}
+ for(int k=-1;k<=1;k++)skull(S,V{.64f-.05f*abs(k),k*.40f,.15},1.15,.15f*k);skull(S,V{-.28,.62,.13},1.05,PI/2);skull(S,V{.26,.60,.13},1.1,PI/2-.3f);candle(S,V{-.62,.52,.15},.18);candle(S,V{-.52,.60,.15},.10);candle(S,V{.74,-.56,.15},.14);return S;}
 // a boundary wall that nobody has mended, in lengths of one that join end to end along x (r_). Every length is as high at its ends as the others.
 // k: 0 to 2 worn, 3 fallen in, 4 a pier, 5 with ivy, sand or snow gathered at the foot
 static Scene bwallS(int k){Scene S;static const float H[6][4]={{1.16f,1.34f,1.22f,1.16f},{1.16f,1.02f,1.30f,1.16f},{1.16f,1.24f,.92f,1.16f},{1.16f,.52f,.34f,1.16f},{1.16f,1.22f,1.22f,1.16f},{1.16f,1.30f,1.10f,1.16f}};int sd=k*53+11;
@@ -217,7 +225,7 @@ static void lands(function<void(string,int,int,int,int,vector<Scene>,bool)> one)
   one("w_bed",640,360,320,185,{bedS(0),bedS(1),bedS(2)},false);}
  {vector<Scene> v;for(int q=0;q<3;q++)for(int i=0;i<9;i++)v.push_back(markS(q>0,q<2?OGOLD:DSTEEL,(i-4)*.17f));for(auto&S:v)S.scale(1.25f);one("w_mark",150,160,75,120,v,false);}
  {vector<Scene> v;for(int k=0;k<3;k++)for(int i=0;i<16;i++)v.push_back(wardS(k,i*2*PI/16));one("w_ward",90,100,45,50,v,false);}
- for(int act=0;act<3;act++){SAND=act==1;SNOW=act==2;vector<Scene> v;for(int k=0;k<6;k++)v.push_back(act==1?rm(bwallS(k),DES):bwallS(k));CLIPX=.503f;one(string("r_wall")+char('1'+act),150,190,75,145,v,false);CLIPX=0;}SAND=SNOW=0;
+ for(int act=0;act<3;act++){SAND=act==1;SNOW=act==2;vector<Scene> v;for(int k=0;k<6;k++)v.push_back(act==1?rm(bwallS(k),DES):bwallS(k));CLIPX=.503f;one(string("r_wall")+char('1'+act),150,190,75,145,v,false);CLIPX=0;for(auto&S:v)S.xf(rotZ(-PI/2),V{0,0,0});CLIPY=.503f;one(string("r_ywall")+char('1'+act),150,190,75,145,v,false);CLIPY=0;}SAND=SNOW=0;one("r_altar",320,340,160,250,{caltar()},true);
  one("z_hall",800,760,390,480,{hall(0)},true);SAND=1;one("x_hallsand",800,760,390,480,{hall(1)},true);SAND=0;SNOW=1;one("y_hallsnow",800,760,390,480,{hall(2)},true);SNOW=0;
  {vector<Scene> v;for(float z:{1.f,.70f})for(int i=-3;i<=3;i++)v.push_back(dummy(i*.085f,z));one("z_dummy",260,240,120,190,v,true);}
  one("h_spike",240,260,110,195,{bspike(0),bspike(1),bspike(2)},true);one("h_skulls",220,190,105,125,{skullpile(0),skullpile(1)},true);one("h_column",320,340,120,280,{hcolumn(0),hcolumn(1)},true);one("h_idol",300,300,130,225,{idol()},true);one("h_cage",260,280,110,225,{cageP()},true);one("h_cliff",140,200,70,50,{lcliff(0),lcliff(1),lcliff(2)},false);one("h_throne",300,380,130,295,{hthrone()},true);}

@@ -1,6 +1,6 @@
 # Combat and gear
 
-How fighting and gear work in Vespergrave, as of version 0.1.0-pre.31: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
+How fighting and gear work in Vespergrave, as of version 0.1.0-pre.34: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
 
 This describes what the code does. When the two disagree, the code is right and this file needs fixing. `CLAUDE.md` says when to update it.
 
@@ -315,7 +315,7 @@ maximum life = (92 + 13 × level + 0.4025 × level² + life on gear) × (1 + 0.0
 maximum mana = (58 + 5 × level + mana on gear) × (1 + 0.09 × points of Unblinking Eye)
 ```
 
-- Your level stops counting at 100. You get a talent point for each level up to 60.
+- Your level stops counting at 100. You get a talent point for each level up to 60, and one for each of the bounty hunter's three quests on every difficulty below Hell. That makes 72 in all.
 - You recover 0.8 life and 2.2 mana a second, plus gear and passives.
 - A life potion restores 50% of your life over 2 seconds and can be drunk every 6 seconds. A mana potion restores 55% over 2 seconds, every 3 seconds. You can carry 15 of each.
 
@@ -912,6 +912,16 @@ P is roughly the life of a normally equipped player of that level, so enemy dama
 
 Damnation multiplies Hell again: life by `1.25 × 1.23 ^ (n − 1)` and damage by `1.1 × 1.13 ^ (n − 1)` at Damnation n, up to 10. Each level also gives 10% better chance of rare gear. Enemies from random events have extra life and damage on top.
 
+### Bounties
+
+Each act has a side zone whose champion is a mini-boss: Jory Nine-Knots in Gallowfen, Ankhu in The Dry Cistern and Torvald Red-Snow in The Unburied Field. They are champions with more life still, about half of what an act boss has: Jory ×1.7, Ankhu ×4.6 and Torvald ×3.2, on top of a champion's ×7. At half life each calls enemies once, and from then on its own attack comes a quarter sooner:
+
+| Mini-boss | Its own attack | Damage of each hit |
+|---|---|---|
+| Jory Nine-Knots | Every 6.5s the ground opens under you 4 times, 6 below half life. Physical | 60% |
+| Ankhu | Every 6.5s a ring of fire missiles with two gaps, two rings below half life. Fire | 50% |
+| Torvald Red-Snow | Every 7s a line of ice toward you, three lines below half life. Cold, and slows you | 65% |
+
 ### Kinds of elite
 
 | Kind | What it does | Element of its blows |
@@ -965,4 +975,5 @@ Damnation multiplies Hell again: life by `1.25 × 1.23 ^ (n − 1)` and damage b
 | Hits, burning, bleeding, being hurt, cooldowns | `js/game.js`: `hitMul`, `moreOf`, `onFoe`, `strike`, `ignite`, `bleed`, `hurt`, `cdOf` |
 | Damage reduction from passives, Bone Ward, companions | `js/arts.js`: `smallHit`, `smallOn`, `guard`, `artsGuard`, `callOf`; `js/wild.js`: `kin` |
 | Hell relic, Infernal items | `js/hell.js`, `js/pit.js` |
+| Mini-bosses of the side zones | `js/bounty.js`: `MARKS` |
 | What the items added in 0.1.0-pre.21 do when you hit, dodge, block or lose your barrier | `js/powers.js`: `hitPowers`, `powerMore`, `opener`, `avoided`, `barrierBroke` |

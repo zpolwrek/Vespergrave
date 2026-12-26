@@ -1,7 +1,7 @@
 #include "core.h"
 #include <sys/wait.h>
 #define PI 3.14159265f
-enum Head{H_FACE,H_HOOD,H_SKULL,H_HELM,H_GREAT,H_GHOUL,H_CROWN,H_BALD,H_HAIR,H_SKHELM,H_MUMMY,H_JACKAL,H_PHARAOH,H_YETI,H_ICEHELM,H_WITCH,H_TITAN,H_TURBAN,H_DEMON};
+enum Head{H_FACE,H_HOOD,H_SKULL,H_HELM,H_GREAT,H_GHOUL,H_CROWN,H_BALD,H_HAIR,H_SKHELM,H_MUMMY,H_JACKAL,H_PHARAOH,H_YETI,H_ICEHELM,H_WITCH,H_TITAN,H_TURBAN,H_DEMON,H_HAT};
 enum Wep{W_NONE,W_SWORD,W_AXE,W_STAFF,W_BOW,W_CLAW,W_SCYTHE,W_GREAT,W_HAMMER,W_MACE,W_LANTERN,W_KHOPESH,W_SPEAR,W_SUNSTAFF,W_ICESTAFF,W_ICEHAMMER,W_ICESWORD,W_HELL,W_DAGGER,W_XBOW};
 enum Off{O_NONE,O_SHIELD,O_ORB,O_BOOK,O_KITE,O_DAGGER};
 struct HP{float s=1,bulk=1;int torso=CGREY,arm=CGREY,leg=CGREY,boot=DLEATHER,glove=DLEATHER,skin=SKIN;int head=H_FACE,hoodm=CBLK,eye=-1;int robe=-1;int cape=-1;int wep=W_NONE,off=O_NONE;int paul=-1;bool spikes=false;bool ribs=false;bool plate=false;bool chain=false;int tab=-1;float hunch=0;bool floaty=false;int belt=DLEATHER;bool pouch=false;float capeOut=0;/* room under the cape for whatever is on the back */};
@@ -62,6 +62,10 @@ static Scene human(const HP&H,const Pose&P){Scene S;float B=H.bulk;
    S.tor(Q(-.005,0,.065),.095,.018,ICE,Hd);for(int i=0;i<10;i++){float a=i*PI/5;float l=(i&1)?.12:.23;S.cone(Q(cosf(a)*.09,sinf(a)*.09,.07),Q(cosf(a)*.125,sinf(a)*.125,.07+l),.024,.002,E_ICE);}horn(S,Q(-.02,.085,.05),mul(Hd,V{-.2,1,.1}),mul(Hd,V{.15,0,1}),.34,.040,ICE);horn(S,Q(-.02,-.085,.05),mul(Hd,V{-.2,-1,.1}),mul(Hd,V{.15,0,1}),.34,.040,ICE);break;
   case H_DEMON:S.ell(Q(0,0,.01),V{.098,.086,.100},DEMON,0,Hd);S.box(Q(.080,0,.045),V{.026,.070,.016},DEMON,.010,Hd,0,.02);S.ell(Q(.070,0,-.045),V{.060,.056,.050},DEMON,.02,Hd);S.ell(Q(.105,0,-.055),V{.036,.044,.024},BLACK,0,Hd);S.ell(Q(.088,0,-.055),V{.030,.036,.016},E_FIRE,0,Hd);for(int i=-2;i<=2;i++){S.cone(Q(.122-.006*abs(i),i*.017,-.032),Q(.126-.006*abs(i),i*.017,-.066),.0075,.001,BONE);S.cone(Q(.118-.006*abs(i),i*.017,-.080),Q(.122-.006*abs(i),i*.017,-.050),.0065,.001,BONE);}
    for(int k=-1;k<=1;k+=2){S.sph(Q(.090,k*.036,.018),.0165,E_FIRE);S.cone(Q(-.01,k*.075,.0),Q(-.05,k*.165,.035),.024,.002,DEMON,.01);horn(S,Q(-.005,k*.070,.070),mul(Hd,V{-.25f,k*1.f,.25f}),mul(Hd,V{.30f,-k*.10f,.75f}),.42,.046,HHORN);S.cone(Q(.05,k*.045,.075),Q(.075,k*.055,.15),.016,.002,HHORN);}S.cone(Q(.07,0,-.09),Q(.095,0,-.16),.018,.002,HHORN);break;
+  // a man under a wide hat, with a cloth pulled up over his mouth
+  case H_HAT:S.ell(Q(0,0,.01),V{.09,.076,.098},H.skin,0,Hd);S.cone(Q(.085,0,.022),Q(.107,0,-.018),.008,.014,H.skin,.012);S.sph(Q(.082,.031,.016),.0095,BLACK);S.sph(Q(.082,-.031,.016),.0095,BLACK);S.ell(Q(-.045,0,-.02),V{.062,.080,.10},HAIR,.03,Hd);S.ns(.008,24);
+   S.ell(Q(.028,0,-.055),V{.078,.070,.055},CRED,.02,Hd);S.cone(C(0,0,.40),C(0,0,.56),.15*B,.085,CRED,.05,.10,7);
+   S.ell(Q(-.004,0,.072),V{.215,.190,.017},H.hoodm,.01,mmul(Hd,rotY(.10f)));S.cone(Q(-.012,0,.07),Q(-.020,0,.205),.108,.080,H.hoodm,.02);S.ell(Q(-.020,0,.205),V{.080,.066,.018},H.hoodm,.02,Hd);S.tor(Q(-.013,0,.092),.104,.013,LEATHER,Hd);S.cone(Q(-.02,.10,.10),Q(-.13,.15,.25),.016,.002,CRED,.004);break;
   case H_TURBAN:S.ell(Q(0,0,.01),V{.09,.076,.098},H.skin,0,Hd);S.ell(Q(.035,0,-.05),V{.052,.05,.042},H.skin,.03,Hd);S.cone(Q(.085,0,.022),Q(.107,0,-.018),.008,.014,H.skin,.012);S.sph(Q(.082,.031,.016),.0095,BLACK);S.sph(Q(.082,-.031,.016),.0095,BLACK);S.ell(Q(-.012,0,.075),V{.108,.100,.062},H.hoodm,0,Hd);for(int i=0;i<3;i++)S.tor(Q(-.012,0,.05+i*.022),.090-.012*i,.022,H.hoodm,mmul(Hd,rotY(.22f*(i-1))));S.sph(Q(.09,0,.085),.017,RUBY);S.cone(C(0,0,.42),C(0,0,.55),.14*B,.08,H.hoodm,.05,.08,6);break;
   default:S.ell(Q(0,0,.01),V{.09,.076,.098},H.skin,0,Hd);S.ell(Q(.035,0,-.05),V{.052,.05,.042},H.skin,.03,Hd);S.cone(Q(.085,0,.022),Q(.107,0,-.018),.008,.014,H.skin,.012);S.sph(Q(.082,.031,.016),.0095,BLACK);S.sph(Q(.082,-.031,.016),.0095,BLACK);S.box(Q(.086,0,.034),V{.008,.046,.005},HAIR,.002,Hd);
    if(H.head==H_HAIR||H.head==H_FACE){S.ell(Q(-.022,0,.035),V{.093,.086,.092},HAIR,0,Hd);S.ns(.008,24);S.ell(Q(-.055,0,-.04),V{.055,.078,.10},HAIR,.03,Hd);S.ns(.008,24);}
@@ -226,6 +230,7 @@ int main(int c,char**v){initMats();if(getenv("PV"))PV=true;vector<pair<string,fu
  {HP h;h.torso=LEATHER;h.arm=SKIN;h.leg=DLEATHER;h.boot=DLEATHER;h.head=H_BALD;h.wep=W_HAMMER;h.tab=LEATHER;h.bulk=1.25;h.glove=DLEATHER;add("npc_smith",[=]{sheet("npc_smith",220,220,110,150,I,humB(h,sw),1,1);});}
  {HP h;h.torso=CGREEN;h.arm=CGREEN;h.robe=CGREEN;h.head=H_HAIR;h.wep=W_LANTERN;h.off=O_BOOK;h.pouch=true;h.bulk=.92;Style k;k.hL={.2,.03,-.16};k.hR={.18,.12,-.02};add("npc_apoth",[=]{sheet("npc_apoth",220,220,110,150,I,humB(h,k),1,1);});}
  {HP h;h.torso=CBLK;h.arm=CBLK;h.robe=CBLK;h.head=H_HOOD;h.hoodm=CBLK;h.eye=E_HOLY;h.off=O_ORB;h.belt=DLEATHER;h.glove=SKIN;Style k;k.hL={.22,.0,-.14};k.hR={.2,.0,-.2};add("npc_curio",[=]{sheet("npc_curio",220,220,110,150,I,humB(h,k),1,1);});}
+ {HP h;h.torso=DLEATHER;h.arm=LEATHER;h.leg=CBLK;h.boot=DLEATHER;h.glove=DLEATHER;h.head=H_HAT;h.hoodm=DLEATHER;h.cape=CGREY;h.wep=W_XBOW;h.belt=LEATHER;h.pouch=true;h.tab=DLEATHER;h.paul=LEATHER;h.bulk=1.04;h.s=1.03;Style k;k.hR={.20,.10,-.20};k.hL={.12,-.10,-.24};k.wd={.45,.25,-.9};add("npc_hunter",[=]{sheet("npc_hunter",230,235,115,155,I,humB(h,k),1,1);});}
  {HP h;h.torso=CWHITE;h.arm=CWHITE;h.robe=CWHITE;h.head=H_HOOD;h.hoodm=CWHITE;h.cape=CRED;h.wep=W_STAFF;h.belt=DLEATHER;h.glove=SKIN;Style k;k.hR={.16,.10,-.14};k.wd={.05,0,1};add("npc_priest",[=]{sheet("npc_priest",220,230,110,160,I,humB(h,k),1,1);});}
  {// contact-sheet test
   add("test",[=]{}); }
