@@ -2,6 +2,13 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.33 (2026-12-25)
+
+- Gates between zones no longer stand alone. Each one is now set in a wall that crosses the zone from side to side, with a road leading out through it.
+- The ways back into Hollowmere, Ashkar and Kaldra Refuge now show the town's own gatehouse, wall, torches and towers, with rooftops behind.
+- Gates between wild zones, and those of Nekhara, stand in a new crumbling wall drawn for each act: mossy stone and ivy, sandstone, or snow.
+- Trees and rocks no longer grow in a gateway or through its wall, and the ground beyond a wall can't be walked on.
+
 ## 0.1.0-pre.32 (2026-12-25)
 
 - Bone Ward no longer uses ribs. It is now a ring of long bones, broken bones and two skulls.

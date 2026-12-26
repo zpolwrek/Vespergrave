@@ -187,6 +187,16 @@ static Scene wardS(int k,float q){Scene S;
  if(k==1){iskull(S,V{0,0,0},.50f,E_GREEN);S.xf(M3{{0,1,0},{0,0,1},{1,0,0}},V{0,0,0});}
  if(k==2){S.cap(V{0,0,-.17f},V{0,0,.08f},.036f,.028f,BONE,.02f);for(int j=-1;j<=1;j+=2)S.sph(V{0,j*.032f,-.19f},.042f,BONE,.025f);S.cone(V{.004f,.010f,.06f},V{.016f,.016f,.18f},.026f,.002f,BONE,.004f);S.cone(V{0,-.012f,.06f},V{-.008f,-.020f,.125f},.019f,.002f,BONE,.004f);}
  S.xf(mmul(rotZ(q),mmul(rotY(k==1?.0f:-.10f),rotX(k==0?.20f:k==2?-.30f:.04f))),V{0,0,0});return S;}
+// a boundary wall that nobody has mended, in lengths of one that join end to end along x (r_). Every length is as high at its ends as the others.
+// k: 0 to 2 worn, 3 fallen in, 4 a pier, 5 with ivy, sand or snow gathered at the foot
+static Scene bwallS(int k){Scene S;static const float H[6][4]={{1.16f,1.34f,1.22f,1.16f},{1.16f,1.02f,1.30f,1.16f},{1.16f,1.24f,.92f,1.16f},{1.16f,.52f,.34f,1.16f},{1.16f,1.22f,1.22f,1.16f},{1.16f,1.30f,1.10f,1.16f}};int sd=k*53+11;
+ for(int i=-2;i<6;i++){float x=-.375f+.25f*i,h=i<0||i>3?1.16f:H[k][i],w=i<0||i>3?.26f:.126f;S.box(V{x,0,h/2},V{w,.17f,h/2},BRICK,.006f);if(i>=0&&i<4&&h>1.f&&R(sd)<.72f)S.box(V{x,(R(sd)-.5f)*.03f,h+.03f},V{.118f,.205f,.035f},DSTONE,.012f,rotZ((R(sd)-.5f)*.10f));}
+ S.box(V{0,0,.07f},V{1.4f,.235f,.08f},DSTONE,.012f);
+ for(int i=0;i<(k==3?16:5);i++){float x=(R(sd)-.5f)*(k==3?1.0f:.86f),y=(R(sd)<.5f?-1.f:1.f)*(.27f+R(sd)*(k==3?.34f:.16f)),r=.035f+.055f*R(sd);S.box(V{x,y,r*.7f},V{r*1.35f,r,r*.8f},R(sd)<.7f?BRICK:DSTONE,.016f,mmul(rotZ(R(sd)*3.f),rotX((R(sd)-.5f)*.8f)));}
+ if(k==4){S.box(V{0,0,.74f},V{.25f,.27f,.74f},BRICK,.008f);S.box(V{0,0,.09f},V{.31f,.33f,.10f},DSTONE,.015f);S.box(V{0,0,1.51f},V{.31f,.33f,.05f},DSTONE,.014f);S.cone(V{0,0,1.55f},V{0,0,1.80f},.27f,.03f,DSTONE,.02f,0,4);}
+ if(k==5&&!SAND&&!SNOW)for(int j=0;j<5;j++){V p{-.36f+.18f*j,.18f,.0f};for(int i=0;i<7;i++){V q=p+V{(R(sd)-.5f)*.13f,(R(sd)-.4f)*.012f,.10f+.06f*R(sd)};S.cap(p,q,.013f,.011f,BARK);for(int l=0;l<3;l++)S.ell(q+V{(R(sd)-.5f)*.12f,.022f,(R(sd)-.5f)*.10f},V{.040f,.014f,.034f},TURF);p=q;}}
+ if(k==5&&(SAND||SNOW)){int m=SAND?SANDM:SNOWM;S.ell(V{-.10f,.30f,-.02f},V{.36f,.20f,.22f},m,.05f);S.ell(V{.22f,.28f,-.02f},V{.25f,.16f,.15f},m,.05f);}
+ return S;}
 static void lands(function<void(string,int,int,int,int,vector<Scene>,bool)> one){
  SAND=1;SNOW=0;auto d=[&](string n,int w,int h,int ax,int ay,vector<Scene> v,bool g=true){one("d_"+n,w,h,ax,ay,v,g);};
  d("palm",330,360,140,300,{palm(0),palm(1),palm(2)});d("cactus",160,180,70,135,{cactus(0),cactus(1)});d("pyramid",1180,860,520,560,{pyramid(0),pyramid(1)});d("obelisk",330,340,110,270,{obelisk(0),obelisk(1)});d("anubis",240,300,100,240,{anubis()});d("sphinx",480,360,220,235,{sphinx()});
@@ -207,6 +217,7 @@ static void lands(function<void(string,int,int,int,int,vector<Scene>,bool)> one)
   one("w_bed",640,360,320,185,{bedS(0),bedS(1),bedS(2)},false);}
  {vector<Scene> v;for(int q=0;q<3;q++)for(int i=0;i<9;i++)v.push_back(markS(q>0,q<2?OGOLD:DSTEEL,(i-4)*.17f));for(auto&S:v)S.scale(1.25f);one("w_mark",150,160,75,120,v,false);}
  {vector<Scene> v;for(int k=0;k<3;k++)for(int i=0;i<16;i++)v.push_back(wardS(k,i*2*PI/16));one("w_ward",90,100,45,50,v,false);}
+ for(int act=0;act<3;act++){SAND=act==1;SNOW=act==2;vector<Scene> v;for(int k=0;k<6;k++)v.push_back(act==1?rm(bwallS(k),DES):bwallS(k));CLIPX=.503f;one(string("r_wall")+char('1'+act),150,190,75,145,v,false);CLIPX=0;}SAND=SNOW=0;
  one("z_hall",800,760,390,480,{hall(0)},true);SAND=1;one("x_hallsand",800,760,390,480,{hall(1)},true);SAND=0;SNOW=1;one("y_hallsnow",800,760,390,480,{hall(2)},true);SNOW=0;
  {vector<Scene> v;for(float z:{1.f,.70f})for(int i=-3;i<=3;i++)v.push_back(dummy(i*.085f,z));one("z_dummy",260,240,120,190,v,true);}
  one("h_spike",240,260,110,195,{bspike(0),bspike(1),bspike(2)},true);one("h_skulls",220,190,105,125,{skullpile(0),skullpile(1)},true);one("h_column",320,340,120,280,{hcolumn(0),hcolumn(1)},true);one("h_idol",300,300,130,225,{idol()},true);one("h_cage",260,280,110,225,{cageP()},true);one("h_cliff",140,200,70,50,{lcliff(0),lcliff(1),lcliff(2)},false);one("h_throne",300,380,130,295,{hthrone()},true);}
