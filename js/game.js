@@ -46,6 +46,9 @@ const Game={
   // The Spider's Fang went from the off hand to the main hand. One that is worn there goes to the bag or the stash, or else takes the weapon's place
   if(p.v<15){p.v=15;const q=HELLBORN.find(q=>q.pw==='brood'),fix=it=>it&&it.name===q.n?{...makeItem(it.il,it.r,null,null,0,q),id:it.id}:it;p.bag=p.bag.map(fix);p.stash=p.stash.map(B=>B.map(fix));const o=p.eq.shield;
    if(o&&o.name===q.n){p.eq.shield=null;const n=fix(o),B=[p.bag,...p.stash].find(B=>B.includes(null));if(!p.eq.weapon)p.eq.weapon=n;else if(B)B[B.indexOf(null)]=n;else{p.gold+=itemValue(p.eq.weapon);p.eq.weapon=n;}}}
+  // the rods of Act II and the wands of Act III can be made for any element now, so their names say nothing of sun or ice. Older ones keep theirs (it.el)
+  if(p.v<16){p.v=16;const N={sunrod:['Reed Rod','Sun Rod','Temple Rod','Gilded Rod','Noon Rod','Rod of the Dead Sun'],icicle:['Frozen Twig','Rime Wand','Icicle Wand','Hoarfrost Wand','Glacial Wand','Wand of First Snow']};
+   for(const it of[...Object.values(p.eq),...p.bag,...p.stash.flat(),...Object.values(p.shops||{}).flat()])if(it&&N[it.b]&&it.r<3){const was=N[it.b],now=BASE[it.b].names,i=was.findIndex(n=>it.name.includes(n));if(i>=0)it.name=it.name.replace(was[i],now[i]);if(it.type)it.type=now[was.indexOf(it.type)]||it.type;}}
   return p;},
  get diff(){return DAMNED[this.p.diff][this.p.damn||1];},
  get home(){return ACTS[this.p.chap].town;},

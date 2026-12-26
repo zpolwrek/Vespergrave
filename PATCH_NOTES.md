@@ -2,6 +2,13 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.31 (2026-12-25)
+
+- The rods of Act II and the wands of Act III can now be made for any element, like every other magic weapon. Before, the rods were always fire and the wands always cold.
+- They have new names and icons with nothing of sun or ice about them. Act II has the Reed Rod, Scribe's Rod, Temple Rod, Gilded Rod, Royal Rod and Rod of the Nine Kings. Act III has the Splinter Wand, Antler Wand, Tusk Wand, Rune Wand, Jarl's Wand and Wand of the Pass.
+- The Unfinished Sentence and Scepter of Khet-Amun can also be made for any element. The Noon That Stayed stays fire, and Needle of Old Yrsa and The Eaves of Heaven stay cold.
+- Weapons you already have keep their element and take the new names.
+
 ## 0.1.0-pre.30 (2026-12-25)
 
 - The Spider's Fang is now a one-handed main hand weapon. Its Strike deals nature damage, and it raises the level of your nature spells as a wand made for nature does. It has increased nature damage in place of melee damage.

@@ -1,6 +1,6 @@
 # Combat and gear
 
-How fighting and gear work in Vespergrave, as of version 0.1.0-pre.30: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
+How fighting and gear work in Vespergrave, as of version 0.1.0-pre.31: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
 
 This describes what the code does. When the two disagree, the code is right and this file needs fixing. `CLAUDE.md` says when to update it.
 
@@ -42,7 +42,7 @@ Every hit has one element. It decides which bonuses help it and which damage red
 | Nature | Nature spells, the wolf, magic weapons made for nature | X% increased nature damage | +X% nature damage reduction |
 | Shadow | Shadow spells, the risen dead, magic weapons made for shadow | X% increased shadow damage | +X% shadow damage reduction |
 
-The basic attack has the element of the weapon: physical for melee weapons, bows and crossbows, and the element a wand or staff was made for. Sun rods always throw fire and icicle wands always throw cold. The Spider's Fang is the one melee weapon with an element: its Strike deals nature damage, but still counts as melee.
+The basic attack has the element of the weapon: physical for melee weapons, bows and crossbows, and the element a wand or staff was made for. The Spider's Fang is the one melee weapon with an element: its Strike deals nature damage, but still counts as melee.
 
 In the code lightning is called `storm` and shadow is called `grave`.
 
@@ -562,11 +562,11 @@ Every staff, wand and rod is made for one element and raises the level of your s
 levels = floor(4.2 × (item level − 1) / 59 + base bonus × min(1, item level / 20) + rarity bonus + luck − 0.5), at least 0
 ```
 
-- The base bonus is 1 for staves and sun rods, and 0.5 for wands and icicle wands.
+- The base bonus is 1 for staves and the rods of Act II, and 0.5 for wands.
 - The rarity bonus is 0 for common, 0.2 magic, 0.4 rare, 0.7 relic, 1 Sovereign and 1.5 Infernal.
 - Luck is rolled between 0 and 1.
 - That makes about 2 levels at item level 20, 5 at item level 60, and 7 on the best Infernal weapons.
-- The element is fire, lightning, cold, nature or shadow, each as likely. Sun rods are always made for fire and icicle wands for cold. Some relics have a fixed element.
+- The element is fire, lightning, cold, nature or shadow, each as likely. That goes for every ordinary staff, rod and wand. Some relics, Sovereign and Infernal items have a fixed element, which the lists below name after the type.
 - The Spider's Fang raises nature spells in the same way as a wand.
 - A magic weapon can only roll "to the level of your spells" for its own element.
 
@@ -613,10 +613,10 @@ The bonus chance is your gear plus the difficulty. Luck is 0 for normal enemies,
 | flail | Sexton's Flail to Hollowmere Knell | Melee | One | 1.22 | 1.04 | 1.68 | cooldown recovery at 70% strength | Act I |
 | crossbow | Poacher's Crossbow to The Last Argument | Bow or crossbow | One, leaves room for a quiver only | 1.32 | 0.92 | 1.48 | critical chance at 80% strength | Act I |
 | khopesh | Bronze Khopesh to Khopesh of Kings | Melee | One | 1.06 | 1.2 | 1.94 | critical damage at 80% strength | Act II |
-| sunrod | Reed Rod to Rod of the Dead Sun | Magic | Two | 1.08 | 1.06 | 1.71 | spell damage at 80% strength. Always made for fire spells | Act II |
+| sunrod | Reed Rod to Rod of the Nine Kings | Magic | Two | 1.08 | 1.06 | 1.71 | spell damage at 80% strength | Act II |
 | hornbow | Goat-Horn Bow to Bow of the Nine Suns | Bow or crossbow | One, leaves room for a quiver only | 0.86 | 1.42 | 2.29 | attack speed at 80% strength | Act II |
 | cleaver | Ice Axe to Cleaver of the North | Melee | One | 1.42 | 0.92 | 1.48 | life at 80% strength | Act III |
-| icicle | Frozen Twig to Wand of First Snow | Magic | One | 0.84 | 1.42 | 2.29 | critical chance at 80% strength. Its bolts are cold. Always made for cold spells | Act III |
+| icicle | Splinter Wand to Wand of the Pass | Magic | One | 0.84 | 1.42 | 2.29 | critical chance at 80% strength | Act III |
 | greatbow | Driftwood Bow to Great Bow of the Ice | Bow or crossbow | One, leaves room for a quiver only | 1.42 | 0.86 | 1.39 | critical damage at 90% strength | Act III |
 
 ### Off hand
@@ -780,7 +780,7 @@ A relic drops in one act, and in Perdition. The one marked "Hell only" is rarer 
 | The Poacher's Alibi | Weapon (crossbow) | Act I | ranged damage ×1.6, critical chance ×1.3, life ×1.2 | Your arrows deal 25% more damage to enemies within 4m. |
 | Crescent of Khet | Weapon (khopesh) | Act II | melee damage ×1.5, attack speed ×1.4, damage returned as life ×1 | Critical hits call down lightning. |
 | Eye of the Sunless | Amulet (amulet) | Act II | critical chance ×1.7, critical damage ×1.6, mana ×1.2 | None |
-| The Noon That Stayed | Weapon (sunrod) | Act II | spell damage ×1.6, fire damage ×1.8, mana ×1.4 | Your hits set enemies alight. |
+| The Noon That Stayed | Weapon (sunrod), fire spells | Act II | spell damage ×1.6, fire damage ×1.8, mana ×1.4 | Your hits set enemies alight. |
 | Mouth of the Dry Well | Helm (mask) | Act II | spell damage ×1.4, mana ×1.7, cooldown recovery ×1.6 | None |
 | Wrappings of the First Priest | Armor (cloth) | Act II | spell damage ×1.7, barrier ×1.6, mana ×1.6 | +1 to every castable skill you have learned in Ash & Storm. |
 | Scarab King's Shell | Shield (shield) | Act II | armor ×1.8, thorns ×3, life ×1.4 | None |
@@ -805,7 +805,7 @@ A relic drops in one act, and in Perdition. The one marked "Hell only" is rarer 
 | Rimewalkers | Boots (boots) | Act III | movement speed ×1.9, armor ×1.7, cold damage reduction ×1.8 | Anything that strikes you is slowed. |
 | The Last Ember | Ring (ring) | Act III | damage ×1.5, life per second ×1.8, life ×1.2 | +1 to every castable skill you have learned. |
 | Hroald's Regret | Weapon (mace) | Act III | melee damage ×1.5, life ×1.4, critical damage ×1.5 | Your hits leave enemies slowed. |
-| Needle of Old Yrsa | Weapon (icicle) | Act III | cold damage ×1.9, attack speed ×1.5, mana per second ×1.5 | Your hits leave enemies slowed. |
+| Needle of Old Yrsa | Weapon (icicle), cold spells | Act III | cold damage ×1.9, attack speed ×1.5, mana per second ×1.5 | Your hits leave enemies slowed. |
 | What the Wolf Left | Helm (wolf) | Act III | critical chance ×1.6, life ×1.5, damage returned as life ×1.3 | None |
 | Skin of the Pale Mother | Armor (furs) | Act III | life ×1.9, life per second ×2.2, chance to dodge ×1.2 | None |
 | Fists of the Ninth Son | Gloves (gloves) | Act III | melee damage ×1.4, critical chance ×1.5, life ×1.2 | None |
@@ -850,7 +850,7 @@ Each act boss carries his own. He leaves one the first time you kill him on a di
 | The Storm He Kept Below | Weapon (staff), lightning spells | Khet-Amun, the Sunless Pharaoh | spell damage ×2, lightning damage ×2.2, cooldown recovery ×1.6 | Every fifth lightning hit on an enemy bursts, striking everything within 2.5m for 150% of the damage. |
 | Footprints Leading In | Boots (hideboots) | Khet-Amun, the Sunless Pharaoh | chance to dodge ×1.9, movement speed ×1.8, damage ×1.8 | After you dodge, your next hit is a critical hit and deals 100% more damage. |
 | Avalanche | Weapon (cleaver) | Ymrath, the Winter That Walks | melee damage ×2, life ×1.9, critical chance ×1.6 | Your hits leave enemies slowed. Slowed enemies shatter into ice shards when they die. |
-| The Eaves of Heaven | Weapon (icicle) | Ymrath, the Winter That Walks | spell damage ×1.6, cold damage ×1.8, attack speed ×1.6, critical damage ×1.7 | Your hits leave enemies slowed. You have 35% increased damage to slowed enemies. |
+| The Eaves of Heaven | Weapon (icicle), cold spells | Ymrath, the Winter That Walks | spell damage ×1.6, cold damage ×1.8, attack speed ×1.6, critical damage ×1.7 | Your hits leave enemies slowed. You have 35% increased damage to slowed enemies. |
 | Winterheart | Armor (furs) | Ymrath, the Winter That Walks | life ×2.2, armor ×1.9, life per second ×2 | A blizzard follows you, slowing and cutting everything it touches. |
 | Antlers of the First Snow | Weapon (greatbow) | Ymrath, the Winter That Walks | ranged damage ×2, critical damage ×2, life ×1.6 | Critical hits with arrows freeze the enemy and burst into shards of ice. |
 | A Splinter of the Pole | Off-hand weapon (dagger) | Ymrath, the Winter That Walks | melee damage ×1.3, critical damage ×1.4, attack speed ×1.1 | One in four cuts of your off hand and one in ten hits of your melee abilities freeze the enemy. Against stunned and frozen enemies your off hand deals 200% more damage, and your melee abilities have 40% increased damage. |
