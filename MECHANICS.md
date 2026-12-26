@@ -1,6 +1,6 @@
 # Combat and gear
 
-How fighting and gear work in Vespergrave, as of version 0.1.0-pre.23: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
+How fighting and gear work in Vespergrave, as of version 0.1.0-pre.24: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
 
 This describes what the code does. When the two disagree, the code is right and this file needs fixing. `CLAUDE.md` says when to update it.
 
@@ -233,15 +233,17 @@ ally life = share of the spell × C(spell level) × (1 + 0.15 × points) × (1 +
 | Helps allies | Does not |
 |---|---|
 | "Increased damage", from gear, Dread Bellow or a power | Melee, ranged and spell damage |
-| Bonuses for the ally's element: shadow for the risen dead, nature for the wolf and the spiders | Bonuses for other elements |
+| Bonuses for the ally's element: shadow for the risen dead, nature for wolves, hornets and spiders | Bonuses for other elements |
 | Passives for damage in general or for that element, such as No Lamp Lit, Thorned Earth, Long Grudge and Blood Moon | Steady Hand, and everything else about arrows |
 | Bonuses against stunned, burning, slowed, frozen, bleeding, distant or badly hurt enemies | Your critical chance and critical damage |
 | "More" from the mastery of that element, Lord of the Drowned, curse, mark, and powers for damage in general or that element | First Huntsman, the off hand, and powers for one kind of hit |
 
-- "Increased" also holds the bonuses only allies have: ally damage from gear, Shepherd of the Dead (16% a point) for the risen dead and Alpha (20% a point) for the wolf. All of it is one sum, as with your own hits.
+- "Increased" also holds the bonuses only allies have: ally damage from gear, Shepherd of the Dead (16% a point) for the risen dead and Alpha (20% a point) for wolves. All of it is one sum, as with your own hits.
 - "Points" in the second line are points in Shepherd of the Dead or Alpha.
 - `C(L) = P(x) × (1 + 0.6 × min(1, x / 55))` with `x = 4.5 × (L − 1) + 0.25 × your level − 5`, but at least 1. P is the formula under [Enemies](#enemies). C(L) is in the table under [Skill share](#skill-share).
 - Allies have a 5% critical chance and a 50% critical bonus, whatever yours are.
+- **Spirit wolves** (The Wild Hunt): the run itself is a spell hit of yours, so spell damage and your critical chance count. The wolves that stay are allies for 6 seconds. They get everything the old wolf gets, Alpha included, but each has a third of his life and about 30% of his bite, and restores a quarter as much life through Alpha. Anything that lets you keep one more companion adds a wolf to the run.
+- **Grave Hornets** are an ally that enemies cannot see or hurt. Ally damage, nature damage, Lord of the Drowned and faster ally attacks help them, and they count wherever something counts your allies. Shepherd of the Dead and Alpha do not. Anything that lets you keep one more companion adds a swarm to each cast. They cannot take a blow for you.
 - What an item does when you hit, dodge or block is set off by you, not by your allies.
 - An ally takes 55% of the damage of an enemy's hit. Packed Earth lowers that for the risen dead. Your armor and damage reduction do not protect them.
 - The spiders of The Spider's Fang are the exception. They use your weapon damage and your critical chance.
@@ -484,16 +486,16 @@ If the skill itself needs more than that, its own number counts. With every poin
 |---|---|---|---|---|---|---|---|
 | Heartseeker | Ranged ability, Physical. Requires a bow or crossbow | Arrow, Projectile | 0 | 10 | 9 | None | Loose a heavy arrow toward the cursor. Deals 239% to 581% weapon damage. |
 | Iron Jaws | Ranged ability, Physical | Area | 0 | 10 | 10 | 2.5s | Set a trap at the cursor. It snaps shut on the first enemy to step in it. Deals 275% to 671% weapon damage to everything close, and leaves it stunned for 1.6 seconds and bleeding. You can have 2 to 5 at once. |
-| Grave Hornets | Spell, Nature | Area, Lasting | 0 | 10 | 18 | 6s | Wake a swarm that hunts for 7 seconds. It deals 70% base nature damage to what it settles on, five times every 2 seconds. |
+| Grave Hornets | Spell, Nature | Summon, Area, Lasting | 0 | 10 | 18 | 6s | Summon a swarm that hunts for 7 seconds. Nothing can hurt it. It deals 130% base nature damage to what it settles on, five times every 2 seconds. |
 | Grasping Roots | Spell, Nature | Area | 0 | 10 | 14 | 5s | Roots burst from the ground at the cursor. Deals 165% base nature damage and leaves enemies stunned for 1.4 to 2.5 seconds. |
 | Scattered Flight | Ranged ability, Physical. Requires a bow or crossbow | Arrow, Projectile | 4 | 10 | 13 | None | Loose 4 to 9 arrows in a fan. Each deals 57% to 84% weapon damage. |
-| Mark of the Hunt | Ranged ability | Lasting | 4 | 10 | 6 | 2s | The enemy nearest the cursor is marked for 10 seconds. It takes 25% to 52% more damage from you and your allies, and your wolf goes for it first. |
+| Mark of the Hunt | Ranged ability | Lasting | 4 | 10 | 6 | 2s | The enemy nearest the cursor is marked for 10 seconds. It takes 25% to 52% more damage from you and your allies, and your wolves go for it first. |
 | Rot Bloom | Spell, Nature | Area, Lasting | 4 | 10 | 18 | 5s | Mushrooms swell at the cursor and burst for 230% base nature damage. The cloud they leave lasts 5 seconds. Twice a second it deals 39.1% base nature damage, and enemies in it are slowed. |
 | Run of the Stag | Spell | Movement, Buff | 10 | 10 | 12 | 12s | For 4 seconds you move 58% to 85% faster and cannot be slowed. |
 | Call the Old Wolf | Spell, Nature | Summon | 10 | 10 | 30 | 14s | Summon a great wolf who hunts beside you until it falls. It has 120% companion base life and bites for 662% base nature damage. Casting again heals it. |
 | Green Mercy | Spell | Area, Lasting | 10 | 10 | 24 | 18s | Grow a grove at the cursor for 7 seconds. You and your allies heal 3.6% to 7.2% of maximum life every second inside it, and enemies in it are slowed. |
 | Black Rain | Ranged ability, Physical. Requires a bow or crossbow | Arrow, Area, Lasting | 18 | 10 | 26 | 9s | Arrows fall on the cursor for 4 seconds. They strike everything there ten times, each for 61% to 142% weapon damage. |
-| The Wild Hunt | Spell, Nature | Area | 18 | 10 | 30 | 9s | Spirit wolves race past you toward the cursor. Deals 640% base nature damage and stuns for 0.8 seconds. |
+| The Wild Hunt | Spell, Nature | Summon, Area | 18 | 10 | 30 | 9s | 5 spirit wolves race past you toward the cursor. What they run into takes 640% base nature damage and is stunned for 0.8 seconds. A wolf that strikes something or comes to the end of its run stays for 6 seconds and fights as your ally. Each has 40% companion base life and bites for 192% base nature damage. |
 
 **Passives**
 
@@ -509,7 +511,7 @@ If the skill itself needs more than that, its own number counts. With every poin
 | Steady Hand | 10 | 5 | Your arrows deal 12% to 60% increased damage and have +3% to 15% critical chance. |
 | Blood Moon | 14 | 3 | 8% to 24% increased damage while you have an ally. |
 | Second Quarry | 18 | 3 | Arrows that hit have a 16% to 48% chance to leap to another enemy within 5.5m. |
-| Alpha | 18, and Call the Old Wolf | 5 | Your wolf has 20% to 100% increased damage, +15% to 75% life and heals faster. Each bite restores 0.4% to 2.0% of your maximum life. |
+| Alpha | 18, and Call the Old Wolf | 5 | Your wolves have 20% to 100% increased damage, +15% to 75% life and heal faster. Each bite of the old wolf restores 0.4% to 2.0% of your maximum life, and each bite of a spirit wolf 0.1% to 0.5%. |
 
 **Masteries**
 

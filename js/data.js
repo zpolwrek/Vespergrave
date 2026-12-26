@@ -68,20 +68,20 @@ const SKILLS={
  // ---- the hunter and the druid. The code for these is in wild.js
  arrow:{t:3,row:0,col:0,name:'Heartseeker',icon:'sk_arrow',type:'A',mp:9,cd:0,m:r=>2.01+.38*r,d:r=>`Loose a heavy arrow toward the cursor. Deals <b>${pct(2.01+.38*r)}</b> weapon damage.`},
  far:{t:3,row:1.5,col:1,name:'Hawk\u2019s Patience',icon:'ps_far',type:'P',d:r=>`<b>${10*r}%</b> increased damage to enemies more than 4m away.`},
- swarm:{t:3,row:0,col:2,name:'Grave Hornets',icon:'sk_swarm',type:'A',mp:18,cd:6,el:'nature',sm:0.7,d:r=>`Wake a swarm that hunts for 7 seconds. It deals <b>${SD('swarm',r)}</b> base nature damage to what it settles on, five times every 2 seconds.`},
+ swarm:{t:3,row:0,col:2,name:'Grave Hornets',icon:'sk_swarm',type:'A',mp:18,cd:6,el:'nature',sm:1.3,d:(r,x=0)=>`${x?`Summon <b>${1+x}</b> swarms that hunt for 7 seconds. Nothing can hurt them. Each`:'Summon a swarm that hunts for 7 seconds. Nothing can hurt it. It'} deals <b>${SD('swarm',r)}</b> base nature damage to what it settles on, five times every 2 seconds.`},
  roots:{t:3,row:0,col:3,name:'Grasping Roots',icon:'sk_roots',type:'A',mp:14,cd:5,el:'nature',sm:1.65,d:r=>`Roots burst from the ground at the cursor. Deals <b>${SD('roots',r)}</b> base nature damage and leaves enemies stunned for <b>${(1.3+.12*r).toFixed(1)}</b> seconds.`},
  volley:{t:3,row:1,col:0,name:'Scattered Flight',icon:'sk_volley',type:'A',mp:13,cd:0,m:r=>.54+.03*r,n:r=>4+Math.floor(r/2),d:(r,x=0)=>`Loose <b>${4+Math.floor(r/2)+x}</b> arrows in a fan. Each deals <b>${pct(.54+.03*r)}</b> weapon damage.`},
  trap:{t:3,row:0,col:1,name:'Iron Jaws',icon:'sk_trap',type:'A',mp:10,cd:2.5,m:r=>2.31+.44*r,n:r=>2+Math.floor(r/3),d:(r,x=0)=>`Set ${x?'<b>2</b> traps at the cursor. Each':'a trap at the cursor. It'} snaps shut on the first enemy to step in it. Deals <b>${pct(2.31+.44*r)}</b> weapon damage to everything close, and leaves it stunned for 1.6 seconds and bleeding. You can have <b>${(2+Math.floor(r/3))*(x?2:1)}</b> at once.`},
  bark:{t:3,row:1,col:2,max:3,name:'Barkskin',icon:'ps_bark',type:'P',d:r=>`<b>+${6*r}%</b> armor. You recover <b>${(.3*r).toFixed(1)}%</b> of your maximum life every second.`},
  spores:{t:3,row:1,col:3,name:'Rot Bloom',icon:'sk_spores',type:'A',mp:18,cd:5,el:'nature',sm:2.3,d:r=>`Mushrooms swell at the cursor and burst for <b>${SD('spores',r)}</b> base nature damage. The cloud they leave lasts 5 seconds. Twice a second it deals <b>${SD('spores',r,SPORE)}</b> base nature damage, and enemies in it are slowed.`},
  steady:{t:3,row:2,col:0,name:'Steady Hand',icon:'ps_steady',type:'P',d:r=>`Your arrows deal <b>${12*r}%</b> increased damage and have <b>+${3*r}%</b> critical chance.`},
- mark:{t:3,row:1,col:1,name:'Mark of the Hunt',icon:'sk_mark',type:'A',mp:6,cd:2,d:r=>`The enemy nearest the cursor is marked for 10 seconds. It takes <b>${22+3*r}%</b> more damage from you and your allies, and your wolf goes for it first.`},
+ mark:{t:3,row:1,col:1,name:'Mark of the Hunt',icon:'sk_mark',type:'A',mp:6,cd:2,d:r=>`The enemy nearest the cursor is marked for 10 seconds. It takes <b>${22+3*r}%</b> more damage from you and your allies, and your wolves go for it first.`},
  wolf:{t:3,row:2,col:2,name:'Call the Old Wolf',icon:'sk_wolf',type:'A',mp:30,cd:14,el:'nature',sm:6.62,n:()=>1,d:(r,x=0)=>`Summon a great wolf who hunts beside you until it falls.${x?` You can keep <b>${1+x}</b>.`:''} It has <b>${SL('wolf',r)}</b> life and bites for <b>${SD('wolf',r)}</b> base nature damage. Casting again heals it.`},
  grove:{t:3,row:2,col:3,name:'Green Mercy',icon:'sk_grove',type:'A',mp:24,cd:18,d:r=>`Grow a grove at the cursor for 7 seconds. You and your allies heal <b>${(3.2+.4*r).toFixed(1)}%</b> of maximum life every second inside it, and enemies in it are slowed.`},
  rain:{t:3,row:3,col:0,name:'Black Rain',icon:'sk_rain',type:'A',mp:26,cd:9,m:r=>.52+.09*r,d:r=>`Arrows fall on the cursor for 4 seconds. They strike everything there ten times, each for <b>${pct(.52+.09*r)}</b> weapon damage.`},
  ricochet:{t:3,row:3,col:1,max:3,name:'Second Quarry',icon:'ps_ricochet',type:'P',d:r=>`Arrows that hit have a <b>${16*r}%</b> chance to leap to another enemy within 5.5m.`},
- pack:{t:3,row:3,col:2,req:'wolf',name:'Alpha',icon:'ps_pack',type:'P',d:r=>`Your wolf has <b>${20*r}%</b> increased damage, <b>+${15*r}%</b> life and heals faster. Each bite restores <b>${(.4*r).toFixed(1)}%</b> of your maximum life.`},
- hunt:{t:3,row:3,col:3,name:'The Wild Hunt',icon:'sk_hunt',type:'A',mp:30,cd:9,el:'nature',sm:6.4,d:r=>`Spirit wolves race past you toward the cursor. Deals <b>${SD('hunt',r)}</b> base nature damage and stuns for 0.8 seconds.`},
+ pack:{t:3,row:3,col:2,req:'wolf',name:'Alpha',icon:'ps_pack',type:'P',d:r=>`Your wolves have <b>${20*r}%</b> increased damage, <b>+${15*r}%</b> life and heal faster. Each bite of the old wolf restores <b>${(.4*r).toFixed(1)}%</b> of your maximum life, and each bite of a spirit wolf <b>${(.1*r).toFixed(1)}%</b>.`},
+ hunt:{t:3,row:3,col:3,name:'The Wild Hunt',icon:'sk_hunt',type:'A',mp:30,cd:9,el:'nature',sm:6.4,d:(r,x=0)=>`<b>${HUNT.n+x}</b> spirit wolves race past you toward the cursor. What they run into takes <b>${SD('hunt',r)}</b> base nature damage and is stunned for 0.8 seconds. A wolf that strikes something or comes to the end of its run stays for ${HUNT.t} seconds and fights as your ally. Each has <b>${SL('hunt',r)}</b> life and bites for <b>${SD('hunt',r,HUNT.bite)}</b> base nature damage.`},
  // ---- the small passives between skills: row .5 sits between rows 0 and 1, and so on. What opens a row is points in the tree (ROW_REQ).
  // Only a passive that does nothing without a certain skill asks for that skill, so no branch is longer than two
  swing:{t:0,row:.5,col:0,max:1,req:'cleave',name:'The Wide Swing',icon:'ps_swing',type:'P',d:r=>`Red Harvest, Gravefall and Widowmaker reach <b>${20*r}%</b> further.`},
@@ -126,7 +126,7 @@ const SKILLS={
 };
 for(const k in SKILLS)SKILLS[k].id=k;
 // what an item adds to a skill's numbers, passed to its description as x. w = the powers in effect (calcStats().pw)
-const GEAR_X={volley:w=>w.fletcher?3:0,zombie:w=>w.packlord||0,archers:w=>w.packlord||0,golem:w=>w.packlord||0,wolf:w=>w.packlord||0,trap:w=>w.jaws?1:0,whirl:()=>[Game.whirlT(),Game.whirlN()]};
+const GEAR_X={volley:w=>w.fletcher?3:0,zombie:w=>w.packlord||0,archers:w=>w.packlord||0,golem:w=>w.packlord||0,wolf:w=>w.packlord||0,swarm:w=>w.packlord||0,hunt:w=>w.packlord||0,trap:w=>w.jaws?1:0,whirl:()=>[Game.whirlT(),Game.whirlN()]};
 // points needed in a tree before each row opens
 const ROW_REQ={0:0,.5:2,1:4,1.5:7,2:10,2.5:14,3:18,3.5:30};
 // points that fit into a skill: 10 for those that are used, 5 for passives, unless it says otherwise

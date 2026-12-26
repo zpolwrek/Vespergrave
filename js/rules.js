@@ -37,13 +37,16 @@ const SKILL_INFO={
  ward:{c:'spell',tag:['Buff']},blizzard:{c:'spell',el:'cold',tag:['Area','Lasting'],R:()=>9,A:()=>2.9*Game.aoe()},golem:{c:'spell',el:'grave',tag:['Summon']},
  arrow:{c:'ranged',need:2,el:'phys',tag:['Arrow','Projectile'],R:()=>12.8},volley:{c:'ranged',need:2,el:'phys',tag:['Arrow','Projectile'],R:()=>9.9},
  rain:{c:'ranged',need:2,el:'phys',tag:['Arrow','Area','Lasting'],R:()=>9,A:()=>2.6*Game.aoe()},trap:{c:'ranged',el:'phys',tag:['Area'],R:()=>6,A:()=>(Game.st.pw.pitjaws?4:1.5)*Game.aoe()},
- cinder:{c:'passive',el:'fire'},glass:{c:'passive',el:'fire'},shut:{c:'passive',el:'phys'},mark:{c:'ranged',tag:['Lasting']},swarm:{c:'spell',el:'nature',tag:['Area','Lasting'],A:()=>Game.aoe()},
+ cinder:{c:'passive',el:'fire'},glass:{c:'passive',el:'fire'},shut:{c:'passive',el:'phys'},mark:{c:'ranged',tag:['Lasting']},swarm:{c:'spell',el:'nature',tag:['Summon','Area','Lasting'],A:()=>Game.aoe()},
  roots:{c:'spell',el:'nature',tag:['Area'],R:()=>8,A:()=>2.2*Game.aoe()},spores:{c:'spell',el:'nature',tag:['Area','Lasting'],R:()=>8,A:()=>2.3*Game.aoe()},
- wolf:{c:'spell',el:'nature',tag:['Summon']},grove:{c:'spell',tag:['Area','Lasting'],R:()=>7,A:()=>2.7*Game.aoe()},hunt:{c:'spell',el:'nature',tag:['Area'],R:()=>11}};
+ wolf:{c:'spell',el:'nature',tag:['Summon']},grove:{c:'spell',tag:['Area','Lasting'],R:()=>7,A:()=>2.7*Game.aoe()},hunt:{c:'spell',el:'nature',tag:['Summon','Area'],R:()=>11}};
 // ---------------------------------------------------------------- how spells grow
 // A spell does not use weapon damage. Its damage comes from its level: the points in it, plus what a magic weapon and some items add. Each level
 // is worth SPELL.g times the one before, and what they multiply grows by SPELL.lv with every level of the player. sm on a spell is its share of that. A companion's life grows with the level of its spell in the same way
-const SPELL={base:8.2,lv:.3,g:1.455,life:{zombie:.42,archers:.28,golem:1.75,wolf:1.2}},SPORE=.17;
+const SPELL={base:8.2,lv:.3,g:1.455,life:{zombie:.42,archers:.28,golem:1.75,wolf:1.2,hunt:.4}},SPORE=.17;
+// The Wild Hunt: how many wolves run, how long each stays afterwards in seconds, its bite as a share of the run's damage, and how much of what
+// Alpha gives back with each bite of the old wolf it gives back with one of theirs
+const HUNT={n:5,t:6,bite:.3,feed:.25};
 // the elements a magic weapon can be made for. It raises only the spells of that one (it.el), and its bolts are of it unless its base says otherwise
 const SPELL_EL=['fire','storm','cold','nature','grave'];
 const spellDmg=(L,s)=>(SPELL.base+SPELL.lv*(s?s.lvl:1))*Math.pow(SPELL.g,L-1);

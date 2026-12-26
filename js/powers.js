@@ -4,7 +4,7 @@
 // Hits that a power causes carry arcs, so that they cannot set off another one.
 Object.assign(Game,{
  // more damage for the player and every ally, for each ally there is
- chorus(){return this.st.pw.chorus?Math.min(32,4*this.allies.filter(a=>!a.dead).length):0;},
+ chorus(){return this.st.pw.chorus?Math.min(32,4*this.friends()):0;},
  powerMore(E){const w=this.st.pw,A=this.art;return this.chorus()+(A.bas>0?8*A.bas:0)+(A.ghT>0?30:0)+(w.mantle&&this.p.barr>0?20:0)+(E==='nature'&&A.wil>0?2*A.wil:0)+(E==='light'&&w.dawn?100:0);},
  // Footprints Leading In: the first hit after a dodge
  opener(o){if(!this.art.open||o.min||o.noproc)return o;this.art.open=0;return{...o,sure:1,more:(o.more||0)+100};},

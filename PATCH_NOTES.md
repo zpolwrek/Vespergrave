@@ -2,6 +2,14 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.24 (2026-12-25)
+
+- Grave Hornets are now a summon. They still leave after 7 seconds and nothing can hurt them, but everything that helps your allies now helps them: ally damage, Lord of the Drowned, faster ally attacks, and bonuses for having allies. Items and skills that let you keep one more companion add another swarm. Spell damage and your critical chance no longer count for them, so their base damage is higher.
+- The Wild Hunt now leaves its wolves behind. Each one that strikes something or comes to the end of its run stays for 6 seconds as a smaller, weaker version of the old wolf, with the same benefits from skills and gear. Being allowed one more companion adds a wolf to the run.
+- The wolves of The Wild Hunt stop at the first thing they meet instead of running through it.
+- Alpha now works for all of your wolves. Bites of spirit wolves restore a quarter as much life as those of the old wolf.
+- Your wolves all go for a marked enemy first.
+
 ## 0.1.0-pre.23 (2026-12-25)
 
 - Your damage bonuses now help the allies you summon. Increased damage and more damage count for them when it is for damage in general or for their element: shadow for the risen dead, nature for the wolf. Skin of the Beast now strengthens the wolf, and The Deep Cold the risen dead.
