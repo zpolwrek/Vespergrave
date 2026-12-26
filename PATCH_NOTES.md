@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.32 (2026-12-25)
+
+- Bone Ward no longer uses ribs. It is now a ring of long bones, broken bones and two skulls.
+
 ## 0.1.0-pre.31 (2026-12-25)
 
 - The rods of Act II and the wands of Act III can now be made for any element, like every other magic weapon. Before, the rods were always fire and the wands always cold.

@@ -1,6 +1,6 @@
 'use strict';
 // shown in the top left corner: raise it with every commit so it matches the git tag
-const VERSION='0.1.0-pre.31';document.getElementById('ver').textContent='v'+VERSION;
+const VERSION='0.1.0-pre.32';document.getElementById('ver').textContent='v'+VERSION;
 // how many skills fit on the bar. Each needs a key in BIND_LIST
 const SKILL_SLOTS=8;
 // ---------------------------------------------------------------- helpers
