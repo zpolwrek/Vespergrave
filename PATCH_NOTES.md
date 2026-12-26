@@ -2,6 +2,11 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.39 (2026-12-25)
+
+- The corrupting altar now stands at the west end of the shack, with its front to the ritual circle.
+- The bounty hunter now appears by the back wall of the shack, where neither the walls nor you hide him. He waits in the same place afterwards.
+
 ## 0.1.0-pre.38 (2026-12-25)
 
 - The corrupting altar no longer lists items that are already corrupted, worn or in your bag.

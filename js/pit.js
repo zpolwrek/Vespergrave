@@ -57,10 +57,10 @@ Object.assign(ZONES,{
  pit:{act:0,theme:3,name:'Perdition',lv:DIFFS.map(()=>PITLV),amb:[132,92,84],mood:'pit',fog:.16,kind:'pit',size:86,mobs:['fiend','imp','hellhound','imp','hellhound','cultist','knight'],packs:26,champ:['ozrakh'],prev:'shack',wx:'ember',pit:1,lava:1,abyss:'60,14,4'}});
 // ---------------------------------------------------------------- the two places
 Object.assign(World.prototype,{
- // one room: a circle on the floor, an altar against the back wall, a door, and the last few things its owner left
- genShack(){this.ground='plank';this.tile.fill(0);this.carve(4,1,10,10);this.walls('plank');this.carve(11,7,11,7);this.props=this.props.filter(p=>!(p.x===11.5&&p.y===7.5));this.spawn={x:9.9,y:7.5};this.rite={x:7.1,y:7.4};this.altar={x:7.2,y:2.5};this.prop('caltar',0,7.2,2.5,{hx:.9,hy:.7,b:.85,by:.65});this.light(7.3,2.6,4.6,'255,80,30',60,.8);
+ // one room: a circle on the floor, an altar at the west end with its front to the circle, a door, and the last few things its owner left
+ genShack(){this.ground='plank';this.tile.fill(0);this.carve(1,4,10,10);this.walls('plank');this.carve(11,7,11,7);this.props=this.props.filter(p=>!(p.x===11.5&&p.y===7.5));this.spawn={x:9.9,y:7.5};this.rite={x:7.1,y:7.4};this.altar={x:2.7,y:7.4};this.prop('caltar',0,2.7,7.4,{hx:.9,hy:.7,b:.85,by:.65});this.light(2.8,7.5,4.6,'255,80,30',60,.8);
   for(let i=0;i<7;i++){const a=i/7*TAU+.2;this.prop('candles',0,7.1+Math.cos(a)*2.05,7.4+Math.sin(a)*2.05);if(i%2)this.light(7.1+Math.cos(a)*2.05,7.4+Math.sin(a)*2.05,2.6,'255,150,70',6);}
-  this.prop('skulls',0,4.9,1.9,{b:.4});this.prop('skulls',1,4.9,10.1,{b:.5});this.prop('barrel',1,9.9,1.9,{b:.35});this.prop('stump',0,10.2,10,{b:.25});this.prop('bones',1,8.9,9.9);this.prop('bones',2,9.2,3.9);this.light(7.1,7.4,5,'255,60,40',12,.6);
+  this.prop('skulls',0,1.9,4.9,{b:.4});this.prop('skulls',1,1.9,10.1,{b:.5});this.prop('barrel',1,4.4,4.8,{b:.35});this.prop('stump',0,10.2,10,{b:.25});this.prop('bones',1,8.9,9.9);this.prop('bones',2,6.3,4.7);this.light(7.1,7.4,5,'255,60,40',12,.6);
   this.exits.push({x:11.35,y:7.5,r:.55,to:'town',label:'Hollowmere'});this.light(11.4,7.5,3.4,'150,170,220',30,.2);if(Game.p&&Game.p.gate&&Game.diff.open)this.openGate();},
  openGate(){this.exits.push({x:this.rite.x,y:this.rite.y,r:.8,to:'pit',label:'Perdition',portal:1,c:'255,60,24'});this.light(this.rite.x,this.rite.y,6,'255,70,30',40,.6);},
  // islands of black rock over lava, strung together by bridges, with smaller ones off to the sides

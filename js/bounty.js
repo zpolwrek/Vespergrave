@@ -26,14 +26,16 @@ const CORRUPT={rar:5,time:1.5,
  can:it=>!!it&&it.r<CORRUPT.rar&&!it.cor&&!!(it.dmin||it.ar||it.sl!==undefined),
  why:it=>it.r>=CORRUPT.rar?'It is already Infernal':it.cor?'It is already corrupted':'It has no damage, armor or spell levels to corrupt',
  make(it){const k=RAR[CORRUPT.rar].m/RAR[it.r].m,o={...it,af:{...it.af},cor:1};for(const f of['dmin','dmax','ar'])if(it[f])o[f]=Math.max(it[f]+1,Math.round(it[f]*k));if(it.sl!==undefined)o.sl=Math.max(it.sl,slAt(BASE[it.b],it.il,CORRUPT.rar,.5));return o;}};
+// where the bounty hunter can stand in the shack. All of these are by the back wall, since the two walls nearest the camera hide whoever is beside them
+const VANE_AT=[[9.2,5.1],[7.2,4.8],[5.2,5]];
 Object.assign(Game,{
  takeEmber(){const p=this.p;p.embers=(p.embers||0)+1;Snd.play('offering');UI.toast(OFFER.ember.n,'The altar in the shack wants this.');this.save();},
  // he comes in behind the player the first time, in a cloud of smoke. After that he waits there for as long as the quest lasts
- vaneWaits(){const q=QUESTS.shack,s=Quests.at(q),n=Quests.book()[q.id]?.n;if(s===1&&!n)this.later(1.5,()=>this.vaneComes());else if(s===1||s===2)this.vaneAt(10.1,9);},
+ vaneWaits(){const q=QUESTS.shack,s=Quests.at(q),n=Quests.book()[q.id]?.n;if(s===1&&!n)this.later(1.5,()=>this.vaneComes());else if(s===1||s===2)this.vaneAt(...VANE_AT[0]);},
  vaneAt(x,y){const w=this.w,a=ATLAS.npcs.a.hunter,n={k:'hunter',...HUNTER,x,y,s:a[0],c:a[1],o:0};w.npcs.push(n);w.blk(x,y,.24);return n;},
  vaneComes(){const p=this.p,w=this.w;if(w.id!=='shack'||p.dead||Quests.at(QUESTS.shack)!==1||w.npcs.length)return;
-  // beside the door, unless the player is standing there
-  const L=[[10.1,6.3],[10.1,8.7],[9.4,5.6]].filter(q=>Math.hypot(q[0]-p.x,q[1]-p.y)>1.1),[x,y]=L.sort((a,b)=>Math.hypot(a[0]-p.x,a[1]-p.y)-Math.hypot(b[0]-p.x,b[1]-p.y))[0]||[10.1,9.4];p.path=null;p.goal=null;p.dir=dirOf(Math.atan2(y-p.y,x-p.x));
+  // the nearest place where the player is not standing on it or in front of it
+  const hid=([x,y])=>{const f=p.x+p.y-x-y,s=p.x-p.y-x+y;return Math.hypot(x-p.x,y-p.y)<1.3||f>0&&f<4.6&&Math.abs(s)<1.5;},L=VANE_AT.slice().sort((a,b)=>Math.hypot(a[0]-p.x,a[1]-p.y)-Math.hypot(b[0]-p.x,b[1]-p.y)),[x,y]=L.find(q=>!hid(q))||L[L.length-1];p.path=null;p.goal=null;p.dir=dirOf(Math.atan2(y-p.y,x-p.x));
   Snd.play('smoke');this.shake=7;this.fx.push({t:'smoke',x,y,l:2.4});this.sparks(x,y,.3,'255,220,170',16,4);
   this.later(.45,()=>{const n=this.vaneAt(x,y);this.later(.95,()=>{if(p.dead)return;UI.openNpc(n);UI.line='Easy. It is only me. You walked straight past the circle. Good. Most people lie down in it.';Quests.told();});});},
  // ------------------------------------------------------------ the altar
