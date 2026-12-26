@@ -12,6 +12,10 @@ Object.assign(POWERS,{hellrift:'Every fifth melee hit splits the ground, and fir
  judgement:'Your arrows brand what they hit. Every sixth brings a pillar of fire down on everything branded.',skill2:'+2 to every castable skill you have learned.',
  hellskin:'Below half life you take 35% less damage and burn everything near you.',wrath:'Each kill gives 4% increased damage for 8 seconds, up to 60%.',
  redhand:'Your off hand strikes as hard as your main hand, and follows Red Harvest and Open Vein as well as Strike.',match:'Your off hand throws bursting fire as hard as your main hand, and throws it after every spell as well as Strike.',
+ skysplit:'Critical hits with lightning strike the enemy again for 40% of the damage, up to twice.',zero:'One cold hit in four freezes the enemy for 1 second. You deal 40% more damage to frozen enemies.',wildheart:'Each nature hit gives 2% more nature damage for 5 seconds, up to 50%.',
+ umbra:'Your shadow hits leave enemies cursed for 4 seconds, taking 30% more damage.',pillar:'Every third light hit brings a pillar of light down on the enemy, striking everything within 2m for 900% of the damage.',openall:'Your melee hits open wounds that bleed for 100% of the hit over 4 seconds. Three can add together. You deal 30% more damage to bleeding enemies.',
+ backdraft:'Each block strikes everything within 4m for 400% weapon damage as fire and leaves it burning, up to twice a second.',legion:'You can keep two more of every companion you summon.',mantle:'Your barrier comes back after 3 seconds without being hurt, instead of 6. You deal 20% more damage while it holds.',
+ ghost:'For 3 seconds after you dodge, you deal 30% more damage. Once every 4 seconds, a dodge also lets nothing hurt you for 1 second.',pitjaws:'Iron Jaws catches everything within 4m and deals 50% more damage.',
  hungry:'Your arrows always leap on to another enemy, up to three times, 20% weaker each time.',verbatim:'One spell in three is cast a second time, for free.'});
 const INFERNAL=[
  {n:'The Door That Opened',b:'cleaver',ic:'i_door',af:{dphys:2.2,melee:2.4,critD:2.2,leech:1.6},pw:'hellrift',l:'It was never a sword. It was the crack he came through.'},
@@ -23,7 +27,18 @@ const INFERNAL=[
  {n:'What the Left Hand Did',b:'dagger',ic:'i_left',af:{melee:1.7,dphys:1.2,crit:1.3,leech:1.2},pw:'redhand',l:'The right hand swears it never knew.'},
  {n:'The Match',b:'offwand',ic:'i_match',af:{magic:1.8,critD:1.1,crit:1},pw:'match',l:'He kept it. In case it all went out.'},
  {n:'Arrows That Were Never Loosed',b:'quiver',ic:'i_loosed',af:{range:1.7,dphys:1.2,critD:1.4,as:1.2},pw:'hungry',l:'They have been waiting since before there were bows.'},
- {n:'His Own Account',b:'tome',ic:'i_account',af:{magic:2.6,cdr:1.6,mp:2.2},pw:'verbatim',l:'It is all true. That is the worst of it.'}];
+ {n:'His Own Account',b:'tome',ic:'i_account',af:{magic:2.6,cdr:1.6,mp:2.2},pw:'verbatim',l:'It is all true. That is the worst of it.'},
+ {n:'The Silence Before Thunder',b:'wand',sel:'storm',ic:'i_thunder',af:{magic:2.2,dstorm:2.5,crit:1.9},pw:'skysplit',l:'Count the seconds. That is how far away he is.'},
+ {n:'The Cold Before Fire',b:'staff',sel:'cold',ic:'i_before',af:{magic:2.5,dcold:2.6,mp:2},pw:'zero',l:'There was something here first. He burned it, and it remembers.'},
+ {n:'The Root He Could Not Burn',b:'staff',sel:'nature',ic:'i_root',af:{magic:2.5,dnature:2.6,hpRegen:2.4},pw:'wildheart',l:'He has tried every winter since there were winters.'},
+ {n:'What Casts No Shadow',b:'wand',sel:'grave',ic:'i_shadow',af:{magic:2.2,dgrave:2.5,cdr:1.7},pw:'umbra',l:'Look behind you. No. It is not there, either.'},
+ {n:'The Light He Stole',b:'sunrod',ic:'i_light',af:{dlight:2.8,magic:2.2,as:1.7},pw:'pillar',l:'The first fire needed something to be lit from.'},
+ {n:'The Weight of the First Stone',b:'maul',ic:'i_stone',af:{melee:2.2,bleed:2.4,dphys:2},pw:'openall',l:'Nobody had ever thrown one before. He showed them how.'},
+ {n:'The Far Side of the Door',b:'shield',ic:'i_side',af:{hp:2.3,armorP:2.1,thorns:3.2},pw:'backdraft',l:'The scratches are on this side.'},
+ {n:'Those Who Followed Him Down',b:'idol',ic:'i_followed',af:{ally:2.8,hp:2.2,cdr:1.7},pw:'legion',l:'He never asked them to. It is the only thing he is proud of.'},
+ {n:'The Dark He Slept In',b:'hood',ic:'i_slept',af:{barrier:2.4,magic:2.2,mp:2},pw:'mantle',l:'It was warm, and there was nothing in it yet.'},
+ {n:'The Step He Never Took',b:'hideboots',ic:'i_step',af:{dodge:2,ms:2.1,dmg:2.2},pw:'ghost',l:'One more, and he would have been forgiven.'},
+ {n:'Where the Ground Bites',b:'crossbow',ic:'i_bite',af:{range:2.3,crit:1.8,bleed:2.2},pw:'pitjaws',l:'He told them to watch the sky.'}];
 for(const q of INFERNAL)q.foe='ozrakh';
 Object.assign(ENEMY,{
  fiend:{name:'Pit Fiend',hp:2.1,dmg:1.7,sp:2.7,r:.42,range:1.6,atk:1,cd:.7,xp:2.1,snd:'growl',h:138,bl:1,heavy:1},

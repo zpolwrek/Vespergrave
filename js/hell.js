@@ -14,7 +14,7 @@ Object.assign(ALLY,{spider:{sheet:'spider',sp:4.9,r:.2,range:.8,atk:.55,h:34,sc:
 Object.assign(Game,{
  // which of them a relic that just dropped is, if any. Never in a town, so vendors and quests do not hand them out
  hellborn(il){if(!this.diff||!this.diff.open||!this.w||this.w.z.town)return null;const L=HELLBORN.filter(q=>(BASE[q.b].min||0)<=il);return Math.random()<HELL_ODDS*L.length?pick(L):null;},
- broodOf(){const w=this.st.pw;return{r:0,n:w.brood?BROOD.n+(w.packlord?1:0):0,hp:this.st.maxHp*BROOD.hp,m:BROOD.m};},
+ broodOf(){const w=this.st.pw;return{r:0,n:w.brood?BROOD.n+(w.packlord||0):0,hp:this.st.maxHp*BROOD.hp,m:BROOD.m};},
  // the corpse lies still for a moment first
  hatch(e){if(!this.st.pw.brood||e.d.boss||e.d.still)return;this.later(.6,()=>{const p=this.p,c=this.broodOf();if(p.dead||!c.n||e.eaten)return;e.eaten=1;e.dead=Math.max(e.dead,11);this.fx.push({t:'dust',x:e.x,y:e.y,l:.6});this.sparks(e.x,e.y,.4,'170,235,120',7,2.4);Snd.play('hatch');
   const L=this.allies.filter(a=>a.kind==='spider'&&!a.dead);if(L.length>=c.n){const a=L.reduce((a,b)=>b.life<a.life?b:a);a.life=BROOD.t;a.hp=a.max;return;}

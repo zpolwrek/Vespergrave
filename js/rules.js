@@ -36,7 +36,7 @@ const SKILL_INFO={
  drain:{c:'spell',el:'grave',tag:['Area'],R:()=>7,A:()=>1.7*Game.aoe()},curse:{c:'spell',el:'grave',tag:['Area','Lasting'],R:()=>8,A:()=>2.7*Game.aoe()},
  ward:{c:'spell',tag:['Buff']},blizzard:{c:'spell',el:'cold',tag:['Area','Lasting'],R:()=>9,A:()=>2.9*Game.aoe()},golem:{c:'spell',el:'grave',tag:['Summon']},
  arrow:{c:'ranged',need:2,el:'phys',tag:['Arrow','Projectile'],R:()=>12.8},volley:{c:'ranged',need:2,el:'phys',tag:['Arrow','Projectile'],R:()=>9.9},
- rain:{c:'ranged',need:2,el:'phys',tag:['Arrow','Area','Lasting'],R:()=>9,A:()=>2.6*Game.aoe()},trap:{c:'ranged',el:'phys',tag:['Area'],R:()=>6,A:()=>1.5*Game.aoe()},
+ rain:{c:'ranged',need:2,el:'phys',tag:['Arrow','Area','Lasting'],R:()=>9,A:()=>2.6*Game.aoe()},trap:{c:'ranged',el:'phys',tag:['Area'],R:()=>6,A:()=>(Game.st.pw.pitjaws?4:1.5)*Game.aoe()},
  cinder:{c:'passive',el:'fire'},glass:{c:'passive',el:'fire'},shut:{c:'passive',el:'phys'},mark:{c:'ranged',tag:['Lasting']},swarm:{c:'spell',el:'nature',tag:['Area','Lasting'],A:()=>Game.aoe()},
  roots:{c:'spell',el:'nature',tag:['Area'],R:()=>8,A:()=>2.2*Game.aoe()},spores:{c:'spell',el:'nature',tag:['Area','Lasting'],R:()=>8,A:()=>2.3*Game.aoe()},
  wolf:{c:'spell',el:'nature',tag:['Summon']},grove:{c:'spell',tag:['Area','Lasting'],R:()=>7,A:()=>2.7*Game.aoe()},hunt:{c:'spell',el:'nature',tag:['Area'],R:()=>11}};

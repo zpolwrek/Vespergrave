@@ -2,6 +2,15 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.21 (2026-12-25)
+
+- 24 new items, so that every element and every way of fighting has a relic, a Sovereign item and an Infernal item. Each has a power of its own, and the Sovereign and Infernal ones have their own icons.
+- Relics: a crossbow in Act I, a shadow wand and a light rod in Act II, and a nature staff in Act III.
+- Sovereign: Malachar can carry a shield, a two-handed sword for bleeding and an idol for allies. Khet-Amun can carry a lightning staff, an amulet for light damage and boots for dodging. Ymrath can carry a nature staff, a robe for barrier and gloves for traps.
+- Infernal: weapons for lightning, cold, nature, shadow and light, a two-handed maul for bleeding, a shield, an idol for allies, a hood for barrier, boots for dodging and a crossbow for traps.
+- The descriptions of the wolf and the templar now give the right number when items let you keep more than two.
+- With The Spider's Fang, the bonus for keeping more companions now counts in full. Before, two of them still gave only one more spider.
+
 ## 0.1.0-pre.20 (2026-12-25)
 
 - New file, `MECHANICS.md`: how combat and gear work, with every skill, item type, element, keyword and modifier, and the formulas for damage and damage reduction. Nothing in the game itself changed.

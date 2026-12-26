@@ -57,7 +57,7 @@ function calcStats(p){
  const ga=Game.art||{},two=isTwo(p.eq.weapon)&&!s.rg;
  s.dphys+=8*R('might');s.size+=two?20*R('colossus'):0;s.dgrave+=11*R('gloom');
  // more damage of an element, from the masteries
- const M=MASTER_MORE;s.mo={phys:two?M*R('colossus'):0,fire:M*R('pyre'),storm:M*R('eye'),cold:M*R('deep'),grave:M*R('deep'),nature:M*R('beast'),light:0};if(R('lord'))s.pw.packlord=(s.pw.packlord||0)+1;
+ const M=MASTER_MORE;s.mo={phys:two?M*R('colossus'):0,fire:M*R('pyre'),storm:M*R('eye'),cold:M*R('deep'),grave:M*R('deep'),nature:M*R('beast'),light:0};if(s.pw.legion)s.pw.packlord=(s.pw.packlord||0)+2;if(s.pw.dawn&&s.rg===1)s.wel='light';if(R('lord'))s.pw.packlord=(s.pw.packlord||0)+1;
  s.crit+=3*R('crit');s.critD+=12*R('crit');s.leech+=2*R('blood');s.as+=6*R('speed')+(ga.frz||0)*5*R('frenzy');s.ms+=4*R('speed')+(ga.frz||0)*2*R('frenzy')+3*R('runup');s.bleed+=14*R('barbs');s.armorP+=12*R('armor')+6*R('bark');
  s.dodge+=2*R('deer')+10*R('beast');if(s.block){s.dphys+=7*R('gate');s.block+=3*R('gate')+15*R('shut');}
  const l=Math.min(STAT_LEVEL,p.lvl);s.dmin+=l*.7;s.dmax+=l*.9;s.maxHp=Math.round((92+13*l+1.15*l*l*.35+s.hp)*(1+.07*R('life')));s.maxMp=Math.round((58+5*l+s.mp)*(1+.09*R('mind')));

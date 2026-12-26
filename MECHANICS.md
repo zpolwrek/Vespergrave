@@ -1,6 +1,6 @@
 # Combat and gear
 
-How fighting and gear work in Vespergrave, as of version 0.1.0-pre.20: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
+How fighting and gear work in Vespergrave, as of version 0.1.0-pre.21: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
 
 This describes what the code does. When the two disagree, the code is right and this file needs fixing. `CLAUDE.md` says when to update it.
 
@@ -43,7 +43,7 @@ Every hit has one element. It decides which bonuses help it and which damage red
 | Shadow | Shadow spells, the risen dead, magic weapons made for shadow | X% increased shadow damage | +X% shadow damage reduction |
 | Light | The basic attack of sun rods. No spell deals it | X% increased light damage | +X% light damage reduction |
 
-The basic attack has the element of the weapon: physical for melee weapons, bows and crossbows, and the element a wand or staff was made for. Two bases throw a fixed bolt: the sun rod throws light and the icicle wand throws cold.
+The basic attack has the element of the weapon: physical for melee weapons, bows and crossbows, and the element a wand or staff was made for. Two bases throw a fixed bolt: the sun rod throws light and the icicle wand throws cold. The Noon He Swallowed turns the bolts of any staff or wand into light.
 
 In the code lightning is called `storm` and shadow is called `grave`.
 
@@ -147,7 +147,7 @@ All of these are added together, if they apply:
 |---|---|
 | A mastery for the hit's element, or First Huntsman | 20% |
 | Off hand of the matching kind (second weapon, quiver or second wand), on abilities and spells but not on basic attacks | 15%, or 50% if an item makes the off hand strike as hard as the main hand |
-| Cursed enemy (Black Benediction) | 20% + 7% for each level of the skill |
+| Cursed enemy (Black Benediction) | 20% + 7% for each level of the skill. The curse of What Casts No Shadow gives 30%; the stronger of the two counts |
 | Marked enemy (Mark of the Hunt) | 20% + 10% for each level of the skill |
 | Item powers that say "more" | As written on the item |
 
@@ -187,7 +187,7 @@ critical  = 10,346 × (1 + 0.5) = 15,518, with a critical bonus of 50%
 
 ## Damage over time
 
-Burning and bleeding tick twice a second. Both keep the "increased" and "more" bonuses of the hit that caused them. Curse and mark count as they are at each tick. They cannot be critical themselves, but where the table below says "of the hit", a critical hit causes a stronger one. Open Vein, Iron Jaws and Black Benediction are worked out from your average weapon damage or the spell's level instead, with only the bonuses for general, melee, ranged or spell damage and for the element. Bonuses that depend on the enemy or last a few seconds do not help those three.
+Burning and bleeding tick twice a second. Both keep the "increased" and "more" bonuses of the hit that caused them. Curse, mark and your items' bonuses against frozen or bleeding enemies count as they are at each tick. They cannot be critical themselves, but where the table below says "of the hit", a critical hit causes a stronger one. Open Vein, Iron Jaws and Black Benediction are worked out from your average weapon damage or the spell's level instead, with only the bonuses for general, melee, ranged or spell damage and for the element. Bonuses that depend on the enemy or last a few seconds do not help those three.
 
 ```
 burning per second  = base × (1 + (more of the hit + burning bonuses + curse + mark) / 100)
@@ -210,6 +210,8 @@ bleeding per second = base × (1 + (more of the hit + curse + mark) / 100)
 | Iron Jaws | 12% of the snap | 4s |
 | Wounds from melee hits (The Butcher's Daughter, Somebody Else's Knife) | 15% of the hit | 4s |
 | Barbed arrows (Quiver of the Sand Sea) | 12.5% of the hit | 4s |
+| Wounds from melee hits (The Weight of the First Stone) | 25% of the hit | 4s |
+| The Far Side of the Door, on a block | 15% of the hit | 3s |
 
 Bleeding adds up, to three times the newest wound at most. A weaker wound never lowers a stronger one. Every new wound also renews the time.
 
@@ -225,6 +227,7 @@ ally life = share of the spell × C(spell level) × (1 + 0.15 × points) × (1 +
 - The passive is Shepherd of the Dead (16% a point) for the risen dead and Alpha (20% a point) for the wolf. "Points" in the second line are points in the same passive.
 - "More" is Lord of the Drowned (20%), curse and mark.
 - C(L) is in the table under [Skill share](#skill-share).
+- Your items' bonuses against frozen or bleeding enemies do not help them. The Choir That Stayed does, as "more".
 - Allies have a 5% critical chance and a 50% critical bonus, whatever yours are.
 - An ally takes 55% of the damage of an enemy's hit. Packed Earth lowers that for the risen dead. Your armor and damage reduction do not protect them.
 - The spiders of The Spider's Fang are the exception. They use your weapon damage, your critical chance, and your general and nature damage bonuses, and they get Lord of the Drowned's bonus.
@@ -233,7 +236,7 @@ ally life = share of the spell × C(spell level) × (1 + 0.15 × points) × (1 +
 
 An enemy's hit goes through these steps in order. If a step stops it, the rest do not happen.
 
-1. **Untouchable**: during Headlong, Gravefall and Shallow Grave, and for a moment after Blink, nothing hits you.
+1. **Untouchable**: during Headlong, Gravefall and Shallow Grave, and for a moment after Blink, nothing hits you. The Step He Never Took gives a second of this after a dodge, once every 4 seconds.
 2. **Dodge**: a chance to take nothing. The limit is 50%.
 3. **Block**: rolled only if you did not dodge. The limit is 50%, or 65% with The Shut Gate. It needs a shield.
 4. **The Fifth Canopic Jar** swallows one hit every 8 seconds.
@@ -277,7 +280,7 @@ The passives are Scar Tissue, Smell of Rain, Ash in the Lungs (more against burn
 
 ### Barrier
 
-Your barrier is the barrier on your gear, plus 6% of your maximum life for each point of Under Glass and 5% for each point of Cage of Ribs. It starts to come back after 6 seconds without being hurt and is full 3 seconds later. Cage of Ribs shortens the wait by 0.7 seconds a point. A hit that Bone Ward absorbs whole does not restart the wait.
+Your barrier is the barrier on your gear, plus 6% of your maximum life for each point of Under Glass and 5% for each point of Cage of Ribs. It starts to come back after 6 seconds without being hurt and is full 3 seconds later. The Dark He Slept In makes that 3 seconds, and Cage of Ribs shortens it by 0.7 seconds a point. A hit that Bone Ward absorbs whole does not restart the wait. When a hit breaks your barrier, the rest of that hit still reaches your life, even if The Quiet Under the Snow brings half of it back.
 
 ### Example
 
@@ -707,6 +710,8 @@ value = (base + per item level × item level) × random(0.75 to 1.1) × strength
 
 ## Relics, Sovereign and Infernal items
 
+Every element and every way of fighting has at least one item of each of the three rarities.
+
 These always have the same modifiers. The number after × is their strength next to a normal roll. What the base always has is added on top. A power counts once for each item that has it only where it adds skill levels or companions. Everything else works the same with one or two.
 
 ### Relics
@@ -744,6 +749,7 @@ A relic drops in one act, and in Perdition. The one marked "Hell only" is rarer 
 | The Gallows' Share | Weapon (greataxe) | Act I | melee damage ×1.6, critical damage ×1.4, life ×1.2 | Your melee hits kill enemies below 15% life outright, unless they are champions or bosses. |
 | The Door Held Shut | Shield (shield) | Act I | life ×1.6, armor ×1.5, physical damage reduction ×1.6 | Each block restores 4% of your maximum life. |
 | Who Goes There | Helm (cap) | Act I | chance to dodge ×1.6, ranged damage ×1.5, critical chance ×1.2 | For 3 seconds after you dodge, you have 40% increased damage. |
+| The Poacher's Alibi | Weapon (crossbow) | Act I | ranged damage ×1.6, critical chance ×1.3, life ×1.2 | Your arrows deal 25% more damage to enemies within 4m. |
 | Crescent of Khet | Weapon (khopesh) | Act II | melee damage ×1.5, attack speed ×1.4, damage returned as life ×1 | Critical hits call down lightning. |
 | Eye of the Sunless | Amulet (amulet) | Act II | critical chance ×1.7, critical damage ×1.6, mana ×1.2 | None |
 | The Noon That Stayed | Weapon (sunrod) | Act II | spell damage ×1.6, fire damage ×1.8, mana ×1.4 | Your hits set enemies alight. |
@@ -765,6 +771,8 @@ A relic drops in one act, and in Perdition. The one marked "Hell only" is rarer 
 | The Gatekeeper's Reach | Weapon (halberd) | Act II | melee damage ×1.6, size of strikes and projectiles ×1.4, attack speed ×1.2 | Your melee abilities strike a second time for 30% of the damage. |
 | Hands of Still Water | Gloves (wraps) | Act II | barrier ×1.8, spell damage ×1.5, mana ×1.2 | You have 25% increased damage while your barrier holds. |
 | Seven Small Mercies | Ring (ring) | Act II | physical damage reduction ×0.9, fire damage reduction ×0.9, lightning damage reduction ×0.9, cold damage reduction ×0.9, nature damage reduction ×0.9, shadow damage reduction ×0.9, light damage reduction ×0.9 | None |
+| The Scribe's Thumb | Weapon (wand), shadow spells | Act II | shadow damage ×1.8, spell damage ×1.4, critical chance ×1.3 | You have 40% increased shadow damage to enemies below half life. |
+| A Lamp for the Blind | Weapon (sunrod) | Act II | light damage ×2.2, spell damage ×1.5, attack speed ×1.4 | Your light hits have a 15% chance to stun for 1 second. |
 | Winterwake | Shield (shield) | Act III | armor ×1.7, life ×1.6, thorns ×2 | Anything that strikes you is slowed. |
 | Grandfather's Tooth | Weapon (cleaver) | Act III | melee damage ×1.5, life ×1.6, critical damage ×1.3 | Slain enemies burst in black fire. |
 | Rimewalkers | Boots (boots) | Act III | movement speed ×1.9, armor ×1.7, cold damage reduction ×1.8 | Anything that strikes you is slowed. |
@@ -788,6 +796,7 @@ A relic drops in one act, and in Perdition. The one marked "Hell only" is rarer 
 | Small God of the Pass | Idol (idol) | Act III | damage and life for your allies ×2, life ×1.6, cooldown recovery ×1.4 | Your allies attack 35% faster. |
 | What the Mountain Said | Weapon (maul) | Act III | melee damage ×1.6, armor ×1.6, life ×1.4 | Your stuns last 50% longer, and you have 30% increased damage to stunned enemies. |
 | Slippers of the Sleepwalker | Boots (shoes) | Act III | cooldown recovery for movement abilities ×1.8, barrier ×1.5, movement speed ×1.3 | Movement abilities restore 20% of your barrier. |
+| A Seed, Still Warm | Weapon (staff), nature spells | Act III | nature damage ×1.9, spell damage ×1.5, mana per second ×1.4 | Killing an enemy with a nature hit heals you and your allies for 3% of maximum life. |
 | The Spider's Fang | Off-hand weapon (dagger) | Hell only | melee damage ×1.3, damage and life for your allies ×2.2, attack speed ×1 | When an enemy dies, a spider eats its way out of the corpse and fights for you for 35 seconds. You can have 12. Each bites for 20% damage and has 30% of your life. Past that, a corpse feeds the spider with the least time left, and it starts again. |
 
 ### Sovereign items
@@ -802,18 +811,27 @@ Each act boss carries his own. He leaves one the first time you kill him on a di
 | Regicide | Weapon (crossbow) | Malachar, the Hollow King | ranged damage ×2, critical chance ×1.8, critical damage ×1.6 | Your arrows pass through everything, and deal 25% more damage for each enemy they have passed through. |
 | The Cupbearer's Apology | Off-hand weapon (dagger) | Malachar, the Hollow King | melee damage ×1.4, critical chance ×1.2, damage returned as life ×1.1 | Every third Strike or melee ability, your off hand cuts everything around you as hard as your main hand. |
 | The Psalm He Struck Out | Tome (tome) | Malachar, the Hollow King | spell damage ×1.5, mana ×1.8, cooldown recovery ×1.4 | One skill in five costs no mana and can be used again at once, but never two in a row. |
+| The Coffin He Would Not Lie In | Shield (coffin) | Malachar, the Hollow King | life ×1.9, armor ×1.7, thorns ×2.6 | Each block gives 8% more damage for 5 seconds. Stacks 5 times. |
+| The Headsman's Apprentice | Weapon (greatsword) | Malachar, the Hollow King | melee damage ×1.9, bleeding damage ×2, critical damage ×1.6 | Critical melee hits on a bleeding enemy deal a second of its bleeding at once. |
+| The Choir That Stayed | Idol (idol) | Malachar, the Hollow King | damage and life for your allies ×2.4, life ×1.8, cooldown recovery ×1.5 | You and your allies deal 4% more damage for each ally you have, up to 32%. |
 | Sickle of the Buried Sun | Weapon (khopesh) | Khet-Amun, the Sunless Pharaoh | melee damage ×1.9, attack speed ×1.8, critical damage ×1.8 | One hit in eight drags a burning star down onto the enemy. |
 | Scepter of Khet-Amun | Weapon (sunrod) | Khet-Amun, the Sunless Pharaoh | spell damage ×2.4, mana per second ×1.9, critical chance ×1.7 | Every projectile you throw is joined by two lesser ones. |
 | The Fifth Canopic Jar | Amulet (amulet) | Khet-Amun, the Sunless Pharaoh | life ×1.8, damage ×2.4 | Every 8 seconds, sand swallows one hit whole and stuns everything near you. |
 | The Long Noon | Weapon (hornbow) | Khet-Amun, the Sunless Pharaoh | ranged damage ×1.8, attack speed ×1.9, critical chance ×1.6 | Every fourth time you loose arrows, five shafts of sunlight follow them. |
 | The Lesser Light | Off-hand wand (offwand) | Khet-Amun, the Sunless Pharaoh | spell damage ×1.7, critical chance ×1 | Your off hand throws three bolts instead of one, and does so after every third spell as well. |
 | Twelve Hours of Dark | Quiver (quiver) | Khet-Amun, the Sunless Pharaoh | ranged damage ×1.4, physical damage ×0.9, attack speed ×1.1 | Your arrows burst on the first enemy they hit, burning everything near for 35% of the damage. |
+| The Storm He Kept Below | Weapon (staff), lightning spells | Khet-Amun, the Sunless Pharaoh | spell damage ×2, lightning damage ×2.2, cooldown recovery ×1.6 | Every fifth lightning hit on an enemy bursts, striking everything within 2.5m for 150% of the damage. |
+| The Noon He Swallowed | Amulet (amulet) | Khet-Amun, the Sunless Pharaoh | light damage ×2.4, spell damage ×1.8, critical chance ×1.5 | Staves and wands throw bolts of light that pass through everything they hit. You deal 100% more light damage. |
+| Footprints Leading In | Boots (hideboots) | Khet-Amun, the Sunless Pharaoh | chance to dodge ×1.9, movement speed ×1.8, damage ×1.8 | After you dodge, your next hit is a critical hit and deals 100% more damage. |
 | Avalanche | Weapon (cleaver) | Ymrath, the Winter That Walks | melee damage ×2, life ×1.9, critical chance ×1.6 | Your hits leave enemies slowed. Slowed enemies shatter into ice shards when they die. |
 | The Eaves of Heaven | Weapon (icicle) | Ymrath, the Winter That Walks | spell damage ×1.6, cold damage ×1.8, attack speed ×1.6, critical damage ×1.7 | Your hits leave enemies slowed. You have 35% increased damage to slowed enemies. |
 | Winterheart | Armor (furs) | Ymrath, the Winter That Walks | life ×2.2, armor ×1.9, life per second ×2 | A blizzard follows you, slowing and cutting everything it touches. |
 | Antlers of the First Snow | Weapon (greatbow) | Ymrath, the Winter That Walks | ranged damage ×2, critical damage ×2, life ×1.6 | Critical hits with arrows freeze the enemy and burst into shards of ice. |
 | A Splinter of the Pole | Off-hand weapon (dagger) | Ymrath, the Winter That Walks | melee damage ×1.3, critical damage ×1.4, attack speed ×1.1 | One in four cuts of your off hand and one in ten hits of your melee abilities freeze the enemy. Against stunned and frozen enemies your off hand deals 200% more damage, and your melee abilities have 40% increased damage. |
 | The Book of Unmelted Names | Tome (tome) | Ymrath, the Winter That Walks | spell damage ×1.5, mana ×1.9, mana per second ×1.4 | The fuller your mana, the higher your spell damage, up to 30% increased spell damage. |
+| What Grew in His Shadow | Weapon (staff), nature spells | Ymrath, the Winter That Walks | spell damage ×2, nature damage ×2.2, life per second ×2 | One nature hit in five leaps to 3 other enemies within 5m for 60% of the damage. |
+| The Quiet Under the Snow | Armor (cloth) | Ymrath, the Winter That Walks | barrier ×2.2, spell damage ×1.9, mana ×1.7 | When your barrier breaks, everything within 4m is frozen for 2 seconds and half of your barrier comes back. Once every 15 seconds. |
+| The Hole in the Ice | Gloves (hidegloves) | Ymrath, the Winter That Walks | ranged damage ×2, bleeding damage ×2, critical chance ×1.5 | Iron Jaws opens again after it snaps, twice. |
 
 ### Infernal items
 
@@ -831,6 +849,17 @@ These come from Ozrakh in Perdition. Other enemies there, and the elites that co
 | The Match | Off-hand wand (offwand) | Ozrakh, Who Lit the First Fire | spell damage ×1.8, critical damage ×1.1, critical chance ×1 | Your off hand throws bursting fire as hard as your main hand, and throws it after every spell as well as Strike. |
 | Arrows That Were Never Loosed | Quiver (quiver) | Ozrakh, Who Lit the First Fire | ranged damage ×1.7, physical damage ×1.2, critical damage ×1.4, attack speed ×1.2 | Your arrows always leap on to another enemy, up to three times, 20% weaker each time. |
 | His Own Account | Tome (tome) | Ozrakh, Who Lit the First Fire | spell damage ×2.6, cooldown recovery ×1.6, mana ×2.2 | One spell in three is cast a second time, for free. |
+| The Silence Before Thunder | Weapon (wand), lightning spells | Ozrakh, Who Lit the First Fire | spell damage ×2.2, lightning damage ×2.5, critical chance ×1.9 | Critical hits with lightning strike the enemy again for 40% of the damage, up to twice. |
+| The Cold Before Fire | Weapon (staff), cold spells | Ozrakh, Who Lit the First Fire | spell damage ×2.5, cold damage ×2.6, mana ×2 | One cold hit in four freezes the enemy for 1 second. You deal 40% more damage to frozen enemies. |
+| The Root He Could Not Burn | Weapon (staff), nature spells | Ozrakh, Who Lit the First Fire | spell damage ×2.5, nature damage ×2.6, life per second ×2.4 | Each nature hit gives 2% more nature damage for 5 seconds, up to 50%. |
+| What Casts No Shadow | Weapon (wand), shadow spells | Ozrakh, Who Lit the First Fire | spell damage ×2.2, shadow damage ×2.5, cooldown recovery ×1.7 | Your shadow hits leave enemies cursed for 4 seconds, taking 30% more damage. |
+| The Light He Stole | Weapon (sunrod) | Ozrakh, Who Lit the First Fire | light damage ×2.8, spell damage ×2.2, attack speed ×1.7 | Every third light hit brings a pillar of light down on the enemy, striking everything within 2m for 900% of the damage. |
+| The Weight of the First Stone | Weapon (maul) | Ozrakh, Who Lit the First Fire | melee damage ×2.2, bleeding damage ×2.4, physical damage ×2 | Your melee hits open wounds that bleed for 100% of the hit over 4 seconds. Three can add together. You deal 30% more damage to bleeding enemies. |
+| The Far Side of the Door | Shield (shield) | Ozrakh, Who Lit the First Fire | life ×2.3, armor ×2.1, thorns ×3.2 | Each block strikes everything within 4m for 400% weapon damage as fire and leaves it burning, up to twice a second. |
+| Those Who Followed Him Down | Idol (idol) | Ozrakh, Who Lit the First Fire | damage and life for your allies ×2.8, life ×2.2, cooldown recovery ×1.7 | You can keep two more of every companion you summon. |
+| The Dark He Slept In | Helm (hood) | Ozrakh, Who Lit the First Fire | barrier ×2.4, spell damage ×2.2, mana ×2 | Your barrier comes back after 3 seconds without being hurt, instead of 6. You deal 20% more damage while it holds. |
+| The Step He Never Took | Boots (hideboots) | Ozrakh, Who Lit the First Fire | chance to dodge ×2, movement speed ×2.1, damage ×2.2 | For 3 seconds after you dodge, you deal 30% more damage. Once every 4 seconds, a dodge also lets nothing hurt you for 1 second. |
+| Where the Ground Bites | Weapon (crossbow) | Ozrakh, Who Lit the First Fire | ranged damage ×2.3, critical chance ×1.8, bleeding damage ×2.2 | Iron Jaws catches everything within 4m and deals 50% more damage. |
 
 ## Enemies
 
@@ -911,3 +940,4 @@ Damnation multiplies Hell again: life by `1.25 × 1.23 ^ (n − 1)` and damage b
 | Hits, burning, bleeding, being hurt, cooldowns | `js/game.js`: `hitMul`, `moreOf`, `onFoe`, `strike`, `ignite`, `bleed`, `hurt`, `cdOf` |
 | Damage reduction from passives, Bone Ward, companions | `js/arts.js`: `smallHit`, `smallOn`, `guard`, `artsGuard`, `callOf`; `js/wild.js`: `kin` |
 | Hell relic, Infernal items | `js/hell.js`, `js/pit.js` |
+| What the items added in 0.1.0-pre.21 do when you hit, dodge, block or lose your barrier | `js/powers.js`: `hitPowers`, `powerMore`, `opener`, `avoided`, `barrierBroke` |

@@ -62,7 +62,7 @@ const SKILLS={
  burst:{t:2,row:0,col:1,name:'Grave Bloom',icon:'sk_burst',type:'A',mp:12,cd:.4,el:'grave',sm:2.1,n:r=>1+Math.ceil(r/2),d:r=>`Bursts up to <b>${1+Math.ceil(r/2)}</b> corpses near the cursor. Each deals <b>${SD('burst',r)}</b> base shadow damage around it.`},
  archers:{t:2,row:1,col:3,name:'Bone Choir',icon:'sk_archers',type:'A',mp:24,cd:8,sm:2.38,n:r=>1+Math.ceil(r/2),d:(r,x=0)=>`Summon up to <b>${1+Math.ceil(r/2)+x}</b> bone archers who stay behind you. Each has <b>${SL('archers',r)}</b> life and shoots for <b>${SD('archers',r)}</b> base shadow damage.`},
  shepherd:{t:2,row:2,col:3,name:'Shepherd of the Dead',icon:'ps_shepherd',type:'P',d:r=>`Your risen dead deal <b>${16*r}%</b> increased damage, have <b>+${15*r}%</b> life and heal <b>${r}%</b> of it every second.`},
- golem:{t:2,row:3,col:3,name:'The Unburied Templar',icon:'sk_golem',type:'A',mp:40,cd:20,sm:7.37,n:()=>1,d:(r,x=0)=>`Summon a fallen templar.${x?' You can keep <b>2</b>.':''} Enemies turn on him first. He has <b>${SL('golem',r)}</b> life and hits for <b>${SD('golem',r)}</b> base shadow damage.`},
+ golem:{t:2,row:3,col:3,name:'The Unburied Templar',icon:'sk_golem',type:'A',mp:40,cd:20,sm:7.37,n:()=>1,d:(r,x=0)=>`Summon a fallen templar.${x?` You can keep <b>${1+x}</b>.`:''} Enemies turn on him first. He has <b>${SL('golem',r)}</b> life and hits for <b>${SD('golem',r)}</b> base shadow damage.`},
  ward:{t:2,row:3,col:0,max:3,name:'Bone Ward',icon:'sk_ward',type:'A',mp:24,cd:16,d:r=>`Bones circle you for 12 seconds and absorb damage equal to <b>${25+8*r}%</b> of your maximum life.`},
  blizzard:{t:2,row:3,col:2,name:'Dead of Winter',icon:'sk_blizzard',type:'A',mp:30,cd:8,el:'cold',sm:1.1,d:r=>`Winter falls on the cursor for 5 seconds. Twice a second it deals <b>${SD('blizzard',r)}</b> base cold damage and leaves enemies slowed.`},
  // ---- the hunter and the druid. The code for these is in wild.js
@@ -76,7 +76,7 @@ const SKILLS={
  spores:{t:3,row:1,col:3,name:'Rot Bloom',icon:'sk_spores',type:'A',mp:18,cd:5,el:'nature',sm:2.3,d:r=>`Mushrooms swell at the cursor and burst for <b>${SD('spores',r)}</b> base nature damage. The cloud they leave lasts 5 seconds. Twice a second it deals <b>${SD('spores',r,SPORE)}</b> base nature damage, and enemies in it are slowed.`},
  steady:{t:3,row:2,col:0,name:'Steady Hand',icon:'ps_steady',type:'P',d:r=>`Your arrows deal <b>${12*r}%</b> increased damage and have <b>+${3*r}%</b> critical chance.`},
  mark:{t:3,row:1,col:1,max:3,name:'Mark of the Hunt',icon:'sk_mark',type:'A',mp:6,cd:2,d:r=>`The enemy nearest the cursor is marked for 10 seconds. It takes <b>${20+10*r}%</b> more damage from you and your allies, and your wolf goes for it first.`},
- wolf:{t:3,row:2,col:2,name:'Call the Old Wolf',icon:'sk_wolf',type:'A',mp:30,cd:14,el:'nature',sm:6.62,n:()=>1,d:(r,x=0)=>`Summon a great wolf who hunts beside you until it falls.${x?' You can keep <b>2</b>.':''} It has <b>${SL('wolf',r)}</b> life and bites for <b>${SD('wolf',r)}</b> base nature damage. Casting again heals it.`},
+ wolf:{t:3,row:2,col:2,name:'Call the Old Wolf',icon:'sk_wolf',type:'A',mp:30,cd:14,el:'nature',sm:6.62,n:()=>1,d:(r,x=0)=>`Summon a great wolf who hunts beside you until it falls.${x?` You can keep <b>${1+x}</b>.`:''} It has <b>${SL('wolf',r)}</b> life and bites for <b>${SD('wolf',r)}</b> base nature damage. Casting again heals it.`},
  grove:{t:3,row:2,col:3,max:3,name:'Green Mercy',icon:'sk_grove',type:'A',mp:24,cd:18,d:r=>`Grow a grove at the cursor for 7 seconds. You and your allies heal <b>${(3+1.3*r).toFixed(1)}%</b> of maximum life every second inside it, and enemies in it are slowed.`},
  rain:{t:3,row:3,col:0,name:'Black Rain',icon:'sk_rain',type:'A',mp:26,cd:9,m:r=>.45+.1*r,d:r=>`Arrows fall on the cursor for 4 seconds. They strike everything there ten times, each for <b>${pct(.45+.1*r)}</b> weapon damage.`},
  ricochet:{t:3,row:3,col:1,max:3,name:'Second Quarry',icon:'ps_ricochet',type:'P',d:r=>`Arrows that hit have a <b>${16*r}%</b> chance to leap to another enemy within 5.5m.`},
@@ -275,6 +275,10 @@ const POWERS={explode:'Slain enemies burst in black fire.',skill:'+1 to every ca
  warband:'Your allies attack 35% faster.',
  reap:'Your melee hits kill enemies below 15% life outright, unless they are champions or bosses.',rebuke:'Each block restores 4% of your maximum life.',feint:'For 3 seconds after you dodge, you have 40% increased damage.',tide:'Your melee abilities strike a second time for 30% of the damage.',
  stillness:'You have 25% increased damage while your barrier holds.',ruin:'Your stuns last 50% longer, and you have 30% increased damage to stunned enemies.',wake:'Movement abilities restore 20% of your barrier.',
+ pointblank:'Your arrows deal 25% more damage to enemies within 4m.',epitaph:'You have 40% increased shadow damage to enemies below half life.',glare:'Your light hits have a 15% chance to stun for 1 second.',graft:'Killing an enemy with a nature hit heals you and your allies for 3% of maximum life.',
+ bastion:'Each block gives 8% more damage for 5 seconds. Stacks 5 times.',rupture:'Critical melee hits on a bleeding enemy deal a second of its bleeding at once.',chorus:'You and your allies deal 4% more damage for each ally you have, up to 32%.',
+ charge:'Every fifth lightning hit on an enemy bursts, striking everything within 2.5m for 150% of the damage.',dawn:'Staves and wands throw bolts of light that pass through everything they hit. You deal 100% more light damage.',opening:'After you dodge, your next hit is a critical hit and deals 100% more damage.',
+ bramble:'One nature hit in five leaps to 3 other enemies within 5m for 60% of the damage.',thaw:'When your barrier breaks, everything within 4m is frozen for 2 seconds and half of your barrier comes back. Once every 15 seconds.',reset:'Iron Jaws opens again after it snaps, twice.',
  swell:'Black Rain, Dead of Winter, Rot Bloom and Green Mercy spread 10% wider each second, up to 40%.'};
 // each relic drops in one act
 const RELICS=[
@@ -354,7 +358,12 @@ const RELICS=[
  {act:1,n:'Hands of Still Water',b:'wraps',af:{barrier:1.8,magic:1.5,mp:1.2},pw:'stillness',l:'Nothing moves in the well. That is how you know it is looking back.'},
  {act:1,n:'Seven Small Mercies',b:'ring',af:{rphys:.9,rfire:.9,rstorm:.9,rcold:.9,rnature:.9,rgrave:.9,rlight:.9},l:'One for each way to die that he knew of. There was an eighth.'},
  {act:2,n:'What the Mountain Said',b:'maul',af:{melee:1.6,armorP:1.6,hp:1.4},pw:'ruin',l:'It said it once. The valley has been quiet since.'},
- {act:2,n:'Slippers of the Sleepwalker',b:'shoes',af:{mcd:1.8,barrier:1.5,ms:1.3},pw:'wake',l:'They found her on the summit, barefoot, still asleep.'}];
+ {act:2,n:'Slippers of the Sleepwalker',b:'shoes',af:{mcd:1.8,barrier:1.5,ms:1.3},pw:'wake',l:'They found her on the summit, barefoot, still asleep.'},
+ // for the elements and weapons that had none of their own
+ {act:0,n:'The Poacher\u2019s Alibi',b:'crossbow',af:{range:1.6,crit:1.3,hp:1.2},pw:'pointblank',l:'He was home all night. So was the deer.'},
+ {act:1,n:'The Scribe\u2019s Thumb',b:'wand',sel:'grave',af:{dgrave:1.8,magic:1.4,crit:1.3},pw:'epitaph',l:'It still smudges the names it does not like.'},
+ {act:1,n:'A Lamp for the Blind',b:'sunrod',af:{dlight:2.2,magic:1.5,as:1.4},pw:'glare',l:'They asked him why he carried it. So that you can see me, he said.'},
+ {act:2,n:'A Seed, Still Warm',b:'staff',sel:'nature',af:{dnature:1.9,magic:1.5,mpRegen:1.4},pw:'graft',l:'Nothing grows on Mount Vharn. It has not been told.'}];
 // carried by the boss of each act and found nowhere else
 const SOVEREIGN={
  boss:[
@@ -363,21 +372,30 @@ const SOVEREIGN={
   {n:'Malachar\u2019s Refusal',b:'helm',ic:'u_refusal',af:{hp:2,dmg:2.2},pw:'undying',l:'Death asked politely. Twice.'},
   {n:'Regicide',b:'crossbow',ic:'u_regicide',af:{range:2,crit:1.8,critD:1.6},pw:'skewer',l:'It was made for him. He took it from the man who made it, and kept it loaded.'},
   {n:'The Cupbearer\u2019s Apology',b:'dagger',ic:'u_cup',af:{melee:1.4,crit:1.2,leech:1.1},pw:'wheelcut',l:'The wine was fine. It was the pouring he regretted.'},
-  {n:'The Psalm He Struck Out',b:'tome',ic:'u_psalm',af:{magic:1.5,mp:1.8,cdr:1.4},pw:'refrain',l:'One page is missing. The choir still sings it.'}],
+  {n:'The Psalm He Struck Out',b:'tome',ic:'u_psalm',af:{magic:1.5,mp:1.8,cdr:1.4},pw:'refrain',l:'One page is missing. The choir still sings it.'},
+  {n:'The Coffin He Would Not Lie In',b:'coffin',ic:'u_coffin',af:{hp:1.9,armorP:1.7,thorns:2.6},pw:'bastion',l:'They measured him for it twice. He was taller the second time.'},
+  {n:'The Headsman\u2019s Apprentice',b:'greatsword',ic:'u_headsman',af:{melee:1.9,bleed:2,critD:1.6},pw:'rupture',l:'He never learned to do it in one.'},
+  {n:'The Choir That Stayed',b:'idol',ic:'u_choir',af:{ally:2.4,hp:1.8,cdr:1.5},pw:'chorus',l:'The doors were open. Not one of them left.'}],
  pharaoh:[
   {n:'Sickle of the Buried Sun',b:'khopesh',ic:'u_sickle',af:{melee:1.9,as:1.8,critD:1.8},pw:'sunfall',l:'He cut the daylight down and dragged it below.'},
   {n:'Scepter of Khet-Amun',b:'sunrod',ic:'u_scepter',af:{magic:2.4,mpRegen:1.9,crit:1.7},pw:'triad',l:'Morning, noon and evening, and none of them his to give.'},
   {n:'The Fifth Canopic Jar',b:'amulet',ic:'u_jar',af:{hp:1.8,dmg:2.4},pw:'shroud',l:'There are only four organs worth keeping. Do not open it.'},
   {n:'The Long Noon',b:'hornbow',ic:'u_longnoon',af:{range:1.8,as:1.9,crit:1.6},pw:'noonfan',l:'The sun does not set where its arrows land. It would not dare.'},
   {n:'The Lesser Light',b:'offwand',ic:'u_lesser',af:{magic:1.7,crit:1},pw:'trine',l:'It was only ever meant to rule the night.'},
-  {n:'Twelve Hours of Dark',b:'quiver',ic:'u_twelve',af:{range:1.4,dphys:0.9,as:1.1},pw:'sunfletch',l:'One arrow for each hour the sun spends below. He meant to spend them all.'}],
+  {n:'Twelve Hours of Dark',b:'quiver',ic:'u_twelve',af:{range:1.4,dphys:0.9,as:1.1},pw:'sunfletch',l:'One arrow for each hour the sun spends below. He meant to spend them all.'},
+  {n:'The Storm He Kept Below',b:'staff',sel:'storm',ic:'u_below',af:{magic:2,dstorm:2.2,cdr:1.6},pw:'charge',l:'It has not rained in Ashkar since he took it down there.'},
+  {n:'The Noon He Swallowed',b:'amulet',ic:'u_noon',af:{dlight:2.4,magic:1.8,crit:1.5},pw:'dawn',l:'His teeth glowed for a week. Nobody mentioned it.'},
+  {n:'Footprints Leading In',b:'hideboots',ic:'u_prints',af:{dodge:1.9,ms:1.8,dmg:1.8},pw:'opening',l:'None of them lead out. These are not his.'}],
  titan:[
   {n:'Avalanche',b:'cleaver',ic:'u_avalanche',af:{melee:2,hp:1.9,crit:1.6},pw:'shatter',l:'The mountain let go of one thing.'},
   {n:'The Eaves of Heaven',b:'icicle',ic:'u_eave',af:{magic:1.6,dcold:1.8,as:1.6,critD:1.7},pw:'frostbite',l:'Broken off the edge of the sky, still dripping.'},
   {n:'Winterheart',b:'furs',ic:'u_heart',look:2,af:{hp:2.2,armorP:1.9,hpRegen:2},pw:'winter',l:'It beats once a year. Listen for it.'},
   {n:'Antlers of the First Snow',b:'greatbow',ic:'u_stag',af:{range:2,critD:2,hp:1.6},pw:'stagfall',l:'Ymrath wore the stag\u2019s crown before he wore the mountain.'},
   {n:'A Splinter of the Pole',b:'dagger',ic:'u_splinter',af:{melee:1.3,critD:1.4,as:1.1},pw:'coldsteel',l:'Every compass in the pass points at whoever carries it.'},
-  {n:'The Book of Unmelted Names',b:'tome',ic:'u_names',af:{magic:1.5,mp:1.9,mpRegen:1.4},pw:'fullwell',l:'He wrote down everyone the mountain kept. He left room.'}]};
+  {n:'The Book of Unmelted Names',b:'tome',ic:'u_names',af:{magic:1.5,mp:1.9,mpRegen:1.4},pw:'fullwell',l:'He wrote down everyone the mountain kept. He left room.'},
+  {n:'What Grew in His Shadow',b:'staff',sel:'nature',ic:'u_grew',af:{magic:2,dnature:2.2,hpRegen:2},pw:'bramble',l:'He stood still for a hundred years. Something took it as an invitation.'},
+  {n:'The Quiet Under the Snow',b:'cloth',ic:'u_quiet',af:{barrier:2.2,magic:1.9,mp:1.7},pw:'thaw',l:'You can hear your own heart in it. Then you can hear the other one.'},
+  {n:'The Hole in the Ice',b:'hidegloves',ic:'u_hole',af:{range:2,bleed:2,crit:1.5},pw:'reset',l:'It was there in the morning. It was somewhere else by noon.'}]};
 // ---------------------------------------------------------------- enemies
 const ENEMY={
  ghoul:{name:'Ghoul',hp:1,dmg:1,sp:2.5,r:.34,range:1.15,atk:.9,cd:.7,xp:1,snd:'growl',h:95,bl:1},
