@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.28 (2026-12-25)
+
+- Bone Ward has new art in the style of the rest of the game: ribs, long bones and a skull that rise out of the ground and turn about you. Bones still fall away as the ward wears down.
+
 ## 0.1.0-pre.27 (2026-12-25)
 
 - Lord of the Drowned and The Deep Cold swapped places in The Grave, so Lord of the Drowned now sits on the side with the summoning skills.
