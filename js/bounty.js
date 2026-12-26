@@ -25,7 +25,9 @@ Object.assign(Game,{
 const CORRUPT={rar:5,time:1.5,
  can:it=>!!it&&it.r<CORRUPT.rar&&!it.cor&&!!(it.dmin||it.ar||it.sl!==undefined),
  why:it=>it.r>=CORRUPT.rar?'It is already Infernal':it.cor?'It is already corrupted':'It has no damage, armor or spell levels to corrupt',
- make(it){const k=RAR[CORRUPT.rar].m/RAR[it.r].m,o={...it,af:{...it.af},cor:1};for(const f of['dmin','dmax','ar'])if(it[f])o[f]=Math.max(it[f]+1,Math.round(it[f]*k));if(it.sl!==undefined)o.sl=Math.max(it.sl,slAt(BASE[it.b],it.il,CORRUPT.rar,.5));return o;}};
+ // damage or armor of an item of rarity r, raised to what it would be on an Infernal one
+ up:(v,r)=>Math.max(v+1,Math.round(v*RAR[CORRUPT.rar].m/RAR[r].m)),
+ make(it){const o={...it,af:{...it.af},cor:1};for(const f of['dmin','dmax','ar'])if(it[f])o[f]=CORRUPT.up(it[f],it.r);if(it.sl!==undefined)o.sl=Math.max(it.sl,slAt(BASE[it.b],it.il,CORRUPT.rar,.5));return o;}};
 // where the bounty hunter can stand in the shack. All of these are by the back wall, since the two walls nearest the camera hide whoever is beside them
 const VANE_AT=[[9.2,5.1],[7.2,4.8],[5.2,5]];
 Object.assign(Game,{

@@ -237,3 +237,4 @@ body[data-drag=weapon] [data-eq=weapon],body[data-drag=shield] [data-eq=shield],
 .altar.busy .slab .cell{animation:writhe .16s linear infinite,sear 1.5s ease-in forwards}.altar.busy .slab::before{animation:altar .22s linear infinite;background:radial-gradient(circle,rgba(255,50,15,.95),transparent 72%)}.altar.burst .slab .cell{animation:burst .9s ease-out}.altar.burst .slab::after{content:"";position:absolute;inset:0;border:4px solid #ff4a26;border-radius:50%;animation:ringout .8s ease-out forwards;pointer-events:none}
 #evil{position:fixed;inset:0;z-index:15;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,60,20,.55),rgba(90,0,0,.8) 70%,#1a0000);animation:evil 1.2s ease-out forwards}@keyframes evil{to{opacity:0}}
 @media(prefers-reduced-motion:reduce){.altar *,.altar *::before,.altar *::after{animation:none!important}}
+#tip .rg{font-style:normal;font-weight:400;font-size:.82em;color:#a89c8a;white-space:nowrap}

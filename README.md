@@ -40,7 +40,7 @@ Every town has a stash. Its first tab is free, and each new difficulty you unloc
 | J | Journal of quests |
 | L | List of every item and where it drops |
 | Click / right-click a skill | Add a talent point, or take back one that is not confirmed yet. Points take effect when you press Confirm |
-| Alt (hold) | Show gold labels, and items hidden by the loot filter |
+| Alt (hold) | Show gold labels, and items hidden by the loot filter. Over an item: the lowest and highest each number could have rolled |
 | T | Return to town. A portal there leads back to where you were |
 | Esc | Menu: settings (sound, map opacity, cooldown timers, shake on critical hits, controls), help, quit |
 | F1 | Developer console: `level 30`, `reset skills`, `unlock`, `offerings`, `embers`, `event all`, `travel`, `spawn`, `refund`, `dance`, `help` |

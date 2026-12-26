@@ -2,6 +2,10 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.41 (2026-12-25)
+
+- Hold Alt while the cursor is over an item to see the lowest and highest that each number could have rolled, in parentheses after it. It covers damage, armor, spell levels and every modifier, for an item of that type, level and rarity. Numbers that are always the same show no range.
+
 ## 0.1.0-pre.40 (2026-12-25)
 
 - Act bosses in Hell leave their offerings for the ritual circle more often: 40% of the time at Damnation 1 (was 25%), and 15% more with each level (was 8%).

@@ -2,7 +2,9 @@
 const BASE=Object.fromEntries(BASES.map(b=>[b.k,b]));
 let UID=Date.now()%1e9;
 const tierOf=l=>clamp(Math.floor((l-1)/6),0,5);
-function rollAff(id,il,mul=1){const a=AFF[id];let v=(a.a+a.b*il)*rnd(.75,1.1)*mul;return a.f?Math.round(v*10)/10:Math.max(1,Math.round(v));}
+// q = how well it rolls. AFF_Q is the worst and the best there is, and the next three are the same for damage, armor and the luck in spell levels
+const AFF_Q=[.75,1.1],DMG_Q=[.93,1.08],ARM_Q=[.92,1.1],SL_Q=[0,1-1e-9];
+function rollAff(id,il,mul=1,q=rnd(...AFF_Q)){const a=AFF[id];let v=(a.a+a.b*il)*q*mul;return a.f?Math.round(v*10)/10:Math.max(1,Math.round(v));}
 function weighted(list,w){let s=0;for(const x of list)s+=w(x);let r=Math.random()*s;for(const x of list){r-=w(x);if(r<=0)return x;}return list[list.length-1];}
 function rollRarity(mf=0,bonus=0){const k=(1+mf/100)*(1+bonus),r=Math.random(),O=ODDS;if(r<O.relic*k)return 3;if(r<O.rare*k)return 2;if(r<O.magic*Math.sqrt(k)+bonus*.2)return 1;return 0;}
 // act: whose loot this is, the act the player stands in unless told otherwise. uniq: exactly this relic, Sovereign or Infernal item
@@ -12,9 +14,9 @@ function makeItem(il,rar,slot,baseKey,act=Game.w&&Game.w.z.pit?irnd(0,2):Game.p?
  if(rar===3&&!rel){const c=RELICS.filter(r=>r.act===act&&(!slot||BASE[r.b].slot===slot)&&(!baseKey||r.b===baseKey)&&(BASE[r.b].min||0)<=il);if(c.length){rel=pick(c);}else rar=2;}
  const b=rel?BASE[rel.b]:baseKey?BASE[baseKey]:weighted(BASES.filter(b=>b.w&&(b.act===undefined||b.act===act)&&(!slot||b.slot===slot)&&(b.min||0)<=il),x=>x.w),t=tierOf(il),q=RAR[rar].m;
  const it={id:++UID,b:b.k,slot:b.slot,r:rar,il,req:clamp(il-2,1,PT_LEVEL),name:b.names[t],ic:b.ic[t>=3?1:0],af:{}};
- if(b.slot==='weapon'){const a=G.weapon(il)*MAINHAND*b.dm*q*rnd(.93,1.08);it.dmin=Math.max(1,Math.round(a*.75));it.dmax=Math.max(2,Math.round(a*1.25));it.sp=b.sp;if(b.ranged)it.rg=b.ranged;if(b.sl!==undefined){it.sl=slAt(b,il,rar,Math.random());it.el=rel&&rel.sel||b.sel||pick(SPELL_EL);}}
- if(b.slot==='shield'&&b.dm){const a=G.weapon(il)*b.dm*q*rnd(.93,1.08);it.dmin=Math.max(1,Math.round(a*.75));it.dmax=Math.max(2,Math.round(a*1.25));it.sp=1.2;it.off=1;}
- if(b.ar)it.ar=Math.max(1,Math.round(G.armor(il)*b.ar*q*rnd(.92,1.1)));
+ if(b.slot==='weapon'){const a=G.weapon(il)*MAINHAND*b.dm*q*rnd(...DMG_Q);it.dmin=Math.max(1,Math.round(a*.75));it.dmax=Math.max(2,Math.round(a*1.25));it.sp=b.sp;if(b.ranged)it.rg=b.ranged;if(b.sl!==undefined){it.sl=slAt(b,il,rar,Math.random());it.el=rel&&rel.sel||b.sel||pick(SPELL_EL);}}
+ if(b.slot==='shield'&&b.dm){const a=G.weapon(il)*b.dm*q*rnd(...DMG_Q);it.dmin=Math.max(1,Math.round(a*.75));it.dmax=Math.max(2,Math.round(a*1.25));it.sp=1.2;it.off=1;}
+ if(b.ar)it.ar=Math.max(1,Math.round(G.armor(il)*b.ar*q*rnd(...ARM_Q)));
  if(b.look!==undefined)it.look=b.look;
  if(b.imp)for(const k in b.imp)it.af[k]=(it.af[k]||0)+b.imp[k];
  if(b.own)for(const k in b.own)it.af[k]=(it.af[k]||0)+rollAff(k,il,b.own[k]);
@@ -27,6 +29,16 @@ function makeItem(il,rar,slot,baseKey,act=Game.w&&Game.w.z.pit?irnd(0,2):Game.p?
  if(rar===1)it.name=(got[1]?AFF[got[1]].pre+' ':'')+it.name+' '+AFF[got[0]].suf;
  if(rar===2)it.name=pick(RARE_A)+' '+pick(b.rn||RARE_B[b.slot]);
  it.type=b.names[t];return it;}
+// the least and the most that each number on an item could have been, as [min, max]: what makeItem would give an item of this kind, level and rarity
+function rollsOf(it){const b=BASE[it.b],o={af:{}};if(!b)return o;const il=it.il,m=RAR[it.r].m,rel=it.r>2?[...RELICS,...Object.values(SOVEREIGN).flat(),...INFERNAL,...HELLBORN].find(q=>q.n===it.name):null;
+ if(it.dmin){const L=DMG_Q.map(q=>G.weapon(il)*(it.off?1:MAINHAND)*b.dm*m*q);o.dmin=L.map(a=>Math.max(1,Math.round(a*.75)));o.dmax=L.map(a=>Math.max(2,Math.round(a*1.25)));}
+ if(it.ar)o.ar=ARM_Q.map(q=>Math.max(1,Math.round(G.armor(il)*b.ar*m*q)));
+ if(it.sl!==undefined){o.sl=SL_Q.map(q=>slAt(b,il,it.r,q));if(it.cor){const c=slAt(b,il,CORRUPT.rar,.5);o.sl=o.sl.map(v=>Math.max(v,c));}}
+ if(it.cor)for(const f of['dmin','dmax','ar'])if(o[f])o[f]=o[f].map(v=>CORRUPT.up(v,it.r));
+ for(const k in it.af){const base=AFF_Q.map(q=>(b.imp?.[k]||0)+(b.own?.[k]?rollAff(k,il,b.own[k],q):0)),add=mul=>base.map((v,i)=>Math.round((v+rollAff(k,il,mul,AFF_Q[i]))*10)/10);
+  // a modifier that came with the type of item can also have been rolled on top of it, and then there is more of it than the type alone could give
+  o.af[k]=rel?rel.af[k]?add(rel.af[k]*(b.two?1.3:1)):base:base[1]&&it.af[k]<=base[1]+.05?base:add(b.mul||1);}
+ return o;}
 function itemValue(it){if(it.start)return 1;return Math.max(1,Math.round((6+it.il*4.2)*[1,2.2,5,12,20,45][it.r]*(it.slot==='weapon'||it.slot==='chest'?1.35:1)));}
 const buyPrice=it=>itemValue(it)*4;
 function itemScore(it){if(!it)return 0;let s=(it.dmin?(it.dmin+it.dmax)/2*it.sp*5:0)+(it.ar||0)*2;for(const k in it.af)s+=it.af[k]/(AFF[k].a+AFF[k].b*it.il)*8*Math.pow(1.1,it.il);return s;}
