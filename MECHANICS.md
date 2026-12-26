@@ -1,6 +1,6 @@
 # Combat and gear
 
-How fighting and gear work in Vespergrave, as of version 0.1.0-pre.22: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
+How fighting and gear work in Vespergrave, as of version 0.1.0-pre.23: every skill, item type, element, keyword and modifier, and the formulas behind damage and damage reduction.
 
 This describes what the code does. When the two disagree, the code is right and this file needs fixing. `CLAUDE.md` says when to update it.
 
@@ -69,7 +69,7 @@ These words mean the same thing on every skill and item. Tooltips explain them.
 | Dodge | A chance to take no damage from a hit, up to 50%. |
 | Block | A chance to take no damage from a hit, up to 50%. Rolled after dodge. |
 | Damage reduction | Adds up for each element, to 75% at most. Armor counts on top of it. |
-| Ally | Anything you summon that fights for you. |
+| Ally | Anything you summon that fights for you. Your bonuses to damage help it too, unless they are for melee, ranged or spell damage. |
 
 Details the tooltips leave out:
 
@@ -223,20 +223,28 @@ Bleeding adds up, to three times the newest wound at most. A weaker wound never 
 
 ## Allies
 
-Companions have a strength of their own, taken from the level of the spell that calls them. Your weapon damage, critical chance and "increased" bonuses do not help them.
+An ally's base damage comes from the level of the spell that calls it, not from your weapon. Your damage bonuses then help it, as long as they are not for a way of fighting.
 
 ```
-ally hit  = share of the spell × S(spell level) × (1 + ally damage / 100 + passive) × (1 + more / 100)
+ally hit  = share of the spell × S(spell level) × (1 + increased / 100) × (1 + more / 100)
 ally life = share of the spell × C(spell level) × (1 + 0.15 × points) × (1 + ally life / 100 + 0.3 with Lord of the Drowned)
 ```
 
-- The passive is Shepherd of the Dead (16% a point) for the risen dead and Alpha (20% a point) for the wolf. "Points" in the second line are points in the same passive.
-- "More" is Lord of the Drowned (20%), curse and mark.
+| Helps allies | Does not |
+|---|---|
+| "Increased damage", from gear, Dread Bellow or a power | Melee, ranged and spell damage |
+| Bonuses for the ally's element: shadow for the risen dead, nature for the wolf and the spiders | Bonuses for other elements |
+| Passives for damage in general or for that element, such as No Lamp Lit, Thorned Earth, Long Grudge and Blood Moon | Steady Hand, and everything else about arrows |
+| Bonuses against stunned, burning, slowed, frozen, bleeding, distant or badly hurt enemies | Your critical chance and critical damage |
+| "More" from the mastery of that element, Lord of the Drowned, curse, mark, and powers for damage in general or that element | First Huntsman, the off hand, and powers for one kind of hit |
+
+- "Increased" also holds the bonuses only allies have: ally damage from gear, Shepherd of the Dead (16% a point) for the risen dead and Alpha (20% a point) for the wolf. All of it is one sum, as with your own hits.
+- "Points" in the second line are points in Shepherd of the Dead or Alpha.
 - `C(L) = P(x) × (1 + 0.6 × min(1, x / 55))` with `x = 4.5 × (L − 1) + 0.25 × your level − 5`, but at least 1. P is the formula under [Enemies](#enemies). C(L) is in the table under [Skill share](#skill-share).
-- Your items' bonuses against frozen or bleeding enemies do not help them. The Choir That Stayed does, as "more".
 - Allies have a 5% critical chance and a 50% critical bonus, whatever yours are.
+- What an item does when you hit, dodge or block is set off by you, not by your allies.
 - An ally takes 55% of the damage of an enemy's hit. Packed Earth lowers that for the risen dead. Your armor and damage reduction do not protect them.
-- The spiders of The Spider's Fang are the exception. They use your weapon damage, your critical chance, and your general and nature damage bonuses, and they get Lord of the Drowned's bonus.
+- The spiders of The Spider's Fang are the exception. They use your weapon damage and your critical chance.
 
 ## Damage you take
 

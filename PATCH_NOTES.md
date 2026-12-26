@@ -2,6 +2,13 @@
 
 Newest version first. Every version has an entry here.
 
+## 0.1.0-pre.23 (2026-12-25)
+
+- Your damage bonuses now help the allies you summon. Increased damage and more damage count for them when it is for damage in general or for their element: shadow for the risen dead, nature for the wolf. Skin of the Beast now strengthens the wolf, and The Deep Cold the risen dead.
+- This covers gear, passives, masteries, item powers and Dread Bellow. Bonuses for melee, ranged or spell damage, and your critical chance, still only help you.
+- Increased damage for allies is now added to these other increases, as every increase is.
+- The damage numbers on summoning skills count all of this.
+
 ## 0.1.0-pre.22 (2026-12-25)
 
 - Every skill you use now takes up to 10 points, in all four trees. Passives keep their limits.

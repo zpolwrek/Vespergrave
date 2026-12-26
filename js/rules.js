@@ -76,7 +76,7 @@ const KEYWORDS=[
  ['Dodge',/\bdodge\b/i,'a chance to take no damage from a hit, up to 50%'],
  ['Block',/\bblock\b/i,'a chance to take no damage from a hit, up to 50%. Rolled after dodge'],
  ['Damage reduction',/\bdamage reduction\b/i,'adds up for each element, to 75% at most. Armor counts on top of it'],
- ['Ally',/\ball(y|ies)\b|\bsummon\b/i,'anything you summon that fights for you']];
+ ['Ally',/\ball(y|ies)\b|\bsummon\b/i,'anything you summon that fights for you. Your bonuses to damage help it too, unless they are for melee, ranged or spell damage']];
 const Words={
  // the words explained under a tooltip
  list(html){const s=html.replace(/<[^>]*>/g,' ');const L=KEYWORDS.filter(k=>k[1].test(s));return L.length?`<div class="kw">${L.map(k=>`<div><b>${k[0]}:</b> ${k[2]}.</div>`).join('')}</div>`:'';},
